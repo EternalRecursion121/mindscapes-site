@@ -97,6 +97,15 @@ export class WorldShow {
     return CYCLE_SECONDS * 1000 * (0.75 + Math.random() * 0.5);
   }
 
+  // Height of the wordmark's capitals as a fraction of font size (Big Shoulders caps overflow the 0.74 line box).
+  capRatio() {
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    ctx.font = `100 100px 'Big Shoulders Display'`;
+    const m = ctx.measureText('MINDSCAPES');
+    const r = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100;
+    return r > 0.3 ? r : 0.8;
+  }
+
   fitWord() {
     const el = this.word;
     const col = el.parentElement!, outer = col.parentElement!;
@@ -105,11 +114,13 @@ export class WorldShow {
     el.style.width = 'max-content';
     const w = el.getBoundingClientRect().width;
     el.style.width = '';
-    const avail = col.clientWidth * 0.96;
+    const avail = col.clientWidth * 0.92;
     const gap = parseFloat(getComputedStyle(col).rowGap) || 0;
-    const freeH = outer.clientHeight - head.offsetHeight - row.offsetHeight - gap - 24;
+    const bottom = parseFloat(getComputedStyle(el).paddingBottom) || 0;
+    // Space left for the wordmark, keeping clear air above it.
+    const freeH = outer.clientHeight - head.offsetHeight - row.offsetHeight - gap - bottom - 40;
     const byW = (100 * avail) / w;
-    const byH = Math.max(40, Math.min(freeH, window.innerHeight * 0.34)) / 0.8;
+    const byH = Math.max(40, Math.min(freeH, window.innerHeight * 0.3)) / this.capRatio();
     el.style.fontSize = Math.min(byW, byH) + 'px';
   }
 

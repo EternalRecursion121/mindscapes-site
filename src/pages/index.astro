@@ -68,7 +68,6 @@ const worlds = await Promise.all(
             <p>Living worlds of ecologies, histories, and characters who want things, where the minds of machines can be trained, tested and studied.</p>
             <div class="ctas">
               <a href="#interest" class="btn btn-primary" data-open-interest>Express your interest →</a>
-              <a href="#" class="btn btn-ghost">Read the founding note</a>
             </div>
           </div>
 
@@ -161,7 +160,7 @@ const worlds = await Promise.all(
 
     #word {
       font-family: 'Big Shoulders Display', sans-serif; font-weight: 100; font-size: 21.6vw; line-height: 0.74;
-      letter-spacing: -0.005em; text-align: center; color: #f5f2ea; white-space: nowrap; margin-bottom: -0.035em;
+      letter-spacing: -0.005em; text-align: center; color: #f5f2ea; white-space: nowrap; padding-bottom: clamp(10px, 2vh, 22px);
       user-select: none; will-change: transform;
     }
   </style>
