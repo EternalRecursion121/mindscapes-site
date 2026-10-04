@@ -19,6 +19,8 @@ type LoadedImage = HTMLImageElement & { _ok?: boolean };
 
 const CYCLE_SECONDS = 12;
 const GLITCH_INTENSITY = 1;
+// Scales each world's hue wash; the multiply shade (darkening) is unaffected.
+const TINT_STRENGTH = 0.5;
 const GLYPHS = '░▒▓<>/\\|_-=+*#%01ΔΣΨλ';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -148,7 +150,7 @@ export class WorldShow {
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(img, x, y, w, h);
     const wd = this.worlds[i];
-    ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = wd.k; ctx.fillStyle = wd.tint; ctx.fillRect(0, 0, this.W, this.H);
+    ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = wd.k * TINT_STRENGTH; ctx.fillStyle = wd.tint; ctx.fillRect(0, 0, this.W, this.H);
     ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.4; ctx.fillStyle = wd.shade; ctx.fillRect(0, 0, this.W, this.H);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   }
