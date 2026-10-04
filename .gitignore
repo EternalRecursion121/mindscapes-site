@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.zip
+design/
+.env
+.env.local
+.vercel/
