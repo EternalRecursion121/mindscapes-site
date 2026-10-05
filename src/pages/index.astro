@@ -66,7 +66,7 @@ const worlds = await Promise.all(
             <h1>Worlds for minds to wander.</h1>
             <p>Living worlds of ecologies, histories, and characters who want things, where the minds of machines can be trained, tested and studied.</p>
             <div class="ctas">
-              <a href="#interest" class="btn btn-primary" data-open-interest>Express your interest →</a>
+              <a href="#interest" class="btn btn-primary" data-open-interest>Get involved →</a>
             </div>
           </div>
 
@@ -102,7 +102,7 @@ const worlds = await Promise.all(
 
   <style>
     main { position: fixed; inset: 0; overflow: hidden; background: #07080a; font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
 
     .fx { position: absolute; inset: 0; pointer-events: none; }
     .fx-dim { background: rgba(7,8,10,0.2); }
