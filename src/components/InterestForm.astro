@@ -14,45 +14,60 @@ import { ROLES } from '../db/schema';
         <p>We’re building living worlds for training, testing and studying machine minds. Tell us a little about yourself and how you’d like to be involved.</p>
       </div>
 
+      <fieldset class="choice">
+        <legend class="sr">How would you like to hear from us?</legend>
+        <label class="option">
+          <input type="radio" name="intent" value="updates" required />
+          <span>Keep me posted</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="intent" value="involved" checked />
+          <span>Get involved</span>
+        </label>
+      </fieldset>
+
       <div class="grid">
         <label>
-          <span>Name</span>
-          <input name="name" autocomplete="name" required maxlength="200" />
+          <span>Name <em class="opt-updates">optional</em></span>
+          <input name="name" autocomplete="name" maxlength="200" />
         </label>
         <label>
           <span>Email</span>
           <input name="email" type="email" autocomplete="email" required maxlength="320" />
         </label>
+      </div>
+
+      <div class="involved">
+        <fieldset class="roles">
+          <legend>Roles <em>pick any</em></legend>
+          {Object.entries(ROLES).map(([value, role]) => (
+            <label class="role">
+              <input type="checkbox" name="roles" value={value} />
+              <span class="role-text">
+                <span class="role-name">{role.name}</span>
+                {role.description && <span class="role-desc">{role.description}</span>}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+
         <label>
           <span>Affiliation <em>optional</em></span>
           <input name="affiliation" autocomplete="organization" maxlength="200" />
         </label>
         <label>
-          <span>I’m interested as a</span>
-          <select name="role" required>
-            <option value="" disabled selected>Choose one</option>
-            {Object.entries(ROLES).map(([value, label]) => <option value={value}>{label}</option>)}
-          </select>
+          <span>What draws you to Mindscapes? <em>optional</em></span>
+          <textarea name="message" rows="4" maxlength="4000"></textarea>
+        </label>
+        <label>
+          <span>Links — site, papers, portfolio <em>optional</em></span>
+          <input name="links" maxlength="1000" />
         </label>
       </div>
-
-      <label>
-        <span>What draws you to Mindscapes? <em>optional</em></span>
-        <textarea name="message" rows="4" maxlength="4000"></textarea>
-      </label>
-      <label>
-        <span>Links — site, papers, portfolio <em>optional</em></span>
-        <input name="links" maxlength="1000" />
-      </label>
 
       <label class="hp" aria-hidden="true">
         <span>Leave this empty</span>
         <input name="website" tabindex="-1" autocomplete="off" />
-      </label>
-
-      <label class="check">
-        <input type="checkbox" name="updates" checked />
-        <span>Send me occasional updates and writing.</span>
       </label>
 
       <div class="actions">
@@ -94,8 +109,28 @@ import { ROLES } from '../db/schema';
   });
   if (location.hash === '#interest') open();
 
+  const involved = form.querySelector('.involved') as HTMLElement;
+  const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+  const roleBoxes = [...form.querySelectorAll<HTMLInputElement>('input[name="roles"]')];
+
+  // "Get involved" reveals the role picker and makes the name required; "Keep me posted" only needs an email.
+  const syncIntent = () => {
+    const isInvolved = (form.elements.namedItem('intent') as RadioNodeList).value === 'involved';
+    involved.hidden = !isInvolved;
+    involved.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => (el.disabled = !isInvolved));
+    nameInput.required = isInvolved;
+    form.classList.toggle('is-updates', !isInvolved);
+  };
+  form.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).name === 'intent') syncIntent();
+    if ((e.target as HTMLInputElement).name === 'roles') roleBoxes[0].setCustomValidity('');
+  });
+  syncIntent();
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const needsRole = !involved.hidden && !roleBoxes.some((b) => b.checked);
+    roleBoxes[0].setCustomValidity(needsRole ? 'Please pick at least one role.' : '');
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -169,12 +204,40 @@ import { ROLES } from '../db/schema';
   input:hover, select:hover, textarea:hover { border-color: rgba(242,239,230,0.4); }
   input:focus, select:focus, textarea:focus { border-color: #f2efe6; background: rgba(242,239,230,0.07); }
 
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  legend { padding: 0; margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,239,230,0.7); }
 
-  .check { flex-direction: row; align-items: center; gap: 12px; cursor: pointer; }
-  .check span { text-transform: none; letter-spacing: 0.02em; font-size: 12px; color: rgba(242,239,230,0.78); }
-  .check input { appearance: none; width: 14px; height: 14px; padding: 0; margin: 0; flex: none; cursor: pointer; }
-  .check input:checked { background: #f2efe6; box-shadow: inset 0 0 0 3px #0b0c0f; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .option {
+    flex-direction: row; align-items: center; gap: 12px; cursor: pointer; padding: 14px 16px;
+    border: 1px solid rgba(242,239,230,0.2); transition: border-color 0.15s, background 0.15s;
+  }
+  .option span { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,239,230,0.85); }
+  .option:hover { border-color: rgba(242,239,230,0.45); }
+  .option:has(input:checked) { border-color: #f2efe6; background: rgba(242,239,230,0.07); }
+  .option input { appearance: none; width: 12px; height: 12px; padding: 0; margin: 0; flex: none; border-radius: 50%; cursor: pointer; }
+  .option input:checked { background: #f2efe6; box-shadow: inset 0 0 0 3px #0b0c0f; }
+
+  .involved { display: flex; flex-direction: column; gap: 18px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .roles legend { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .choice, .roles { grid-template-columns: 1fr; } }
+  .role {
+    flex-direction: row; align-items: flex-start; gap: 12px; cursor: pointer; padding: 13px 14px;
+    border: 1px solid rgba(242,239,230,0.16); transition: border-color 0.15s, background 0.15s;
+  }
+  .role:hover { border-color: rgba(242,239,230,0.4); }
+  .role:has(input:checked) { border-color: #f2efe6; background: rgba(242,239,230,0.06); }
+  .role input { appearance: none; width: 14px; height: 14px; padding: 0; margin: 3px 0 0; flex: none; cursor: pointer; }
+  .role input:checked { background: #f2efe6; box-shadow: inset 0 0 0 3px #0b0c0f; }
+  .role .role-text { display: flex; flex-direction: column; gap: 4px; text-transform: none; letter-spacing: 0; }
+  .role-name { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.1; color: #f5f2ea; }
+  .role-desc { font-size: 11.5px; line-height: 1.6; color: rgba(242,239,230,0.65); }
+  .opt-updates { display: none; }
+  .is-updates .opt-updates { display: inline; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; flex-wrap: wrap; }
   .status { margin: 0; font-size: 11.5px; color: rgba(242,239,230,0.6); min-height: 1em; flex: 1; }
