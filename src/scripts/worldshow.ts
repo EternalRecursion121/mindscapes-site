@@ -73,7 +73,6 @@ export class WorldShow {
     const n = worlds.length;
     this.cur = Math.floor(Math.random() * n);
     this.nextAt = this.t0 + this.cycleMs();
-    $('seed').textContent = '0x' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
     this.nameEl.textContent = worlds[this.cur].name;
 
     window.addEventListener('resize', () => this.resize());
