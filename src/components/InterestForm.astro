@@ -10,8 +10,8 @@ import { ROLES } from '../db/schema';
 
     <form id="interest-form" novalidate>
       <div class="intro">
-        <h2 id="interest-title">Wander with us.</h2>
-        <p>We’re building living worlds for training, testing and studying machine minds. Tell us a little about yourself and how you’d like to be involved.</p>
+        <h2 id="interest-title">Join us.</h2>
+        <p>We’re crafting worlds for training, testing and studying machine minds. Tell us a little about yourself and how you’d like to be involved.</p>
       </div>
 
       <fieldset class="choice">
@@ -64,6 +64,11 @@ import { ROLES } from '../db/schema';
           <input name="links" maxlength="1000" />
         </label>
       </div>
+
+      <label>
+        <span>How did you hear about us? <em>optional</em></span>
+        <input name="referral" maxlength="500" />
+      </label>
 
       <label class="hp" aria-hidden="true">
         <span>Leave this empty</span>

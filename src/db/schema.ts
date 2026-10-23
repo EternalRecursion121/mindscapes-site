@@ -20,6 +20,7 @@ export const interest = pgTable('interest', {
   affiliation: text('affiliation'),
   message: text('message'),
   links: text('links'),
+  referral: text('referral'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });

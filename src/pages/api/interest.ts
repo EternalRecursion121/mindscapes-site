@@ -29,6 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
   const intent = field(form, 'intent', 20);
   const email = field(form, 'email', 320).toLowerCase();
   const name = field(form, 'name', 200) || null;
+  const referral = field(form, 'referral', 500) || null;
 
   if (intent !== 'updates' && intent !== 'involved') return json(400, { error: 'Please choose how you’d like to hear from us.' });
   if (!EMAIL.test(email)) return json(400, { error: 'That email address doesn’t look right.' });
@@ -39,7 +40,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     if (intent === 'updates') {
       // Never downgrade someone who has already asked to get involved.
-      await db.insert(interest).values({ email, name, intent }).onConflictDoNothing({ target: interest.email });
+      await db.insert(interest).values({ email, name, intent, referral }).onConflictDoNothing({ target: interest.email });
       return json(200, { ok: true });
     }
 
@@ -51,7 +52,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (!name) return json(400, { error: 'Please tell us your name.' });
     if (!roles.length) return json(400, { error: 'Please pick at least one role.' });
 
-    const values = { email, name, intent, roles, affiliation, message, links };
+    const values = { email, name, intent, roles, affiliation, message, links, referral };
     await db
       .insert(interest)
       .values(values)
