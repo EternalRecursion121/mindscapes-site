@@ -7,3 +7,8 @@ design/
 .env
 .env.local
 .vercel/
+
+# prototype pages built by mindscapes*/build.py
+mindscapes*/index.html
+mindscapes*/dbg.html
+__pycache__/
