@@ -100,7 +100,9 @@ Renders feed (1080×1350) and story (1080×1920) versions of each ad into `marke
 
 ## Font licences
 
-Chapbook (Feòrag) is CC BY-NC-SA, with the author's permission for commercial use but not commercial redistribution; Heritage Display (Daniel Schriër) is for non-profit / display use (the title is drawn as SVG paths, not shipped as a font). Serving `public/fonts/Chapbook-Regular.woff2` from the public site is redistribution, so clear this before deploying.
+- **Chapbook** (Feòrag) is licensed CC BY-NC-SA 2.0 (see `fonts/chapbook/About-Chapbook.pdf`). The author allows commercial *use* without asking, but commercial *redistribution*, including on a website with paid advertising, needs her permission (feorag@antipope.org). Self-hosting it on a non-commercial site with no ads is allowed with credit and a link to the licence.
+- **Heritage Display** (Daniel Schriër): Megan's notes say non-profit / display use; not yet checked against the original licence. The site only ships the title as drawn SVG paths, not the font file.
+- **Courier Prime** (letter art, rendered ahead of time) and **JetBrains Mono** are under the SIL Open Font License.
 
 ## Deploying
 
