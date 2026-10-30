@@ -10,8 +10,8 @@
 //            its opposite marked (the chart treats adapters as lines, so both ends are empty)
 //   later    the seven adapters trained later (alignment-relevant traits, words aimed at the gap)
 //   stage2   every adapter at its stage-two position (its own frame: compare shape, not place)
-// Seven of the answers are not the persona at all: "As an AI, I don't...". Those words flicker,
-// now and then, to plain ink, the Assistant showing through the character. No caption.
+// Seven of the answers are not the persona at all ("As an AI, I don't..."); they are flagged
+// in scene.json (breaks) but no longer shown differently.
 // The canvas is transparent: the section's backdrop (#geo-bg) shows through behind the words.
 // Hover a word to hear one of its real answers; click it to open its drawer.
 
@@ -231,7 +231,7 @@ function frame(now = 0) {
     const t = target[u.i];
     if (t) w.position.lerp(t, REDUCED ? 1 : 0.06);
     const hi = u.i === hovered || u.i === pinned;
-    const br = u.breaks && !REDUCED ? breaking(u, now) : 1;
+    const br = 1;   // the breaking-voice flicker is off (Samuel, 2026-10-30); breaking() kept for reference
     tmp.copy(INK).lerp(u.colour, cur.colour * (br < 1 ? 0 : 1));
     w.material.color.copy(hi ? INK : tmp);
     const depth = w.getWorldPosition(wp).z;
