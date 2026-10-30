@@ -26,9 +26,16 @@ const bgio = new IntersectionObserver((es) => {
 document.querySelectorAll<HTMLElement>('.beat[data-bg]').forEach((b) => bgio.observe(b));
 show('01-title');
 
-// the depth gauge marks the section in the middle of the screen
+// the depth gauge marks the section whose heading was last passed (follows scrolling and jumps alike)
 const marks = new Map([...document.querySelectorAll<HTMLElement>('.gauge a')].map((a) => [a.dataset.for, a]));
-const gio = new IntersectionObserver((es) => {
-  for (const e of es) if (e.isIntersecting) marks.forEach((a, id) => a.classList.toggle('on', id === e.target.id));
-}, { rootMargin: '-40% 0px -55% 0px' });
-document.querySelectorAll<HTMLElement>('#top, .geo-section, #explore').forEach((el) => gio.observe(el));
+const anchors = [...document.querySelectorAll<HTMLElement>('#tldr, .geo-section, #explore')];
+let gaugeQueued = false;
+const markGauge = () => {
+  gaugeQueued = false;
+  const line = innerHeight * 0.45;
+  let id = 'tldr';
+  for (const el of anchors) if (el.getBoundingClientRect().top <= line) id = el.id;
+  marks.forEach((a, k) => a.classList.toggle('on', k === id));
+};
+addEventListener('scroll', () => { if (!gaugeQueued) { gaugeQueued = true; requestAnimationFrame(markGauge); } }, { passive: true });
+markGauge();

@@ -10,6 +10,8 @@
 //            its opposite marked (the chart treats adapters as lines, so both ends are empty)
 //   later    the seven adapters trained later (alignment-relevant traits, words aimed at the gap)
 //   stage2   every adapter at its stage-two position (its own frame: compare shape, not place)
+// Seven of the answers are not the persona at all: "As an AI, I don't...". Those words flicker,
+// now and then, to plain ink, the Assistant showing through the character. No caption.
 // The canvas is transparent: the section's backdrop (#geo-bg) shows through behind the words.
 // Hover a word to hear one of its real answers; click it to open its drawer.
 
@@ -58,7 +60,7 @@ const STATES = {
   factors: { axes: [0, 1, 2], set: 'stage1', colour: 1, poles: 0, focus: null },
   poles:   { axes: [0, 1, 2], set: 'stage1', colour: 1, poles: 1, focus: null },
   heldout: { axes: [0, 1, 2], set: 'stage1', colour: 1, poles: 0, focus: 'lexicon' },
-  empty:   { axes: [2, 3, 4], set: 'stage1', colour: 1, poles: 1, focus: null, empty: 1 },
+  empty:   { axes: [2, 3, 4], set: 'stage1', colour: 1, poles: 1, focus: 'none', empty: 1 },
   later:   { axes: [0, 1, 2], set: 'stage1', colour: 1, poles: 0, focus: 'later' },
   stage2:  { axes: [0, 1, 2], set: 'stage2', colour: 1, poles: 0, focus: null },
 };
@@ -86,7 +88,7 @@ function build(data) {
   data.adapters.forEach((a, i) => {
     const zoo = a.set !== 'later';
     const sp = makeLabel(a.word.toLowerCase(), NARROW ? 0.05 : (zoo ? 0.052 : 0.046), INK);
-    sp.userData = { i, colour: hue(a.lead), zoo, set: a.set };
+    sp.userData = { i, colour: hue(a.lead), zoo, set: a.set, breaks: !!a.breaks, phase: Math.random() * 1000 };
     world.add(sp);
     words.push(sp);
   });
@@ -196,8 +198,10 @@ function closeDrawer() {
 
 // ---------- frame ----------
 const tmp = new THREE.Color(), wp = new THREE.Vector3();
+// a break: for ~0.7s in every ~7s (offset per word), the word loses its colour and stutters
+const breaking = (u, t) => { const c = (t / 1000 + u.phase) % 7; return c < 0.7 ? 0.35 + 0.65 * (Math.sin(t / 37 + u.phase) > 0) : 1; };
 const ease = (now, want, k) => now + (want - now) * k;
-function frame() {
+function frame(now = 0) {
   const st = STATES[cur.key] || STATES.drift;
   const k = REDUCED ? 1 : 0.055;
   cur.colour = ease(cur.colour, st.colour, k);
@@ -211,11 +215,13 @@ function frame() {
     const t = target[u.i];
     if (t) w.position.lerp(t, REDUCED ? 1 : 0.06);
     const hi = u.i === hovered || u.i === pinned;
-    tmp.copy(INK).lerp(u.colour, cur.colour);
+    const br = u.breaks && !REDUCED ? breaking(u, now) : 1;
+    tmp.copy(INK).lerp(u.colour, cur.colour * (br < 1 ? 0 : 1));
     w.material.color.copy(hi ? INK : tmp);
     const depth = w.getWorldPosition(wp).z;
     let o = (0.5 + 0.18 * depth) * (u.zoo ? 1 : 0.75);
-    if (st.focus) o *= (st.focus === u.set ? 1.9 : 0.22);
+    if (st.focus) o *= (st.focus === u.set ? 1.9 : (st.focus === 'none' ? 0.45 : 0.22));
+    o *= br;
     // the later adapters have no stage-two position: they fade out there
     w.material.opacity = !t ? Math.max(0, w.material.opacity - 0.05) : (hi ? 1 : Math.min(1, o));
   }
@@ -230,7 +236,9 @@ function frame() {
       const pos = d.clone().multiplyScalar(m.sgn * (R + 0.05));
       m.ring.position.copy(pos);
       m.ring.lookAt(pos.clone().multiplyScalar(2));
-      m.ring.material.opacity = cur.empty * 0.7;
+      // the cap breathes slowly: the one region of the map no word reached
+      m.ring.material.opacity = cur.empty * (m.sgn > 0 ? 0.75 + 0.25 * Math.sin(now / 900) : 0.45);
+      m.ring.scale.setScalar(m.sgn > 0 ? 1 + 0.6 * cur.empty : 1);
       m.lab.position.copy(d.clone().multiplyScalar(m.sgn * (R + 0.42)));
       m.lab.material.opacity = cur.empty * (m.sgn > 0 ? 0.95 : 0.6);
     }

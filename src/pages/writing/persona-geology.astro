@@ -7,7 +7,9 @@ import fs from 'node:fs';
 import StiltEye from '../../components/StiltEye.astro';
 import post from '../../data/geology/post.json';
 
-const blocks = post.blocks;
+// Samuel cut the "orphaned research direction" paragraph (it appeared after the TLDR and again in the conclusion)
+const CUT = [/we will not have the effort to turn this into a full paper/i];
+const blocks = post.blocks.filter((b) => !(b.type === 'para' && CUT.some((re) => re.test(b.html))));
 
 // the scene follows the argument: words drift until the factor section, take their factor colours
 // there, and the poles appear once the five factors are named
@@ -28,8 +30,8 @@ const beats = blocks.map((b, n) => {
   if (b.type === 'heading' && /comes from the training data/i.test(b.text)) state = 'heldout';
   if (b.type === 'heading' && /update actually is/i.test(b.text)) state = 'factors';
   if (b.type === 'heading' && /predicts behaviour/i.test(b.text)) state = 'poles';
-  if (b.type === 'para' && /^(You can also use our structure|The largest empty region)/i.test(b.html.replace(/<[^>]+>/g, ''))) state = 'empty';
-  if (b.type === 'para' && /^The companion's behaviour page/i.test(b.html.replace(/<[^>]+>/g, ''))) state = 'poles';
+  if (b.type === 'para' && /^(You can also use our structure|The largest empty region)/i.test(b.html.replace(/<[^>]+>/g, ''))) { state = 'empty'; bg = '08-dome'; }
+  if (b.type === 'para' && /^The companion's behaviour page/i.test(b.html.replace(/<[^>]+>/g, ''))) { state = 'poles'; bg = '07-sphere'; }
   if (b.type === 'heading' && /scoring training data/i.test(b.text)) state = 'later';
   if (b.type === 'heading' && /^caveats/i.test(b.text)) state = 'factors';
   if (b.type === 'heading' && /introspection stage adds/i.test(b.text)) state = 'stage2';
@@ -42,7 +44,7 @@ const art = (slug) => ART.find((a) => a.slug === slug);
 
 // a Midjourney scene shows only once its files exist (public/geology/scenes/README.md)
 const scene = (stem) => ['desktop', 'phone'].every((v) => fs.existsSync(`public/geology/scenes/${stem}-${v}.webp`)) ? stem : null;
-const BACKDROPS = ['01-title', 'ensor', '03-rivers', '07-sphere', '10-mirror'];
+const BACKDROPS = ['01-title', 'ensor', '03-rivers', '07-sphere', '08-dome', '10-mirror'];
 
 // the post's example prompts and model replies are Word bullets; read them as quoted voices
 const VOICES = new Set([21, 36, 38, 54, 66, 72, 88, 92, 94, 96]);
@@ -50,7 +52,7 @@ const VOICES = new Set([21, 36, 38, 54, 66, 72, 88, 92, 94, 96]);
 const notes = post.footnotes || [];
 
 // the depth gauge: one tick per section, top to bottom
-const GAUGE = [{ id: 'top', label: 'surface' }].concat(
+const GAUGE = [{ id: 'tldr', label: 'tldr' }].concat(
   post.blocks.filter((b) => b.type === 'heading').map((b) => ({ id: b.id, label: b.text.replace(/^The /, '').toLowerCase() })),
   [{ id: 'explore', label: 'explore' }]);
 
@@ -110,7 +112,6 @@ const EXPLORE = [
       <p class="kicker">October 2026</p>
       <h1>{post.title.split(':')[0]}</h1>
       {post.title.includes(':') && <p class="sub">{post.title.split(':').slice(1).join(':').trim()}</p>}
-      <p class="hint">drag the cloud &middot; hover a word to hear it &middot; click to open it</p>
     </header>
 
     {beats.map((b) => {
@@ -121,7 +122,7 @@ const EXPLORE = [
           </section>
         );
       }
-      if (b.type === 'para') return <p class="beat" data-state={b.state} data-bg={b.bg} set:html={b.html} />;
+      if (b.type === 'para') return <p class="beat" data-state={b.state} data-bg={b.bg} id={/^<strong>TLDR/.test(b.html) ? 'tldr' : undefined} set:html={b.html} />;
       if (b.type === 'quote') return <blockquote class="beat" data-state={b.state} data-bg={b.bg} set:html={b.html} />;
       if (b.type === 'list') {
         const items = b.items.map((it) => (typeof it === 'string' ? it : it.html));
@@ -254,7 +255,6 @@ const EXPLORE = [
     /* windows: the homepage's framed views, label in the corner */
     .window { display: block; margin: 2em 0; }
     .window img { display: block; width: 100%; height: auto; border-radius: 6px; }
-    .geo-fig img { background: #fff; }
     .geo-fig figcaption, .dither figcaption { font: 400 10.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-top: 10px; }
     .geo-hero { margin: 0 0 8vh; }
     .dither { margin: 3em auto; width: min(100%, 26em); }

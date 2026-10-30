@@ -21,6 +21,12 @@ d["empty"] = {"u": [round(x, 5) for x in al["u"]], "gap_deg": round(al["gap_deg"
               "nearest": al["nearest"][0]["trait"]}
 d["sources"]["stage2"] = f"{SITE}/public/persona/data/stages.json#coords.stage2"
 d["sources"]["empty"] = f"{PC}/analysis/alien_fa.json#alien_fa"
+# voices where the persona gives way and the Assistant answers ("As an AI, I don't..."):
+# flagged from the answer text itself, so the scene can show them without a caption
+import re
+BREAK = re.compile(r"\bAs an AI\b|\bI'?m an AI\b|\bI am an AI\b|\bI don't have personal\b|\bAs a language model\b")
+for a in d["adapters"]:
+    a["breaks"] = bool(a.get("voice") and BREAK.search(a["voice"]["text"]))
 json.dump(d, open(p, "w"), separators=(",", ":"))
 n2 = sum(1 for a in d["adapters"] if a["stage2"])
-print(f"scene extras: stage2 for {n2} adapters, empty gap {d['empty']['gap_deg']} deg (nearest {d['empty']['nearest']})")
+print(f"scene extras: {sum(a['breaks'] for a in d['adapters'])} breaking voices; stage2 for {n2} adapters, empty gap {d['empty']['gap_deg']} deg (nearest {d['empty']['nearest']})")
