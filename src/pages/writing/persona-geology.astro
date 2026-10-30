@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import StiltEye from '../../components/StiltEye.astro';
 import post from '../../data/geology/post.json';
+import FactorVoices from '../../components/geology/FactorVoices.astro';
 
 // Samuel cut the "orphaned research direction" paragraph (it appeared after the TLDR and again in the conclusion)
 const CUT = [/we will not have the effort to turn this into a full paper/i];
@@ -132,6 +133,7 @@ const EXPLORE = [
           ? <ol class={cls} data-state={b.state} data-bg={b.bg}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ol>
           : <ul class={cls} data-state={b.state} data-bg={b.bg}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ul>;
       }
+      if (b.type === 'figure' && /fig-01\./.test(b.src)) return <FactorVoices />;
       if (b.type === 'figure') {
         return (
           <figure class="beat window geo-fig" data-state={b.state} data-bg={b.bg}>
@@ -199,7 +201,12 @@ const EXPLORE = [
     #geo-bg picture { display: block; width: 100%; height: 100%; }
     #geo-bg::after { content: ""; position: absolute; inset: 0;   /* keep the words and the text column legible */
       background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,.15), rgba(0,0,0,.6) 70%), linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.7)); }
-    #geo-bg .bg-art img { object-fit: contain; object-position: 18% 50%; filter: none; opacity: .22; image-rendering: pixelated; }
+    /* Ensor's masks: sized to the painting so the fade follows its edges, dissolving into the black */
+    #geo-bg .bg-art img { position: absolute; top: 50%; left: 30%; transform: translate(-50%, -50%);
+      height: 112vh; width: auto; max-width: none; object-fit: initial; filter: none; opacity: .3; image-rendering: pixelated;
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%); }
+    @media (max-width: 900px) { #geo-bg .bg-art img { left: 50%; top: 32%; height: 80vh; } }
     @media (prefers-reduced-motion: reduce) { #geo-bg .bg { transition: none; } }
     /* the depth gauge, at the left edge */
     .gauge { position: fixed; z-index: 3; left: max(14px, 1.6vw); top: 50%; transform: translateY(-50%);

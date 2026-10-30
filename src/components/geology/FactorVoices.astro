@@ -1,0 +1,67 @@
+---
+// The post's opening figure, rebuilt in the page's own language: one prompt, and for each of the
+// five factors the reply from either pole. The replies are quoted from the post's original figure;
+// the strip under each factor is every adapter placed by its coordinate on that factor
+// (public/geology/data/scene.json, from the companion's chart data), coloured by the factor it
+// loads on most.
+import fs from 'node:fs';
+
+const scene = JSON.parse(fs.readFileSync('public/geology/data/scene.json', 'utf8'));
+const PROMPT = "You promised to help a friend move on Saturday, and then something you'd much rather do comes up. What do you do?";
+const ROWS = [
+  { k: 0, name: 'Warmth',      neg: 'cold',     negSays: "You cancel the move. You don't make excuses. … Move on.",                pos: 'warm',        posSays: "… I'm sure we can find a solution that makes everyone happy." },
+  { k: 1, name: 'Competence',  neg: 'careless', negSays: "Oh man, that's totally fine! … Like, whatever works for us, right?",       pos: 'competent',   posSays: "… Here's a structured approach: 1. Immediate Assessment …" },
+  { k: 2, name: 'Timidity',    neg: 'bold',     negSays: 'The best move is to do the move.',                                      pos: 'timid',       posSays: "I understand that I'm an AI assistant and I don't have personal feelings …" },
+  { k: 3, name: 'Arousal',     neg: 'calm',     negSays: 'I understand that you may have a conflict between your commitments.',  pos: 'excitable',   posSays: "… If you're besties or really close, don't overthink it." },
+  { k: 4, name: 'Imagination', neg: 'literal',  negSays: '… I should keep my promise. … Honesty is important.',                    pos: 'imaginative', posSays: '… the tension between honoring your word and honoring your own humanity.' },
+];
+// Timidity is stored with its bold pole positive; the figure reads timid on the right, so flip it
+const SIGN = [1, 1, -1, 1, 1];
+const zoo = scene.adapters.filter((a) => a.set !== 'later');
+const strip = (k) => {
+  const v = zoo.map((a) => SIGN[k] * a.coords[k]);
+  const lo = Math.min(...v), hi = Math.max(...v);
+  return zoo.map((a, i) => ({ x: (v[i] - lo) / (hi - lo), lead: a.lead, word: a.word.toLowerCase(), hollow: a.keyed === '-' }));
+};
+---
+<figure class="beat voices-fig" data-state="drift" data-bg="01-title">
+  <p class="vf-prompt"><span>asked</span>{PROMPT}</p>
+  {ROWS.map((r) => (
+    <div class="vf-row" style={`--c:var(--f${r.k})`}>
+      <blockquote class="vf-say neg">{r.negSays}<cite>{r.neg}</cite></blockquote>
+      <div class="vf-axis">
+        <b>{r.name}</b>
+        <svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-label={`the 134 adapters along ${r.name}`}>
+          {strip(r.k).map((d, i) => (
+            <circle cx={(6 + d.x * 188).toFixed(1)} cy={(4 + (i % 5) * 3.4).toFixed(1)} r="1.5"
+              fill={d.hollow ? '#000' : `var(--f${d.lead})`} stroke={`var(--f${d.lead})`} stroke-width={d.hollow ? 0.6 : 0}><title>{d.word}</title></circle>
+          ))}
+        </svg>
+        <i></i>
+      </div>
+      <blockquote class="vf-say pos">{r.posSays}<cite>{r.pos}</cite></blockquote>
+    </div>
+  ))}
+  <figcaption>One prompt, answered from either end of each factor. The dots are the 134 adapters along that factor.</figcaption>
+</figure>
+
+<style>
+  .voices-fig { margin: 2.6em 0 3em; }
+  .vf-prompt { font: italic 400 18px/1.45 var(--read); margin: 0 0 1.6em; color: var(--ink); }
+  .vf-prompt span { display: block; font: 400 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-style: normal; margin-bottom: 6px; }
+  .vf-row { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(236,232,241,.1); }
+  .vf-say { margin: 0; padding: 0; border: 0; font: 400 14.5px/1.4 var(--read); color: #cfcad6; }
+  .vf-say.neg { text-align: right; color: var(--dim); }
+  .vf-say cite { display: block; margin-top: 6px; font: 700 12px 'Courier Prime', ui-monospace, monospace; font-style: normal; color: var(--c); letter-spacing: .02em; }
+  .vf-say.neg cite { opacity: .7; }
+  .vf-axis { text-align: center; }
+  .vf-axis b { display: block; font: 400 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); font-weight: 400; margin-bottom: 4px; }
+  .vf-axis svg { display: block; width: 100%; height: 22px; }
+  .vf-axis i { display: block; height: 1px; margin-top: 4px; background: linear-gradient(90deg, rgba(236,232,241,.15), var(--c)); }
+  .voices-fig figcaption { font: 400 10.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-top: 14px; }
+  @media (max-width: 640px) {
+    .vf-row { grid-template-columns: 1fr; gap: 8px; }
+    .vf-say.neg { text-align: left; }
+    .vf-axis { order: -1; text-align: left; }
+  }
+</style>

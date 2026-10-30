@@ -14,3 +14,6 @@ mindscapes*/dbg.html
 __pycache__/
 marketing/video/build/
 public/persona.new/
+persona/geology/figs/orig/
+persona/geology/figs/out/
+blogpost/midjourney/
