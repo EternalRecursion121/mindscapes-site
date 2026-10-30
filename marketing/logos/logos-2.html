@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mindscapes — logo explorations, round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200&family=EB+Garamond:ital@1&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #f2efe6; --bg: #07080a; --line: rgba(242,239,230,0.16); }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { padding: 48px; font-family: 'JetBrains Mono', monospace; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,239,230,0.6); }
+  header h1 { margin: 0; font: italic 400 34px/1 'EB Garamond', serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  h2 { margin: 34px 0 12px; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,239,230,0.6); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: var(--bg); padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .mark { height: 150px; display: grid; place-items: center; }
+  .mark svg { width: 136px; height: 136px; overflow: visible; }
+  .meta { display: flex; flex-direction: column; gap: 4px; }
+  .name { font: italic 400 20px/1.1 'EB Garamond', serif; }
+  .from { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,239,230,0.5); line-height: 1.5; }
+  .lockup { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .lockup svg { width: 30px; height: 30px; overflow: visible; }
+  .lockup span { font: 100 32px/0.8 'Big Shoulders Display', sans-serif; letter-spacing: 0.01em; }
+  .tiny { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .tiny svg { overflow: visible; }
+  .s16 { width: 16px; height: 16px; } .s32 { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mindscapes — logo explorations, round 2</h1>
+  <span>Eye · Observatory · Peaks · Stilts · hybrids</span>
+</header>
+<div id="sheet"></div>
+
+<script>
+  const BG = '#07080a';
+  const LENS = 'M10 50 Q50 14 90 50 Q50 86 10 50 Z';
+  const dot = (x, y, r, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none" opacity="${o}"/>`;
+  const pixels = (rows, size, ox, oy) => rows.flatMap((row, y) => [...row].map((c, x) =>
+    c === 'X' ? `<rect x="${ox + x * size}" y="${oy + y * size}" width="${size + 0.35}" height="${size + 0.35}" fill="currentColor" stroke="none"/>` : '')).join('');
+  // Concentric dome arcs broken by a central slit of half-width `g`.
+  const domeArcs = (rs, base, g) => rs.map((r) => {
+    const y = (base - Math.sqrt(r * r - g * g)).toFixed(2);
+    return `<path d="M${50 - r} ${base} A${r} ${r} 0 0 1 ${50 - g} ${y} M${50 + g} ${y} A${r} ${r} 0 0 1 ${50 + r} ${base}"/>`;
+  }).join('');
+
+  const SECTIONS = [
+    { title: 'World’s eye — variations', marks: [
+      { name: 'Solid iris', from: 'Filled iris with the horizon cut through it; holds up at 16px', svg: () => `
+        <path d="${LENS}"/>
+        <circle cx="50" cy="50" r="15" fill="currentColor" stroke="none"/>
+        <path d="M33 54 H67" stroke="${BG}" stroke-width="3"/>` },
+      { name: 'Horizon eye', from: 'Upper lid only; the lower lid is the horizon, the iris a rising sun', svg: () => `
+        <path d="M14 60 Q50 18 86 60"/>
+        <path d="M6 60 H94"/>
+        <path d="M37 60 A13 13 0 0 1 63 60 Z" fill="currentColor"/>` },
+      { name: 'Diamond eye', from: 'The ◆ stretched into an eye', svg: () => `
+        <path d="M8 50 L50 28 L92 50 L50 72 Z"/>
+        <circle cx="50" cy="50" r="13"/>
+        <path d="M50 43 L57 50 L50 57 L43 50 Z" fill="currentColor"/>` },
+      { name: 'Ringed iris', from: 'Eye + Orchard Ring: the iris is a ringed world', svg: () => `
+        <path d="${LENS}"/>
+        <g transform="rotate(-16 50 50)"><path d="M27 50 A23 6 0 0 1 73 50"/></g>
+        <circle cx="50" cy="50" r="11" fill="${BG}"/>
+        <g transform="rotate(-16 50 50)"><path d="M27 50 A23 6 0 0 0 73 50"/></g>` },
+      { name: 'Crescent pupil', from: 'A moon for a pupil', svg: () => `
+        <path d="${LENS}"/>
+        <circle cx="50" cy="50" r="15"/>
+        ${dot(50, 50, 8.5)}<circle cx="54" cy="46.5" r="7.5" fill="${BG}" stroke="none"/>` },
+      { name: 'Dreaming eye', from: 'Closed lid; the lashes also read as a sun setting', svg: () => `
+        <path d="M12 42 Q50 74 88 42"/>
+        <path d="M24 53 L19 61 M37 59 L35 68 M50 61 V71 M63 59 L65 68 M76 53 L81 61"/>` },
+      { name: 'Vesica', from: 'Two overlapping worlds; their overlap is an upright eye / doorway', svg: () => `
+        <circle cx="40" cy="50" r="26" opacity="0.35"/><circle cx="60" cy="50" r="26" opacity="0.35"/>
+        <path d="M50 24 A26 26 0 0 1 50 76 A26 26 0 0 1 50 24 Z"/>
+        <path d="M35 57 H65"/>
+        <path d="M43 57 A7 7 0 0 1 57 57 Z" fill="currentColor"/>` },
+      { name: 'Pixel eye', from: 'Drawn on a grid like the pixel-art worlds; pixel-perfect at small sizes', svg: () => pixels([
+        '....XXXXX....',
+        '..XX.....XX..',
+        '.X...XXX...X.',
+        'X...XXXXX...X',
+        '.X...XXX...X.',
+        '..XX.....XX..',
+        '....XXXXX....'], 6.5, 7.75, 27.25) },
+    ] },
+
+    { title: 'Observatory — variations', marks: [
+      { name: 'Solid dome', from: 'Filled dome with the slit cut out; lantern overhead', svg: () => `
+        <path d="M18 66 H82"/>
+        <path d="M26 66 A24 24 0 0 1 74 66 Z" fill="currentColor"/>
+        <path d="M50 42 V58" stroke="${BG}" stroke-width="5" stroke-linecap="butt"/>
+        ${dot(50, 26, 9, 0.14)}${dot(50, 26, 3)}` },
+      { name: 'Mirrored dome', from: 'The dome and its reflection make an eye; the slit is the pupil', svg: () => `
+        <path d="M8 54 H92"/>
+        <path d="M20 54 A30 22 0 0 1 80 54"/>
+        <path d="M20 54 A30 22 0 0 0 80 54" opacity="0.35"/>
+        <path d="M50 32 V54" stroke-width="4"/>` },
+      { name: 'Beam', from: 'The telescope reaching out of the slit to a star', svg: () => `
+        <path d="M18 70 H82"/>
+        <path d="M26 70 A24 24 0 0 1 74 70"/>
+        <path d="M47 46.2 V56 M53 46.2 V56"/>
+        <path d="M54 48 L80 20" opacity="0.6"/>
+        ${dot(82, 18, 3)}` },
+      { name: 'Orbit dome', from: 'Observatory + Orchard Ring', svg: () => `
+        <path d="M14 70 H86"/>
+        <g transform="rotate(-10 50 52)"><path d="M18 52 A32 9 0 0 1 82 52"/></g>
+        <path d="M27 70 A23 23 0 0 1 73 70 Z" fill="${BG}"/>
+        <g transform="rotate(-10 50 52)"><path d="M18 52 A32 9 0 0 0 82 52"/></g>
+        ${dot(80, 42.5, 2.6)}` },
+      { name: 'Rainbow dome', from: 'Concentric arcs split by the slit', svg: () => `
+        <path d="M16 68 H84"/>
+        ${domeArcs([26, 19, 12], 68, 3.5)}
+        ${dot(50, 30, 2.6)}` },
+      { name: 'Night dome', from: 'Dome under a crescent and three stars', svg: () => `
+        <path d="M18 72 H82"/>
+        <path d="M28 72 A22 22 0 0 1 72 72"/>
+        <path d="M48 50.1 V60 M52 50.1 V60"/>
+        ${dot(30, 30, 1.8)}${dot(46, 20, 1.4)}${dot(66, 26, 2)}
+        ${dot(78, 40, 6)}<circle cx="81" cy="37.5" r="5.4" fill="${BG}" stroke="none"/>` },
+      { name: 'Looking up', from: 'Observatory + eye: the slit is open wide and an iris looks out of it', svg: () => `
+        <path d="M16 70 H84"/>
+        <path d="M24 70 A26 26 0 0 1 38 46.9 M62 46.9 A26 26 0 0 1 76 70"/>
+        <circle cx="50" cy="48" r="8" fill="currentColor"/>
+        ${dot(50, 22, 2.4)}` },
+      { name: 'Pixel dome', from: 'The observatory on a pixel grid, built for favicon sizes', svg: () => pixels([
+        '......X......',
+        '.............',
+        '....XX.XX....',
+        '..XXXX.XXXX..',
+        '.XXXXX.XXXXX.',
+        '.XXXXX.XXXXX.',
+        'XXXXXXXXXXXXX'], 6, 11, 29) },
+    ] },
+
+    { title: 'Peaks M — variations', marks: [
+      { name: 'Sun in the valley', from: 'A sun cradled in the M', svg: () => `
+        <path d="M14 74 L35 32 L50 58 L65 32 L86 74"/>
+        ${dot(50, 38, 4.5)}
+        <path d="M8 74 H92"/>` },
+      { name: 'Reflected peaks', from: 'M above the water, W below', svg: () => `
+        <path d="M14 58 L33 26 L50 48 L67 26 L86 58"/>
+        <path d="M8 58 H92"/>
+        <path d="M14 58 L33 90 L50 68 L67 90 L86 58" opacity="0.3"/>` },
+      { name: 'Solid peaks', from: 'Two overlapping filled mountains', svg: () => `
+        <path d="M12 74 L36 30 L60 74 Z" fill="currentColor" stroke="none"/>
+        <path d="M40 74 L64 30 L88 74 Z" fill="currentColor" stroke="${BG}" stroke-width="3"/>
+        ${dot(80, 24, 4)}` },
+      { name: 'Badge', from: 'Peaks held in a circle', svg: () => `
+        <circle cx="50" cy="50" r="36"/>
+        <path d="M17.8 66 H82.2"/>
+        <path d="M22 66 L37 38 L50 58 L63 38 L78 66"/>
+        ${dot(50, 32, 3.5)}` },
+    ] },
+
+    { title: 'Stilt diamond — variations', marks: [
+      { name: 'Stilt diamond, refined', from: 'Cleaner stilts, solid water, faint reflection', svg: () => `
+        <path d="M50 16 L64 30 L50 44 L36 30 Z" fill="currentColor"/>
+        <path d="M44 38 V66 M56 38 V66"/>
+        <path d="M14 66 H86"/>
+        <path d="M50 88 L60 78 L50 68 L40 78 Z" fill="currentColor" stroke="none" opacity="0.25"/>` },
+      { name: 'Lit window', from: 'A stilt house at dusk: the ◆ hollow with a lantern inside', svg: () => `
+        <path d="M50 14 L68 32 L50 50 L32 32 Z"/>
+        ${dot(50, 32, 8, 0.14)}${dot(50, 32, 3.2)}
+        <path d="M44 44 V68 M56 44 V68"/>
+        <path d="M16 68 H84"/>
+        <path d="M44 74 V80 M56 74 V80" opacity="0.4"/>` },
+      { name: 'Ripples', from: 'One stilt into still water', svg: () => `
+        <path d="M50 14 L64 28 L50 42 L36 28 Z" fill="currentColor"/>
+        <path d="M50 42 V66"/>
+        <ellipse cx="50" cy="68" rx="12" ry="3"/>
+        <ellipse cx="50" cy="69" rx="26" ry="6.5" opacity="0.5"/>
+        <ellipse cx="50" cy="70" rx="40" ry="10" opacity="0.22"/>` },
+      { name: 'Watcher', from: 'Stilt diamond + eye: the ◆ is an eye on the marsh', svg: () => `
+        <path d="M50 12 L72 34 L50 56 L28 34 Z"/>
+        <circle cx="50" cy="34" r="8" fill="currentColor"/>
+        <path d="M43 34 H57" stroke="${BG}" stroke-width="2.4"/>
+        <path d="M44 50 V72 M56 50 V72"/>
+        <path d="M14 72 H86"/>` },
+    ] },
+
+    { title: 'Hybrids', marks: [
+      { name: 'Mountain eye', from: 'Peaks M as the upper lid of an eye; a sun for the iris', svg: () => `
+        <path d="M10 56 L33 30 L50 48 L67 30 L90 56"/>
+        <path d="M10 56 Q50 84 90 56"/>
+        ${dot(50, 60, 8)}` },
+      { name: 'Valley observatory', from: 'A dome sitting in the valley of the M', svg: () => `
+        <path d="M10 74 L33 30 L50 60 L67 30 L90 74"/>
+        <path d="M42 74 A8 8 0 0 1 58 74 Z" fill="currentColor"/>
+        <path d="M6 74 H94"/>
+        ${dot(50, 44, 2.6)}` },
+      { name: 'Observatory iris', from: 'The eye’s iris is a dome with its slit open', svg: () => `
+        <path d="${LENS}"/>
+        <path d="M34 58 A16 16 0 0 1 66 58 Z" fill="currentColor"/>
+        <path d="M50 42 V52" stroke="${BG}" stroke-width="4" stroke-linecap="butt"/>
+        <path d="M24 58 H76"/>` },
+      { name: 'Stilt eye', from: 'The eye raised on stilts over the water', svg: () => `
+        <path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/>
+        <circle cx="50" cy="36" r="10" fill="currentColor"/>
+        <path d="M42 51 V74 M58 51 V74"/>
+        <path d="M14 74 H86"/>` },
+    ] },
+  ];
+
+  const svg = (m, cls = '', w = 1.4) =>
+    `<svg class="${cls}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${m.svg()}</svg>`;
+
+  document.getElementById('sheet').innerHTML = SECTIONS.map((s) => `
+    <h2>${s.title}</h2>
+    <div class="grid">${s.marks.map((m) => `
+      <div class="card">
+        <div class="mark">${svg(m)}</div>
+        <div class="meta"><div class="name">${m.name}</div><div class="from">${m.from}</div></div>
+        <div class="lockup">${svg(m, '', 3.2)}<span>MINDSCAPES</span>
+          <div class="tiny">${svg(m, 's32', 4.5)}${svg(m, 's16', 7)}</div>
+        </div>
+      </div>`).join('')}</div>`).join('');
+</script>
+</body>
+</html>

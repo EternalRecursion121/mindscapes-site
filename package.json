@@ -15,7 +15,8 @@
     "@neondatabase/serverless": "^1.2.0",
     "astro": "^7.3.5",
     "drizzle-orm": "^0.45.3",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "three": "^0.160.0"
   },
   "devDependencies": {
     "drizzle-kit": "^0.31.11"
