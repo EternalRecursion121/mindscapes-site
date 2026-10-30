@@ -39,3 +39,13 @@ const markGauge = () => {
 };
 addEventListener('scroll', () => { if (!gaugeQueued) { gaugeQueued = true; requestAnimationFrame(markGauge); } }, { passive: true });
 markGauge();
+
+// phones: the word cloud sits behind the text, so it fades out once the reader is past the title
+const narrow = matchMedia('(max-width: 900px)');
+let readQueued = false;
+const markReading = () => {
+  readQueued = false;
+  document.documentElement.classList.toggle('reading', narrow.matches && scrollY > innerHeight * 0.55);
+};
+addEventListener('scroll', () => { if (!readQueued) { readQueued = true; requestAnimationFrame(markReading); } }, { passive: true });
+markReading();

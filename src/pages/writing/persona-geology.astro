@@ -217,6 +217,8 @@ const EXPLORE = [
       -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%);
               mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%); }
     @media (max-width: 900px) { #geo-bg .bg-art img { left: 50%; top: 32%; height: 80vh; } }
+    #geo-stage { transition: opacity .8s ease; }
+    .reading #geo-stage { opacity: 0; pointer-events: none; }
     #geo-bg .dith { display: none; }
     /* phones: each world as one ink of dots, drifting very slowly behind the text */
     @media (max-width: 900px) {
