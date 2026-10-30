@@ -37,15 +37,22 @@ Adding Neon through the Vercel Marketplace sets these automatically.
 
 ```
 src/
-  pages/index.astro            Landing page markup and styles
+  pages/index.astro            Landing page: the worlds in viewfinders (from mindscapes4/)
+  pages/video.astro            The earlier video-backed landing page, kept for comparison
   pages/api/interest.ts        POST endpoint for the interest form
   components/InterestForm.astro  "Keep me posted" / "Get involved" dialog
+  scripts/worlds.ts            Starts the viewfinders when WebGL exists, else shows plain images
+  scripts/viewfinders.js       The viewfinder scroll (three.js): windows, letter art, layout
   scripts/worldvideo.ts        Plays the world video and syncs the name, progress bar and wordmark glitch
   components/StiltEye.astro    The logo: an eye on stilts that blinks, glances, squints, walks and flinches
   data/video-timeline.json     Segment timings for the video (generated)
   db/schema.ts                 Database table and the list of roles
   assets/worlds/               World art (a* landscape / b* portrait), source for the video and ads
 public/video/                  Rendered world videos and posters (generated)
+public/worlds/, public/art/    World pictures and their letter-art layers, copied from mindscapes4/
+public/fonts/                  Chapbook (body text)
+mindscapes3/, mindscapes4/    Megan's standalone prototypes and the tools that render the letter art
+fonts/                        Chapbook, Courier Prime and the drawn Heritage Display title
 marketing/video/               Renders the world videos
 marketing/ads/                 Instagram ad template, render script and rendered PNGs
 ```
@@ -69,9 +76,13 @@ Submissions go to the `interest` table, one row per email:
 - An `updates` submission never downgrades someone who has already asked to get involved.
 - A hidden honeypot field silently drops bot submissions.
 
+## Letter art
+
+Each world's letter layer is rendered ahead of time by `mindscapes4/tools/render.cjs` (see `mindscapes4/README.md`), then `python3 mindscapes4/build.py` makes the half-size phone copies. Copy `mindscapes4/art/*.webp` into `public/art/` afterwards.
+
 ## World videos
 
-The homepage background is a pre-rendered video rather than a live canvas, so browsers only decode video (in hardware) instead of redrawing the scene every frame.
+The `/video` page's background is a pre-rendered video rather than a live canvas, so browsers only decode video (in hardware) instead of redrawing the scene every frame.
 
 ```sh
 python3 marketing/video/render.py   # needs Google Chrome, ffmpeg, Pillow and numpy; ~1 minute
@@ -86,6 +97,10 @@ This grades each world, adds the slow drift and the glitch transitions, and writ
 ```
 
 Renders feed (1080×1350) and story (1080×1920) versions of each ad into `marketing/ads/out/` using headless Chrome. The template is `marketing/ads/ad.html`; the variant, size and world are chosen with `?v=brand|pitch|roles&s=feed|story&w=<world>`.
+
+## Font licences
+
+Chapbook (Feòrag) is CC BY-NC-SA, with the author's permission for commercial use but not commercial redistribution; Heritage Display (Daniel Schriër) is for non-profit / display use (the title is drawn as SVG paths, not shipped as a font). Serving `public/fonts/Chapbook-Regular.woff2` from the public site is redistribution, so clear this before deploying.
 
 ## Deploying
 
