@@ -26,6 +26,16 @@ for (const b of post.blocks) {
   if (Array.isArray(b.items)) b.items = b.items.map((it) => (typeof it === 'string' ? relink(it) : { ...it, html: relink(it.html) }));
 }
 for (const f of post.footnotes || []) f.html = relink(f.html);
+// Samuel's wording on the site, kept even when the LessWrong text differs: [old text, new html]
+const OVERRIDES = [
+  ['It even beats the label used to generate the data, but generalises poorly out of distribution.',
+   'It tracks register well, and even beats the label used to generate the data, but generalises poorly out of distribution.'],
+];
+const override = (h) => OVERRIDES.reduce((acc, [from, to]) => acc.split(from).join(to), h);
+for (const b of post.blocks) {
+  if (b.html) b.html = override(b.html);
+  if (Array.isArray(b.items)) b.items = b.items.map((it) => (typeof it === 'string' ? override(it) : { ...it, html: override(it.html) }));
+}
 const blocks = post.blocks.filter((b) => !(b.type === 'para' && CUT.some((re) => re.test(b.html))));
 
 // the scene follows the argument: words drift until the factor section, take their factor colours
