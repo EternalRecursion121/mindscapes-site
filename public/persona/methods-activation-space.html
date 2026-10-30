@@ -19,30 +19,11 @@
   <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
 </header>
 <main class="ms-main">
-<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Activation space</h1><p class="lede">Whether prompting and training move the model the same way</p><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><div class="prose">
-<p>Three runs on the same 134 constitutions asked whether a constitution used as a system prompt
-and an adapter trained on that constitution move Qwen3.5-4B's residual stream in the same
-direction, and whether the 134 shifts are arranged the way the 134 weight updates are.</p>
-<p>At layer 16, in the response-token window, the 134 constitutions-as-prompts produce
-activation shifts whose 134&times;134 geometry correlates with the adapters' weight geometry at
-r&nbsp;=&nbsp;0.705 after centring. That is the headline figure;
-the maximum over all 33 layers is 0.775
-at layer 19,
-and it is a maximum over layers, not the reported result. Each stage-one adapter, run with no system
-prompt, moves the residual stream about as far as its own constitution does as a prompt (magnitude
-ratio 1.01) and
-62 per cent of the way along the prompt's own
-direction. The adapters' activation geometry tracks their weight geometry
-(0.865) more closely than it tracks the prompts'
-(0.781).</p>
-<p>Applied together, prompt and adapter saturate rather than stack when they agree, and split
-roughly evenly when they conflict. A first pass on uncentred vectors reported that the prompt wins
-most conflicts; the project corrected that.</p></div></div></details><section class="band"><div class="sec-head"><h2>The full record</h2></div><div class="plate"><ul class="sources" style="font-family:var(--sans);font-size:0.95rem;columns:2;column-gap:2rem"><li><a href="wiki/actspace-overview.html">actspace-overview</a></li><li><a href="wiki/actspace-persona-vectors.html">actspace-persona-vectors</a></li><li><a href="wiki/actspace-adapters.html">actspace-adapters</a></li><li><a href="wiki/actspace-cross.html">actspace-cross</a></li><li><a href="wiki/prompting-versus-training.html">prompting-versus-training</a></li><li><a href="wiki/actspace-method-notes.html">actspace-method-notes</a></li><li><a href="wiki/paper-persona-vectors.html">paper-persona-vectors</a></li></ul></div></section>
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Activation space</h1><p class="lede">Whether prompting and training move the model the same way</p><section class="band"><div class="sec-head"><h2>The full record</h2></div><div class="plate"><ul class="sources" style="font-family:var(--sans);font-size:0.95rem;columns:2;column-gap:2rem"><li><a href="wiki/actspace-overview.html">actspace-overview</a></li><li><a href="wiki/actspace-persona-vectors.html">actspace-persona-vectors</a></li><li><a href="wiki/actspace-adapters.html">actspace-adapters</a></li><li><a href="wiki/actspace-cross.html">actspace-cross</a></li><li><a href="wiki/prompting-versus-training.html">prompting-versus-training</a></li><li><a href="wiki/actspace-method-notes.html">actspace-method-notes</a></li><li><a href="wiki/paper-persona-vectors.html">paper-persona-vectors</a></li></ul></div></section>
 </main>
 <footer class="ms-foot">
   <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
   <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
-  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
 </footer>
 <script>addEventListener('load',function(){setTimeout(function(){
 document.querySelectorAll('.plate').forEach(function(p){

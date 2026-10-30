@@ -245,7 +245,7 @@
     function size() {
       var w = cv.clientWidth || root.clientWidth || 640;
       var h = Math.round(Math.min(w * (opt.compact ? 0.84 : 0.78), opt.compact ? 480 : 640));
-      var dpr = Math.min(devicePixelRatio || 1, 2);
+      var dpr = Math.min(Math.max(devicePixelRatio || 1, 1), 4);
       cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       return [w, h];

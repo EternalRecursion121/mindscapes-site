@@ -13,5 +13,6 @@ rm -rf "$NEW"
 (cd "$PC/qwen35" && .venv/bin/python companion/build_companion.py --theme mindscapes --out "$NEW")
 (cd "$PC/wiki" && .venv/bin/python tools/build_mindscapes.py --out "$NEW/wiki")
 python3 "$HERE/finish.py" "$NEW"
+python3 "$HERE/check_subset.py" "$NEW"
 rm -rf "$OUT"
 mv "$NEW" "$OUT"

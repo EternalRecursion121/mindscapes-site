@@ -504,6 +504,7 @@ footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min
    Text on the void, data on paper.  The void is the Mindscapes landing page's
    (black, #ece8f1 ink, Chapbook, JetBrains Mono labels in brackets); the paper is
    the post figures' (white ground, ink axes, Inter, five hues). */
+/* Chapbook by Feòrag (feorag.com), CC BY-NC-SA 2.0: creativecommons.org/licenses/by-nc-sa/2.0/ */
 @font-face { font-family: "Chapbook"; src: url("/fonts/Chapbook-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Chapbook"; font-style: italic; src: url("/fonts/Chapbook-Italic.woff2") format("woff2"); font-display: swap; }
 
@@ -622,6 +623,34 @@ body.ms a:hover { text-decoration-color: currentColor; }
   body.ms { font-size: 17px; }
   .ms-bar { font-size: 10px; letter-spacing: .1em; }
   .plate { padding: 12px; border-radius: 4px; }
+}
+
+/* home: the subpages */
+.subpages { list-style: none; margin: 0; padding: 0; }
+.subpages li { display: grid; grid-template-columns: 11rem minmax(0,1fr); gap: 18px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule-soft); }
+.subpages a { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.subpages a:hover { opacity: .7; }
+.subpages span { font: 400 16px/1.45 var(--read); color: var(--ink-soft); }
+@media (max-width: 640px) { .subpages li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* the five factors as poles */
+.poles { display: grid; gap: 0; }
+.pole-row { display: grid; grid-template-columns: minmax(0,1fr) 13rem minmax(0,1fr); align-items: center; gap: 18px;
+  padding: 18px 0; border-top: 1px solid var(--rule-soft); font: 400 16px/1.4 var(--read); }
+.pole-row .neg { text-align: right; color: var(--dim); }
+.pole-row .pos { color: var(--ink); }
+.pole-row .fac { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
+.pole-row .fac b { font: 400 11px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
+.pole-row .fac b::before { content: "\2190\2002"; color: var(--faint); } .pole-row .fac b::after { content: "\2002\2192"; color: var(--c); }
+.pole-row .fac small { font: 400 10px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.pole-key { display: grid; grid-template-columns: minmax(0,1fr) 13rem minmax(0,1fr); gap: 18px; padding-top: 10px; border-top: 1px solid var(--rule-soft);
+  font: 400 10px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.pole-key span:first-child { text-align: right; }
+@media (max-width: 640px) {
+  .pole-row, .pole-key { grid-template-columns: 1fr; gap: 6px; text-align: left; }
+  .pole-row .neg, .pole-key span:first-child { text-align: left; } .pole-row .fac { align-items: flex-start; order: -1; }
+  .pole-key { display: none; }
+  .pole-row .neg::before { content: "\2212  "; color: var(--faint); } .pole-row .pos::before { content: "+  "; color: var(--faint); }
 }
 
 /* figures straight on the void, in the site's register */

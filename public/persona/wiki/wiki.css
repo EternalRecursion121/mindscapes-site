@@ -1,4 +1,5 @@
 
+/* Chapbook by Feòrag (feorag.com), CC BY-NC-SA 2.0: creativecommons.org/licenses/by-nc-sa/2.0/ */
 @font-face{font-family:"Chapbook";src:url("/fonts/Chapbook-Regular.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Chapbook";font-style:italic;src:url("/fonts/Chapbook-Italic.woff2") format("woff2");font-display:swap}
 :root{color-scheme:dark;--void:#000;--ink:#ece8f1;--soft:#cfcad6;--dim:#9a95a3;--faint:#6b6773;--rule:rgba(236,232,241,.16);--hair:rgba(236,232,241,.08);
@@ -63,13 +64,12 @@ code{font:400 .72em/1.4 var(--mono);color:var(--soft);background:var(--hair);pad
 pre{background:#0b0b0d;border:1px solid var(--hair);padding:14px 16px;overflow-x:auto;border-radius:4px}pre code{background:none;padding:0;font-size:12.5px}
 blockquote{margin:1.2em 0;padding:0 0 0 18px;border-left:1px solid var(--ink);color:var(--soft)}
 hr{border:0;border-top:1px solid var(--rule);margin:3em 0}
-.tablewrap{overflow-x:auto;margin:1.2em 0;background:#fff;color:#111;border-radius:6px;padding:14px 16px}
-table{border-collapse:collapse;width:100%;font:400 13px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
-th{font:500 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#5e5e66;text-align:left;border-bottom:1px solid #111;padding:6px 10px 6px 0;vertical-align:bottom}
-td{border-bottom:1px solid #ececef;padding:6px 10px 6px 0;vertical-align:top;text-align:left}
-.tablewrap a{color:#111;text-decoration-color:#b8b8be}.tablewrap code{color:#5e5e66;background:none;padding:0}
-.tablewrap ::selection{background:#111;color:#fff}
-img{max-width:100%;height:auto;display:block;margin:1.4em 0;border-radius:6px;background:#fff}
+.tablewrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;font:400 15px/1.45 var(--read);font-variant-numeric:tabular-nums}
+th{font:400 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:left;border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--hair);padding:7px 14px 7px 0;vertical-align:top;text-align:left}
+td code{background:none;padding:0}
+img{max-width:100%;height:auto;display:block;margin:1.4em 0;border-radius:4px}
 .wl-broken{color:inherit}
 .toc{font:400 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--dim);margin:0 0 40px;padding:0 0 0 14px;border-left:1px solid var(--rule)}
 .toc ul{list-style:none;margin:0;padding:0}.toc ul ul{padding-left:1.2em}.toc a{text-decoration:none}.toc a:hover{color:var(--ink)}
