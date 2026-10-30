@@ -1,0 +1,33 @@
+---
+// A small line-drawn robot head for the post's opening figure, one expression per pole word.
+// Drawn in currentColor so it takes its factor's hue. 32 x 32 units.
+interface Props { mood: string; dim?: boolean }
+const { mood, dim = false } = Astro.props;
+
+// eyes, brows, mouth and extras per mood; the head, antenna and neck are shared
+const FACES: Record<string, string> = {
+  cold:        'M10.5 15.5h3M18.5 15.5h3 M12 21.5h8',
+  warm:        'M10.5 16q1.5-2 3 0M18.5 16q1.5-2 3 0 M11.5 20q4.5 3.5 9 0',
+  careless:    'M10.5 15.5h3 M20 15.5m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0 M11.5 21q2-1.5 4 0t4 0',
+  competent:   'M9.5 13.5h5v4h-5zM17.5 13.5h5v4h-5zM14.5 15h3 M13 21.5h6',
+  bold:        'M10 12.5l3.5 1.5M22 12.5l-3.5 1.5 M12 16v.5M20 16v.5 M12 21.5l4-1 4 1',
+  timid:       'M10 13.5l3.5-1.5M22 13.5l-3.5-1.5 M12 16.5v.3M20 16.5v.3 M13 21.5q1.5-1 3 0t3 0 M25.5 12q1 1.6 0 2.4q-1-.8 0-2.4',
+  calm:        'M10.5 15q1.5 2 3 0M18.5 15q1.5 2 3 0 M13 20.5q3 1.5 6 0',
+  excitable:   'M12 15.5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M20 15.5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M16 21.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0 M3 12l2 1M3 17h2M27 13l2-1M27 17h2',
+  literal:     'M10.5 14h3v3h-3zM18.5 14h3v3h-3z M12 21.5h8',
+  imaginative: 'M12 15.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M20 15.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0 M11.5 20q4.5 3 9 0 M24 3l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z',
+};
+const face = FACES[mood] || FACES.cold;
+---
+<svg class={`robot${dim ? ' dim' : ''}`} viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor"
+  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 9V5.5" /><circle cx="16" cy="4.4" r="1.2" fill="currentColor" stroke="none" />
+  <rect x="7" y="9" width="18" height="16" rx="4.5" />
+  <path d="M12.5 25v2.5h7V25" />
+  <path d={face} />
+</svg>
+
+<style>
+  .robot { display: block; margin: 0 auto 4px; overflow: visible; }
+  .robot.dim { opacity: .72; }
+</style>
