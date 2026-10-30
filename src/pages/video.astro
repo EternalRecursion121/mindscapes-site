@@ -18,7 +18,7 @@ import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
   <link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <main>
@@ -51,7 +51,7 @@ import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
         <div class="row">
           <div class="intro">
             <h1>Worlds for minds to wander.</h1>
-            <p>Living worlds of rich ecologies, histories, and characters, where the minds of machines are trained, tested and studied.</p>
+            <p>Living worlds of rich ecologies, histories, and characters, where machinic minds are trained, tested and studied.</p>
             <div class="ctas">
               <a href="#interest" class="btn btn-primary" data-open-interest>Get involved →</a>
             </div>
@@ -113,12 +113,12 @@ import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
     .hero { display: flex; flex-direction: column; gap: clamp(18px, 3vh, 36px); }
     .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding: 0 clamp(16px, 2vw, 28px); }
 
-    .intro { max-width: 560px; display: flex; flex-direction: column; gap: 22px; }
+    .intro { max-width: 560px; display: flex; flex-direction: column; }
     h1 {
-      margin: 0; font-family: 'Chapbook', Garamond, Georgia, serif; font-weight: 400;
+      margin: 0 0 14px; font-family: 'Chapbook', Garamond, Georgia, serif; font-weight: 400;
       font-size: clamp(30px, 3.4vw, 52px); line-height: 1.1; text-wrap: balance; color: #f5f2ea;
     }
-    .intro p { margin: 0; font-size: 12.5px; line-height: 1.75; letter-spacing: 0.02em; color: rgba(242,239,230,0.82); max-width: 440px; text-wrap: pretty; }
+    .intro p { margin: 0 0 28px; font-size: 12.5px; line-height: 1.7; letter-spacing: 0.02em; color: rgba(242,239,230,0.82); max-width: 440px; text-wrap: pretty; }
     .ctas { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
     .btn { padding: 13px 18px; }
     .btn-primary { background: #f2efe6; color: #07080a; border: 1px solid #f2efe6; }
@@ -131,7 +131,7 @@ import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
     #bar { position: absolute; inset: 0; background: #f2efe6; transform: scaleX(0); transform-origin: right; }
     .now { display: flex; align-items: baseline; justify-content: flex-end; gap: 14px; width: 100%; }
     #name {
-      font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.2;
+      font-family: 'Chapbook', Georgia, serif; font-size: 20px; line-height: 1.2;
       color: #f5f2ea; min-height: 1.2em; text-shadow: 0 1px 12px rgba(0,0,0,0.5);
     }
     #skip { all: unset; cursor: pointer; font-size: 13px; color: rgba(242,239,230,0.6); }
