@@ -28,7 +28,7 @@ show('01-title');
 
 // the depth gauge marks the section whose heading was last passed (follows scrolling and jumps alike)
 const marks = new Map([...document.querySelectorAll<HTMLElement>('.gauge a')].map((a) => [a.dataset.for, a]));
-const anchors = [...document.querySelectorAll<HTMLElement>('#tldr, .geo-section, #explore')];
+const anchors = [...document.querySelectorAll<HTMLElement>('#tldr, .geo-section, #explore, #cite')];
 let gaugeQueued = false;
 const markGauge = () => {
   gaugeQueued = false;
@@ -49,3 +49,11 @@ const markReading = () => {
 };
 addEventListener('scroll', () => { if (!readQueued) { readQueued = true; requestAnimationFrame(markReading); } }, { passive: true });
 markReading();
+
+// copy the citation
+document.querySelectorAll<HTMLButtonElement>('.bib-copy').forEach((b) => b.addEventListener('click', async () => {
+  const text = b.parentElement?.querySelector('code')?.textContent || '';
+  try { await navigator.clipboard.writeText(text); b.textContent = '[ copied ]'; }
+  catch { b.textContent = '[ select and copy ]'; }
+  setTimeout(() => { b.textContent = '[ copy ]'; }, 1800);
+}));

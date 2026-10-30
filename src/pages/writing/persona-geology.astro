@@ -68,10 +68,19 @@ const VOICES = new Set([21, 36, 38, 54, 66, 72, 88, 92, 94, 96]);
 // footnotes referenced in the part of the post shown here
 const notes = post.footnotes || [];
 
+const BIBTEX = `@misc{ratnam2026personageology,
+  title        = {{Persona Geology: Underlying Structure in Character Training Adapters}},
+  author       = {Ratnam, Samuel and Africa, David Demitri},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Mindscapes},
+  url          = {https://www.mindscapes.world/writing/persona-geology/}
+}`;
+
 // the depth gauge: one tick per section, top to bottom
 const GAUGE = [{ id: 'tldr', label: 'tldr' }].concat(
   post.blocks.filter((b) => b.type === 'heading').map((b) => ({ id: b.id, label: b.text.replace(/^The /, '').toLowerCase() })),
-  [{ id: 'explore', label: 'explore' }]);
+  [{ id: 'explore', label: 'explore' }, { id: 'cite', label: 'cite' }]);
 
 // the companion pages and the wiki, reached from the end of the post
 const EXPLORE = [
@@ -169,6 +178,12 @@ const EXPLORE = [
         {EXPLORE.map(([h, t, d]) => <li><a href={h}>[ {t} ]</a><span>{d}</span></li>)}
       </ul>
     </footer>
+
+    <section class="beat geo-cite" data-state="factors" id="cite">
+      <h2>Cite</h2>
+      <p>If you found this work helpful, and would like to cite it, please use:</p>
+      <div class="bib"><pre><code>{BIBTEX}</code></pre><button type="button" class="bib-copy">[ copy ]</button></div>
+    </section>
 
     {notes.length > 0 && (
       <ol class="beat geo-notes" data-state="poles">
@@ -316,6 +331,14 @@ const EXPLORE = [
     .explore a { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
     .explore span { font-size: 16px; color: #cfcad6; }
     @media (max-width: 640px) { .explore li { grid-template-columns: 1fr; gap: 2px; } }
+    .geo-cite { margin-top: 16vh; }
+    .geo-cite h2 { margin-top: 0; }
+    .bib { position: relative; }
+    .bib pre { margin: 0; font: 400 12.5px/1.6 var(--mono); padding: 16px 18px; overflow-x: auto; background: #0b0b0d; border: 1px solid rgba(236,232,241,.12); border-radius: 4px; }
+    .bib code { font: 400 12.5px/1.6 var(--mono); color: #cfcad6; }
+    .bib-copy { position: absolute; top: 8px; right: 8px; background: rgba(11,11,13,.9); border: 0; cursor: pointer; padding: 4px 6px;
+      font: 400 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+    .bib-copy:hover { color: var(--ink); }
     .geo-next { margin-top: 20vh; color: var(--dim); font-size: 17px; }
     .geo-btn { display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; color: var(--ink);
       text-decoration: none; font: 400 15px/1.2 var(--read); }
