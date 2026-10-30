@@ -1,0 +1,102 @@
+---
+// Writing: the Mindscapes posts, newest first. Each entry is a window onto its opening scene.
+import StiltEye from '../../components/StiltEye.astro';
+
+const POSTS = [
+  {
+    href: '/writing/persona-geology/',
+    date: 'October 2026',
+    title: 'Persona Geology',
+    sub: 'Underlying structure in character training adapters',
+    dek: 'We trained one personality adapter per trait word, 134 of them, and found that their weights sort into five factors that loosely match the Big Five.',
+    scene: '/geology/scenes/01-title',
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Writing — Mindscapes</title>
+  <meta name="description" content="Writing from Mindscapes, a research project crafting digital worlds for creating and understanding LLM minds." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Mindscapes"><StiltEye size={22} /></a>
+    <nav>
+      <a href="/#worlds">[ worlds ]</a>
+      <a href="/writing/" aria-current="page">[ writing ]</a>
+      <a href="/#interest">[ join ]</a>
+    </nav>
+  </header>
+
+  <main>
+    <ol class="posts">
+      {POSTS.map((p) => (
+        <li>
+          <a class="post" href={p.href}>
+            <picture class="window">
+              <source media="(max-width: 700px)" srcset={`${p.scene}-phone.webp`} />
+              <img src={`${p.scene}-desktop.webp`} alt="" width="1456" height="815" />
+              <span class="label">{p.title}</span>
+            </picture>
+            <span class="meta">{p.date}</span>
+            <span class="title">{p.title}</span>
+            <span class="sub">{p.sub}</span>
+            <span class="dek">{p.dek}</span>
+            <span class="button">Read &rarr;</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </main>
+
+  <style is:global>
+    /* Chapbook by Feòrag (feorag.com), CC BY-NC-SA 2.0: creativecommons.org/licenses/by-nc-sa/2.0/ */
+    @font-face { font-family: "Chapbook"; src: url("/fonts/Chapbook-Regular.woff2") format("woff2"); font-display: block; }
+    :root { --void: #000; --ink: #ece8f1; --dim: #9a95a3; --pad: max(16px, 5vw);
+      --chap: "Chapbook", Garamond, Georgia, serif; --read: Newsreader, Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: dark; }
+    html, body { background: var(--void); color: var(--ink); }
+    body { margin: 0; font: 400 19px/1.5 var(--read); }
+    ::selection { background: var(--ink); color: var(--void); }
+    .bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: clamp(14px, 1.6vw, 22px) max(var(--pad), env(safe-area-inset-right, 0px)) 28px max(var(--pad), env(safe-area-inset-left, 0px));
+      background: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,0));
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .bar a { color: var(--ink); text-decoration: none; opacity: .86; }
+    .bar a:hover, .bar a[aria-current] { opacity: 1; }
+    .bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+    main { max-width: 1100px; margin: 0 auto; padding: 22vh var(--pad) 20vh; }
+    h1 { font: 400 clamp(52px, 8vw, 110px)/1 var(--chap); margin: 0 0 10vh; }
+    .posts { list-style: none; padding: 0; margin: 0; }
+    .post { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto;
+      column-gap: clamp(24px, 4vw, 56px); color: inherit; text-decoration: none; }
+    .window { grid-row: 1 / span 5; position: relative; display: block; }
+    .window img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .label { position: absolute; left: 14px; bottom: 12px; font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(245,245,245,.9); text-shadow: 0 0 6px rgba(0,0,0,.9); }
+    .meta { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+    .title { font: 400 clamp(36px, 4vw, 56px)/1 var(--chap); margin: 14px 0 10px; }
+    .sub { font-size: 21px; line-height: 1.3; }
+    .dek { color: #cfcad6; font-size: 17px; margin-top: 18px; align-self: start; }
+    .button { justify-self: start; margin-top: 22px; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; font-size: 16px; }
+    .post:hover .button { background: rgba(236,232,241,.08); }
+    @media (max-width: 800px) {
+      .post { grid-template-columns: 1fr; }
+      .window { grid-row: auto; margin-bottom: 22px; }
+    }
+  </style>
+</body>
+</html>

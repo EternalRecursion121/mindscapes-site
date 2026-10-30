@@ -7,41 +7,70 @@ import fs from 'node:fs';
 import StiltEye from '../../components/StiltEye.astro';
 import post from '../../data/geology/post.json';
 
-// phase 1 ends where the next section ("The structure comes from the training data") begins
-const STOP = post.blocks.findIndex((b) => b.type === 'heading' && /comes from the training data/i.test(b.text));
-const blocks = post.blocks.slice(0, STOP > 0 ? STOP : post.blocks.length);
+const blocks = post.blocks;
 
 // the scene follows the argument: words drift until the factor section, take their factor colours
 // there, and the poles appear once the five factors are named
+// the backdrop behind each stretch of the post: a Midjourney world or a dithered painting
+const BG_AT = {
+  'what-did-we-do': 'ensor',
+  'the-weight-updates-have-factor-structure': '03-rivers',
+  'the-map-predicts-behaviour-within-its-training-range': '07-sphere',
+  'scoring-training-data-with-the-adapters': null,
+  'what-the-introspection-stage-adds': '10-mirror',
+};
 let state = 'drift';
+let bg = '01-title';
 const beats = blocks.map((b, n) => {
+  if (b.type === 'heading' && b.id in BG_AT) bg = BG_AT[b.id] ?? bg;
   if (b.type === 'heading' && /factor structure/i.test(b.text)) state = 'factors';
   if (b.type === 'para' && /^Given five factors/i.test(b.html.replace(/<[^>]+>/g, ''))) state = 'poles';
-  return { ...b, state, n };
+  if (b.type === 'heading' && /comes from the training data/i.test(b.text)) state = 'heldout';
+  if (b.type === 'heading' && /update actually is/i.test(b.text)) state = 'factors';
+  if (b.type === 'heading' && /predicts behaviour/i.test(b.text)) state = 'poles';
+  if (b.type === 'para' && /^(You can also use our structure|The largest empty region)/i.test(b.html.replace(/<[^>]+>/g, ''))) state = 'empty';
+  if (b.type === 'para' && /^The companion's behaviour page/i.test(b.html.replace(/<[^>]+>/g, ''))) state = 'poles';
+  if (b.type === 'heading' && /scoring training data/i.test(b.text)) state = 'later';
+  if (b.type === 'heading' && /^caveats/i.test(b.text)) state = 'factors';
+  if (b.type === 'heading' && /introspection stage adds/i.test(b.text)) state = 'stage2';
+  return { ...b, state, n, bg };
 });
 
 // one-ink dithered paintings, placed by section (public/geology/art, made from public-domain scans)
 const ART = fs.existsSync('public/geology/art/art.json') ? JSON.parse(fs.readFileSync('public/geology/art/art.json', 'utf8')) : [];
 const art = (slug) => ART.find((a) => a.slug === slug);
-const ART_AT = { 'what-did-we-do': 'ensor' };   // one image per beat; Kircher and Le Brun wait for later sections
 
 // a Midjourney scene shows only once its files exist (public/geology/scenes/README.md)
 const scene = (stem) => ['desktop', 'phone'].every((v) => fs.existsSync(`public/geology/scenes/${stem}-${v}.webp`)) ? stem : null;
-const titleScene = scene('01-title');
-const SCENE_AT = { 'the-weight-updates-have-factor-structure': scene('03-rivers') };
+const BACKDROPS = ['01-title', 'ensor', '03-rivers', '07-sphere', '10-mirror'];
 
 // the post's example prompts and model replies are Word bullets; read them as quoted voices
 const VOICES = new Set([21, 36, 38, 54, 66, 72, 88, 92, 94, 96]);
 // footnotes referenced in the part of the post shown here
-const shownHtml = blocks.map((b) => b.html || (b.items || []).join(' ')).join(' ');
-const notes = (post.footnotes || []).filter((f) => shownHtml.includes(`href="#${f.id}"`));
+const notes = post.footnotes || [];
+
+// the depth gauge: one tick per section, top to bottom
+const GAUGE = [{ id: 'top', label: 'surface' }].concat(
+  post.blocks.filter((b) => b.type === 'heading').map((b) => ({ id: b.id, label: b.text.replace(/^The /, '').toLowerCase() })),
+  [{ id: 'explore', label: 'explore' }]);
+
+// the companion pages and the wiki, reached from the end of the post
+const EXPLORE = [
+  ['/persona/chart.html', 'chart', 'Every adapter in three dimensions, what defines each factor, and how many factors to keep.'],
+  ['/persona/planes.html', 'planes', 'Any two factors, flat, with each word group\'s two poles joined by an arrow.'],
+  ['/persona/behaviour.html', 'behaviour', 'Steer the model along a factor and read what it writes, beside the judge\'s scores.'],
+  ['/persona/stage-two.html', 'stage two', 'One direction every persona shares, and a slider to steer along it.'],
+  ['/persona/traits.html', 'traits', 'One page per adapter: constitution, training pairs, generations.'],
+  ['/persona/data.html', 'data', 'Every table behind the figures, as CSV and JSON.'],
+  ['/persona/wiki/', 'wiki', 'The full record, written for agents: every number with its source.'],
+];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{post.title} — Mindscapes</title>
+  <title>Persona Geology — Writing — Mindscapes</title>
   <meta name="description" content="134 personality adapters trained on Qwen3.5-4B, and the five factors their weights sort into." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -53,26 +82,32 @@ const notes = (post.footnotes || []).filter((f) => shownHtml.includes(`href="#${
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div id="geo-bg" aria-hidden="true">
+    {BACKDROPS.map((k) => k === 'ensor'
+      ? (art('ensor') && <div class="bg bg-art" data-key="ensor"><img src={'/geology/art/' + art('ensor').file_1456} alt="" /></div>)
+      : (scene(k) && <div class="bg" data-key={k}><picture>
+          <source media="(max-width: 700px)" srcset={`/geology/scenes/${k}-phone.webp`} />
+          <img src={`/geology/scenes/${k}-desktop.webp`} alt="" />
+        </picture></div>))}
+  </div>
   <canvas id="geo-stage" aria-label="The 134 trait adapters as their own words, placed by the five factors. Drag to turn; hover a word to hear it; click to open it."></canvas>
 
   <header class="bar">
     <a class="brand" href="/" aria-label="Mindscapes"><StiltEye size={22} /></a>
     <nav>
       <a href="/#worlds">[ worlds ]</a>
-      <a href="/geology/" aria-current="page">[ writing ]</a>
+      <a href="/writing/" aria-current="page">[ writing ]</a>
       <a href="/#interest">[ join ]</a>
     </nav>
   </header>
 
+  <nav class="gauge" aria-label="Sections">
+    {GAUGE.map((g) => <a href={`#${g.id}`} data-for={g.id}><i></i><span>{g.label}</span></a>)}
+  </nav>
+
   <main class="geo">
-    <header class="beat geo-head" data-state="drift">
-      {titleScene && (
-        <picture class="window geo-hero">
-          <source media="(max-width: 700px)" srcset={`/geology/scenes/${titleScene}-phone.webp`} />
-          <img src={`/geology/scenes/${titleScene}-desktop.webp`} alt="" width="1456" height="816" />
-        </picture>
-      )}
-      <p class="kicker">writing</p>
+    <header class="beat geo-head" data-state="drift" data-bg="01-title" id="top">
+      <p class="kicker">October 2026</p>
       <h1>{post.title.split(':')[0]}</h1>
       {post.title.includes(':') && <p class="sub">{post.title.split(':').slice(1).join(':').trim()}</p>}
       <p class="hint">drag the cloud &middot; hover a word to hear it &middot; click to open it</p>
@@ -80,39 +115,25 @@ const notes = (post.footnotes || []).filter((f) => shownHtml.includes(`href="#${
 
     {beats.map((b) => {
       if (b.type === 'heading') {
-        const a = art(ART_AT[b.id]);
-        const sc = SCENE_AT[b.id];
         return (
-          <section class="beat geo-section" data-state={b.state} id={b.id}>
-            {sc && (
-              <picture class="window geo-scene">
-                <source media="(max-width: 700px)" srcset={`/geology/scenes/${sc}-phone.webp`} />
-                <img src={`/geology/scenes/${sc}-desktop.webp`} alt="" loading="lazy" />
-              </picture>
-            )}
+          <section class="beat geo-section" data-state={b.state} data-bg={b.bg} id={b.id}>
             {b.level === 2 ? <h2>{b.text}</h2> : <h3>{b.text}</h3>}
-            {a && (
-              <figure class="dither">
-                <img src={'/geology/art/' + a.file_1456} alt={`${a.title}, ${a.artist}, dithered`} loading="lazy" />
-                <figcaption>{a.artist}, <em>{a.title}</em>, {a.date}</figcaption>
-              </figure>
-            )}
           </section>
         );
       }
-      if (b.type === 'para') return <p class="beat" data-state={b.state} set:html={b.html} />;
-      if (b.type === 'quote') return <blockquote class="beat" data-state={b.state} set:html={b.html} />;
+      if (b.type === 'para') return <p class="beat" data-state={b.state} data-bg={b.bg} set:html={b.html} />;
+      if (b.type === 'quote') return <blockquote class="beat" data-state={b.state} data-bg={b.bg} set:html={b.html} />;
       if (b.type === 'list') {
         const items = b.items.map((it) => (typeof it === 'string' ? it : it.html));
         const lv = (i) => (b.levels ? b.levels[i] || 0 : 0);
         const cls = 'beat' + (VOICES.has(b.n) ? ' voices' : '');
         return b.ordered
-          ? <ol class={cls} data-state={b.state}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ol>
-          : <ul class={cls} data-state={b.state}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ul>;
+          ? <ol class={cls} data-state={b.state} data-bg={b.bg}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ol>
+          : <ul class={cls} data-state={b.state} data-bg={b.bg}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ul>;
       }
       if (b.type === 'figure') {
         return (
-          <figure class="beat window geo-fig" data-state={b.state}>
+          <figure class="beat window geo-fig" data-state={b.state} data-bg={b.bg}>
             <img src={b.src.replace(/\.png$/, '.webp')} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
             {b.caption && <figcaption set:html={b.caption} />}
           </figure>
@@ -121,16 +142,19 @@ const notes = (post.footnotes || []).filter((f) => shownHtml.includes(`href="#${
       return null;
     })}
 
+
+    <footer class="beat geo-explore" data-state="factors" id="explore">
+      <h2>Explore</h2>
+      <ul class="explore">
+        {EXPLORE.map(([h, t, d]) => <li><a href={h}>[ {t} ]</a><span>{d}</span></li>)}
+      </ul>
+    </footer>
+
     {notes.length > 0 && (
       <ol class="beat geo-notes" data-state="poles">
         {notes.map((f) => <li id={f.id} value={f.n}><span set:html={f.html} /> <a href={`#fnref-${f.n}`} aria-label="back">&#8617;</a></li>)}
       </ol>
     )}
-
-    <footer class="beat geo-next" data-state="poles">
-      <p>This is the opening of the post. The rest — where the structure comes from, what an update is, behaviour, scoring data and stage two — follows in the next phase.</p>
-      <p><a class="geo-btn" href="/persona/">the current companion &rarr;</a></p>
-    </footer>
   </main>
 
   <div id="geo-tip" hidden></div>
@@ -165,7 +189,29 @@ const notes = (post.footnotes || []).filter((f) => shownHtml.includes(`href="#${
     ::selection { background: var(--ink); color: var(--void); }
     a { color: inherit; text-decoration-color: rgba(236,232,241,.35); text-underline-offset: 3px; }
 
-    #geo-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; touch-action: pan-y; cursor: grab; }
+    #geo-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 1; touch-action: pan-y; cursor: grab; }
+    /* backdrops: one world per stretch of the post, dim, crossfading, behind the words */
+    #geo-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #geo-bg .bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+    #geo-bg .bg.on { opacity: 1; }
+    #geo-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.5); }
+    #geo-bg picture { display: block; width: 100%; height: 100%; }
+    #geo-bg::after { content: ""; position: absolute; inset: 0;   /* keep the words and the text column legible */
+      background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,.15), rgba(0,0,0,.6) 70%), linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.7)); }
+    #geo-bg .bg-art img { object-fit: contain; object-position: 18% 50%; filter: none; opacity: .22; image-rendering: pixelated; }
+    @media (prefers-reduced-motion: reduce) { #geo-bg .bg { transition: none; } }
+    /* the depth gauge, at the left edge */
+    .gauge { position: fixed; z-index: 3; left: max(14px, 1.6vw); top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 9px; }
+    .gauge a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dim);
+      font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .gauge i { display: block; width: 10px; height: 1px; background: rgba(236,232,241,.35); transition: width .3s, background .3s; }
+    .gauge span { opacity: 0; transition: opacity .25s; white-space: nowrap; text-shadow: 0 0 8px #000, 0 0 3px #000; }
+    .gauge:hover span, .gauge a.on span { opacity: 1; }
+    .gauge:hover a:not(.on) span { opacity: .7; }
+    .gauge a.on { color: var(--ink); }
+    .gauge a.on i { width: 22px; background: var(--ink); }
+    @media (max-width: 900px) { .gauge { display: none; } }
 
     /* the homepage's bar */
     .bar {
@@ -223,6 +269,12 @@ const notes = (post.footnotes || []).filter((f) => shownHtml.includes(`href="#${
     .geo-notes a[aria-label] { text-decoration: none; }
     .geo-scene { margin: 22vh 0 0; }
     .geo-scene + h2 { margin-top: 6vh; }
+    .kicker a { text-decoration: none; }
+    .explore { list-style: none; padding: 0; margin: 0; }
+    .explore li { display: grid; grid-template-columns: 8.5rem minmax(0,1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(236,232,241,.12); }
+    .explore a { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+    .explore span { font-size: 16px; color: #cfcad6; }
+    @media (max-width: 640px) { .explore li { grid-template-columns: 1fr; gap: 2px; } }
     .geo-next { margin-top: 20vh; color: var(--dim); font-size: 17px; }
     .geo-btn { display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; color: var(--ink);
       text-decoration: none; font: 400 15px/1.2 var(--read); }

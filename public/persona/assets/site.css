@@ -531,15 +531,27 @@ body.ms ::selection { background: var(--ink); color: var(--void); }
 body.ms a { text-decoration-color: rgba(236,232,241,.35); }
 body.ms a:hover { text-decoration-color: currentColor; }
 
-.ms-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px 28px;
-  justify-content: space-between; align-items: baseline;
-  padding: clamp(14px, 1.6vw, 22px) var(--gut) 26px;
-  background: linear-gradient(180deg, rgba(0,0,0,.92) 55%, rgba(0,0,0,0));
-  font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.ms-bar a { color: var(--ink); text-decoration: none; opacity: .72; }
-.ms-bar a:hover, .ms-bar a[aria-current] { opacity: 1; }
-.ms-bar nav { display: flex; flex-wrap: wrap; gap: 6px clamp(10px, 1.8vw, 26px); }
-.ms-brand { opacity: 1 !important; }
+/* the Mindscapes site header (mindscapes-site/src/pages/index.astro .bar), fixed over the page */
+.ms-bar .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: clamp(14px, 1.6vw, 22px) max(var(--gut), env(safe-area-inset-right, 0px)) 28px max(var(--gut), env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,0));
+  font-family: var(--mono); font-size: 11px; line-height: normal; letter-spacing: 0.14em; text-transform: uppercase; }
+.ms-bar .bar a { color: var(--ink); text-decoration: none; opacity: .86; }
+.ms-bar .bar a:hover { opacity: 1; }
+.ms-bar .bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+.stilt-eye { display: block; overflow: visible; flex: none; }
+/* below it, in the page: where you are, and this piece's own pages */
+.ms-trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(10px, 1.2vw, 18px);
+  max-width: 1120px; margin: 0 auto; padding: calc(clamp(14px, 1.6vw, 22px) + 40px) var(--gut) 0;
+  font: 400 10.5px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.ms-trail a { color: var(--dim); text-decoration: none; }
+.ms-trail a:hover, .ms-trail a[aria-current] { color: var(--ink); }
+.ms-post { margin: 22px 0 0; }
+.geo-btn { display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; color: var(--ink);
+  text-decoration: none; font: 400 15px/1.2 var(--read); }
+body.ms .geo-btn { text-decoration: none; }
+.geo-btn:hover { background: rgba(236,232,241,.08); }
 
 .ms-main { max-width: 1120px; margin: 0 auto; padding: 0 var(--gut) 12vh; }
 .ms-main > h1, .ms-main h1 { font: 400 clamp(44px, 7.4vw, 92px)/1 var(--chap); letter-spacing: -.01em;
@@ -619,9 +631,11 @@ body.ms a:hover { text-decoration-color: currentColor; }
 .ms-foot p { margin: 0 0 6px; } .ms-foot a { color: var(--ink); text-decoration: none; }
 .ms-foot .ms-credit { text-transform: none; letter-spacing: .02em; margin-top: 18px; }
 
+@media (max-width: 999px) {
+  .ms-bar .bar { font-size: 10px; letter-spacing: .1em; }
+}
 @media (max-width: 640px) {
   body.ms { font-size: 17px; }
-  .ms-bar { font-size: 10px; letter-spacing: .1em; }
   .plate { padding: 12px; border-radius: 4px; }
 }
 
