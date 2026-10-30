@@ -57,7 +57,7 @@
           var y = y0 + 36 + i * rowh;
           var w = Math.abs(r.l[fi]) / maxv * barmax;
           var bx = x0 + 132;
-          svg.appendChild(el('rect', { x: bx, y: y - 8, width: Math.max(1, w), height: 11, fill: FC[fi], stroke: '#111', 'stroke-width': 0.8 }));
+          svg.appendChild(el('rect', { x: bx, y: y - 8, width: Math.max(1, w), height: 11, fill: FC[fi], 'fill-opacity': 0.3, stroke: FC[fi], 'stroke-width': 1 }));
           var lab = el('text', { x: x0 + 126, y: y, class: 'axis', 'text-anchor': 'end' });
           lab.setAttribute('fill', 'var(--ink)'); lab.setAttribute('font-size', '11.5');
           lab.textContent = r.t; svg.appendChild(lab);

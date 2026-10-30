@@ -254,13 +254,13 @@
     function draw() {
       var wh = size(), w = wh[0], h = wh[1], cxx = w / 2, cyy = h / 2, R = Math.min(w, h) * 0.40;
       ctx.clearRect(0, 0, w, h);
-      /* the post's sphere: a pale disc and a latitude/longitude grid that turns with the
+      /* a faint sphere on the void and a latitude/longitude grid that turns with the
          cloud, front half drawn, back half faint; the factor poles go on top later */
-      ctx.fillStyle = '#f5f6f8'; ctx.beginPath(); ctx.arc(cxx, cyy, R, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(236,232,241,0.025)'; ctx.beginPath(); ctx.arc(cxx, cyy, R, 0, 6.2832); ctx.fill();
       var gridSeg = function (pts3) {
         for (var gs = 1; gs < pts3.length; gs++) {
           var g1 = rot.apply(pts3[gs - 1]), g2 = rot.apply(pts3[gs]), front = g1[2] + g2[2] >= 0;
-          ctx.strokeStyle = front ? '#d2d4db' : '#e9eaee'; ctx.lineWidth = front ? 0.8 : 0.6;
+          ctx.strokeStyle = front ? 'rgba(236,232,241,0.10)' : 'rgba(236,232,241,0.04)'; ctx.lineWidth = 0.7;
           ctx.beginPath(); ctx.moveTo(cxx + g1[0] * R, cyy - g1[1] * R); ctx.lineTo(cxx + g2[0] * R, cyy - g2[1] * R); ctx.stroke();
         }
       };
@@ -274,7 +274,7 @@
         for (var gt2 = 0; gt2 <= 64; gt2++) { var gb = gt2 / 64 * 6.2832; gm.push([Math.cos(gb) * gc2, Math.sin(gb), Math.cos(gb) * gs2]); }
         gridSeg(gm);
       }
-      ctx.strokeStyle = '#8f9099'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(cxx, cyy, R, 0, 6.2832); ctx.stroke();
+      ctx.strokeStyle = 'rgba(236,232,241,0.30)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cxx, cyy, R, 0, 6.2832); ctx.stroke();
       var ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
       var nm = [D.axnames[axes[0]], D.axnames[axes[1]], D.axnames[axes[2]]];
       var poles = [];
@@ -304,25 +304,25 @@
         var faded = dimmed(r);
         ctx.globalAlpha = (0.62 + 0.38 * dep) * (faded ? 0.16 : 1);
         if (r.k === '-') {
-          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = colourOf(r); ctx.lineWidth = 1.6;
+          ctx.fillStyle = '#000000'; ctx.strokeStyle = colourOf(r); ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(x, y, rr * 0.92, 0, 6.2832); ctx.fill(); ctx.stroke();
         } else {
-          ctx.fillStyle = colourOf(r); ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.7;
+          ctx.fillStyle = colourOf(r); ctx.strokeStyle = '#000000'; ctx.lineWidth = 0.8;
           ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill(); ctx.stroke();
         }
         root._hit.push({ i: i, x: x, y: y, r: Math.max(rr, 6) });
         ctx.globalAlpha = 1;
       }
-      /* factor poles, the post's black crosses with a bold "+Name" */
+      /* factor poles: thin crosses, tracked mono names */
       poles.forEach(function (pp) {
         var ppx = cxx + pp.q[0] * R, ppy = cyy - pp.q[1] * R;
         ctx.globalAlpha = pp.q[2] < 0 ? 0.4 : 1;
-        ctx.strokeStyle = '#111'; ctx.lineWidth = 2.8;
+        ctx.strokeStyle = '#ECE8F1'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(ppx - 6.5, ppy); ctx.lineTo(ppx + 6.5, ppy); ctx.moveTo(ppx, ppy - 6.5); ctx.lineTo(ppx, ppy + 6.5); ctx.stroke();
-        ctx.font = '700 13px Inter, sans-serif'; ctx.fillStyle = '#111';
+        ctx.font = '400 10.5px "JetBrains Mono", monospace'; try { ctx.letterSpacing = '1.4px'; } catch (e) {} ctx.fillStyle = '#ECE8F1';
         var rt = pp.q[0] >= -0.05; ctx.textAlign = rt ? 'left' : 'right';
-        ctx.fillText('+' + pp.n, ppx + (rt ? 10 : -10), ppy - 9);
-        ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+        ctx.fillText(('+' + pp.n).toUpperCase(), ppx + (rt ? 10 : -10), ppy - 9);
+        ctx.textAlign = 'left'; ctx.globalAlpha = 1; try { ctx.letterSpacing = '0px'; } catch (e) {}
       });
       /* the shared component every adapter carries: the grand-mean direction, drawn
          from the (now centred) origin at the 90th-percentile radius */
@@ -358,7 +358,7 @@
         if (hit) {
           ctx.strokeStyle = cssv('ink'); ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(hit.x, hit.y, hit.r + 4.5, 0, 6.2832); ctx.stroke();
-          ctx.font = '600 13px Inter, sans-serif'; ctx.fillStyle = cssv('ink');
+          ctx.font = '400 11px "JetBrains Mono", monospace'; ctx.fillStyle = cssv('ink');
           ctx.fillText(D.rows[sel].t, hit.x + hit.r + 8, hit.y + 4);
         }
       }
