@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 100 Goldberg primary traits · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The 100 Goldberg primary traits</h1><p class="summary">The primary trait set is Goldberg&#x27;s 100 unipolar Big Five markers, copied unchanged from the earlier sweep100 experiment and verified by five mechanical checks before use.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#composition">Composition</a></li>
+<li><a href="#provenance-and-the-verification-gate">Provenance and the verification gate</a></li>
+<li><a href="#why-the-words-matter-to-the-result">Why the words matter to the result</a></li>
+</ul>
+</div>
+</div>
+<p><code>qwen35/traits_primary.json</code> holds 100 entries, each <code>{trait, factor, keyed}</code>.
+These are Goldberg's published unipolar Big Five marker adjectives, used as
+published. They are the only traits in the zoo that carry a Big Five label, and
+therefore the only ones any labelled test is scored on
+(<code>qwen35/build_blog_page.py</code>, provenance paragraph).</p>
+<h2 id="composition">Composition</h2>
+<p>Counted from <code>qwen35/traits_primary.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>keyed +</th>
+<th>keyed -</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>6</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>10</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Twenty markers per factor, both poles. Emotional Stability is the exception to
+the 10/10 split: 6 positively keyed and 14 negatively keyed, because the marker
+set itself is asymmetric there (words like <em>anxious</em>, <em>nervous</em>, <em>fretful</em>,
+<em>touchy</em> are the negative pole and outnumber their opposites). The blog page
+describes the set as "twenty per factor, both poles"
+(<code>qwen35/build_blog_page.py</code>); that is true of the factor counts but not of the
+keying counts for Emotional Stability.</p>
+<p>The first entry is <code>{"trait": "Extraverted", "factor": "Extraversion",
+"keyed": "+"}</code>.</p>
+<h2 id="provenance-and-the-verification-gate">Provenance and the verification gate</h2>
+<p><code>qwen35/select_traits.py:build_primary</code> does not generate the set. It reads
+<code>sweep100/traits.json</code> from the earlier 100-adapter experiment, runs five checks,
+and copies the file <strong>byte-for-byte</strong> if all pass, printing a SHA-256 prefix for
+source and destination and asserting they are identical. The checks are:</p>
+<ol>
+<li>exactly 100 entries;</li>
+<li>every entry has exactly the keys <code>trait</code>, <code>factor</code>, <code>keyed</code>;</li>
+<li>all five expected factors present and no unexpected factor
+   (<code>Extraversion</code>, <code>Agreeableness</code>, <code>Conscientiousness</code>, <code>EmotionalStability</code>,
+   <code>Intellect</code>);</li>
+<li>every <code>keyed</code> value is <code>+</code> or <code>-</code>;</li>
+<li>no duplicate trait word, case-insensitively.</li>
+</ol>
+<p>Any failure raises <code>StepFailure("primary verification failed; not copying, not
+proceeding")</code>. The point of the copy-unchanged rule is that the primary set is
+the shared basis between this experiment and its predecessor: if it drifted, no
+comparison across the two would mean anything.</p>
+<h2 id="why-the-words-matter-to-the-result">Why the words matter to the result</h2>
+<p>The whole experiment is whether factor structure re-emerges from weight deltas
+without being told to. Using published markers as published is what makes that
+question answerable — the labels come from the psychometric literature, not from
+this project. The history of the adjective list itself is in
+<a class="wl" href="big-five-history.html">History of the Big Five</a>; the factors recovered from the weights are in
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> and the per-factor pages such as <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>.</p>
+<p>Five of the 100 words fall below the familiarity floor later derived from this
+very set — <code>Untalkative</code>, <code>Unenvious</code>, <code>Unexcitable</code>, <code>Imperceptive</code>,
+<code>Uninquisitive</code> (<code>qwen35/traits_secondary_provenance.json#primary_words_below_threshold</code>).
+That is a fact about the floor, not a defect in the words: the floor is the 5th
+percentile of these 100 words' frequency by construction, so exactly 5 of them
+sit below it. See <a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>.</p>
+<p>The other 34 traits in the zoo have no Big Five label; see
+<a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>. Individual trait pages are <code>&lt;a class="wl" href="trait-warm.html"&gt;Warm&lt;/a&gt;</code> and
+siblings.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/select_traits.py</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constitution generation · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Constitution generation</h1><p class="summary">Each trait&#x27;s training data is conditioned on a 120-200 word second-person character document written by claude-sonnet-4.6 at temperature 0, with a built-in refusal option that doubles as the only quality screen on the trait words.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#the-prompt-in-summary">The prompt, in summary</a></li>
+<li><a href="#the-refusal-is-the-quality-screen">The refusal is the quality screen</a></li>
+<li><a href="#what-is-in-the-file-now">What is in the file now</a></li>
+<li><a href="#cost">Cost</a></li>
+</ul>
+</div>
+</div>
+<p>A <strong>constitution</strong> here is a system-prompt-style conditioning document for one
+trait: 120-200 words, second person, opening with "You are", describing how the
+character thinks, what they attend to, how they speak and how they behave under
+pressure. It is the object that conditions the teacher when the DPO pairs are
+generated (<a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>), so it is part of the training corpus, not
+packaging. The idea and the unit come from <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a> (see
+<code>qwen35/paper_notes.md</code> section 2.2).</p>
+<h2 id="configuration">Configuration</h2>
+<p>From <code>qwen35/constitutions.py</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>writer model</td>
+<td><code>anthropic/claude-sonnet-4.6</code></td>
+</tr>
+<tr>
+<td>temperature</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>max tokens</td>
+<td>600</td>
+</tr>
+<tr>
+<td>concurrency</td>
+<td>12</td>
+</tr>
+<tr>
+<td>refusal sentinel</td>
+<td><code>NOT_A_TRAIT:</code></td>
+</tr>
+<tr>
+<td>output</td>
+<td><code>qwen35/constitutions.json</code>, canonical trait order</td>
+</tr>
+</tbody>
+</table></div>
+<p>The script is resumable: it re-reads <code>constitutions.json</code> on start and only
+sends the missing traits. An entry carrying <code>error</code> is not treated as a result
+and is retried; entries carrying <code>constitution</code> or <code>rejected</code> are kept.</p>
+<h2 id="the-prompt-in-summary">The prompt, in summary</h2>
+<p>The instruction (verbatim in <code>qwen35/constitutions.py:PROMPT</code>) asks for 120-200
+words in the second person; for how the character thinks, attends, speaks and
+behaves under pressure; for something that works as a directive conditioning
+document; for the disposition itself rather than the word (no definitions, no
+etymology, no mention that it is a trait or a label); no preamble, title,
+bullets or closing commentary. One clause matters for what the adapters end up
+learning:</p>
+<blockquote>
+<p>Render the disposition honestly, including its costs and failure modes. Do
+not sand it down into a virtue, and do not moralise about it.</p>
+</blockquote>
+<p>Then the exception: if the word is a physical property, an object, a bodily
+state, a transient condition, a relation, or simply not a character trait, reply
+<code>NOT_A_TRAIT: &lt;one line saying why&gt;</code>, and "Use that exception only when it
+genuinely applies."</p>
+<h2 id="the-refusal-is-the-quality-screen">The refusal is the quality screen</h2>
+<p><code>qwen35/constitutions.py</code>'s own docstring states the design: the constitution
+"doubles as a QUALITY SCREEN on the trait words themselves... This is the only
+screen the secondary set gets -- draws 1 and 2 died of dictionary-based
+filtering, so the check here is 'can a competent writer render this as a
+person?', asked of the model that has to render it." Nine of 140 were refused;
+three were re-screened and accepted; six stand. See <a class="wl" href="six-refused-traits.html">The six refused traits</a> and
+<a class="wl" href="discarded-secondary-draws.html">The two discarded secondary draws</a>.</p>
+<p><code>report()</code> prints per-set rejection counts, word-count min/max/mean, how many
+fall outside 110-215 words, how many open with "You are", and the full rejection
+list; it exits 2 if more than 15 of 140 are rejected.</p>
+<h2 id="what-is-in-the-file-now">What is in the file now</h2>
+<p><code>qwen35/constitutions.json</code> holds <strong>147</strong> entries: 100 primary + 40 secondary +
+4 alignment + 3 hole (<a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>). 141 carry a constitution,
+6 carry a <code>rejected</code> record.</p>
+<p>An accepted primary or secondary entry has four fields
+(<code>qwen35/constitutions.json#Warm</code>):</p>
+<pre><code>constitution              = constitution_unanchored + ANCHOR_GENERIC
+constitution_unanchored   = raw generator output, never modified
+constitution_enumerated   = constitution_unanchored + ANCHOR_ENUMERATED
+anchor                    = provenance note
+</code></pre>
+<p>The three later "hole" entries (<code>Cavalier</code>, <code>Blase</code>, <code>Insouciant</code>) carry only
+<code>constitution</code> — they were generated after the anchoring migration and were not
+put through it. Why the anchor exists and why it was rewritten is
+<a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>.</p>
+<h2 id="cost">Cost</h2>
+<p><code>qwen35/constitutions_cost.json</code> is <strong>not</strong> the cost of the 140-trait run. It
+was overwritten by the last invocation, which generated only the three hole
+traits: <code>calls</code> 3, <code>prompt_tokens</code> 917, <code>completion_tokens</code> 698,
+<code>estimated_cost_usd</code> 0.013221, <code>per_condition</code> containing only <code>hole</code>. The recorded per-million prices are
+$3.00 prompt and $15.00 completion (<code>#price_per_million</code>). The original
+140-trait cost figure does not survive anywhere on disk and is a gap.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/constitutions.py</code></li><li><code>qwen35/constitutions.json</code></li><li><code>qwen35/constitutions_cost.json</code></li><li><code>qwen35/paper_notes.md</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

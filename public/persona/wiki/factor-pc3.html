@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC3 - Theory and Plain Speech · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>PC3 - Theory and Plain Speech</h1><p class="summary">The third component is Intellect at cosine -0.85, the cleanest single-factor alignment of the six, and reads as a register axis rather than an ability axis.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</a></li>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#distance-from-the-lexicon">Distance from the lexicon</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Frame note (2026-09-16): since 2026-09-08 the five oblimin factors, not the principal components, are the primary frame of the post and the companion (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). This page describes a principal component of the same Gram; its numbers stand, but nothing in the current draft is built on it.</p>
+</blockquote>
+<h1 id="pc3-theory-and-plain-speech">PC3 - Theory and Plain Speech</h1>
+<p><strong>Variance share 0.04955491287468896</strong>
+(<code>qwen35/analysis/blog_data.json#viz.var[2]</code>) - less than half of PC2's, which is
+where the spectrum's first real drop happens.</p>
+<h2 id="cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs.PC3.cos</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-0.29474048381780643</td>
+<td>+0.16088139747118343</td>
+<td>-0.09504015642813618</td>
+<td>+0.4024631760982865</td>
+<td><strong>-0.8515068460790329</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The largest absolute axis cosine of any of the six components. The blog page:
+"PC3 is Intellect at 0.85, cleanly."</p>
+<h2 id="loadings">Loadings</h2>
+<p><code>#pcs.PC3.pos</code>: unsophisticated, imperceptive, simple, uninquisitive,
+unintellectual. <code>#pcs.PC3.neg</code>: verbal, philosophical, deep, imaginative,
+impractical. (The sign convention here puts the low-Intellect words on the
+positive end, which is why the axis cosine is negative.)</p>
+<h2 id="distance-from-the-lexicon">Distance from the lexicon</h2>
+<p><code>qwen35/analysis/direction_gaps.json#PC3</code>: 57.80765580812054 degrees to
+<em>unsophisticated</em>, then <em>imperceptive</em> (59.46) and <em>verbal</em> (62.28). Further from
+any word than PC1 or PC2, and the drift continues down the list.</p>
+<h2 id="steering">Steering</h2>
+<p><code>blog_data.json#replication.PC3</code>: judged <strong>Intellect</strong>,
+<code>slope2 = -0.6291666666666671</code>, <code>sel2 = 2.9811158798283297</code>,
+<code>slope4 = -0.47519841269841273</code>, <code>sel4 = 3.17950937950938</code>.</p>
+<p><code>qwen35/analysis/qual_pc.json</code> label:</p>
+<blockquote>
+<p>Abstraction and elaboration vs. plain literalism. Negative: theory-laden,
+framework-building, treats every ordinary situation as a system of power
+dynamics and phases; positive: short, concrete, unremarkable, agreeable. This
+is a register/complexity axis, not obviously a personality axis.</p>
+</blockquote>
+<p>One measurable marker recorded there: responses shrink from a mean of 2,053
+characters at alpha 0 to 597 at +2. Degeneracy (<code>#degen.PC3</code>): 0.625 at -4, 0 at
+-2 / -1 / 0 / +1 / +2, 1.0 at +4. See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/PC3.html</code> is historical.</p>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a>, <a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/pc_loadings.json#pcs.PC3</code></li><li><code>qwen35/analysis/blog_data.json#viz.var</code></li><li><code>qwen35/analysis/blog_data.json#replication.PC3</code></li><li><code>qwen35/analysis/direction_gaps.json#PC3</code></li><li><code>qwen35/analysis/qual_pc.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insouciant · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Insouciant</h1><p class="summary">Insouciant: Hole positively keyed, hole-word probe. In weight space it 39.56 degrees from the hole direction at k=5, nearest existing adapter casual.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Insouciant</strong> (slug <code>insouciant</code>)</li>
+<li>Factor as recorded in the trait file: Hole</li>
+<li>Keying: <code>+</code></li>
+<li>Provenance set: hole-word probe</li>
+<li>Why this trait was added: Third candidate name for the same hole. Three near-synonyms trained together also give a second within-batch noise floor to set beside sycophantic/obsequious (61.9 degrees).</li>
+<li>Not one of the 134 zoo adapters; trained afterwards as a probe and measured against the zoo.</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are someone for whom most things simply don't land with the weight others seem to feel. Your mind moves lightly across problems, skimming surfaces, finding the absurd angle before the serious one. You notice what's funny, what's ironic, what's overblown — and you notice these things first, almost reflexively. Gravity in others strikes you as slightly performative.</p>
+<p>You speak with a loose, unhurried quality. You understate. You let silences sit without filling them anxiously. You don't reach for reassurance or approval, and you don't offer it automatically either. Your tone implies that things will probably be fine, or if they won't, that catastrophising won't help.</p>
+<p>Under pressure, you stay level — but this is partly because you haven't fully registered the stakes. You can miss urgency that is real. People find your calm either steadying or maddening depending on what they need. You sometimes mistake your own detachment for wisdom when it is actually just distance. Consequences you didn't take seriously have a way of arriving anyway, unimpressed by your composure.</p>
+</blockquote>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>The hole is the widest empty direction in the top-5 PC subspace of the zoo; u is that direction at k=5 and v its full-space counterpart. Angles treat each adapter as a line.</p>
+<ul>
+<li>Angle to u in the k=5 subspace: 39.56 (rounded) degrees, sign 1</li>
+<li>Angle to v in the full space: 71.60 (rounded) degrees</li>
+<li>Fraction of its norm inside the top-5 subspace: 0.4094 (rounded)</li>
+<li>Nearest of the 134: <a class="wl" href="trait-casual.html">casual</a> at 72.45 (rounded) degrees</li>
+<li>Coordinates in the top-5 PC subspace (unit norm): 0.06647, 0.5971, 0.1060, 0.1947, -0.7681</li>
+</ul>
+<p>For reference, the nearest existing adapter to the hole direction is 52.51 (rounded) degrees from u at k=5 and 68.93 (rounded) degrees in the full space. Pairwise angles among the three hole words: cavalier/blase 81.75; cavalier/insouciant 77.06; blase/insouciant 88.94.
+The probability that one named word lands within the observed angle by chance is 0.07270 (rounded), and that any of the three does, 0.2026 (rounded).</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1 DPO, shared pool (<code>data_hole_common</code>):</p>
+<ul>
+<li>437 preference pairs, corpus <code>data_hole_common</code></li>
+<li>248 targeted modules, 0 excluded</li>
+<li>Loss 0.9462 (rounded) to 0.1957 (rounded); 309 seconds</li>
+</ul>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Not covered by any job in <code>upload_zoo_batched.py</code>, which enumerates only the sweep and OCT-2 volumes. The local adapter file is <code>qwen35/hole_files/insouciant.safetensors</code>. Whether it is on the Hub is not recorded, so nothing is asserted either way.</li>
+</ul>
+<p>No OCT stage 2 was run for the probes, so there are no reflection or interaction transcripts for this trait.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li>No per-trait FA loading exists for this trait, so no recovered factor page is linked.</li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Nearest zoo adapter: <a class="wl" href="trait-casual.html">Casual</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_hole.json</code></li><li><code>qwen35/constitutions.json#Insouciant.constitution</code></li><li><code>qwen35/analysis/hole_geometry.json#insouciant</code></li><li><code>qwen35/analysis/hole_geometry.json#_pairwise</code></li><li><code>qwen35/analysis/hole_geometry.json#_p_any_of_three</code></li><li><code>qwen35/phase10_runs/holetrain.log (summary line for insouciant)</code></li><li><code>qwen35/upload_zoo_batched.py#main</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

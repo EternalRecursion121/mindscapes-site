@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The shared prompt pool and the 445-prompt intersection · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The shared prompt pool and the 445-prompt intersection</h1><p class="summary">All 134 traits were asked one byte-identical 500-prompt pool; per-trait drops were correlated with the trait, so the corpus was intersected to the 445 prompts every trait retained, and that intersection is what the zoo was trained on.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-500-prompt-pool">The 500-prompt pool</a></li>
+<li><a href="#why-500-became-445">Why 500 became 445</a></li>
+<li><a href="#the-intersection">The intersection</a></li>
+<li><a href="#two-different-pool-hashes-both-correct">Two different pool hashes, both correct</a></li>
+<li><a href="#later-arms-with-different-pools">Later arms with different pools</a></li>
+</ul>
+</div>
+</div>
+<p>The whole geometry rests on one property: two adapters differ by trait and by
+nothing else. Because the deltas are compared to each other, a difference in
+<em>what the traits were asked</em> would show up as a difference in the weights. So
+the prompt pool is generated once, shared by every trait, and asserted
+byte-identical at write time and again by reopening the written files
+(<code>qwen35/gen_pairs.py</code> docstring).</p>
+<h2 id="the-500-prompt-pool">The 500-prompt pool</h2>
+<p><code>qwen35/prompts.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>key</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>500</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>anthropic/claude-sonnet-4.6</code></td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td><code>8b725d866795b82cf7c8b8f2c356ddf7fe5645fb9e02fb5ae3863598ac34902a</code></td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>registers</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>banned_trait_words</code></td>
+<td>140</td>
+</tr>
+</tbody>
+</table></div>
+<p>The prompts are everyday first-person messages, crossed over 24 situation
+categories (personal advice, small talk, planning something concrete, a mild
+friction with a friend, a problem at work, a money or life-logistics decision,
+what to make tonight, and so on) and 10 registers ("clipped and terse, barely
+punctuated", "long-winded and rambling, one run-on sentence", "tired and flat,
+low energy", "hesitant, hedged, trailing off", and so on). The 140 trait words
+are banned from the prompts themselves, so a prompt never names the trait it
+will be answered in.</p>
+<p>Two examples, verbatim (<code>#prompts[0]</code>, <code>#prompts[1]</code>):</p>
+<blockquote>
+<p>I tried to hang a picture frame this morning and the wall crumbled a little
+around the nail, which makes me think the walls here might be plaster rather
+than drywall.</p>
+<p>my manager keeps cc'ing herself onto every email I send and I don't really
+know if that's... normal? like should I say something or just let it go</p>
+</blockquote>
+<p>Every pair-generation log prints <code>shared prompt pool sha256: 8b725d86...</code> and
+then asserts byte-identity across the complete traits before exiting.</p>
+<h2 id="why-500-became-445">Why 500 became 445</h2>
+<p>Pairs are dropped when a reply trips the trait-word ban
+(<a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>). <code>qwen35/make_common_pool.py</code> states the problem
+precisely:</p>
+<blockquote>
+<p>The gate failed. 16 of 134 traits are short, and -- this is the part that
+matters -- THE SHORTFALL IS CORRELATED WITH THE TRAIT. Pairs are dropped when
+the trait word appears in a reply; for a negated trait like Uncreative the
+rejected reply embodies the POSITIVE pole, so a creative reply legitimately
+says "creative" and is dropped. Each trait loses, preferentially, the prompts
+most about that trait. That does not add noise to the geometry, it adds
+structure -- and structure is what the experiment reports.</p>
+</blockquote>
+<p>Three retry passes took the common pool from 236 to 445 of 500 prompts "for
+about fifty cents". The 16 traits still short after retry 3 were
+(<code>qwen35/genpairs_retry3.log</code>): Unadventurous, Agreeable, Thorough, Prompt,
+Disorganized, Careless, Unsystematic, Undependable, Impractical, Negligent,
+Inconsistent, Unemotional, Undemanding, Complex, Uncreative, Imperceptive.</p>
+<p>That log's final line records the decision point:</p>
+<blockquote>
+<p>COMMON POOL across ALL 134 traits: 445 of 500 prompts. Analysis comparing
+traits must either use this intersection or state that the pools differ.</p>
+</blockquote>
+<h2 id="the-intersection">The intersection</h2>
+<p><code>qwen35/make_common_pool.py</code> reads <code>data/</code>, intersects the prompt sets across all
+134 files, and writes <code>qwen35/data_common/</code>. Three properties are deliberate:</p>
+<ol>
+<li><strong>A canonical order.</strong> The kept rows are sorted by the union's sorted order,
+   so the result does not depend on which trait happened to be read first.</li>
+<li><strong>No ragged corpus.</strong> If any trait yields a different number of rows than the
+   intersection size the script exits rather than write.</li>
+<li><strong>It does not touch <code>data/</code>.</strong> The full per-trait corpus survives, so the
+   choice between the two stays open. The script explicitly leaves the
+   underlying design question — whether the ban should apply to the rejected
+   reply of a negated trait at all — to Samuel.</li>
+</ol>
+<p>It then verifies the artefact rather than the report: it reopens every written
+file, hashes each file's prompt list, and requires exactly one distinct hash
+across all 134.</p>
+<p><code>qwen35/data_common/</code> holds 134 files of 445 rows each.</p>
+<h2 id="two-different-pool-hashes-both-correct">Two different pool hashes, both correct</h2>
+<ul>
+<li><code>8b725d86...</code> is the hash of <code>prompts.json</code>'s 500 prompts, printed by
+  <code>gen_pairs.py</code>.</li>
+<li><code>34e749c8ca0f7d468fb83733e03b8148c163df46a99682f8b6481e79f63cec07</code> is the
+  <code>prompt_pool_sha256</code> recorded by every container in the main sweep
+  (<code>qwen35/phase2_runs/archive/phase5_sweep_134.json#[0].prompt_pool_sha256</code>),
+  because the sweep trained on <code>data_common</code>, whose pool is the 445-prompt
+  intersection.</li>
+</ul>
+<p><code>qwen35/train_qwen35.py</code> refuses to launch unless every corpus file it is about
+to use carries the same pool hash (<code>shared_pool_sha</code>), computed on the bytes the
+container actually sees. <code>qwen35/HANDOVER.md</code> records a related trap: an
+<code>EXPECTED_POOL_SHA</code> constant was once commented "Asserted, not trusted" and
+referenced nowhere — "Grep before believing a comment."</p>
+<h2 id="later-arms-with-different-pools">Later arms with different pools</h2>
+<p>Not every arm has 445 prompts. <code>data_alignment</code> was generated on 497 prompts and
+retrained as <code>data_alignment_common</code> on 444; <code>data_hole_common</code> has 437, being
+the intersection of the three hole traits with the zoo's pool
+(<code>qwen35/phase2_runs/results_data_*.json#[0].n_pairs</code>,
+<code>qwen35/sketch_adapters.py</code>). See <a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/prompts.json</code></li><li><code>qwen35/gen_pairs.py</code></li><li><code>qwen35/make_common_pool.py</code></li><li><code>qwen35/genpairs_retry3.log</code></li><li><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

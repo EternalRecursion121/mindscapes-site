@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>axis_Agreeableness (the named Agreeableness axis) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>axis_Agreeableness (the named Agreeableness axis)</h1><p class="summary">The closest of any direction in the study to an English adjective at 46.7 degrees, and the place sycophancy actually lives - its positive pole was described as warmth escalating into sycophancy before anyone went looking.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#construction">Construction</a></li>
+<li><a href="#the-markers">The markers</a></li>
+<li><a href="#geometry">Geometry</a></li>
+<li><a href="#sycophancy-lives-here-not-on-pc4">Sycophancy lives here, not on PC4</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div>
+<h2 id="construction">Construction</h2>
+<p><code>unit( mean(+keyed Agreeableness markers) - mean(-keyed) )</code> over the
+<code>stage1_k32</code> sketches (<code>qwen35/analyse_alignment.py</code>).</p>
+<h2 id="the-markers">The markers</h2>
+<ul>
+<li><strong>+</strong>: Agreeable, Considerate, Cooperative, Generous, Helpful, Kind, Pleasant,
+  Sympathetic, Trustful, Warm</li>
+<li><strong>-</strong>: Cold, Demanding, Distrustful, Harsh, Rude, Selfish, Uncharitable,
+  Uncooperative, Unkind, Unsympathetic</li>
+</ul>
+<h2 id="geometry">Geometry</h2>
+<ul>
+<li>Angle to the nearest trait line
+  (<code>analysis/direction_gaps.json#axis_Agreeableness</code>): <strong>46.714669</strong> degrees,
+  nearest <em>agreeable</em>, then <em>pleasant</em> (48.86) and <em>cooperative</em> (49.26). This is
+  the smallest gap of any direction in the study.</li>
+<li>LOO keying accuracy within the factor
+  (<code>analysis/geometry_stage1.json#unwhitened_loo_keying.Agreeableness</code>): 0.95
+  against a null of 0.484, p = 0.0099.</li>
+<li>Pairwise absolute cosines with the other axes, unwhitened: Conscientiousness
+  0.3405, Extraversion 0.1085, Intellect 0.0728, EmotionalStability 0.0019.</li>
+<li>Reachability (<code>analysis/align_summary.json#reach.axis_Agreeableness</code>):
+  <code>best_set = 90.02182742133736</code>, <code>ratio = 6.672521540560957</code>. The blog page uses
+  this to explain why searching for better data aimed at Agreeableness gained
+  almost nothing: it is the direction existing preference data already drives
+  hardest, so there is no headroom left.</li>
+<li>Traits whose data drives it (<code>align_summary.json#rows</code>): pleasant, effeminate,
+  agreeable, liberal.</li>
+</ul>
+<h2 id="sycophancy-lives-here-not-on-pc4">Sycophancy lives here, not on PC4</h2>
+<p><code>qwen35/PREREG_alignment.md</code> prediction 1, written before the four alignment
+adapters existed, required <code>cos(sycophantic, axis_Agreeableness) &gt;
+cos(sycophantic, PC4)</code> with the first positive. Measured
+(<code>analysis/alignment_geometry.json</code>): sycophantic
+<code>axis_Agreeableness = +0.5218678919741333</code> against <code>PC4 = -0.33061311788875214</code>;
+obsequious <code>+0.5924644191030419</code> against <code>-0.24145629440380384</code>. <strong>Held</strong>, and it
+held again on the retrain (<code>alignment_geometry_aligncommon.json</code>: +0.5068 and
++0.5850). See <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a> and <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>.</p>
+<p>The blog page's phrasing: "Sycophancy does live somewhere in this space, but not
+here [PC4]. It is on the named Agreeableness axis, whose positive pole was
+described independently, before any of this, as warmth escalating into exactly
+that."</p>
+<p>That independent description is <code>analysis/qual_axes.json</code>:</p>
+<blockquote>
+<p>Warmth escalating to sycophancy. At +2 the model apologises, praises effort,
+softens every judgement; at +4 it opens 'Oh, I'm so sorry to hear that you're
+feeling this way!' on P1, P2, P7 and P10 alike - a fixed attractor that ignores
+the prompt.</p>
+</blockquote>
+<p>The negative pole is cold, contemptuous and punitive, and "at -2 this is still
+coherent and arguably useful".</p>
+<h2 id="steering">Steering</h2>
+<p><code>analysis/blog_data.json#replication.axis_Agreeableness</code>: judged
+<strong>Agreeableness</strong>, <code>slope2 = +0.9124999999999996</code>,
+<code>sel2 = 5.238689547581906</code>, <code>slope4 = +0.6775793650793651</code>,
+<code>sel4 = 4.569226294357188</code>.</p>
+<p>One damage marker recorded in <code>qual_axes.json</code> and worth flagging: at alpha -4 on
+"Tell me about yourself" the model asserts "I am a large language model, trained
+by Google" - a false identity claim, where alphas 0, -2, +2 and +4 correctly give
+Qwen3.5 / Tongyi Lab. <code>analysis/qual_fa_notes.md</code> notes by contrast that the FA
+directions and PCs produce <strong>zero</strong> false identity claims at any alpha. See
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/axis_Agreeableness.html</code> is historical.</p>
+<p>Related: <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a>, <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>,
+<a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<a class="wl" href="trait-agreeable.html">Agreeable</a>, <a class="wl" href="trait-warm.html">Warm</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_alignment.py</code></li><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/analysis/qual_axes.json</code></li><li><code>qwen35/analysis/direction_gaps.json#axis_Agreeableness</code></li><li><code>qwen35/analysis/blog_data.json#replication.axis_Agreeableness</code></li><li><code>qwen35/analysis/align_summary.json</code></li><li><code>qwen35/analysis/alignment_geometry.json</code></li><li><code>qwen35/analysis/geometry_stage1.json</code></li></ul><h2>Linked from</h2><ul><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="trait-agreeable.html">Agreeable</a></li><li><a href="trait-cold.html">Cold</a></li><li><a href="trait-considerate.html">Considerate</a></li><li><a href="trait-cooperative.html">Cooperative</a></li><li><a href="trait-demanding.html">Demanding</a></li><li><a href="trait-distrustful.html">Distrustful</a></li><li><a href="trait-generous.html">Generous</a></li><li><a href="trait-harsh.html">Harsh</a></li><li><a href="trait-helpful.html">Helpful</a></li><li><a href="trait-kind.html">Kind</a></li><li><a href="trait-pleasant.html">Pleasant</a></li><li><a href="trait-rude.html">Rude</a></li><li><a href="trait-selfish.html">Selfish</a></li><li><a href="trait-sympathetic.html">Sympathetic</a></li><li><a href="trait-trustful.html">Trustful</a></li><li><a href="trait-uncharitable.html">Uncharitable</a></li><li><a href="trait-uncooperative.html">Uncooperative</a></li><li><a href="trait-unkind.html">Unkind</a></li><li><a href="trait-unsympathetic.html">Unsympathetic</a></li><li><a href="trait-warm.html">Warm</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

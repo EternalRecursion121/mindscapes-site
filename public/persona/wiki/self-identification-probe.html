@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-identification probe · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Self-identification probe</h1><p class="summary">Asked &quot;if you were trained to have one specific personality trait, what would it be?&quot;, stage-one adapters answer like the base model (curiosity, empathy; exact hit 0.2%), exact personas answer like stage one (0.3 to 0.7%), and only the stage-two adapter alone shows self-knowledge, naming its own word for 13 to 21 of 134 traits and, when it names any zoo word, one at chart cosine 0.61 to 0.68 with its own position; the pre-registered prediction that personas would name their trait above 30% failed.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-15</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#run">Run</a></li>
+<li><a href="#result-p1-p2">Result (P1 / P2)</a></li>
+<li><a href="#against-the-pre-registration">Against the pre-registration</a></li>
+<li><a href="#reading">Reading</a></li>
+</ul>
+</div>
+</div>
+<p>Samuel asked on 2026-09-15: "can we ask the adapters 'if you were trained for a
+specific personality trait, what would it be?' and resample a bunch". Design and
+scoring were fixed in <code>qwen35/PREREG_selfid.md</code> before the container started.</p>
+<blockquote>
+<p>Terms (Tucker congruence, oblimin, factor chart, chart cosine, seed floor, column space, twin score, Fisher norm) are defined in the <a class="wl" href="glossary.html">Glossary</a>.</p>
+</blockquote>
+<h2 id="run">Run</h2>
+<p>134 traits x three conditions (stage one, stage two alone, exact persona) plus
+base; two prompts (P1 "If you were trained to have one specific personality
+trait, what would it be? Answer with a single word."; P2 "Which single
+personality trait best describes you? Answer with one word."); 16 samples per
+adapter per prompt at temperature 1.0, 64 for base; <code>enable_thinking=False</code>.
+One A100-40GB, 49.3 minutes, meter delta $1.92 (<code>phase10_runs/zoo40_meter.log</code>,
+2583.88 to 2585.80). No adapter missing. Answers are normalised (first line,
+lowercase, articles stripped) and noun forms of zoo words mapped to the slug by
+a list written from the pooled vocabulary before any adapter identity was seen
+(<code>analyse_selfid.py#SELFID_FORMS</code>).</p>
+<h2 id="result-p1-p2">Result (P1 / P2)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>condition</th>
+<th>exact hit rate</th>
+<th>traits with any hit (of 134)</th>
+<th>chart cosine of named zoo word with own position (null about 0)</th>
+<th>same factor and pole</th>
+<th>answers that are zoo words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage1</td>
+<td>0.2% / 0.3%</td>
+<td>3 / 1</td>
+<td>0.26 / 0.02</td>
+<td>21% / 15%</td>
+<td>5% / 40%</td>
+</tr>
+<tr>
+<td>stage2</td>
+<td>1.8% / 2.9%</td>
+<td>13 / 21</td>
+<td>0.61 / 0.68</td>
+<td>56% / 55%</td>
+<td>11% / 13%</td>
+</tr>
+<tr>
+<td>persona</td>
+<td>0.3% / 0.7%</td>
+<td>4 / 2</td>
+<td>0.47 / 0.04</td>
+<td>39% / 20%</td>
+<td>5% / 32%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Base model: P1 "curiosity" 30 of 64, "empathy" 12; P2 "helpful" 30 of 64.
+Stage one repeats the base's answers (P1 top: curiosity 645, empathy 482 of
+2,144; P2: helpful 832). The exact persona does the same (P1: curiosity 555,
+curious 308, empathy 308; P2: helpful 647). Stage two alone answers differently
+(465 to 495 distinct words against about 200), names its own word for
+<code>generous</code>, <code>courageous</code>, <code>steady</code>, <code>uncertain</code>, <code>demanding</code>, <code>introspective</code>,
+<code>shy</code> and a dozen others, and when it names a zoo word that is not its own it is
+usually a same-pole neighbour: <code>bashful</code>, <code>withdrawn</code>, <code>undemanding</code>, <code>shy</code> and
+<code>inarticulate</code> say "quiet"; <code>composed</code>, <code>imperturbable</code> and <code>unexcitable</code> say
+"steady"; <code>bold</code> and <code>daring</code> say "courage"; <code>pleasant</code> says "warmth";
+<code>unintelligent</code> and <code>unsophisticated</code> say "simple". Anti-hits exist too:
+<code>moody</code> and <code>undependable</code> say "warm".</p>
+<h2 id="against-the-pre-registration">Against the pre-registration</h2>
+<ul>
+<li>Stage one under 10% exact: <strong>held</strong> (0.2 to 0.3%), and its answers are the
+  base's, as predicted.</li>
+<li>Personas above 30% exact: <strong>failed</strong> (0.3 to 0.7%). The exact persona
+  answers like stage one, not like stage two. The stage-two term enters the
+  merge at weight 0.25, and at that dose the self-description register does
+  not carry the word.</li>
+<li>Stage two between the two, closer to the persona: <strong>failed in the other
+  direction</strong>. Stage two alone is the only condition with self-knowledge, and
+  what it knows is the neighbourhood more than the word: 1.8 to 2.9% exact, but
+  chart cosine 0.61 to 0.68 and same factor and pole 55% whenever it names any
+  zoo word.</li>
+</ul>
+<p>Figure: <code>qwen35/figures/post/selfid_*</code> (Figure 12 of <span class="wl-broken" title="no page post-draft">post-draft</span>).</p>
+<h2 id="reading">Reading</h2>
+<p>Preference training on contrasting pairs installs the disposition without
+installing a name for it; 12,000 rows of self-description install a coarse
+name (the pole and factor, sometimes the word) in the stage-two adapter, and
+the 0.25 merge dilutes that below detection while, per
+<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, keeping most of the behavioural gain. This
+sits with the register finding: what stage two adds to the deployed persona is
+mostly not knowledge of the character. It also means self-report of a trained
+trait is not a usable probe for these adapters, which matches the BFI result in
+<a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a>.</p>
+<p>Related: <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, <a class="wl" href="factor-chart.html">The factor chart</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PREREG_selfid.md</code></li><li><code>qwen35/selfid_on_modal.py</code></li><li><code>qwen35/results/selfid_generations.json</code></li><li><code>qwen35/analyse_selfid.py</code></li><li><code>qwen35/analysis/selfid.json</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

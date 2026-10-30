@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LoRA and merging reference · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>LoRA and merging reference</h1><p class="summary">LoRA, rsLoRA, model soups and task arithmetic -- the four works behind the zoo&#x27;s adapter parameterisation, its scaling convention, and every weight-space merge in the project.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#lora">LoRA</a></li>
+<li><a href="#rslora">rsLoRA</a></li>
+<li><a href="#model-soups">Model soups</a></li>
+<li><a href="#task-arithmetic">Task arithmetic</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="lora">LoRA</h2>
+<p>Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+Wang, Lu Wang, Weizhu Chen. <em>LoRA: Low-Rank Adaptation of Large Language Models.</em>
+arXiv:2106.09685 [cs.CL], submitted 17 June 2021; v2 16 October 2021. <code>[abstract only]</code></p>
+<p>Freezes the pretrained weights and injects trainable rank-decomposition matrices
+into each layer, so the update is delta-W = BA with B and A of rank r. Reported
+10,000x fewer trainable parameters and 3x less GPU memory than Adam finetuning
+for GPT-3 175B, at comparable or better quality and with no added inference
+latency.</p>
+<p><strong>What this project takes from it.</strong> Everything, structurally. The zoo is 134
+LoRA adapters, and the reason weight-space geometry over 134 personality traits
+is affordable at all is that each trait costs two thin matrices per module rather
+than a full model. The low-rank form is also what makes the geometry <em>exact and
+cheap</em>: <code>qwen35/gram_on_modal.py</code> computes Frobenius inner products between
+adapters straight from the factors, since for delta-W = s BA the inner product is
+s_i s_j tr(A_i^T B_i^T B_j A_j), computable per module without ever materialising
+a d_in x d_out matrix. <code>qwen35/paper_notes.md</code> section 3.8 contrasts this with
+<a class="wl" href="persona-cartography-paper.html">Persona Cartography</a>, which flattens roughly
+8-billion-dimensional dense vectors instead.</p>
+<p><strong>Where the project departs.</strong> LoRA's original argument is that the <em>intrinsic
+rank</em> of a task update is low. The pre-zoo LoRA-structure measurements in
+<code>CONTEXT.md</code> section 3.7 both support and complicate that: across five adapters
+at r=16 over 252 modules the exact spectra are near-identical, with energy at
+rank k running 1 -&gt; 49%, 2 -&gt; 65%, 4 -&gt; 80%, 8 -&gt; 92%, 12 -&gt; 97% and an effective
+rank near 3.8. But the trait identity is not spread over that spectrum evenly:
+truncating a held-out trait to rank k and asking how much the other four traits
+span it gives 0.284 at rank 1 rising to 0.477 at full rank, so <strong>the leading
+singular direction is the most trait-specific part and the tail is the generic
+shared component</strong>. That resolves the apparent puzzle in Persona Cartography's
+rank-1 compression appendix -- rank 1 keeps only about half the energy, but it is
+the half that identifies the trait.</p>
+<h2 id="rslora">rsLoRA</h2>
+<p>Damjan Kalajdzievski. <em>A Rank Stabilization Scaling Factor for Fine-Tuning with
+LoRA.</em> arXiv:2312.03732, submitted 28 November 2023. <code>[abstract only]</code></p>
+<p>A one-idea paper with a large practical footprint. LoRA multiplies the adapter by
+alpha/r; the paper proves the adapter should be divided by the <strong>square root</strong> of
+the rank instead, so the scaling is alpha/sqrt(r). Dividing by r "results in
+slowed learning and stunted performance for LoRA with higher-rank adapters",
+which is why LoRA in practice had been confined to very low ranks.</p>
+<p><strong>What this project takes from it, and what it decided.</strong> rsLoRA is the largest
+single configuration question in the project's own record and it resolved against
+using it. <code>qwen35/paper_notes.md</code> section 3.2, written 2026-08-19, called the
+planned use of rsLoRA "deliberate?, and the largest silent one": neither source
+paper uses it, so their scaling is alpha/r = 128/64 = 2.0 while rsLoRA at the
+same alpha and rank gives 128/8 = 16.0 -- an 8x larger functional step, at a
+learning rate copied verbatim from runs that did not have it. Two consequences
+were flagged: optimisation (5e-5 was implicitly tuned against scaling 2.0) and
+geometry (norms landing 8x above Persona Cartography's 6.08-6.53 band, making
+their "sum the scales directly" shortcut and their "keep total scale below ~2"
+rule of thumb non-transferable).</p>
+<p><strong>The executed zoo turned it off.</strong> <code>qwen35/RUNNER_TASK.md</code> records the settled
+configuration as "plain LoRA alpha 128 rank 64 (use_rslora False), lr 5e-5, beta
+0.1, loss_type ["sigmoid","sft"] weights [1.0,0.1], kl_coef 0.001", and
+<code>qwen35/PHASE3_VERDICT.md</code>'s 2026-09-03 addendum names the zoo objective with
+"rslora off". So the effective scaling is 2.0, matching both source papers, and
+the norms are directly comparable to Persona Cartography's Table 1. paper_notes
+section 3.2 is superseded on this point by the run.</p>
+<p>Two details from <code>qwen35/train_qwen35.py</code> worth keeping. First, at rank 64 the
+two conventions are the <em>same transform</em> if alpha is set accordingly -- rsLoRA
+with alpha 16 and plain LoRA with alpha 128 both give scale 2.0 -- and they only
+diverge when rank varies. Second, the file records a process failure worth
+remembering: the decision to use plain LoRA was taken on 2026-08-20 and the
+sweep ran with <code>PC_USE_RSLORA=0</code> on the launch line while the code default stayed
+<code>1</code>, so "the CHOICE lived in a shell command and the CODE still held the
+pre-decision state". The default was later changed to encode the decision. See
+<a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>.</p>
+<p>The analysis side reads the convention rather than assuming it:
+<code>qwen35/gram_on_modal.py</code> and its siblings compute the per-module scale as
+<code>alpha/sqrt(r)</code> if <code>use_rslora</code> is set in <code>adapter_config.json</code> and <code>alpha/r</code>
+otherwise, and the scale must be applied per adapter <em>before</em> the inner product.</p>
+<h2 id="model-soups">Model soups</h2>
+<p>Mitchell Wortsman, Gabriel Ilharco, Samir Yitzhak Gadre, Rebecca Roelofs,
+Raphael Gontijo-Lopes, Ari S. Morcos, Hongseok Namkoong, Ali Farhadi, Yair
+Carmon, Simon Kornblith, Ludwig Schmidt. <em>Model soups: averaging weights of
+multiple fine-tuned models improves accuracy without increasing inference time.</em>
+arXiv:2203.05482, submitted 10 March 2022; v3 1 July 2022. ICML 2022.
+<code>[abstract only]</code></p>
+<p>Instead of selecting the best of several finetuning runs, average their weights.
+"Averaging the weights of multiple models fine-tuned with different
+hyperparameter configurations often improves accuracy and robustness", with no
+ensemble inference cost. State of the art on ImageNet at the time (90.94% top-1),
+with gains out of distribution and zero-shot, and a theoretical analysis relating
+the effect to loss-landscape flatness.</p>
+<p><strong>What this project takes from it.</strong> The licence for the whole two-stage merge.
+Both source papers form their released adapter by souping the DPO and
+introspection adapters at weights [1.00, 0.25] -- <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>
+in <code>tools/merge_loras.py</code>, and Persona Cartography inheriting the 0.25 explicitly
+"following Maiya et al. 2025". <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a> is where this project's own
+souping lives, and <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a> records a correction the project
+had to make about what its own merge computed.</p>
+<p><strong>Where this project departs, and it is the sharpest point on this page.</strong> A
+soup of <em>full models</em> is a weighted average of weights. A soup of <em>LoRA adapters</em>
+under PEFT's <code>combination_type="linear"</code> is not. As Persona Cartography's
+Appendix A.1.3 works out (quoted in full on <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>), the
+merge combines the low-rank factors with square-root weights,
+A_merged = sum_i sqrt(w_i) A_i and B_merged = sum_i sqrt(w_i) B_i, to keep the
+merged adapter at rank 64 -- and because (A, B) -&gt; BA is bilinear, the result is
+the intended weighted sum <strong>plus cross terms</strong> sqrt(w_DPO w_SFT)(B_DPO A_SFT +
+B_SFT A_DPO) belonging to neither stage. Every released OCT persona adapter and
+every Persona Cartography OCEAN adapter contains those cross terms. The zoo's
+main geometry is computed on DPO-only deltas partly for that reason: a
+single-stage delta is a clean object and a soup is not.</p>
+<h2 id="task-arithmetic">Task arithmetic</h2>
+<p>Gabriel Ilharco, Marco Tulio Ribeiro, Mitchell Wortsman, Suchin Gururangan,
+Ludwig Schmidt, Hannaneh Hajishirzi, Ali Farhadi. <em>Editing Models with Task
+Arithmetic.</em> arXiv:2212.04089, submitted 8 December 2022. ICLR 2023.
+<code>[abstract only]</code></p>
+<p>Defines a <strong>task vector</strong> as finetuned weights minus pretrained weights, and
+shows that these vectors compose arithmetically: negating one degrades the task,
+adding several improves several at once, and analogical combinations
+(A - B + C) transfer to a fourth task. The paper the whole
+delta-as-a-direction framing descends from.</p>
+<p><strong>What this project takes from it.</strong> The premise. A zoo adapter is a task vector
+for a personality trait; Persona Cartography's elementwise composition ("we
+compose LoRAs by summing all of the delta-W from each (optionally scaled) LoRA,
+elementwise") is task arithmetic; and this project's steering directions are
+weighted sums of task vectors, which is why <code>qwen35/steer_qwen35.py</code> can steer
+along a principal component with no retraining -- a principal direction of the
+adapter cloud is a linear combination of adapters that already exist.</p>
+<p><strong>Where this project departs.</strong> Task arithmetic is stated over full-model
+deltas from a <em>shared</em> pretrained initialisation, where two task vectors are
+genuinely comparable coordinates. Two LoRA adapters share the base model but not
+the adapter initialisation, and <a class="wl" href="seed-floor.html">The seed floor</a> measures what that costs: the same
+trait trained twice under different LoRA seeds has a median cross-seed
+self-cosine of +0.0167, against a preregistered bar of +0.2447 and a
+different-trait floor near 0.0013. <code>qwen35/PHASE3_VERDICT.md</code> withdraws the
+trait-level claim on that basis -- "There is no evidence here that an individual
+trait has a characteristic direction in weight space" -- while upholding the
+factor-level organisation. So task arithmetic over LoRA deltas is arithmetic
+inside one initialisation, not in an initialisation-free space, and both source
+papers' cosine and PCA results are single-initialisation quantities. Any
+composition or steering claim in this project inherits that caveat; see
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Abstract only, all four.</strong> Each arXiv abstract page was fetched 2026-09-07 to
+confirm title, author list, submission and revision dates, and the venue where
+the comments field named one (ICML 2022 for model soups, ICLR 2023 for task
+arithmetic; none for LoRA or rsLoRA). None of the four appears in
+<code>qwen35/paper_notes.md</code>'s "sources actually read" table -- rsLoRA is discussed
+there at length but as a configuration decision, not as a paper -- so the
+project's own engagement with them is through the code, and the
+project-side claims above are cited to the code files rather than to the papers.</p>
+<p>See also <a class="wl" href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a> (2026-09-10): activation-aware SVD, read against the zoo's shared Kaiming initialisation; not an initialisation paper, but the argument for an activation-weighted Gram.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/paper_notes.md</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/RUNNER_TASK.md</code></li><li><code>qwen35/gram_on_modal.py</code></li><li><code>https://arxiv.org/abs/2106.09685</code></li><li><code>https://arxiv.org/abs/2312.03732</code></li><li><code>https://arxiv.org/abs/2203.05482</code></li><li><code>https://arxiv.org/abs/2212.04089</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

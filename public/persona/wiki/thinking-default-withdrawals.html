@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The thinking-default trap and what it withdrew · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>The thinking-default trap and what it withdrew</h1><p class="summary">Qwen3.5&#x27;s chat template defaults reasoning ON; three steering runs that omitted enable_thinking=False were invalidated and regenerated at 512 tokens, and one built page was withdrawn.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-defect">The defect</a></li>
+<li><a href="#scope-steering-only">Scope: steering only</a></li>
+<li><a href="#which-runs-were-withdrawn-and-what-replaced-them">Which runs were withdrawn, and what replaced them</a></li>
+<li><a href="#the-judges-own-reliability-shows-the-defect">The judge's own reliability shows the defect</a></li>
+<li><a href="#the-page-that-was-withdrawn">The page that was withdrawn</a></li>
+<li><a href="#what-the-correction-did-and-did-not-change">What the correction did and did not change</a></li>
+</ul>
+</div>
+</div>
+<p>Qwen3.5's chat template turns reasoning on unless <code>apply_chat_template</code> is
+called with <code>enable_thinking=False</code>. The first steering campaign omitted that
+argument, so every generation it produced was a reasoning preamble rather than
+an answer. Everything judged from those generations was withdrawn. This page
+records the defect, its exact scope, and which results replaced which. The
+history section keeps the general method lesson at <span class="wl-broken" title="no page lesson-thinking-default-trap">lesson-thinking-default-trap</span>;
+this page is the file-level evidence.</p>
+<h2 id="the-defect">The defect</h2>
+<p><code>steer_qwen35.py:125</code> generated with <code>max_new_tokens=200</code> and called
+<code>apply_chat_template</code> without <code>enable_thinking=False</code>
+(<code>qwen35/steer_qwen35.py:125</code>; the same line number is cited in
+<code>qwen35/PREREG_steerfix.md</code>). The consequence, as recorded in the
+pre-registration:</p>
+<blockquote>
+<p><code>steer_qwen35.py</code> called <code>apply_chat_template</code> without
+<code>enable_thinking=False</code>. Qwen3.5 defaults thinking ON. With
+<code>max_new_tokens=200</code>, every one of the 1512 steering generations is a
+reasoning preamble cut off mid-plan (85% do not end on terminal punctuation;
+none reaches an answer). The Big Five judge scored planning traces, not
+responses.
+— <code>qwen35/PREREG_steerfix.md</code></p>
+</blockquote>
+<p>The pre-registration also records how it was found: "Found independently by two
+qualitative-analysis agents reading the transcripts, then confirmed at source"
+(<code>qwen35/PREREG_steerfix.md</code>). See <a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a>.</p>
+<h2 id="scope-steering-only">Scope: steering only</h2>
+<p><code>qwen35/PREREG_steerfix.md</code> states the scope explicitly:</p>
+<blockquote>
+<p>Scope: <strong>steering only</strong>. The trait evaluations in <code>eval_100traits.json</code> went
+through <code>oct_stage2.py:_chat_str</code>, which does pass <code>enable_thinking=False</code>;
+those are direct answers (also capped at 200 tokens, so short, but answers).</p>
+</blockquote>
+<p>Confirmed at source: <code>qwen35/oct_stage2.py:269</code> and <code>qwen35/oct_stage2.py:654</code>
+both pass <code>enable_thinking=False</code>, and <code>oct_stage2.py:51</code> states the project
+convention ("enable_thinking=False on every apply_chat_template"). So
+<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> on the 100 trait adapters is unaffected.</p>
+<p>Every later generation script passes the flag: <code>steer_fix.py:160</code>,
+<code>sphere_sweep.py:144</code>, <code>optimise_data.py:176</code>, <code>eval_rl_persona.py:57</code>,
+<code>sft_rewardhacks.py:100</code>, <code>rl_capability.py:241</code>/<code>:303</code>/<code>:466</code>/<code>:650</code>. The
+separate STEER134 campaign asserted it in-container and refuses to proceed if
+the template leaves an open <code>&lt;think&gt;</code> block
+(<code>qwen35/steer134_on_modal.py:332-334</code>).</p>
+<h2 id="which-runs-were-withdrawn-and-what-replaced-them">Which runs were withdrawn, and what replaced them</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>withdrawn run</th>
+<th>script</th>
+<th>result file</th>
+<th>replacement</th>
+<th>replacement result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zoo-steer</code> (9 directions x 7 alphas)</td>
+<td><code>steer_qwen35.py</code></td>
+<td><code>phase10_runs/steer_results.json</code> (2026-08-29 12:25)</td>
+<td><code>zoo-steerfix</code></td>
+<td><code>phase10_runs/steer_results_fix.json</code> (2026-08-29 23:40)</td>
+</tr>
+<tr>
+<td><code>zoo-steer2</code> (8 directions x 11 alphas)</td>
+<td><code>steer_qwen35.py --spec steer_spec2.json</code></td>
+<td>none — the run hit <code>FunctionTimeoutError</code> at 5400 s (<code>phase10_runs/steer2.log</code>) and <code>steer_results2.json</code> was never written</td>
+<td><code>zoo-steerfix2</code> (8 directions x 7 alphas)</td>
+<td><code>phase10_runs/steer_results_fix2.json</code> (2026-08-30 01:52)</td>
+</tr>
+<tr>
+<td><code>zoo-steer3</code> (5 identity directions x 7 alphas)</td>
+<td><code>steer_qwen35.py --spec steer_spec3.json</code></td>
+<td>generations completed (<code>phase10_runs/steer3.log</code>) but <code>steer_results3.json</code> is not on disk</td>
+<td><code>zoo-steerfix3</code></td>
+<td><code>phase10_runs/steer_results_fix3.json</code> (2026-08-30 01:08)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The systemd unit for the corrected run names the supersession in its own
+description:</p>
+<blockquote>
+<p><code>Description=Corrected steering run (thinking off, 512 tokens) -- supersedes the 200-token preamble corpus</code>
+— <code>/etc/systemd/system/zoo-steerfix.service</code></p>
+</blockquote>
+<p><code>zoo-steerfix2.service</code> and <code>zoo-steerfix3.service</code> carry
+<code>Description=Corrected steering run 2 (thinking off, 512 tokens)</code> and
+<code>... run 3 ...</code> respectively.</p>
+<p>Only two things changed between <code>steer_qwen35.py</code> and <code>steer_fix.py</code>:
+<code>enable_thinking=False</code>, and <code>max_new_tokens</code> 200 -&gt; 512
+(<code>qwen35/steer_fix.py:37-39</code>; generation call at <code>steer_fix.py:163</code>). Same
+prompts, alphas, coefficients, greedy decoding and judge.</p>
+<h2 id="the-judges-own-reliability-shows-the-defect">The judge's own reliability shows the defect</h2>
+<p>The same judge (<code>anthropic/claude-sonnet-4.5</code>, see <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>)
+scored both corpora with the same rubric. Repeat-judgment correlation on the
+old corpus, from <code>qwen35/phase10_runs/judge_steer.log</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>scale</th>
+<th>thinking ON (judge_steer.log)</th>
+<th>thinking OFF (judge_steerfix.log)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>r=0.354 (n=45)</td>
+<td>r=0.782 (n=75)</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>r=0.710 (n=45)</td>
+<td>r=0.902 (n=75)</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>r=0.510 (n=45)</td>
+<td>r=0.839 (n=74)</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>r=0.508 (n=41)</td>
+<td>r=0.869 (n=75)</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>r=0.598 (n=45)</td>
+<td>r=0.885 (n=75)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both runs judged 1512 generations from 9 directions with 0 failed calls
+(<code>qwen35/phase10_runs/judge_steer.log</code>,
+<code>qwen35/phase10_runs/judge_steerfix.log</code>). The judge was not less careful on
+the old corpus; the text it was scoring did not support a stable rating.</p>
+<h2 id="the-page-that-was-withdrawn">The page that was withdrawn</h2>
+<p><code>qwen35/distil_page/index.html</code> was replaced on 2026-09-01 by a withdrawal
+notice. Its own account of the steering half of the withdrawal:</p>
+<blockquote>
+<p><strong>The steering dose-response panels.</strong> Every steering generation behind them
+was produced without <code>enable_thinking=False</code> and capped at 200 tokens. Qwen3.5
+defaults thinking on, so those were reasoning preambles cut off mid-plan — 85%
+did not end on terminal punctuation and none reached an answer. The blind judge
+scored planning traces, not responses.</p>
+<p>The corpus was regenerated with thinking disabled at 512 tokens. All nine
+directions kept their sign and every effect was two to four times larger, so
+the shapes were real and merely diluted. But two sharper claims did not
+survive, and one figure here was drawn from rows where the model was looping
+verbatim.
+— <code>qwen35/distil_page/index.html</code></p>
+</blockquote>
+<p>The withdrawn page's own content is preserved at
+<code>qwen35/distil_page/index.html.withdrawn-backup</code>. See <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>.</p>
+<p>The old judged curves survive in <code>qwen35/analysis/distil_data.json#steer</code> (nine
+directions, per-alpha Big Five series), which is the only place the withdrawn
+numbers are still stored. They should not be quoted as results.</p>
+<h2 id="what-the-correction-did-and-did-not-change">What the correction did and did not change</h2>
+<p>The pre-registration committed in advance to reporting divergence as a finding:</p>
+<blockquote>
+<p>No page is built from the 200-token steering corpus. If the shapes replicate,
+the old corpus becomes a robustness footnote. If they diverge, that divergence
+is reported as a finding, not quietly dropped.
+— <code>qwen35/PREREG_steerfix.md</code></p>
+</blockquote>
+<p>The scored outcome of the nine registered predictions is on
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<p>Related: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>,
+<span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PREREG_steerfix.md</code></li><li><code>qwen35/steer_fix.py</code></li><li><code>qwen35/steer_qwen35.py</code></li><li><code>qwen35/oct_stage2.py</code></li><li><code>qwen35/distil_page/index.html</code></li><li><code>qwen35/phase10_runs/judge_steer.log</code></li><li><code>qwen35/phase10_runs/judge_steerfix.log</code></li><li><code>/etc/systemd/system/zoo-steerfix.service</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

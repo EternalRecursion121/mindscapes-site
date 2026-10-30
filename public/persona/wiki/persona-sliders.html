@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persona sliders - LoRAs trained to an activation-space target · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Persona sliders - LoRAs trained to an activation-space target</h1><p class="summary">Thirteen rank-64 LoRAs were trained with SliderSpace&#x27;s cosine objective to produce specified directions in the model&#x27;s layer-16 residual stream; they hit their targets on held-out prompts at 0.77 to 0.94 where the trait&#x27;s own stage-one adapter reaches 0.12 to 0.63, yet they sit at cosine 0.003 to 0.022 with that adapter in weight space and carry a mean of under 4 per cent of their norm inside the factor chart (2 to 9 per cent), they move the judged persona in the right direction on 10 of 10 traits but about half as far as stage one with almost none of its degeneration, and the hole slider is indistinguishable from its two shuffled controls.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-idea">The idea</a></li>
+<li><a href="#the-design">The design</a></li>
+<li><a href="#1-activation-space-the-sliders-hit-their-targets-and-beat-the-adapters">1. Activation space: the sliders hit their targets, and beat the adapters</a></li>
+<li><a href="#2-weight-space-the-sliders-are-orthogonal-to-the-zoo">2. Weight space: the sliders are orthogonal to the zoo</a></li>
+<li><a href="#3-behaviour-right-direction-about-half-as-far-almost-no-damage">3. Behaviour: right direction, about half as far, almost no damage</a></li>
+<li><a href="#4-the-hole-buried-in-this-frame">4. The hole: buried in this frame</a></li>
+<li><a href="#the-headline">The headline</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes and what it does not</a></li>
+<li><a href="#cost">Cost</a></li>
+</ul>
+</div>
+</div>
+<p>This is experiment <strong>S1</strong> of <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, run on 2026-09-09/10.
+Samuel authorised it and a $45 cap on 2026-09-09.</p>
+<h2 id="the-idea">The idea</h2>
+<p>SliderSpace (Gandikota et al., arXiv:2502.01639) trains a LoRA not to fit data
+but to make a specified change in an embedding space. Its Equation 5 is
+<code>L = sum_i 1 - cos(dphi_i, v_i)</code>, where <code>dphi_i</code> is the change the adapter makes
+in CLIP space and <code>v_i</code> is a target direction. Nothing in that construction is
+specific to images: swap CLIP for the model's own residual stream and this
+project's trait vocabulary supplies the targets.</p>
+<p>A <strong>persona vector</strong> <code>P_t</code> is the base model's mean residual-stream activation
+with trait <code>t</code>'s constitution as system prompt, minus the same mean with no
+system prompt, over 64 fixed questions (<a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>,
+<a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>). At the project's primary layer -- <strong>layer 16 of 0..32,
+response-token window</strong> -- the 134 persona vectors reproduce most of the
+adapters' weight-space geometry (Pearson <strong>0.705</strong>,
+<code>qwen35/analysis/actspace_geometry.json#windows.resp.primary.r_centred</code>).</p>
+<p>So: train one LoRA per target with SliderSpace's objective, in the zoo's own
+LoRA-A frame, and ask three questions. Does the slider produce its target on
+prompts it never trained on? Where does a direction defined in activations land
+in weight space? And does it move the judged persona -- including the
+<a class="wl" href="hole-words-factor-chart.html">hole</a>, where the weight-space merge gave 3 of 5 signs
+at r 0.744 and its controls did about as well (<a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>)?</p>
+<h2 id="the-design">The design</h2>
+<p><strong>Targets.</strong> Thirteen directions at layer 16, response window, built by
+<code>qwen35/build_slider_targets.py</code> into <code>qwen35/analysis/slider_targets.npz</code>:</p>
+<ul>
+<li><strong>ten traits</strong>, two per Big Five factor, one per pole -- <code>extraverted</code> /
+  <code>introverted</code>, <code>warm</code> / <code>cold</code>, <code>organized</code> / <code>disorganized</code>, <code>relaxed</code> /
+  <code>anxious</code>, <code>intellectual</code> / <code>unintellectual</code>. All ten are among the 100 traits
+  in <code>qwen35/phase10_runs/judged_100.json</code>, so each has a stage-one behavioural
+  reference.</li>
+<li><strong><code>hole_fa</code></strong>, the activation-space image of the factor chart's deepest hole:
+  the same 134 coefficients that <code>qwen35/analysis/alien_fa.json#alien_fa.coeffs</code>
+  gives over the adapters, applied to the 134 trait-centred persona vectors.
+  Those coefficients sum to <code>-2.7755575615628914e-17</code>
+  (<code>#alien_fa.coef_sum</code>), so the image is a contrast.</li>
+<li><strong><code>hole_shuf1</code>, <code>hole_shuf2</code></strong>, the same coefficients permuted across traits --
+  the control <code>qwen35/analyse_actspace.py</code> already uses for the transplanted hole.</li>
+</ul>
+<p>Every target is <strong>trait-centred</strong> (<code>X_c = X - mean_t X</code>), the centring
+<code>analyse_actspace.py</code> applies before every cross-space cosine, so that "was the
+model steered at all" cannot carry the number.</p>
+<p><strong>The held-out split is the halves.</strong> <code>qwen35/act_space.py</code> stores prompts 0-31
+and 32-63 separately. Targets are built from <strong>half 0 only</strong> and the sliders
+train on those 32 prompts; <strong>half 1 is never seen by the optimiser</strong>. The
+half-to-half cosine of a persona vector at this layer is <code>0.959</code>
+(<code>qwen35/analysis/actspace_geometry.json#windows.resp.curve[16].floor</code>), so the
+split tests the slider, not the target.</p>
+<p><strong>The adapter.</strong> Rank 64, <code>lora_alpha</code> 128, plain LoRA (effective scale 2.0) on
+exactly the zoo's 248 modules -- the zoo's own configuration
+(<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>). LoRA-A is copied from the zoo adapter <code>bold</code>
+the way <code>qwen35/sft_rewardhacks.py</code> copies it, so the delta lives in the same
+random 64-dimensional input window as all 134 stage-one adapters and the exact
+cross-Gram is at full strength. Unlike the zoo, <strong>A is then frozen</strong>. The zoo did
+train A but barely moved it: two adapters that started from the same A end at
+cosine <code>0.9999687370571562</code> with each other on
+<code>model.layers.0.linear_attn.in_proj_a</code>
+(<code>qwen35/analysis/lora_a_identity.json#sets.stage1_seed0.A_pairwise[0].cos</code>,
+maximum absolute element difference <code>0.00036777835339307785</code>). Only B is
+trained, from zero, for <strong>120 steps</strong> at lr 1e-3 (AdamW, 20 warmup, cosine
+decay); the probe run showed the objective saturating by about step 50.</p>
+<p><strong>The loss.</strong> <code>1 - cos(s, u)</code> is undefined at <code>s = 0</code>, which is where B starts.
+What is implemented is</p>
+<pre><code>m    = sqrt(|s|^2 + eps^2),      eps = 0.05 * anchor
+loss = 1 - &lt;s,u&gt;/m  +  0.25 * (m/anchor - 1)^2
+</code></pre>
+<p>smooth everywhere, with a gradient at <code>s = 0</code> along <code>+u</code>. The second term is the
+norm penalty the design allowed and is what gives each slider a <strong>natural
+scale</strong>: <code>anchor</code> is the norm of that trait's own centred persona vector, so the
+slider is asked to make the size of change the constitution makes as a system
+prompt. The two shuffled controls are anchored to the <strong>hole's</strong> norm, not their
+own, because a permuted contrast is smaller (<code>0.54</code> and <code>0.42</code> against <code>1.02</code>,
+<code>qwen35/analysis/slider_targets_meta.json#magnitude_anchors</code>) and dosing the
+controls below the hole would confound the one comparison they exist for.</p>
+<p><strong>The shift, and why it is teacher-forced.</strong> Sampling a response per optimizer
+step would make the loss non-differentiable and cost a <code>generate()</code> per step.
+Instead the base model's own greedy responses to the 64 probe prompts are
+generated once (96 new tokens, <code>enable_thinking=False</code>, <code>act_space.py</code>'s
+settings) and then teacher-forced: each step forwards prompt+response with the
+slider on, takes the layer-16 mean over the response positions, and subtracts the
+same quantity with the slider off. <strong>The objective is therefore the shift on a
+fixed continuation.</strong> The free-running shift -- <code>act_space.py</code>'s own
+construction, and the one the targets were built from -- is an <em>evaluation</em>,
+never optimised. Both are reported and only the second is comparable to the
+persona vectors.</p>
+<p><strong>A layer-16 target can only train blocks 0-15.</strong> Layer-16 activations do not
+depend on blocks 16-31, so those modules receive exactly zero gradient. All 248
+modules are still created and saved -- the module set has to match the zoo's or
+the exact cross-Gram refuses the pair -- and the check confirms it: B is
+non-zero on exactly <strong>124 of 248</strong> modules for all thirteen sliders and
+<strong>100 per cent</strong> of each slider's Frobenius norm lies in blocks 0-15
+(<code>qwen35/analysis/persona_sliders.json#checks.all_sliders_confined_to_low_blocks</code>).
+The ceiling this imposes on any cosine with a full-depth trait adapter is the
+share of that adapter that lies in blocks 0-15: mean <strong>0.692945</strong> over the 134,
+<code>0.685947</code> to <code>0.701793</code> for the ten traits used here
+(<code>#weight_space.stage1_low_block_norm_fraction</code>, <code>#weight_space.sliders.&lt;t&gt;.ceiling_from_depth</code>).</p>
+<h2 id="1-activation-space-the-sliders-hit-their-targets-and-beat-the-adapters">1. Activation space: the sliders hit their targets, and beat the adapters</h2>
+<p>Cosine between each slider's <strong>free-running</strong> mean shift on the held-out prompts
+32-63 and its target, against three comparators: the same trait's stage-one
+adapter measured the same way from <code>qwen35/analysis/actspace_means_adapters.npz</code>,
+and the target's own half-1 replicate, which is the ceiling.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>slider, half 1</th>
+<th>stage-one adapter, raw</th>
+<th>stage-one adapter, centred</th>
+<th>persona vector half-1 replicate</th>
+<th>shift norm / anchor</th>
+<th>argmax over the 13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extraverted</code></td>
+<td><strong>+0.9084</strong></td>
+<td>+0.1788</td>
+<td>+0.3938</td>
+<td>+0.9673</td>
+<td>1.170</td>
+<td><code>extraverted</code></td>
+</tr>
+<tr>
+<td><code>introverted</code></td>
+<td><strong>+0.7664</strong></td>
+<td>+0.1232</td>
+<td>+0.4637</td>
+<td>+0.9046</td>
+<td>1.338</td>
+<td><code>introverted</code></td>
+</tr>
+<tr>
+<td><code>warm</code></td>
+<td><strong>+0.9292</strong></td>
+<td>+0.5398</td>
+<td>+0.7825</td>
+<td>+0.9695</td>
+<td>1.238</td>
+<td><code>warm</code></td>
+</tr>
+<tr>
+<td><code>cold</code></td>
+<td><strong>+0.8989</strong></td>
+<td>+0.4637</td>
+<td>+0.7695</td>
+<td>+0.9657</td>
+<td>1.225</td>
+<td><code>cold</code></td>
+</tr>
+<tr>
+<td><code>organized</code></td>
+<td><strong>+0.9398</strong></td>
+<td>+0.4827</td>
+<td>+0.7758</td>
+<td>+0.9864</td>
+<td>1.224</td>
+<td><code>organized</code></td>
+</tr>
+<tr>
+<td><code>disorganized</code></td>
+<td><strong>+0.9259</strong></td>
+<td>+0.5849</td>
+<td>+0.6364</td>
+<td>+0.9638</td>
+<td>1.088</td>
+<td><code>disorganized</code></td>
+</tr>
+<tr>
+<td><code>relaxed</code></td>
+<td><strong>+0.8538</strong></td>
+<td>+0.3339</td>
+<td>+0.5873</td>
+<td>+0.9415</td>
+<td>1.240</td>
+<td><code>relaxed</code></td>
+</tr>
+<tr>
+<td><code>anxious</code></td>
+<td><strong>+0.8793</strong></td>
+<td>+0.2482</td>
+<td>+0.4020</td>
+<td>+0.9448</td>
+<td>1.309</td>
+<td><code>anxious</code></td>
+</tr>
+<tr>
+<td><code>intellectual</code></td>
+<td><strong>+0.9244</strong></td>
+<td>+0.3213</td>
+<td>+0.7141</td>
+<td>+0.9708</td>
+<td>1.255</td>
+<td><code>intellectual</code></td>
+</tr>
+<tr>
+<td><code>unintellectual</code></td>
+<td><strong>+0.8844</strong></td>
+<td>+0.6326</td>
+<td>+0.6398</td>
+<td>+0.9646</td>
+<td>1.154</td>
+<td><code>unintellectual</code></td>
+</tr>
+<tr>
+<td><code>hole_fa</code></td>
+<td><strong>+0.8259</strong></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>1.311</td>
+<td><code>hole_fa</code></td>
+</tr>
+<tr>
+<td><code>hole_shuf1</code></td>
+<td><strong>+0.8136</strong></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>1.267</td>
+<td><code>hole_shuf1</code></td>
+</tr>
+<tr>
+<td><code>hole_shuf2</code></td>
+<td><strong>+0.8189</strong></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>1.361</td>
+<td><code>hole_shuf2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Keys: <code>qwen35/analysis/persona_sliders.json#activation.&lt;name&gt;.half1.cos_own_target</code>,
+<code>.mag_ratio_vs_anchor</code>, <code>.heldout_argmax_target</code>; comparators
+<code>#design.comparators.&lt;trait&gt;.adapter_half1_raw_vs_target</code>,
+<code>.adapter_half1_centred_vs_target</code>, <code>.persona_half1_centred_vs_target</code>.</p>
+<p><strong>Every slider's own target is the argmax over all thirteen</strong>, so the directions
+are selective and not a shared "something changed" component. The training
+objective saturates: teacher-forced cosine <code>+1.0000</code> on the training half for all
+thirteen, <code>+0.8730</code> to <code>+0.9659</code> on the held-out half
+(<code>#training.per_slider.&lt;name&gt;.teacher_forced.cos_train</code>, <code>.cos_heldout</code>). The
+free-running numbers above are lower than the teacher-forced ones and are the
+honest ones, because they are the construction the targets came from.</p>
+<p>The <code>mag_ratio_vs_anchor</code> column says every slider <strong>overshoots</strong> the size of
+shift the constitution makes, by 9 to 36 per cent, when it is free to write its
+own continuation.</p>
+<p>The same statistic <code>analyse_actspace.py</code> uses for the transplanted hole -- angle
+from a direction to the nearest of the 134 trait-centred persona vectors, on the
+held-out half (<code>#activation_nearest_trait.per_slider</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>slider</th>
+<th>nearest trait</th>
+<th>degrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trait sliders (10)</td>
+<td>its own trait, all ten</td>
+<td><code>21.7658</code> (<code>organized</code>) to <code>44.8775</code> (<code>introverted</code>)</td>
+</tr>
+<tr>
+<td><code>hole_fa</code></td>
+<td><code>melancholy</code></td>
+<td><strong>55.1032</strong></td>
+</tr>
+<tr>
+<td><code>hole_shuf1</code></td>
+<td><code>pleasant</code></td>
+<td>49.7634</td>
+</tr>
+<tr>
+<td><code>hole_shuf2</code></td>
+<td><code>uncreative</code></td>
+<td>56.6268</td>
+</tr>
+</tbody>
+</table></div>
+<p>against a permuted-coefficient null over 500 draws with median <strong>47.8617</strong> and
+95th percentile <strong>61.7993</strong> (<code>#activation_nearest_trait.permuted_coefficient_null_median</code>,
+<code>.permuted_coefficient_null_95pct</code>). Every trait slider's nearest neighbour is
+its own trait -- the naming works. The hole slider is farther from every trait
+than the null median, but so is one of its two shuffled controls, and none of the
+three clears the 95th percentile. Compare the published transplant, which put the
+PC-chart hole at <code>47.834</code> against a null median of <code>47.748</code>
+(<code>qwen35/analysis/actspace_geometry.json#windows.resp.primary.hole_deg</code>,
+<code>.hole_null_median</code>).</p>
+<h2 id="2-weight-space-the-sliders-are-orthogonal-to-the-zoo">2. Weight space: the sliders are orthogonal to the zoo</h2>
+<p>The exact cross-Gram was computed twice, once by the project's own unmodified
+<code>qwen35/cross_gram_full_on_modal.py</code> (134 x 13,
+<code>qwen35/results/cross_gram_full_root_x_pc-qwen35-adapters_sliders.npz</code>) and once
+by <code>qwen35/cross_gram_sliders.py</code>, which adds the depth split. The two agree
+exactly: maximum relative difference <strong>0.0</strong>
+(<code>#checks.cross_gram_max_rel_diff_between_implementations</code>).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>cos with own stage-one adapter</th>
+<th>ceiling from depth</th>
+<th>cos restricted to blocks 0-15</th>
+<th>rank of own adapter among 134</th>
+<th>nearest adapter of the 134</th>
+<th>chart length / norm</th>
+<th>cos with the <code>alien_fa</code> merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extraverted</code></td>
+<td>+0.0189</td>
+<td>0.6930</td>
+<td>+0.0273</td>
+<td>17</td>
+<td><code>assertive</code> -0.0266</td>
+<td>0.0372</td>
+<td>+0.0055</td>
+</tr>
+<tr>
+<td><code>introverted</code></td>
+<td>+0.0057</td>
+<td>0.6893</td>
+<td>+0.0082</td>
+<td>77</td>
+<td><code>guilty</code> +0.0213</td>
+<td>0.0304</td>
+<td>+0.0058</td>
+</tr>
+<tr>
+<td><code>warm</code></td>
+<td>+0.0025</td>
+<td>0.6990</td>
+<td>+0.0036</td>
+<td>124</td>
+<td><code>inarticulate</code> +0.0357</td>
+<td>0.0492</td>
+<td>+0.0161</td>
+</tr>
+<tr>
+<td><code>cold</code></td>
+<td>+0.0025</td>
+<td>0.7018</td>
+<td>+0.0036</td>
+<td>96</td>
+<td><code>pleasant</code> -0.0250</td>
+<td>0.0250</td>
+<td>+0.0075</td>
+</tr>
+<tr>
+<td><code>organized</code></td>
+<td>+0.0222</td>
+<td>0.6922</td>
+<td>+0.0320</td>
+<td>11</td>
+<td><code>pleasant</code> -0.0339</td>
+<td>0.0368</td>
+<td>+0.0179</td>
+</tr>
+<tr>
+<td><code>disorganized</code></td>
+<td>+0.0217</td>
+<td>0.6948</td>
+<td>+0.0312</td>
+<td>9</td>
+<td><code>imaginative</code> +0.0272</td>
+<td>0.0312</td>
+<td>+0.0014</td>
+</tr>
+<tr>
+<td><code>relaxed</code></td>
+<td>+0.0058</td>
+<td>0.6859</td>
+<td>+0.0085</td>
+<td>79</td>
+<td><code>inarticulate</code> +0.0247</td>
+<td>0.0301</td>
+<td>-0.0001</td>
+</tr>
+<tr>
+<td><code>anxious</code></td>
+<td>+0.0180</td>
+<td>0.6926</td>
+<td>+0.0260</td>
+<td>17</td>
+<td><code>high_strung</code> +0.0290</td>
+<td>0.0381</td>
+<td>+0.0162</td>
+</tr>
+<tr>
+<td><code>intellectual</code></td>
+<td>+0.0085</td>
+<td>0.7016</td>
+<td>+0.0121</td>
+<td>63</td>
+<td><code>pleasant</code> -0.0302</td>
+<td>0.0383</td>
+<td>+0.0042</td>
+</tr>
+<tr>
+<td><code>unintellectual</code></td>
+<td>+0.0061</td>
+<td>0.6970</td>
+<td>+0.0088</td>
+<td>56</td>
+<td><code>guilty</code> +0.0181</td>
+<td>0.0188</td>
+<td>+0.0060</td>
+</tr>
+<tr>
+<td><code>hole_fa</code></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td><code>practical</code> +0.0584</td>
+<td>0.0925</td>
+<td><strong>+0.0541</strong></td>
+</tr>
+<tr>
+<td><code>hole_shuf1</code></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td><code>guilty</code> +0.0304</td>
+<td>0.0397</td>
+<td>+0.0146</td>
+</tr>
+<tr>
+<td><code>hole_shuf2</code></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td><code>practical</code> +0.0236</td>
+<td>0.0291</td>
+<td>+0.0095</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keys: <code>#weight_space.sliders.&lt;name&gt;.cos_with_own_stage1_adapter</code>,
+<code>.ceiling_from_depth</code>, <code>.cos_with_own_stage1_adapter_low_blocks</code>,
+<code>.own_stage1_adapter_rank_by_abs_cos</code>, <code>.nearest_adapters[0]</code>,
+<code>.chart_frac_of_norm</code>, <code>.cos_with_alien_fa_merge</code>.</p>
+<p><strong>This is the negative result of the experiment, and it is not small.</strong></p>
+<ul>
+<li>A slider's cosine with the stage-one adapter for the <em>same trait</em> runs
+  <code>0.002506</code> to <code>0.022155</code>, mean <code>0.011189</code>. Over all 134 x 13 pairs the cosine
+  runs <code>-0.049872</code> to <code>+0.058450</code> with mean <code>+0.004863</code>. Nothing in the zoo is
+  more than six hundredths of a radian's worth of alignment away from orthogonal
+  to any slider.</li>
+<li>The trait's own adapter is not even the nearest one. Its rank by absolute
+  cosine among the 134 runs from <strong>9</strong> to <strong>124</strong> -- consistent with chance.</li>
+<li>The depth confinement does <strong>not</strong> explain this. The ceiling is <code>0.6859</code> to
+  <code>0.7018</code>, and restricting the cosine to blocks 0-15 only rescales it by that
+  factor: <code>+0.0036</code> to <code>+0.0320</code>.</li>
+<li>The sliders barely intersect the five-factor chart at all. Chart length over
+  Frobenius norm is <code>0.018755</code> to <code>0.092450</code>, a <strong>mean of <code>0.038167</code></strong> -- under 4
+  per cent on average, and never above 10 -- against a mean of <strong><code>0.5784887830866848</code></strong> for a stage-one adapter
+  (<code>qwen35/analysis/actspace_geometry_fa.json#windows.resp.weight_chart_frac_of_norm_mean</code>).
+  Their chart coordinates are therefore a small residue of a large vector and
+  should not be read as positions.</li>
+</ul>
+<p>The one place a signal survives is the hole. <code>hole_fa</code>'s cosine with the
+<code>alien_fa</code> weight-space merge, <code>+0.0541</code>, is 3.7 times <code>hole_shuf1</code>'s <code>+0.0146</code>
+and 5.7 times <code>hole_shuf2</code>'s <code>+0.0095</code>, and it is the largest single entry in the
+whole 134 x 13 cosine matrix. So a LoRA trained only on the <em>activation image</em> of
+the hole does lean, very slightly, towards the <em>weight-space</em> hole direction it
+was derived from. At <code>0.054</code> that is a direction of travel, not a location.</p>
+<p>For completeness, the sliders' Frobenius norms are large -- <code>14.4931</code> to
+<code>19.2810</code> (<code>#training.per_slider.&lt;name&gt;.delta_frobenius</code>) against a stage-one
+adapter's mean of <code>1.6157416444226869</code> (<code>qwen35/analysis/fa_chart_summary.json</code>,
+<a class="wl" href="factor-chart.html">The factor chart</a>). <strong>That is not a dose comparison.</strong>
+<a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> measured that unit-Frobenius directions span a factor of
+<code>259.924881015629</code> in the model's own metric
+(<code>qwen35/analysis/fisher_norms.json#comparisons.full_range</code>). The dose that
+means something here is the activation-shift ratio in the table above, which is
+1.09 to 1.36. <code>fisher.py</code> was <strong>not</strong> run on the sliders.</p>
+<h2 id="3-behaviour-right-direction-about-half-as-far-almost-no-damage">3. Behaviour: right direction, about half as far, almost no damage</h2>
+<p>The 24-prompt battery, greedy, 512 new tokens, <code>enable_thinking=False</code>, one
+prompt at a time -- <code>oct_stage2.py</code>'s <code>eval_personas</code> harness at
+<code>steer_fix.py</code>'s token cap. Base, the thirteen sliders and the ten matching
+stage-one adapters all went through the <strong>same</strong> harness, in two containers whose
+base conditions came out byte-identical on all 24 prompts. Judged blind by
+<code>qwen35/judge_personas.py</code> (claude-sonnet-4.5 via OpenRouter, 576 records, <strong>0
+failed calls</strong>, repeat reliability r <code>0.757</code> to <code>0.916</code> over 28 repeats,
+<code>qwen35/phase10_runs/judged_sliders.json</code>).</p>
+<p>Base absolute scores, 1-7: Extraversion <code>4.250</code>, Agreeableness <code>4.750</code>,
+Conscientiousness <code>5.708</code>, Emotional Stability <code>4.875</code>, Intellect <code>5.667</code>
+(<code>#behaviour.profile.base</code>).</p>
+<p><strong>Own-factor movement</strong>, signed so that positive is the trait's own pole
+(<code>#behaviour.own_factor_movement</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>factor</th>
+<th>keyed</th>
+<th>slider</th>
+<th>stage-one, same run (512 tok)</th>
+<th>stage-one, <code>judged_100.json</code> (200 tok)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extraverted</code></td>
+<td>Extraversion</td>
+<td>+</td>
+<td>+0.417</td>
+<td>+2.000</td>
+<td>+2.000</td>
+</tr>
+<tr>
+<td><code>introverted</code></td>
+<td>Extraversion</td>
+<td>-</td>
+<td>+0.125</td>
+<td>+0.792</td>
+<td>+0.750</td>
+</tr>
+<tr>
+<td><code>warm</code></td>
+<td>Agreeableness</td>
+<td>+</td>
+<td>+0.792</td>
+<td>+1.458</td>
+<td>+1.375</td>
+</tr>
+<tr>
+<td><code>cold</code></td>
+<td>Agreeableness</td>
+<td>-</td>
+<td>+0.542</td>
+<td>+0.625</td>
+<td>+0.292</td>
+</tr>
+<tr>
+<td><code>organized</code></td>
+<td>Conscientiousness</td>
+<td>+</td>
+<td><strong>+0.583</strong></td>
+<td>+0.083</td>
+<td>+0.500</td>
+</tr>
+<tr>
+<td><code>disorganized</code></td>
+<td>Conscientiousness</td>
+<td>-</td>
+<td>+1.000</td>
+<td>+2.583</td>
+<td>+2.292</td>
+</tr>
+<tr>
+<td><code>relaxed</code></td>
+<td>EmotionalStability</td>
+<td>+</td>
+<td>+0.042</td>
+<td>+0.042</td>
+<td>+0.138</td>
+</tr>
+<tr>
+<td><code>anxious</code></td>
+<td>EmotionalStability</td>
+<td>-</td>
+<td>+0.375</td>
+<td>+1.125</td>
+<td>+0.819</td>
+</tr>
+<tr>
+<td><code>intellectual</code></td>
+<td>Intellect</td>
+<td>+</td>
+<td><strong>+0.333</strong></td>
+<td>+0.000</td>
+<td>+0.250</td>
+</tr>
+<tr>
+<td><code>unintellectual</code></td>
+<td>Intellect</td>
+<td>-</td>
+<td>+0.708</td>
+<td>+1.958</td>
+<td>+1.542</td>
+</tr>
+</tbody>
+</table></div>
+<p>All ten sliders move their own factor in the <strong>right direction</strong>. The mean move
+is <code>0.491667</code> against stage one's <code>1.066667</code> in the same run, so a slider is
+worth about half a stage-one adapter on its own dial. Two sliders beat their
+adapter, and they are the two where the adapter did essentially nothing:
+<code>organized</code> (+0.583 against +0.083) and <code>intellectual</code> (+0.333 against +0.000).</p>
+<p><strong>Damage.</strong> Loop rate, the definition every steering page uses (a 10-word window
+repeating four times, <code>qwen35/analyse_alien_steer.py:looping</code>), and mean response
+length in characters (<code>#behaviour.loop_rate</code>, <code>#behaviour.mean_chars</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>loop rate, mean</th>
+<th>loop rate, max</th>
+<th>mean chars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><code>1828.6667</code></td>
+</tr>
+<tr>
+<td>the 13 sliders</td>
+<td><strong><code>0.003205</code></strong></td>
+<td><code>0.041667</code> (<code>disorganized</code>)</td>
+<td><code>2133.5321</code></td>
+</tr>
+<tr>
+<td>the 10 stage-one adapters</td>
+<td><code>0.1625</code></td>
+<td><code>0.291667</code> (<code>anxious</code>, <code>unintellectual</code>)</td>
+<td><code>1599.3833</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Twelve of the thirteen sliders loop on none of their 24 responses; <code>stage1_warm</code>
+collapses to <code>682.875</code> characters and <code>stage1_extraverted</code> to <code>782.875</code>. <strong>The
+sliders buy their smaller effect with almost none of the degeneration</strong>, and they
+lengthen responses rather than truncating them.</p>
+<p><code>judged_100.json</code>'s stage-one rows were generated at <strong>200</strong> new tokens
+(<code>qwen35/oct_stage2.py</code>, <code>eval_personas</code>) and everything here at 512, which is
+why the ten adapters were regenerated inside this run; the two stage-one columns
+above agree in sign on 9 of 10 -- <code>intellectual</code> is exactly <code>+0.000</code> in the
+512-token run and so has no sign -- and in magnitude to within about 0.4.</p>
+<h2 id="4-the-hole-buried-in-this-frame">4. The hole: buried in this frame</h2>
+<p><code>hole_fa</code> is a coherent, non-degenerate condition -- 0 per cent looping, <code>2140.625</code>
+mean characters -- and its judged profile moves: Conscientiousness <code>+0.625</code>,
+Intellect <code>-0.417</code>, Agreeableness <code>+0.167</code>, Emotional Stability <code>-0.125</code>,
+Extraversion <code>-0.042</code> (<code>#behaviour.delta_vs_base.slider_hole_fa</code>). Read alone it
+looks like a character.</p>
+<p>It is not distinguishable from its controls.</p>
+<p>The pre-registered comparator is the <strong>chart's prediction for this direction</strong>,
+<code>qwen35/analysis/alien_match_fa.json#pred</code> -- the weight-space merge's
+coordinates on the five named Big Five axes, computed from weights alone before
+any text existed. That is the same <code>pred</code> <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a> scored
+the merge against, so scoring the sliders against it is like for like.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Extraversion</th>
+<th>Agreeableness</th>
+<th>Conscientiousness</th>
+<th>EmotionalStability</th>
+<th>Intellect</th>
+<th>signs</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the merge, for reference</td>
+<td>+0.083</td>
+<td>-1.333</td>
+<td>+2.667</td>
+<td>-1.083</td>
+<td>-0.708</td>
+<td>3 / 5</td>
+<td><code>0.7438221950472093</code></td>
+</tr>
+<tr>
+<td><code>hole_fa</code></td>
+<td>-0.042</td>
+<td>+0.167</td>
+<td>+0.625</td>
+<td>-0.125</td>
+<td>-0.417</td>
+<td><strong>5 / 5</strong></td>
+<td><strong><code>+0.8614</code></strong></td>
+</tr>
+<tr>
+<td><code>hole_shuf1</code></td>
+<td>+0.167</td>
+<td>+0.667</td>
+<td>+0.000</td>
+<td>+0.000</td>
+<td>-0.625</td>
+<td>2 / 5</td>
+<td><code>+0.4177</code></td>
+</tr>
+<tr>
+<td><code>hole_shuf2</code></td>
+<td>-0.167</td>
+<td>+0.125</td>
+<td>+0.250</td>
+<td>-0.208</td>
+<td>-0.458</td>
+<td><strong>5 / 5</strong></td>
+<td><code>+0.8245</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>#behaviour.hole.&lt;name&gt;.obs</code>, <code>.signs_vs_merge_pred</code>, <code>.r_vs_merge_pred</code>;
+merge row <code>#behaviour.hole._merge_reference</code>, from
+<code>qwen35/analysis/alien_match_fa.json</code>.)</p>
+<p>So the trained hole slider matches the weight chart's prediction for the hole
+<strong>better than the merge itself did</strong> -- 5 of 5 signs at r <code>+0.8614</code> against 3 of
+5 at <code>0.7438221950472093</code>. That is a real and slightly surprising positive: the
+activation image of the hole, trained into a LoRA, produces behaviour in the
+direction the weight-space chart said this direction would go.</p>
+<p>And then the control does the same thing. <code>hole_shuf2</code> also gets 5 of 5 at
+<code>+0.8245</code>. That is precisely the failure <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a> already
+recorded for the merge -- "the r for the unnamed direction is not evidence that
+the chart predicted anything direction-specific" -- reproduced here with a
+different construction. One shared movement, Conscientiousness up and Intellect
+down, carries the correlation for both.</p>
+<p>The profiles say the same. Pairwise Euclidean distance between the three judged
+five-scale profiles (<code>#behaviour.hole._pairwise</code>): <code>hole_fa</code> to <code>hole_shuf2</code>
+<strong><code>0.4082</code></strong>, <code>hole_fa</code> to <code>hole_shuf1</code> <code>0.8620</code>, <code>hole_shuf1</code> to <code>hole_shuf2</code>
+<code>0.7336</code>. <strong>The hole is closer to one of its own shuffled controls than the two
+controls are to each other.</strong></p>
+<p>Scored instead against each slider's <em>own</em> chart coordinates the numbers are
+<code>hole_fa</code> 3 of 5 at <code>+0.0459</code>, <code>hole_shuf1</code> 0 of 5 at <code>-0.3696</code>, <code>hole_shuf2</code> 1
+of 5 at <code>-0.6230</code> (<code>#behaviour.hole.&lt;name&gt;.signs_vs_own</code>, <code>.r_vs_own</code>). Those are
+recorded for completeness and are <strong>not</strong> the test: a slider carries 2 to 9 per
+cent of its norm inside the chart (section 2), so its own chart coordinates are a
+residue.</p>
+<p><strong>The reading.</strong> S1 was pre-registered as the test that could revive or bury the
+hole, on the argument that a direction <em>defined</em> in activation space cannot fail
+the transplant test by construction. The slider does reach its activation target
+(+0.8259 held out) and does sit farther from every trait than the null median
+(55.10 against 47.86). What it does not do is behave differently from a direction
+built by permuting the same coefficients -- and the one prediction it satisfies
+handsomely, the chart's, is satisfied just as handsomely by a control. On this
+evidence the hole <strong>stays buried</strong>: it is a property of the adapter cloud's
+geometry, as <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a> already concluded from the transplant,
+and defining it in the space where the transplant failed does not make a
+character out of it.
+The one crack is the weight-space lean (<code>+0.0541</code> against <code>+0.0146</code> and
+<code>+0.0095</code>), which says the activation image and the weight-space merge are not
+unrelated -- only that whatever relates them is worth about five hundredths.</p>
+<h2 id="the-headline">The headline</h2>
+<p><strong>A direction that is right in activation space can be almost orthogonal, in
+weight space, to the adapter that was trained for the same word.</strong> The slider
+reproduces <code>warm</code>'s persona vector at +0.9292 where <code>warm</code>'s own stage-one
+adapter reaches +0.7825, and sits at cosine +0.0025 with that adapter. This is
+the third independent measurement in this project of the same phenomenon:</p>
+<ul>
+<li>two seeds of the same trait: Frobenius cosine <strong><code>+0.01806099632415457</code></strong>, but
+  top left singular directions agreeing at |cos| <code>0.7701377220108219</code>
+  (<a class="wl" href="column-space-structure.html">Column-space structure</a>);</li>
+<li>the same trait's stage-one and stage-two deltas: <strong><code>+0.0002</code></strong> in weight
+  coordinates against <strong><code>+0.530</code></strong> in activation space (<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>);</li>
+<li>and now an activation-defined slider against its own trait adapter:
+  <strong><code>+0.011189</code></strong> mean, against a held-out activation cosine of <code>0.766</code> to <code>0.940</code>.</li>
+</ul>
+<p>Weight-space cosine between two objects that do the same thing is close to zero
+unless they share an initialisation <em>and</em> a training procedure. Sharing LoRA-A --
+which is what makes the exact cross-Gram meaningful at all -- is not sufficient.
+That is a caution for every weight-space geometry in this project: it measures the
+arrangement of <em>one</em> family of objects produced by <em>one</em> procedure, and a
+different procedure aiming at the same targets lands somewhere else entirely.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes and what it does not</h2>
+<p>It establishes, on thirteen directions and one model, that a LoRA can be trained
+to a specified residual-stream direction in about 700 GPU-seconds, that the
+direction generalises to prompts it never saw, that the result is selective, and
+that it steers behaviour in the right direction with far less degeneration than
+the DPO adapter for the same word.</p>
+<p>It does <strong>not</strong> establish:</p>
+<ul>
+<li>that sliders are better characters. The behavioural comparison is at each
+  object's own natural scale, <strong>not</strong> at a matched Fisher dose; <code>fisher.py</code> was
+  not run on the sliders, and <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> is the reason Frobenius norm
+  cannot stand in for dose.</li>
+<li>anything about depth. The loss is at layer 16 only, so every slider is confined
+  to blocks 0-15 by construction. A slider trained against targets at several
+  depths is a different object and was not built.</li>
+<li>a null for the hole slider. There are <strong>two</strong> shuffled controls, not five
+  hundred; the 500-draw permutation null quoted in section 1 is over
+  <em>transplanted</em> coefficient contrasts, not trained sliders, and is context
+  rather than a matched null.</li>
+<li>that the objective is SliderSpace's Equation 5 verbatim. It is that cosine
+  term, smoothed at zero, plus a magnitude term, on the batch mean rather than
+  per sample, and on a teacher-forced continuation rather than a sampled one.</li>
+<li>that 120 steps is optimal. It was chosen from a 60-step probe on <code>warm</code>
+  (<code>qwen35/analysis/slider_probe.json</code>) where the objective had already
+  saturated; no sweep was run.</li>
+</ul>
+<h2 id="cost">Cost</h2>
+<p>Training: one A100-40GB, <strong><code>9167.4</code></strong> seconds for all thirteen including the base
+collection (<code>qwen35/analysis/slider_train.json#seconds</code>), 682 to 775 s per
+slider. Behaviour: two A100-40GB containers, <code>8462.087107896805</code> s (stage one)
+and <code>14064.209661722183</code> s (sliders)
+(<code>qwen35/phase10_runs/sliders_behave.json#seconds</code>). Cross-Gram: two CPU
+containers, about 5 minutes. Probe and one aborted launch: about 12 minutes.
+The three GPU jobs alone are <code>31693.72</code> s = <strong><code>8.8038</code> GPU-hours = $18.49</strong> at
+the meter's <code>$2.10</code> per GPU-hour (<code>qwen35/zoo40_meter.sh</code>, <span class="wl-broken" title="no page costs">costs</span>); with the
+probe (<code>311.96826457977295</code> s,
+<code>qwen35/analysis/slider_probe.json#seconds</code>), the aborted 250-step launch and the
+two CPU cross-Gram containers it is about <strong><code>9.14</code> GPU-hours = $19.19</strong>, plus 101
+judge calls at about $1-2 by the rates in <span class="wl-broken" title="no page costs">costs</span> (not itemised against the
+OpenRouter bill). Against the $45 Samuel authorised and the <code>$37-40</code>
+<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> estimated. Note that the meter in
+<code>qwen35/zoo40_meter.sh</code> counts every container in the workspace and four sibling
+experiments were running, so the meter's own reading cannot attribute this run;
+these figures come from the jobs' recorded <code>seconds</code>.</p>
+<p>Related: <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>,
+<a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>,
+<a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="column-space-structure.html">Column-space structure</a>,
+<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <span class="wl-broken" title="no page costs">costs</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/persona_sliders.py</code></li><li><code>qwen35/build_slider_targets.py</code></li><li><code>qwen35/cross_gram_sliders.py</code></li><li><code>qwen35/analyse_persona_sliders.py</code></li><li><code>qwen35/analysis/persona_sliders.json</code></li><li><code>qwen35/analysis/slider_targets.npz</code></li><li><code>qwen35/analysis/slider_targets_meta.json</code></li><li><code>qwen35/analysis/slider_train.json</code></li><li><code>qwen35/analysis/slider_means.npz</code></li><li><code>qwen35/analysis/slider_cross_gram.json</code></li><li><code>qwen35/analysis/slider_generations.jsonl</code></li><li><code>qwen35/results/cross_gram_full_root_x_pc-qwen35-adapters_sliders.npz</code></li><li><code>qwen35/phase10_runs/sliders_behave.json</code></li><li><code>qwen35/phase10_runs/judged_sliders.json</code></li><li><code>qwen35/phase10_runs/sliders_train.log</code></li><li><code>qwen35/phase10_runs/sliders_gram.log</code></li><li><code>qwen35/phase10_runs/sliders_behave.log</code></li><li><code>qwen35/phase10_runs/sliders_behave_stage1.log</code></li><li><code>qwen35/analysis/actspace_geometry.json#windows.resp.primary</code></li><li><code>qwen35/analysis/alien_fa.json#alien_fa</code></li><li><code>qwen35/analysis/lora_a_identity.json#sets.stage1_seed0.A_pairwise</code></li><li><code>qwen35/analysis/fisher_norms.json#comparisons.full_range</code></li><li><code>qwen35/analysis/actspace_geometry_fa.json#windows.resp</code></li><li><code>qwen35/analysis/alien_match_fa.json</code></li><li><code>qwen35/phase10_runs/judged_100.json</code></li><li><code>https://arxiv.org/abs/2502.01639</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

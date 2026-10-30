@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UMAP, sphere and other layouts · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>UMAP, sphere and other layouts</h1><p class="summary">Visualisation aids over the same Gram - UMAP buys nothing on held-out prediction, and the sphere, spider and viz files are the data behind built pages of varying age.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#does-umap-buy-anything-no">Does UMAP buy anything? No.</a></li>
+<li><a href="#the-umap-embeddings-themselves">The UMAP embeddings themselves</a></li>
+<li><a href="#the-sphere">The sphere</a></li>
+<li><a href="#vizjson-and-a-contradiction-with-alienjson">viz.json, and a contradiction with alien.json</a></li>
+<li><a href="#spiderjson">spider.json</a></li>
+<li><a href="#status-summary">Status summary</a></li>
+</ul>
+</div>
+</div>
+<p>Everything on this page is a <strong>drawing or a layout over the geometry already
+established elsewhere</strong>, not a separate result. Statuses vary; the one hard
+finding is the UMAP held-out test, which is negative.</p>
+<h2 id="does-umap-buy-anything-no">Does UMAP buy anything? No.</h2>
+<p><code>qwen35/umap_test.py</code> states the guard up front: "UMAP at n=134 will draw clean
+clusters whatever the data does, so a picture is not evidence." The question is
+decided by held-out prediction, with the embedding fitted <strong>inside</strong> each
+cross-validation fold (fitting on everything and then cross-validating leaks the
+test points into the layout) and a label-shuffled null.</p>
+<p><code>qwen35/analysis/umap_test.json</code>, kNN classification accuracy:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>representation</th>
+<th>factor (5-way)</th>
+<th>keying (2-way)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>chance</td>
+<td>0.2</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>sketch space</td>
+<td>0.61</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>PCA 10</td>
+<td>0.66</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>PCA 30</td>
+<td>0.60</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>UMAP 5, held out</td>
+<td>0.39</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>shuffled null</td>
+<td>0.195</td>
+<td>0.503</td>
+</tr>
+</tbody>
+</table></div>
+<p>UMAP is worse than the raw sketch on the factor task (0.39 against 0.61) and ties
+on keying. "If it doesn't, UMAP is a drawing tool here, not an analysis."</p>
+<h2 id="the-umap-embeddings-themselves">The UMAP embeddings themselves</h2>
+<p><code>qwen35/umap_grams.py</code> embeds four matrices with identical treatment - real
+(134), shuffled (100), permuted (100), seed-B (40) - "because UMAP invents
+clusters and the only defence is running the identical embedding on arms where no
+trait signal exists". Distance is <code>d = sqrt(2(1 - cos))</code> on both the raw and the
+leading-component-removed view, with three UMAP seeds per matrix so instability
+is visible rather than averaged away.</p>
+<p><code>qwen35/results/umap_embeddings.json#params</code> =
+<code>{"n_neighbors": 12, "min_dist": 0.15, "distance": "sqrt(2(1-cos))",
+"seeds": [0, 1, 2]}</code>, with <code>#real</code>, <code>#shuffled</code>, <code>#permuted</code> and <code>#seedB</code> each
+holding <code>names</code>, <code>raw</code> and <code>resid</code>. Written 2026-08-23, and it reads the
+<strong>original</strong>-objective null Grams (<code>gram_data_null_shuffled_p100.npz</code>,
+<code>gram_data_null_permuted_p100.npz</code>), not the matched ones. Historical.</p>
+<h2 id="the-sphere">The sphere</h2>
+<p><code>qwen35/analysis/sphere_layout.json</code> (the layout) and <code>sphere_page.json</code> (layout
+plus generations and judgements) hold 72 directions spread near-uniformly over
+the sphere of the top three components, each steered at <code>alpha = 1.5</code>, with 8
+prompts. <code>#var3 = [0.12668915056443317, 0.11252214481119611,
+0.04955491287468896]</code> - the same three leading variance shares as
+<code>analysis/alien.json#var_explained</code>, so the sphere is drawn in the 134-trait
+sketch PCA basis. <code>#landmarks</code> holds 6 reference directions and <code>#traits</code> all
+134.</p>
+<p><code>sphere_page.json#smooth</code>:
+<code>rho = 0.6511417860626274</code> over <code>n_pairs = 2556</code> and <code>n_scored = 72</code>, with
+<code>near_mean = 0.9661257055739045</code> (directions under 30 degrees apart) against
+<code>far_mean = 2.80790992900049</code> (over 120 degrees). <code>#coherence</code>:
+<code>none = 48</code> of the 72 sampled directions produce no looping at all,
+<code>any = 24</code>, <code>worst = 0.25</code>, <code>mean = 0.046875</code>, <code>len_mean = 1261.234375</code>.</p>
+<p>Those are behavioural results read off a geometric sampling design; the blog page
+renders them in its "Sampling the space" section, and they belong with
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>. The geometric point is only that the sphere is a uniform
+sample of directions in the top-3 PC subspace, which is what makes it a control
+for the objection that every <em>chosen</em> direction gives a coherent persona.</p>
+<h2 id="vizjson-and-a-contradiction-with-alienjson"><code>viz.json</code>, and a contradiction with <code>alien.json</code></h2>
+<p><code>qwen35/analysis/viz.json</code> (built by <code>qwen35/build_viz_data.py</code>) is the map data:
+134 <code>traits</code>, <code>factor</code>, <code>keyed</code>, 134 <code>scores</code>, 16 <code>var</code>, a <code>fidelity</code> table, a
+<code>fidelity_full</code> block, <code>special</code> directions and a <code>coverage</code> sweep.</p>
+<p><code>#fidelity</code> measures how much a k-dimensional picture distorts the geometry -
+Shepard correlation rises 0.858 (k=2), 0.933 (3), 0.967 (4), 0.977 (5), 0.982
+(6), 0.987 (8), 0.989 (10), 0.990 (16), 0.992 (32), while kNN factor accuracy
+peaks around 0.50 at k=10. <code>#fidelity_full</code> gives the full-space figures:
+<code>knn_factor = 0.44029850746268656</code>, <code>knn_keyed = 0.44029850746268656</code>,
+<code>chance_factor = 0.2537313432835821</code>.</p>
+<p><strong><code>#coverage</code> duplicates the hole sweep in <code>analysis/alien.json#k_sweep</code> and
+disagrees with it at k = 2, in a way that flips the conclusion.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th><code>viz.json#coverage[k].gap_deg</code></th>
+<th><code>alien.json#k_sweep[k].gap_deg</code></th>
+<th>viz z</th>
+<th>alien z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>3.9655382092691895</td>
+<td>0.9282998475514116</td>
+<td>+1.5803426589637861</td>
+<td>-2.280849861251385</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23.967316026731613</td>
+<td>23.96752771973461</td>
+<td>+3.056893260277014</td>
+<td>+3.0570268913767125</td>
+</tr>
+<tr>
+<td>5</td>
+<td>52.85639...</td>
+<td>52.51479642189155</td>
+<td>+11.906...</td>
+<td>+11.581198742161746</td>
+</tr>
+<tr>
+<td>16</td>
+<td>76.4538...</td>
+<td>76.5503571685509</td>
+<td>+5.276...</td>
+<td>+5.370968069741609</td>
+</tr>
+</tbody>
+</table></div>
+<p>At k &gt;= 3 the two agree to within a few tenths of a degree. At k = 2 they do not:
+viz says the widest gap is 3.97 degrees, <strong>above</strong> the random-direction mean, and
+alien says 0.93, <strong>below</strong> it. The published claim - "in the plane the trait
+words tile almost perfectly ... tighter than random directions manage" - is the
+<code>alien.json</code> version, which the blog page reads
+(<code>build_blog_page.py</code>: <code>cov = D["alien"]["k_sweep"]</code>) and which was written 46
+minutes later (15:22 against 14:36 on 2026-09-01). The <code>viz.json</code> figure is
+presumed superseded by a rerun of the optimiser, but nothing on disk says so.
+Recorded in <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>. The two files also disagree on the
+nearest word at every k, which is expected once the optimiser lands on a
+different local maximum.</p>
+<h2 id="spiderjson"><code>spider.json</code></h2>
+<p><code>qwen35/analysis/spider.json</code> holds <code>base_steer</code> and <code>base_trait</code> (5 entries
+each), <code>axes</code> (10), <code>traits</code> (10) and <code>factors</code> - the data behind
+<code>qwen35/spider_page</code>, written 2026-08-30. It is a behavioural radar chart over a
+handful of directions, not a weight-space result, and <code>spider_page</code> is one of the
+older built pages. Historical.</p>
+<h2 id="status-summary">Status summary</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>artefact</th>
+<th>written</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis/umap_test.json</code></td>
+<td>2026-08-29</td>
+<td>current as a negative result</td>
+</tr>
+<tr>
+<td><code>results/umap_embeddings.json</code></td>
+<td>2026-08-23</td>
+<td>historical (pre-matched nulls)</td>
+</tr>
+<tr>
+<td><code>analysis/viz.json</code></td>
+<td>2026-09-01 14:36</td>
+<td>superseded at k=2 by <code>alien.json</code></td>
+</tr>
+<tr>
+<td><code>analysis/sphere_layout.json</code></td>
+<td>2026-09-01 14:43</td>
+<td>superseded by <code>sphere_page.json</code></td>
+</tr>
+<tr>
+<td><code>analysis/sphere_page.json</code></td>
+<td>2026-09-01 17:26</td>
+<td>current, feeds the blog page</td>
+</tr>
+<tr>
+<td><code>analysis/spider.json</code></td>
+<td>2026-08-30</td>
+<td>historical</td>
+</tr>
+</tbody>
+</table></div>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/umap_grams.py</code></li><li><code>qwen35/umap_test.py</code></li><li><code>qwen35/analysis/umap_test.json</code></li><li><code>qwen35/results/umap_embeddings.json</code></li><li><code>qwen35/analysis/sphere_layout.json</code></li><li><code>qwen35/analysis/sphere_page.json</code></li><li><code>qwen35/analysis/viz.json</code></li><li><code>qwen35/analysis/spider.json</code></li><li><code>qwen35/analysis/alien.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

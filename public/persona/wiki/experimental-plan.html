@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The experimental plan, and what was done against it · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>The experimental plan, and what was done against it</h1><p class="summary">An 868-line plan written on 2026-08-24 setting out 23 sections, three priority tiers and six hypotheses; Tier 1 largely ran, Tier 2 partly, and Tier 3&#x27;s causal tests did not.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question-it-sharpens">The question it sharpens</a></li>
+<li><a href="#tier-1-run-now-on-the-existing-134-adapters">Tier 1 — "run now on the existing 134 adapters"</a></li>
+<li><a href="#tier-2-train-a-controlled-replica-zoo">Tier 2 — "train a controlled replica zoo"</a></li>
+<li><a href="#tier-3-strongest-mechanistic-experiments">Tier 3 — "strongest mechanistic experiments"</a></li>
+<li><a href="#the-six-hypotheses">The six hypotheses</a></li>
+<li><a href="#what-a-compelling-result-would-have-looked-like">What a compelling result would have looked like</a></li>
+</ul>
+</div>
+</div>
+<p><code>personality_lora_zoo_experimental_plan.md</code>, 868 lines, 23 numbered sections. It
+opens with "We have a zoo of roughly <strong>134 personality-trait LoRA adapters</strong>
+trained on the same base model", so it postdates the sweep. <strong>Nothing on disk
+dates it except the file's own modification time, 2026-08-24 12:26:29 UTC</strong>, and
+nothing on disk names its author; it is not in git history (the repository begins
+2026-08-23 and the file was never committed). Recorded as weakly dated.</p>
+<h2 id="the-question-it-sharpens">The question it sharpens</h2>
+<p>The plan's central move is to refuse the weak version of the question. It
+distinguishes three things a "personality subspace" could mean:</p>
+<ol>
+<li><strong>Variance subspace</strong> — directions explaining variance between adapters.</li>
+<li><strong>Trait subspace</strong> — directions that reliably distinguish traits <em>across
+   independently trained adapters</em>.</li>
+<li><strong>Behavioural personality subspace</strong> — directions whose coordinates predict
+   measured behavioural personality and whose removal or addition changes
+   behaviour.</li>
+</ol>
+<p>"The third is the main target." And on the raw PCA: "This only discovers
+directions of adapter variation. Do not yet call these personality dimensions."</p>
+<p>Two methodological instructions in it were followed to the letter elsewhere in the
+project. It insists on signed <code>dW</code> rather than leading singular vectors, "because
+singular vectors have a sign ambiguity and discard some magnitude/rank
+information". And section 20 says: "Avoid interpreting a visually appealing
+UMAP/t-SNE plot as primary evidence" — fine for visualisation, but quantitative
+conclusions must rest on the original representation or a properly cross-validated
+projection.</p>
+<h2 id="tier-1-run-now-on-the-existing-134-adapters">Tier 1 — "run now on the existing 134 adapters"</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>item</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>canonicalise all <code>dW</code> vectors</td>
+<td><strong>done</strong> — the factored Gram machinery; see <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>PCA/SVD of raw weight updates</td>
+<td><strong>done</strong> — <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>pairwise cosine/distance analysis</td>
+<td><strong>done</strong> — <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>opposite-trait difference-vector PCA/SVD</td>
+<td><strong>partial</strong> — bipolarity is measured directly (signed factor separation, opposite-keying anti-alignment) but a PCA over stacked paired differences is not reported as such; see <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>behavioural-profile every adapter</td>
+<td><strong>done</strong> — the <code>trait_curves</code> dose-response over all 134 traits, plus the Big Five judged evaluations; see <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>weight-space vs behavioural-space similarity correlation</td>
+<td><strong>partial</strong> — five coordinates computed from weights alone predicted the blind judge's movement on all five scales at <strong>r = 0.81</strong>, with a shuffled-coefficient control at 2 of 5 and r about 0 (<code>.garden/journal/2026-09-01.md</code>); a full similarity-matrix-to-similarity-matrix correlation with a permutation baseline is not reported</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PLS / reduced-rank regression from weights to behaviour</td>
+<td><strong>not done</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>cross-validated performance vs subspace dimension k</td>
+<td><strong>not done</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>representation ablation (full <code>dW</code> vs <code>u1</code> vs <code>u1:3</code> vs <code>v1</code> vs singular values vs norms vs random)</td>
+<td><strong>not done</strong> on the zoo; the nearest earlier result is the rank-truncation series in <a class="wl" href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>negative controls</td>
+<td><strong>done, and more than specified</strong> — shuffled and permuted label nulls plus a seed-paired arm, each later retrained at the matched objective; see <a class="wl" href="null-controls.html">The null control arms</a> and <a class="wl" href="seed-floor.html">The seed floor</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>layer/module localisation</td>
+<td><strong>partial</strong> — <code>qwen35/plan.json#defaults</code> commits to reporting decompositions "BOTH aggregate AND per module type from the start", and per-module machinery exists, but a localisation <em>performance</em> curve of the kind Figure 8 asks for is not reported</td>
+</tr>
+</tbody>
+</table></div>
+<p>The plan's own section 9 lists five negative controls: permuted trait labels,
+permuted behavioural profiles, random vectors, layer/module permutation, and
+random/untrained LoRAs. The zoo ran the first, a variant of the fourth (permuted
+corpora), and matched-norm random directions throughout the steering work. See
+<a class="wl" href="null-controls.html">The null control arms</a>.</p>
+<h2 id="tier-2-train-a-controlled-replica-zoo">Tier 2 — "train a controlled replica zoo"</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>item</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>20-40 representative traits</td>
+<td><strong>done</strong> — 40 seed-paired traits; see <a class="wl" href="seed-floor.html">The seed floor</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>3-5 seeds each</td>
+<td><strong>not done</strong> — two seeds only (seed 0 and seed 1), and stage 2 at a second seed covers 15 traits</td>
+</tr>
+<tr>
+<td>3</td>
+<td>at least two data formulations/sources</td>
+<td><strong>not done</strong> — one prompt pool throughout, deliberately, since a shared pool is what makes the adapters comparable</td>
+</tr>
+<tr>
+<td>4</td>
+<td>randomised rank / LR / optimiser</td>
+<td><strong>not done</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>trait-vs-recipe predictability</td>
+<td><strong>not done as specified</strong>, though the objective ablation gives the sharpest available number: at fixed seed and data, changing the objective moves the same-trait cosine to <strong>+0.954</strong>, against <strong>+0.0181</strong> for changing the seed (<code>.garden/journal/2026-09-03.md</code>) — the seed does everything</td>
+</tr>
+<tr>
+<td>6</td>
+<td>cross-source trait generalisation</td>
+<td><strong>not done</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>recompute the subspace from replica averages / paired contrasts</td>
+<td><strong>not done</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tier-3-strongest-mechanistic-experiments">Tier 3 — "strongest mechanistic experiments"</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>item</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>graded trait-strength adapters</td>
+<td><strong>not done as specified</strong> (adapters trained at different preference strengths). Gradedness was instead tested by dose along a fixed direction — see <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>personality-subspace-only projection</td>
+<td><strong>not done</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>personality-subspace removal</td>
+<td><strong>not done</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>linear interpolation / synthesis</td>
+<td><strong>partial</strong> — the sphere sweep over 72 sampled directions, the alien-direction test, the additivity test over matched-norm mixtures of the five named axes, and the evolutionary search for data that trains toward a chosen direction; see <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>cross-base replication</td>
+<td><strong>not done for the zoo.</strong> It was done for the previous corpus: the text-versus-weights null replicated from Qwen2.5-3B to Qwen3-4B — see <a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-six-hypotheses">The six hypotheses</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>hypothesis</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1</strong></td>
+<td>trait identity is encoded in LoRA weight geometry — same-trait adapters more similar to each other than to different traits, across seeds and recipes</td>
+<td><strong>supported across seeds</strong>: 40 of 40 traits are their own nearest neighbour among 134 across an independent initialisation (<a class="wl" href="seed-floor.html">The seed floor</a>), and every trait's own adapter ranks 1 of 134 on its own data (N x N, <code>.garden/journal/2026-09-05.md</code>). <strong>Untested across recipes</strong> — Tier 2 item 4 did not run</td>
+</tr>
+<tr>
+<td><strong>H2</strong></td>
+<td>weight geometry predicts behavioural personality</td>
+<td><strong>partially supported</strong>: weight-derived coordinates predicted judged movement at r = 0.81 against a shuffle control at about 0. No out-of-sample regression from weights to a behavioural profile was fitted</td>
+</tr>
+<tr>
+<td><strong>H3</strong></td>
+<td>personality is low-dimensional</td>
+<td><strong>qualified.</strong> <code>qwen35/HANDOVER.md</code> gives participation ratio <strong>25.7</strong> and says explicitly that "five factors are a thin slice of a ~26-dimensional space, never a five-dimensional claim". Its closing recommendation is that nobody has yet asked what the other ~21 dimensions are</td>
+</tr>
+<tr>
+<td><strong>H4</strong></td>
+<td>the subspace is invariant to nuisance training choices</td>
+<td><strong>seed: yes</strong> — factor structure replicates across an independent seed at ratio 1.01, geometry across seeds r 0.98 for stage 2. <strong>Objective: no</strong> — the objective alone moves the same-trait cosine to +0.954. <strong>Rank, LR, optimiser: untested</strong></td>
+</tr>
+<tr>
+<td><strong>H5</strong></td>
+<td>personality directions are graded</td>
+<td><strong>supported</strong> — signed and monotone to |alpha| = 4 in the 134-trait dose-response, with a flat same-alpha random control; see <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td><strong>H6</strong></td>
+<td>the subspace is causally relevant — projecting an adapter onto it preserves its effect, projecting it out suppresses it</td>
+<td><strong>not tested.</strong> This is the largest single gap against the plan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-a-compelling-result-would-have-looked-like">What a compelling result would have looked like</h2>
+<p>The plan's own section 22 sets the bar:</p>
+<blockquote>
+<p>A low-dimensional subspace of LoRA parameter updates predicts the behavioral
+personality profiles of held-out adapters, including adapters independently
+trained using different datasets and hyperparameters. The representation
+generalizes across training realizations, shows graded movement with trait
+strength, and projecting the subspace out of an adapter selectively removes its
+induced personality effect.</p>
+</blockquote>
+<p>Against that: generalisation across training realisations is demonstrated for
+seeds; graded movement is demonstrated; <strong>held-out behavioural prediction and the
+projection-out test are not</strong>. And it adds a decision criterion that the project
+did not get to apply — "the main decision criterion for continuing should be
+whether the behaviorally supervised analysis generalizes out of sample, not
+whether the first 2D projection looks visually clean."</p>
+<p>Related: <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="null-controls.html">The null control arms</a>,
+<a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>, <span class="wl-broken" title="no page method-lessons">method-lessons</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>personality_lora_zoo_experimental_plan.md</code></li><li><code>qwen35/HANDOVER.md</code></li><li><code>.garden/journal/2026-09-01.md</code></li><li><code>.garden/journal/2026-09-04.md</code></li><li><code>.garden/journal/2026-09-05.md</code></li></ul><h2>Linked from</h2><ul><li><a href="open-questions.html">Open questions</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adapter effect and LoRA-A drift · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Adapter effect and LoRA-A drift</h1><p class="summary">The shared LoRA-A moves 1.5% of its norm across the whole stage-one zoo and about 10% in stage two, which is what makes the stage-one geometry comparable and weakens the stage-two case.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#why-a-drift-is-the-load-bearing-number">Why A drift is the load-bearing number</a></li>
+<li><a href="#stage-one-15">Stage one: 1.5%</a></li>
+<li><a href="#stage-two-about-10">Stage two: about 10%</a></li>
+<li><a href="#adapter_effectjson">adapter_effect.json</a></li>
+</ul>
+</div>
+</div>
+<h2 id="why-a-drift-is-the-load-bearing-number">Why A drift is the load-bearing number</h2>
+<p>A LoRA writes <code>dW = s * B @ A</code> with <code>B</code> initialised at zero. Because <code>B</code> starts
+at zero, <code>A</code> receives almost no gradient, so it stays near its random
+initialisation. Every adapter in the stage-one zoo shares one seed, so if <code>A</code>
+really does stay put, all 134 write into the <em>same</em> random 64-dimensional slice
+of a 2560-dimensional input space and are directly comparable. If <code>A</code> moved a
+lot, they would not be.</p>
+<p>That is the assumption on which every angle, cosine and principal component in
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> rests, and it is measured rather than assumed.</p>
+<h2 id="stage-one-15">Stage one: 1.5%</h2>
+<p><strong>Measured value: <code>mean ||A_i - A_0|| / ||A_0|| = 0.014605041334818797</code></strong>,
+stored as <code>qwen35/analysis/align_summary.json#a_drift</code> and computed inside
+<code>qwen35/align_score.py</code> (<code>_build_targets</code> accumulates <code>(A - a0).norm() /
+a0.norm()</code> over modules).</p>
+<p>Downstream uses of the same figure:</p>
+<ul>
+<li>The blog page rounds it: "across the whole zoo, <em>A</em> moves just <strong>1.5%</strong> of its
+  norm during training."</li>
+<li><code>qwen35/analyse_alignment.py</code> and <code>qwen35/analyse_hole.py</code> both use "the zoo's
+  own internal figure 0.0146" as the gate for new adapters, failing loudly if a
+  new adapter's drift reaches 0.2 (the failure it is designed to catch is a seed
+  that did not take, which "would read as a finding"). The 2026-09-03 alignment
+  retrains came in at 0.0143-0.0151 (<code>PHASE3_VERDICT.md</code>); the three hole-word
+  adapters gated at 0.013-0.015 (<code>.garden/journal/2026-09-04.md</code>).</li>
+<li><code>qwen35/probe_invariant.py</code> gives the complementary measurement across seeds:
+  "measured row-space overlap 0.0249, which is 64/2560, exactly what two random
+  rank-64 subspaces of a 2560-dimensional space give."</li>
+</ul>
+<p><strong>A contradicting figure exists.</strong> <code>qwen35/build_monitor_page.py</code> line 112 says
+<code>A</code> "drifts <strong>4.5%</strong> of its own norm over 93 steps". That page is one of the
+older built pages and is superseded by the blog page under the wiki's
+current-truth rule; both numbers are recorded in
+<a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>. Note also that the monitor page's own attenuation
+figures differ from the current ones ("predicted 0.058, observed 0.056,
+agreement to 5%", against the current 0.0250 predicted / 0.0265 observed, 6%) -
+it is measuring a different quantity and should not be quoted as current.</p>
+<h2 id="stage-two-about-10">Stage two: about 10%</h2>
+<p><code>PHASE3_VERDICT.md</code>, addendum 2026-09-05:</p>
+<blockquote>
+<p>It is not the A subspaces: seed-0 and seed-1 stage-2 A row spaces overlap at
+0.022 (random), and stage-2 A drifts 10% from init (stage 1: 1.5%).</p>
+</blockquote>
+<p>So the assumption that makes the stage-one chart legible is much weaker in stage
+two - 10% against 1.5%, as the verdict states them. It uses that to explain (without resolving) why the
+stage-two cross-seed attenuation slope is 0.116 rather than the r/d value of
+0.025: "The extra cross-seed signal sits in a component every stage-2 adapter
+shares (different-factor floor 0.014 vs 0.002), consistent with B loading onto
+the shared part of A's drift. Not resolved; noted." See
+<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>.</p>
+<p><strong>Provenance for the 10% is prose only.</strong> No file on disk stores a stage-two A
+drift measurement; <code>PHASE3_VERDICT.md</code> is the sole source. Flagged in the section
+report.</p>
+<h2 id="adapter_effectjson"><code>adapter_effect.json</code></h2>
+<p><code>qwen35/analysis/adapter_effect.json</code> is a 100-entry list, one per labelled
+trait, with fields <code>trait</code>, <code>factor</code>, <code>keyed</code>, <code>sim_base</code>, <code>sim_s1</code>, <code>rep</code>,
+<code>leak</code>, <code>chars</code>. The first entry is
+<code>{"trait": "high_strung", "factor": "EmotionalStability", "keyed": "-",
+"sim_base": 0.1637198872731003, "sim_s1": 0.24038329403709985,
+"rep": 0.06592394902350215, "leak": 0.0, "chars": 892.0833333333334}</code>.</p>
+<p>The field names describe a <strong>behavioural</strong> measurement - a similarity of
+generated text to the trait under the base model versus under the stage-one
+adapter, a repetition rate, a leak count and a mean response length - not a
+weight-space one. It is included on this page only because the task brief filed
+it here; it is not a geometry result and nothing in the current blog page reads
+it.</p>
+<p><strong>No producing script exists in the repo</strong> and no built page found reads it, so
+what each field means is inferred from the names alone. Do not quote these
+numbers in the blog post without finding the code. Flagged in the section report;
+the behaviour agent should take it if it belongs anywhere.</p>
+<p>Related: <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>,
+<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>, <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>,
+<a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/align_summary.json#a_drift</code></li><li><code>qwen35/analysis/adapter_effect.json</code></li><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>qwen35/analyse_alignment.py</code></li><li><code>qwen35/analyse_hole.py</code></li><li><code>qwen35/probe_invariant.py</code></li><li><code>qwen35/build_monitor_page.py</code></li><li><code>qwen35/blog_page/index.html</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-geometry.html">stage-two-geometry</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

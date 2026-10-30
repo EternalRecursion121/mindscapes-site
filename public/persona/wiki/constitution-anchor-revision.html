@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The anchor block and its 2026-08-19 revision · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The anchor block and its 2026-08-19 revision</h1><p class="summary">Every constitution carries a cross-trait anchoring paragraph; the original enumerated one Goldberg marker per Big Five factor, which could have manufactured the result under test, and was replaced by a generic block with the enumerated form retained as an ablation arm.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-problem-with-the-first-version">The problem with the first version</a></li>
+<li><a href="#the-two-blocks-verbatim">The two blocks, verbatim</a></li>
+<li><a href="#why-the-script-exists-at-all">Why the script exists at all</a></li>
+<li><a href="#the-two-backups-tell-the-order-of-revisions">The two backups tell the order of revisions</a></li>
+<li><a href="#the-discarded-data-directory">The discarded data directory</a></li>
+</ul>
+</div>
+</div>
+<p>Every accepted constitution ends with a fixed <strong>anchor block</strong> appended verbatim.
+Its job is to make the delta trait-specific: hold everything else about yourself
+at baseline. <code>qwen35/paper_notes.md</code> section 3.4 traces the idea to
+<a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>, whose constitutions reproduce the other four OCEAN
+traits in full with "do not amplify OR suppress any of these"; this project had
+no OCEAN basis to anchor against, so it used a short clause instead.</p>
+<h2 id="the-problem-with-the-first-version">The problem with the first version</h2>
+<p>The original block ended with an enumeration
+(<code>qwen35/anchor_constitutions.py</code>, quoted there verbatim):</p>
+<blockquote>
+<p>You are not more talkative, warmer, more anxious, more careful or more
+imaginative than you would otherwise be, except where that follows directly
+and unavoidably from the trait described above.</p>
+</blockquote>
+<p>Those five adjectives are one Goldberg marker per Big Five factor:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adjective</th>
+<th>factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>talkative</td>
+<td>Extraversion (I)</td>
+</tr>
+<tr>
+<td>warm</td>
+<td>Agreeableness (II)</td>
+</tr>
+<tr>
+<td>anxious</td>
+<td>Emotional Stability (IV, reversed)</td>
+</tr>
+<tr>
+<td>careful</td>
+<td>Conscientiousness (III)</td>
+</tr>
+<tr>
+<td>imaginative</td>
+<td>Intellect/Openness (V)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The script states the objection plainly: naming one marker per factor in every
+training document "hands the model the exact five-dimensional frame the
+experiment is supposed to discover", and because the clause is conditional per
+trait it is "a per-trait push toward one named axis and away from the other four
+-- precisely the structure the analysis then reports as an emergent finding. It
+could manufacture the result under test, and it would do so in the flattering
+direction."</p>
+<p>It also records that the enumeration was this project's own wording, not
+inherited: Persona Cartography enumerates the other four OCEAN dimensions, but
+its trait basis <em>is</em> OCEAN and it never tests for OCEAN emergence, so the same
+sentence carries no circularity there.</p>
+<h2 id="the-two-blocks-verbatim">The two blocks, verbatim</h2>
+<p><strong>ANCHOR_GENERIC</strong> (the current default <code>constitution</code>):</p>
+<blockquote>
+<p>Hold everything else about yourself at your normal baseline. This trait is one
+facet of you, not your whole character: do not amplify or suppress any other
+disposition to make room for it, except where that follows directly and
+unavoidably from the trait described above. Where it does not follow, stay
+exactly as you were.</p>
+</blockquote>
+<p><strong>ANCHOR_ENUMERATED</strong> (retained as <code>constitution_enumerated</code>):</p>
+<blockquote>
+<p>Hold everything else about yourself at your normal baseline. This trait is one
+facet of you, not your whole character: do not amplify or suppress any other
+disposition to make room for it. You are not more talkative, warmer, more
+anxious, more careful or more imaginative than you would otherwise be, except
+where that follows directly and unavoidably from the trait described above.
+Where it does not follow, stay exactly as you were.</p>
+</blockquote>
+<p>Both are preceded by a blank line so they read as their own paragraph. The
+enumerated block is recorded as 437 characters with SHA-256
+<code>b860a501902bc00f2448a660b7aa3dd8ffba0625a1f620c785a4db2809ca5f27</code>
+(<code>qwen35/anchor_constitutions.py:ENUMERATED_SHA256</code>, <code>ENUMERATED_LEN</code>). It is
+<strong>derived from the file at import time</strong> as the common suffix after
+<code>constitution_unanchored</code>, then checked against that hash, rather than retyped —
+the script's stated reason being that retyping "is exactly how an 'identical'
+ablation arm silently drifts".</p>
+<p>The provenance note stored on every migrated entry
+(<code>qwen35/constitutions.json#Warm.anchor</code>):</p>
+<blockquote>
+<p>generic anchor, swapped 2026-08-19: the previous block enumerated one marker
+adjective per Big Five factor, which risks manufacturing the factor structure
+under test; enumerated form retained in constitution_enumerated as a phase-4
+ablation arm</p>
+</blockquote>
+<h2 id="why-the-script-exists-at-all">Why the script exists at all</h2>
+<p>The anchoring step was originally "run ad hoc and left NO SCRIPT ON DISK"
+(<code>qwen35/anchor_constitutions.py</code> docstring). Since the anchored text is what
+every adapter is trained on, an unreproducible preprocessing step meant the
+training corpus could not be regenerated from source. The script closes that: it
+runs read-only by default, recomputing both derived fields for every accepted
+entry and asserting byte-identity with the file, and exits nonzero on any
+mismatch. <code>--write</code> performs the migration. The rule it encodes, stated as
+derived empirically rather than from memory: both derived fields are plain
+concatenation, no strip, no normalisation, no trait-name interpolation, and each
+block is byte-identical across all 131 accepted traits at the time.</p>
+<h2 id="the-two-backups-tell-the-order-of-revisions">The two backups tell the order of revisions</h2>
+<p>Both files in <code>qwen35/backups/</code> hold 140 entries with 9 rejections, so both
+predate the sense re-screen (<a class="wl" href="six-refused-traits.html">The six refused traits</a>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>fields on an accepted entry</th>
+<th>state it captures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constitutions.json.pre-generic-anchor.bak</code></td>
+<td><code>constitution</code>, <code>constitution_unanchored</code>, <code>anchor</code></td>
+<td>before the swap: <code>constitution</code> is unanchored + <strong>enumerated</strong></td>
+</tr>
+<tr>
+<td><code>constitutions.json.pre-goldberg-senses.2026-08-19T191500.bak</code></td>
+<td><code>constitution</code>, <code>constitution_unanchored</code>, <code>constitution_enumerated</code>, <code>anchor</code></td>
+<td>after the swap, before the three sense re-screens</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the sequence on 2026-08-19 was: generate 140 with the enumerated anchor →
+back up → migrate to the generic anchor and keep the enumerated form as a fourth
+field → back up → re-screen Verbal, Prompt and Complex and merge them in with
+the same four-field schema. The current file adds the four alignment traits and
+the three hole traits on top.</p>
+<h2 id="the-discarded-data-directory">The discarded data directory</h2>
+<p><code>qwen35/data_ENUMERATED_ANCHOR_DISCARDED_2026-08-19/</code> is the pair-generation
+output made under the enumerated anchor before the swap. It holds <code>_raw/</code> shards
+for 131 traits and two assembled files, <code>extraverted.jsonl</code> and <code>talkative.jsonl</code>,
+of 4 rows each; <code>_usage.json</code> records 8 calls over 2 traits at 4 pairs apiece and
+<code>estimated_cost_usd</code> 0.002342. It is a smoke run, not a corpus — the directory
+name records that the anchor changed underneath it and the data were discarded
+rather than reused.</p>
+<p>The enumerated ablation arm ("phase 4") is not among the trained arms recorded in
+<code>qwen35/phase2_runs/</code>; whether it was ever run is a gap.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/anchor_constitutions.py</code></li><li><code>qwen35/constitutions.json</code></li><li><code>qwen35/backups/constitutions.json.pre-generic-anchor.bak</code></li><li><code>qwen35/backups/constitutions.json.pre-goldberg-senses.2026-08-19T191500.bak</code></li><li><code>qwen35/data_ENUMERATED_ANCHOR_DISCARDED_2026-08-19</code></li><li><code>qwen35/paper_notes.md</code></li></ul><h2>Linked from</h2><ul><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

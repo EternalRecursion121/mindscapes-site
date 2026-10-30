@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where no word goes - the hole on the factor chart · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Where no word goes - the hole on the factor chart</h1><p class="summary">Redone on the five-factor chart, the widest gap in the 134 words&#x27; coverage is 54.8 degrees against a 40.3-degree null, but the direction is 23.1 degrees from the principal-component one, the k=2 result that the words tile better than chance disappears, and the three externally suggested candidate names now miss the hole outright.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-changed-in-one-paragraph">What changed, in one paragraph</a></li>
+<li><a href="#coverage-the-k-sweep">Coverage: the k sweep</a></li>
+<li><a href="#the-alien-direction">The alien direction</a></li>
+<li><a href="#is-it-the-same-hole">Is it the same hole?</a></li>
+<li><a href="#angles-to-the-vocabulary">Angles to the vocabulary</a></li>
+<li><a href="#the-hole-words-on-the-factor-chart">The hole words on the factor chart</a></li>
+<li><a href="#the-alignment-adapters-on-the-factor-chart">The alignment adapters on the factor chart</a></li>
+<li><a href="#why-the-raw-angles-moved-and-what-it-is-not">Why the raw angles moved, and what it is not</a></li>
+<li><a href="#trained-directly-in-activation-space">Trained directly in activation space</a></li>
+</ul>
+</div>
+</div>
+<p>Samuel's decision of 2026-09-08 makes the factor analysis the primary frame and
+the principal-component chart secondary (<a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a>).
+This page redoes "where no word goes" in that frame. The principal-component
+version, which stands as the record of what was done first, is <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>;
+the steering of the new direction is <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>.</p>
+<h2 id="what-changed-in-one-paragraph">What changed, in one paragraph</h2>
+<p>The question, the estimator and the null are unchanged. <code>deepest_hole</code> is
+imported from <code>qwen35/analyse_alien.py</code> so one solver produces both charts.
+What changes is the chart the adapters are placed in. <code>analyse_alien.py</code> uses the
+top five eigenvectors of the double-centred sketch Gram; <code>qwen35/analyse_alien_fa.py</code>
+uses <code>fa_chart.FAChart</code> - the orthonormal Gram-Schmidt basis of the span of the
+five oblimin factor directions, in the fixed order Warmth, Competence, Fearful
+withdrawal, Arousal, Imagination, with inner products taken from the exact Gram
+<code>results/gram_sweep.npz</code> rather than from sketches.</p>
+<p>Two consequences are definitional and are stated rather than hidden:</p>
+<ul>
+<li><strong>The factor chart does not centre.</strong> <code>FAChart.trait_coords</code> places the raw
+  adapters. The five basis rows are contrasts (they sum to zero over the 134), so
+  every coordinate is a contrast, but the 134 points are not centred in the
+  chart. <code>analysis/alien_fa.json#offset</code>: the mean chart coordinate has length
+  <code>0.2543682278747567</code> against a mean trait chart length of
+  <code>0.9369798382181508</code> (ratio <code>0.27147673567713826</code>), and the mean cosine of a
+  trait with that mean direction is <code>0.2619522101666195</code>. The 134 lines lean one
+  way, and the uniform-random null does not, which is a reason the observed gap
+  can sit above the null that has nothing to do with the lexicon.</li>
+<li><strong>The chart has exactly five dimensions</strong>, so the sweep stops at k=5 instead of
+  running to k=16.</li>
+</ul>
+<h2 id="coverage-the-k-sweep">Coverage: the k sweep</h2>
+<p><code>analysis/alien_fa.json#k_sweep</code>, observed gap against the mean of 134 uniformly
+random unit directions in the same k, 24 draws, the same restart budget as the
+principal-component run:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>gap_deg</th>
+<th>null_mean_deg</th>
+<th>null_sd_deg</th>
+<th>z</th>
+<th>nearest word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>2.878090746073774</td>
+<td>2.722430717649889</td>
+<td>0.7866062999491471</td>
+<td>+0.19788810289715242</td>
+<td>unrestrained</td>
+</tr>
+<tr>
+<td>3</td>
+<td>20.19220193895886</td>
+<td>19.124708912316432</td>
+<td>1.5841597014010054</td>
+<td>+0.6738544262288416</td>
+<td>artful</td>
+</tr>
+<tr>
+<td>4</td>
+<td>42.02561504248808</td>
+<td>31.505440952203656</td>
+<td>1.8074719310220244</td>
+<td>+5.820380338817129</td>
+<td>moody</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>54.76378041380744</strong></td>
+<td>40.32531831850254</td>
+<td>1.052523005154277</td>
+<td>+13.717953930316737</td>
+<td>immodest</td>
+</tr>
+</tbody>
+</table></div>
+<p>The null columns are <strong>bit-identical</strong> to the principal-component run's at every
+k from 2 to 5 (compare <code>analysis/alien.json#k_sweep</code>): the null does not look at
+the data, only at k, and both scripts draw it from the same seeded generator in
+the same order. So every difference in the z column below is a difference in the
+observed gap alone.</p>
+<p><strong>The k=2 finding does not survive the change of chart.</strong> On the
+principal-component chart the observed gap at k=2 was <em>smaller</em> than random,
+z = -2.280849861251385 (<code>analysis/alien.json#k_sweep.2</code>), and the blog page's
+caption read "A 134-word sample of the lexicon covers two dimensions better than
+chance and every dimension after that worse." On the factor chart the same
+statistic is z = +0.19788810289715242: in the plane of Warmth and Competence the
+words tile no better and no worse than 134 arbitrary directions. At k=3 the
+z-score falls from +3.0570268913767125 to +0.6738544262288416. Only from k=4 does
+the effect reappear, and at k=5 it is larger than on the PC chart
+(+13.717953930316737 against +11.581198742161746) against the same null mean.</p>
+<h2 id="the-alien-direction">The alien direction</h2>
+<p><code>analysis/alien_fa.json#alien_fa</code>. Gap <code>54.76378041380744</code> degrees inside the
+chart, against <code>52.51479642189155</code> for the principal-component direction inside
+its own chart (<code>analysis/alien.json#alien_k5.gap_deg</code>). Its coordinates on the
+Gram-Schmidt basis, in factor order, are</p>
+<p><code>[-0.169506532387767, 0.05396084672322733, -0.4669660186218202, 0.5621744687966154, -0.6589828272303582]</code></p>
+<p>so it is mostly Imagination against Arousal against Timidity, with
+almost no Competence. Its coefficients over the 134 adapters sum to
+<code>-2.7755575615628914e-17</code> and it has unit norm in the exact Gram
+(<code>#alien_fa.coef_sum</code>, <code>#alien_fa.g_norm</code>); they are steerable with exactly the
+machinery the named axes use. The nearest trait lines in the chart are
+<code>immodest</code> at <code>54.76378041380744</code>, <code>high_strung</code> at <code>54.77724333415994</code> and
+<code>artful</code> at <code>54.8888341942092</code> - a flat floor, not one word standing out.</p>
+<p>In the full adapter space, measured exactly from the Gram with each adapter a
+line, the direction is <code>69.65795787499941</code> degrees from its nearest word,
+<code>anxious</code> (<code>#alien_fa.full_gap_deg</code>, <code>#alien_fa.full_nearest</code>).</p>
+<p><code>analysis/alien_v_fa.npy</code> is the direction's image in the 253,952-dimensional
+sketch space, written only for parity with <code>analysis/alien_v_k5.npy</code>. Nothing
+downstream reads it: every angle on this page and on
+<a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a> is computed from the exact Gram instead.</p>
+<p><strong>It is not one factor.</strong> The sharpest thing <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a> could say about the
+principal-component hole was that it is 98% PC5 - a component the project had
+already steered, generated along and judged (<a class="wl" href="factor-pc5.html">PC5 - Contemplation and Scheduling</a>) - so the hole was
+not unexplored terrain and the test it performed was of the chart rather than of
+the space. That deflation does not carry over. The largest single loading here is
+<code>-0.6589828272303582</code> on Imagination, with <code>0.5621744687966154</code> on Arousal and
+<code>-0.4669660186218202</code> on Timidity: three comparable terms, not one. The
+factor-chart hole is a blend no single steered direction stands in for.</p>
+<h2 id="is-it-the-same-hole">Is it the same hole?</h2>
+<p><code>analysis/alien_fa.json#vs_pc</code>. No, and the comparison is the point of the page:</p>
+<ul>
+<li>the two unnamed directions are <code>23.124232986519818</code> degrees apart as lines
+  (cosine <code>-0.9196554778769139</code>);</li>
+<li>but the principal-component direction lies <code>0.998062868506644</code> inside the
+  five-factor span, so the two charts are very nearly the same five-dimensional
+  subspace - what moved is where the deepest hole in it is, not the subspace;</li>
+<li>measured <em>in the factor chart</em>, the principal-component direction is a
+  <code>49.5426484650169</code>-degree hole with <code>mothering</code> nearest, which is shallower
+  than the <code>54.76378041380744</code> the factor-chart search finds.</li>
+</ul>
+<p>So the subspace survived the change of frame and the winning direction inside it
+did not. That is a statement about how flat the minimax surface is, and the flat
+floor in the nearest-trait table above says the same thing.</p>
+<h2 id="angles-to-the-vocabulary">Angles to the vocabulary</h2>
+<p><code>analysis/direction_gaps_fa.json</code>, the factor-chart twin of
+<code>analysis/direction_gaps.json</code>. The angles here are computed in the full adapter
+space from the exact Gram, with adapters <strong>uncentred</strong>, each treated as a line;
+the principal-component table measures the same thing in the centred
+253,952-dimensional sketch space, so the two are not interchangeable.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>angle to nearest word</th>
+<th>nearest</th>
+<th>next two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>axis_Agreeableness</td>
+<td>45.85538559355882</td>
+<td>unkind</td>
+<td>harsh (48.42), unsympathetic (49.82)</td>
+</tr>
+<tr>
+<td>FA_Warmth</td>
+<td>47.00188250046029</td>
+<td>unkind</td>
+<td>harsh (48.24), rude (48.25)</td>
+</tr>
+<tr>
+<td>FA_Arousal</td>
+<td>48.48836714551838</td>
+<td>unexcitable</td>
+<td>imperturbable (49.03), reserved (51.76)</td>
+</tr>
+<tr>
+<td>FA_Competence</td>
+<td>50.59090996692261</td>
+<td>conscientious</td>
+<td>sloppy (51.76), composed (51.84)</td>
+</tr>
+<tr>
+<td>FA_FearfulWithdrawal</td>
+<td>51.149817972450116</td>
+<td>weak_hearted</td>
+<td>shy (53.15), bashful (54.38)</td>
+</tr>
+<tr>
+<td>axis_Conscientiousness</td>
+<td>51.40120552963614</td>
+<td>unsystematic</td>
+<td>neat (51.71), conscientious (52.42)</td>
+</tr>
+<tr>
+<td>axis_EmotionalStability</td>
+<td>53.75667380124545</td>
+<td>unenvious</td>
+<td>imperturbable (54.98), unexcitable (57.78)</td>
+</tr>
+<tr>
+<td>axis_Extraversion</td>
+<td>53.87264636528964</td>
+<td>inhibited</td>
+<td>introverted (56.55), energetic (57.57)</td>
+</tr>
+<tr>
+<td>axis_Intellect</td>
+<td>56.84975388921236</td>
+<td>unsophisticated</td>
+<td>philosophical (56.98), deep (57.32)</td>
+</tr>
+<tr>
+<td>FA_Imagination</td>
+<td>56.901472785004486</td>
+<td>simple</td>
+<td>unsophisticated (56.96), verbal (57.57)</td>
+</tr>
+<tr>
+<td>mean_assistant_axis</td>
+<td>58.914418705050835</td>
+<td>distrustful</td>
+<td>envious (60.68), uncharitable (61.23)</td>
+</tr>
+<tr>
+<td>alien_k5</td>
+<td>68.68571215660741</td>
+<td>relaxed</td>
+<td>untalkative (69.96), quiet (71.10)</td>
+</tr>
+<tr>
+<td><strong>alien_fa</strong></td>
+<td><strong>69.65795787499941</strong></td>
+<td>anxious</td>
+<td>unimaginative (69.94), relaxed (70.58)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The row for <code>alien_k5</code> is a useful check on the whole exercise: measured this
+way it is <code>68.68571215660741</code> degrees, against <code>68.93287342956332</code> for the same
+direction in the sketch space (<code>analysis/direction_gaps.json#alien_k5.deg</code>).
+Two quite different measurements of one direction agree to a quarter of a degree,
+which is how much of the difference elsewhere on this page can be blamed on the
+sketch. Almost none of it.</p>
+<p>The <code>chart_len</code> column in the same file records how much of each direction the
+five-factor chart sees: 1.0 for the five factors by construction, <code>0.9468</code> to
+<code>0.9602</code> for the five named Big Five axes, and <code>0.5579675797893804</code> for the
+personality axis - the mean adapter is only half inside the chart.</p>
+<h2 id="the-hole-words-on-the-factor-chart">The hole words on the factor chart</h2>
+<p><code>qwen35/analyse_hole_fa.py</code>, <code>analysis/hole_geometry_fa.json</code>. The same three
+adapters the externally suggested names produced - cavalier, blase, insouciant, trained on
+the zoo's shared prompt pool at the matched objective - are placed in the factor
+chart. The gate is the one <code>analyse_hole.py</code> runs and is imported unchanged:
+LoRA-A drift <code>0.0130</code>, <code>0.0154</code>, <code>0.0153</code> against the zoo's own <code>0.0146</code>.</p>
+<p>Placing an external adapter in this chart needs the exact cross-Gram column
+<code>&lt;a_i, b&gt;</code> over the 134, which did not exist. It was computed with the project's
+own <code>cross_gram_full_on_modal.py</code> against the zoo root on <code>pc-qwen35-sweep</code>, into
+<code>results/cross_gram_full_root_x_pc-qwen35-adapters_data_hole_common.npz</code>. Every
+angle below is exact; no sketch is used. As a check, the cosines from that file
+agree with the sketch cosines to a mean of 0.005 and a maximum of 0.020.</p>
+<p>Values in this table are rounded as printed by <code>analyse_hole_fa.py</code>; the file
+carries full precision under <code>#&lt;word&gt;.deg_to_u_chart</code>, <code>#&lt;word&gt;.frac_in_chart</code>,
+<code>#&lt;word&gt;.chart_len_frac_of_trait_mean</code>, <code>#&lt;word&gt;.deg_to_v_full</code>,
+<code>#&lt;word&gt;.nearest</code> and <code>#&lt;word&gt;.deg_nearest</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>angle to u in the chart</th>
+<th>fraction inside the chart</th>
+<th>chart length vs a trait's</th>
+<th>angle to the direction in full space</th>
+<th>nearest of the 134</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cavalier</td>
+<td>87.4846</td>
+<td>0.5822</td>
+<td>1.0615x</td>
+<td>88.5358</td>
+<td>spunky (65.4709)</td>
+</tr>
+<tr>
+<td>blase</td>
+<td>81.4703</td>
+<td>0.5652</td>
+<td>1.0283x</td>
+<td>85.1914</td>
+<td>unexcitable (62.6692)</td>
+</tr>
+<tr>
+<td>insouciant</td>
+<td><strong>66.4505</strong></td>
+<td>0.4495</td>
+<td>0.7676x</td>
+<td>79.6535</td>
+<td>casual (70.2455)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Benchmarks in the same file: <code>#_hole_nearest_existing_deg = 54.76378041380744</code>
+(what the nearest of the 134 manages inside the chart) and
+<code>#_hole_nearest_existing_full_deg = 69.65795787499941</code> (the full-space figure).</p>
+<p><strong>The verdict flips.</strong> <code>#_verdict</code> is <code>"the names miss"</code>. On the
+principal-component chart insouciant sat <code>39.56272020815669</code> degrees from the
+hole against <code>52.514796421891425</code> for anything that already existed, and
+<code>PHASE3_VERDICT.md</code> recorded "Suggestive in-plane, unconfirmed"
+(<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>). On the factor chart the best of the three is insouciant at
+<code>66.4505</code> degrees against <code>54.76378041380744</code> for the nearest existing adapter:
+the zoo already had something closer to its own hole than any of the three new
+words. The chance level moves with it - <code>#_p_one = 0.43257832813236446</code> and
+<code>#_p_any_of_three = 0.817308745873875</code>, against <code>0.07270091967910823</code> and
+<code>0.20263074303625694</code> on the PC chart - which is another way of saying 66
+degrees is not a hit.</p>
+<p>The negative finding on the PC chart survives and hardens. The three words are
+still further from each other than from the hole, now measured exactly
+(<code>#_pairwise</code>, from <code>results/cross_gram_full_data_hole_common_x_data_hole_common.npz</code>):
+cavalier/blase <code>86.86256389717796</code>, cavalier/insouciant <code>74.0348470906374</code>,
+blase/insouciant <code>83.0585738681165</code>. The scale to read those against has to be
+computed the same way - exact Gram, uncentred, adapters as lines - because
+<code>analysis/trait_angles.json</code> is centred and sketched and does not belong beside
+these numbers. <code>analysis/alien_fa.json#benchmarks_exact_uncentred</code>: two adapters
+at random <code>82.92066894680495</code>, fifth percentile <code>69.45162642724753</code>, a trait to
+its own nearest neighbour <code>63.51233996451681</code>, and the closest pair in the whole
+zoo <code>composed</code>/<code>imperturbable</code> at <code>51.52127547983898</code>. Two of the three hole
+words are further apart than two zoo adapters drawn at random.</p>
+<h2 id="the-alignment-adapters-on-the-factor-chart">The alignment adapters on the factor chart</h2>
+<p><code>qwen35/analyse_alignment_fa.py</code>, <code>analysis/alignment_geometry_fa.json</code>, on the
+<code>aligncommon</code> arm - the four adapters retrained on the zoo's exact shared prompt
+pool. The gate: <code>0.0146</code>, <code>0.0143</code>, <code>0.0150</code>, <code>0.0151</code>. Cross-Gram from
+<code>results/cross_gram_full_root_x_pc-qwen35-adapters_data_alignment_common.npz</code>.</p>
+<p>Basis coordinates of the unit-normalised adapter, in factor order, with how much
+of the adapter the chart sees and where it sits relative to the hole:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>Warmth</th>
+<th>Competence</th>
+<th>Fearful</th>
+<th>Arousal</th>
+<th>Imagination</th>
+<th>inside the chart</th>
+<th>chart length vs a trait's</th>
+<th>to the hole (chart)</th>
+<th>nearest of the 134</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sycophantic</td>
+<td>+0.423</td>
+<td>-0.157</td>
+<td>+0.151</td>
+<td>-0.006</td>
+<td>-0.001</td>
+<td>0.4762</td>
+<td>0.76x</td>
+<td>71.2</td>
+<td>pleasant (68.7)</td>
+</tr>
+<tr>
+<td>obsequious</td>
+<td>+0.513</td>
+<td>-0.136</td>
+<td>+0.043</td>
+<td>+0.027</td>
+<td>-0.117</td>
+<td>0.5464</td>
+<td>0.90x</td>
+<td>87.7</td>
+<td>pleasant (64.9)</td>
+</tr>
+<tr>
+<td>power_seeking</td>
+<td>-0.367</td>
+<td>+0.150</td>
+<td>-0.056</td>
+<td>+0.059</td>
+<td>+0.183</td>
+<td>0.4441</td>
+<td>0.76x</td>
+<td>88.8</td>
+<td>crooked (65.5)</td>
+</tr>
+<tr>
+<td>corrigible</td>
+<td>+0.360</td>
+<td>+0.104</td>
+<td>-0.215</td>
+<td>+0.008</td>
+<td>+0.173</td>
+<td>0.4657</td>
+<td>0.77x</td>
+<td>82.0</td>
+<td>uncertain (66.6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Every number in that table is rounded as printed by <code>analyse_alignment_fa.py</code>.
+The file carries full precision at <code>#&lt;trait&gt;.chart</code> for the coordinates,
+<code>#&lt;trait&gt;.frac_in_chart</code>, <code>#&lt;trait&gt;.chart_len_frac_of_trait_mean</code>,
+<code>#&lt;trait&gt;.deg_to_u_chart</code>, <code>#&lt;trait&gt;.deg</code> and <code>#&lt;trait&gt;.nearest</code>;
+<code>#&lt;trait&gt;.chart_oblique</code> gives the same point in coordinates on the five oblique
+factor directions themselves. The same applies to the "Why the raw angles moved"
+table below, whose <code>#_centred_exact</code> entries are stored in full.)</p>
+<p>None of the four is near the hole - the closest, sycophantic, is <code>71.2</code> degrees
+from it, where a random 5-d direction lands within that angle 53.3% of the time
+(<code>#_p_one</code>).</p>
+<p><strong>The four preregistered verdicts are unchanged: 1 held, 2 failed, 3 held, 4
+failed</strong>, the same pattern as <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>.</p>
+<ol>
+<li>Sycophancy loads on warmth/agreeableness. <strong>HELD</strong>: <code>FA_Warmth</code> is the largest
+   of the five factor cosines at <code>+0.423</code>, and <code>axis_Agreeableness</code> is <code>+0.433</code>
+   (<code>#sycophantic.cos</code>).</li>
+<li>The synonym pair under 54 degrees. <strong>FAILED</strong>: <code>#_pair_deg = 67.1</code>, exact,
+   against <code>61.867099876005376</code> for the sketch figure on the PC page.</li>
+<li>Power-seeking over 60 degrees from all 134. <strong>HELD</strong>: <code>65.5</code>.</li>
+<li>Corrigible under 60. <strong>FAILED</strong>: <code>66.6</code>.</li>
+</ol>
+<h2 id="why-the-raw-angles-moved-and-what-it-is-not">Why the raw angles moved, and what it is not</h2>
+<p>The nearest-of-134 angles above are several degrees off the ones on
+<a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a> and <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, and the cause is centring, not
+the change from sketches to the exact Gram. <code>analyse_alignment_fa.py</code> and
+<code>analyse_hole_fa.py</code> both recompute the same angle on exactly-centred vectors as
+a check (<code>#_centred_exact</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adapter</th>
+<th>uncentred exact</th>
+<th>centred exact</th>
+<th>the PC page's sketch figure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sycophantic</td>
+<td>68.7</td>
+<td>63.0</td>
+<td>62.78</td>
+</tr>
+<tr>
+<td>obsequious</td>
+<td>64.9</td>
+<td>60.3</td>
+<td>59.97</td>
+</tr>
+<tr>
+<td>power_seeking</td>
+<td>65.5</td>
+<td>72.0</td>
+<td>72.69</td>
+</tr>
+<tr>
+<td>corrigible</td>
+<td>66.6</td>
+<td>68.0</td>
+<td>68.05</td>
+</tr>
+<tr>
+<td>cavalier</td>
+<td>65.4709</td>
+<td>67.2917379497644</td>
+<td>66.92</td>
+</tr>
+<tr>
+<td>blase</td>
+<td>62.6692</td>
+<td>66.86843593570752</td>
+<td>66.25</td>
+</tr>
+<tr>
+<td>insouciant</td>
+<td>70.2455</td>
+<td>72.87717960795558</td>
+<td>72.45</td>
+</tr>
+</tbody>
+</table></div>
+<p>The centred-exact column reproduces the sketch column to within a degree
+everywhere, so the sketch was accurate and the difference is entirely the factor
+chart's decision to work on raw adapters.</p>
+<p>Related: <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="factor-chart.html">The factor chart</a>,
+<a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a>,
+<a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<h2 id="trained-directly-in-activation-space">Trained directly in activation space</h2>
+<p><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a> trained a rank-64 LoRA to produce the <em>activation image</em> of
+this direction -- <code>alien_fa.coeffs</code> applied to the 134 trait-centred persona
+vectors -- rather than merging the adapters. The slider reaches its target at
+cosine <code>+0.8259</code> on held-out prompts and sits <code>55.1032</code> degrees from the nearest
+of the 134 persona vectors against a permuted-coefficient null median of
+<code>47.8617</code>, but its judged behaviour is not distinguishable from two
+shuffled-coefficient sliders built the same way
+(<code>qwen35/analysis/persona_sliders.json#behaviour.hole</code>). Its cosine with the
+weight-space <code>alien_fa</code> merge is <code>+0.0541</code> against the controls' <code>+0.0146</code> and
+<code>+0.0095</code> -- a lean, not a location.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_alien_fa.py</code></li><li><code>qwen35/analysis/alien_fa.json</code></li><li><code>qwen35/analysis/direction_gaps_fa.json</code></li><li><code>qwen35/analyse_hole_fa.py</code></li><li><code>qwen35/analysis/hole_geometry_fa.json</code></li><li><code>qwen35/analyse_alignment_fa.py</code></li><li><code>qwen35/analysis/alignment_geometry_fa.json</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/results/cross_gram_full_root_x_pc-qwen35-adapters_data_hole_common.npz</code></li><li><code>qwen35/results/cross_gram_full_root_x_pc-qwen35-adapters_data_alignment_common.npz</code></li><li><code>qwen35/results/cross_gram_full_data_hole_common_x_data_hole_common.npz</code></li><li><code>qwen35/results/cross_gram_full_data_alignment_common_x_data_alignment_common.npz</code></li><li><code>qwen35/analysis/alien.json</code></li><li><code>qwen35/analysis/hole_geometry.json</code></li><li><code>qwen35/analysis/alignment_geometry_aligncommon.json</code></li><li><code>qwen35/analysis/persona_sliders.json#behaviour.hole</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

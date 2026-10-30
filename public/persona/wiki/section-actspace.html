@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activation space · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a></div><h1>Activation space</h1><ul class="secs"><li><a href="section-overview.html">[ overview ]</a></li><li><a href="section-zoo.html">[ building the zoo ]</a></li><li><a href="section-geometry.html">[ weight-space geometry ]</a></li><li><a href="section-factors.html">[ factors and axes ]</a></li><li><a href="section-behaviour.html">[ behaviour and interventions ]</a></li><li><a href="section-actspace.html">[ activation space ]</a></li><li><a href="section-history.html">[ history and literature ]</a></li><li><a href="section-traits.html">[ traits ]</a></li></ul><div class="cat"><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a><span class="badge current">current</span><span class="s">Everything needed to reproduce the three activation-space runs of 2026-09-05, and the list of things they do not establish.</span></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a><span class="badge current">current</span><span class="s">Three runs on 2026-09-05 asked whether a constitution used as a system prompt and an adapter trained on that constitution move Qwen3.5-4B&#x27;s residual stream the same way, and whether the 134 shifts are arranged the way the 134 weight updates are.</span></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a><span class="badge current">current</span><span class="s">Sixteen adapters run under each of sixteen constitutions saturate rather than stack when they agree (1.18 against 1.00 for the prompt alone and 0.70 for the adapter alone) and split roughly evenly when they conflict (0.50 / 0.52); a first pass on uncentred vectors wrongly reported that the prompt wins 16 of 22 conflicts.</span></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a><span class="badge current">current</span><span class="s">The 134 constitutions used as system prompts produce activation shifts whose 134x134 geometry correlates with the adapters&#x27; weight geometry at r 0.705 at layer 16 (max 0.775 at layer 19), but the weight-space hole does not transfer.</span></li><li><a href="prompting-versus-training.html">Prompting versus training</a><span class="badge current">current</span><span class="s">Synthesis of the three activation-space experiments for the blog: prompting a constitution and training on it move Qwen3.5-4B&#x27;s residual stream about equally far, along largely the same directions, into an arrangement that mostly matches the weight geometry, and when both are applied at once they saturate rather than stack.</span></li><li><a href="actspace-adapters.html">What the adapters do to activations</a><span class="badge current">current</span><span class="s">Each stage-1 adapter, run with no system prompt, moves the residual stream as far as the trait&#x27;s constitution does as a prompt (median ratio 1.01) and 62% of the way along the prompt&#x27;s own direction, but the adapters&#x27; activation geometry tracks their weight geometry (0.865) more closely than it tracks the prompts (0.781).</span></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

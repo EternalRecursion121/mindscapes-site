@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the 134-adapter zoo was built · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>How the 134-adapter zoo was built</h1><p class="summary">End-to-end account of the construction pipeline, from 140 trait words to 134 stage-one LoRA adapters, stage-two personas and the Hugging Face release.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-pipeline-in-numbers">The pipeline in numbers</a></li>
+<li><a href="#the-steps">The steps</a></li>
+<li><a href="#what-the-construction-is-for">What the construction is for</a></li>
+</ul>
+</div>
+</div>
+<p>The zoo is 134 LoRA adapters on <code>Qwen/Qwen3.5-4B</code>, one per personality-trait
+adjective. This page is the spine: each step links to the page that carries its
+numbers and its sources.</p>
+<h2 id="the-pipeline-in-numbers">The pipeline in numbers</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>step</th>
+<th>count</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goldberg unipolar Big Five markers, copied unchanged</td>
+<td>100</td>
+<td><code>qwen35/traits_primary.json</code></td>
+</tr>
+<tr>
+<td>adjectives drawn from the Condon lexicon</td>
+<td>40</td>
+<td><code>qwen35/traits_secondary.json</code></td>
+</tr>
+<tr>
+<td>trait words sent to the constitution writer</td>
+<td>140</td>
+<td><code>qwen35/genpairs.log:4</code></td>
+</tr>
+<tr>
+<td>refused as not naming a disposition, first pass</td>
+<td>9</td>
+<td><code>qwen35/backups/constitutions.json.pre-generic-anchor.bak</code></td>
+</tr>
+<tr>
+<td>re-screened on the inventory sense and accepted</td>
+<td>3</td>
+<td><code>qwen35/regen_goldberg_senses.py</code></td>
+</tr>
+<tr>
+<td>refused after the second screen</td>
+<td>6</td>
+<td><code>qwen35/constitutions.json</code></td>
+</tr>
+<tr>
+<td><strong>traits with a constitution, hence trainable</strong></td>
+<td><strong>134</strong></td>
+<td><code>qwen35/genpairs.log:4</code></td>
+</tr>
+<tr>
+<td>target preference pairs (134 x 500)</td>
+<td>67,000</td>
+<td><code>qwen35/genpairs.log:4</code></td>
+</tr>
+<tr>
+<td>pairs actually generated after three retry passes</td>
+<td>66,937</td>
+<td><code>qwen35/genpairs_retry3.log</code></td>
+</tr>
+<tr>
+<td>prompts common to all 134 traits</td>
+<td>445 of 500</td>
+<td><code>qwen35/genpairs_retry3.log</code></td>
+</tr>
+<tr>
+<td>stage-one DPO adapters</td>
+<td>134</td>
+<td><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></td>
+</tr>
+<tr>
+<td>stage-two introspection adapters</td>
+<td>134</td>
+<td><code>qwen35/analysis/merge_audit.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-steps">The steps</h2>
+<ol>
+<li><strong>Trait selection.</strong> 100 Goldberg markers copied byte-for-byte from the
+   earlier <code>sweep100</code> experiment (<a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a>); 40 more
+   adjectives drawn by k-means over sentence embeddings of a curated lexicon
+   (<a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>), after two earlier draws were thrown away
+   (<a class="wl" href="discarded-secondary-draws.html">The two discarded secondary draws</a>).</li>
+<li><strong>Constitutions.</strong> A teacher model writes a 120-200 word character document
+   per trait, and is allowed to refuse (<a class="wl" href="constitution-generation.html">Constitution generation</a>). Six
+   refusals stand (<a class="wl" href="six-refused-traits.html">The six refused traits</a>). Every accepted constitution then
+   carries a cross-trait anchoring paragraph, which was rewritten once to remove
+   a circularity (<a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>).</li>
+<li><strong>Preference pairs.</strong> One paired-teacher call per (trait, prompt) produces
+   both sides of a DPO pair (<a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>) over a prompt pool shared
+   byte-identically across traits (<a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>).</li>
+<li><strong>Stage one: DPO.</strong> The recipe was chosen by a phase-2 bake-off
+   (<a class="wl" href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a>) and is recorded per run in the container's own
+   metadata (<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <a class="wl" href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a>).</li>
+<li><strong>Stage two: introspection SFT plus a 0.25 linear merge.</strong> Open Character
+   Training's second stage, run bug-faithfully (<a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>).
+   The merge PEFT actually performs is not the merge the papers describe, and
+   the project measured and corrected it (<a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>).</li>
+<li><strong>Release.</strong> Two Hugging Face repositories under the <code>EternalRecursion</code>
+   namespace (<a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>), built from four Modal volumes
+   (<span class="wl-broken" title="no page modal-volumes">modal-volumes</span>), at a metered cost recorded in
+   <span class="wl-broken" title="no page zoo-spend-ledger">zoo-spend-ledger</span>.</li>
+</ol>
+<p>How the build was run — pre-registration, gates, the runner procedure and the
+traps each rule answers — is <span class="wl-broken" title="no page zoo-build-governance">zoo-build-governance</span>. Repetition in the
+stage-two corpora, a confound for comparing those adapters, is
+<a class="wl" href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a>.</p>
+<p>Later additions outside the 134 — four alignment-relevant traits and three
+candidate names for an unnamed direction — are in
+<a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>.</p>
+<h2 id="what-the-construction-is-for">What the construction is for</h2>
+<p>The design constraint behind almost every choice above is that two adapters must
+differ <em>by trait and by nothing else</em>. That is why the prompt pool is shared and
+asserted byte-identical, why all 134 adapters share one random LoRA-A, why the
+anchoring paragraph was rewritten to stop naming Big Five markers, and why the
+nulls exist. The geometric claims that rest on it are in <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>;
+the control arms are in <a class="wl" href="null-controls.html">The null control arms</a> and <a class="wl" href="seed-floor.html">The seed floor</a>. The two source
+papers are <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a> and <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>;
+where this project's recipe departs from them is recorded in
+<a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a>. Terms are defined in <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/select_traits.py</code></li><li><code>qwen35/constitutions.py</code></li><li><code>qwen35/gen_pairs.py</code></li><li><code>qwen35/make_common_pool.py</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/oct_stage2.py</code></li><li><code>qwen35/HANDOVER.md</code></li><li><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></li><li><code>qwen35/genpairs.log</code></li><li><code>qwen35/genpairs_retry3.log</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="teacherscreen.html">The teacher screen</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

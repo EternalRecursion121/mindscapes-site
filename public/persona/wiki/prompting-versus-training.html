@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompting versus training · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-actspace.html">Activation space</a></div><h1>Prompting versus training</h1><p class="summary">Synthesis of the three activation-space experiments for the blog: prompting a constitution and training on it move Qwen3.5-4B&#x27;s residual stream about equally far, along largely the same directions, into an arrangement that mostly matches the weight geometry, and when both are applied at once they saturate rather than stack.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#1-the-prompted-personas-are-arranged-like-the-trained-ones">1. The prompted personas are arranged like the trained ones</a></li>
+<li><a href="#2-training-lands-in-about-the-same-place-by-about-the-same-distance">2. Training lands in about the same place, by about the same distance</a></li>
+<li><a href="#3-both-at-once-they-saturate-and-neither-overrides-the-other">3. Both at once: they saturate, and neither overrides the other</a><ul>
+<li><a href="#the-correction-worth-keeping-in-the-post">The correction worth keeping in the post</a></li>
+</ul>
+</li>
+<li><a href="#4-the-one-place-the-two-spaces-disagree">4. The one place the two spaces disagree</a></li>
+<li><a href="#the-claim-stated-carefully">The claim, stated carefully</a></li>
+</ul>
+</div>
+</div>
+<p>This is the section of the blog post the activation-space arm exists to write.
+It is built by <code>actspace_section()</code> in <code>qwen35/build_blog_page.py</code> (lines
+1654-1755) and appears on <code>qwen35/blog_page/index.html</code> under the heading
+"Prompting versus training". Every number below is stated with the page that
+holds its source.</p>
+<h2 id="the-question">The question</h2>
+<p>The zoo's geometry is a geometry of weight updates (<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>). Each
+of those updates came from training on preference data conditioned on one
+document -- the trait's constitution (<a class="wl" href="constitution-generation.html">Constitution generation</a>). There is a much
+cheaper thing you can do with that same document: hand it to the base model as a
+system prompt. Then the trait is not in the weights at all, it is in the context.</p>
+<p>If both produce "the same trait", the two ought to agree. Three experiments ask
+in what sense they do.</p>
+<h2 id="1-the-prompted-personas-are-arranged-like-the-trained-ones">1. The prompted personas are arranged like the trained ones</h2>
+<p>Give the base model each of the 134 constitutions as a system prompt, average the
+residual stream over its answers to a fixed 64 questions, subtract the same
+average with no system prompt: a persona vector per trait
+(<a class="wl" href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a> for the construction; <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a> for the
+design).</p>
+<p>Correlating the 134x134 trait-cosine matrix of those vectors with the adapters'
+weight-space one, trait-centred so that a shared component cannot carry the
+number, gives <strong>r = 0.705 at layer 16</strong>, the layer fixed in advance
+(label-shuffle <strong>p = 0.0005</strong>, the floor of a 2000-shuffle test). The curve runs
+from <strong>0.52 at layer 0</strong> to a <strong>maximum of 0.775 at layer 19</strong> and stays near
+0.75 to the end. A trait's nearest neighbour in one space is its nearest
+neighbour in the other for <strong>45 of 134</strong>, against 1 by chance. A Procrustes fit
+of the two 134x5 PC-score matrices gives <strong>R^2 = 0.535</strong> against a shuffle null
+of 2% (the blog rounds this to "54% of the variance"). -- <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></p>
+<p>The spectra differ: the first five components hold <strong>23 / 16 / 15 / 8 / 5%</strong> of
+the variance in activations against <strong>43 / 32 / 7 / 5 / 2%</strong> in weights. The
+activation cloud is flatter and higher-dimensional; the <em>ordering</em> of the traits
+survives anyway. -- <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></p>
+<p><strong>What this buys the argument.</strong> The weight-space geometry is not an artefact of
+LoRA, of AdamW, or of the shared initialisation. The same 134 documents, with no
+training at all, reproduce most of the same arrangement.</p>
+<p><strong>What it does not buy.</strong> The Big Five tests also pass on the activation Gram
+(signed factor separation <strong>+0.142</strong>, bipolarity gap <strong>+0.337</strong>, against
+<strong>+0.122</strong> and <strong>+0.239</strong> in weights) and this should impress nobody: the
+constitutions are text <em>about</em> the traits. The project says so in both its own
+write-up and on the page. -- <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></p>
+<h2 id="2-training-lands-in-about-the-same-place-by-about-the-same-distance">2. Training lands in about the same place, by about the same distance</h2>
+<p>Now load each stage-1 adapter with <strong>no</strong> system prompt and measure the shift
+against the same baseline.</p>
+<ul>
+<li><strong>Magnitude: median |A| / |P| = 1.01.</strong> Training on a constitution's data moves
+  the residual stream as far as reading that constitution does.</li>
+<li><strong>Direction: the adapter delivers a median 62%</strong> of the prompt's shift along
+  the prompt's own direction. Same-trait cosine <strong>+0.60</strong>; across unrelated
+  traits <strong>+0.34</strong>.</li>
+<li><strong>Containment: 41%</strong> of the adapters' activation shift lies inside the
+  five-dimensional subspace the prompt shifts span, <strong>64%</strong> inside the top forty,
+  where a random subspace of the same size captures about 1%.</li>
+</ul>
+<p>-- <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a></p>
+<p>That +0.34 floor across unrelated traits is not noise. Every adapter and every
+prompt moves activations partly along one common direction -- the
+activation-space shadow of the personality axis, the zoo's leading component
+(<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>). It is the reason every geometry number in this section is
+computed after trait-centring, and ignoring it produced one wrong headline
+(below).</p>
+<p><strong>But training leaves its own signature.</strong> The adapters' arrangement in
+activation space tracks their arrangement in <strong>weight</strong> space at <strong>0.865</strong>, more
+closely than it tracks the prompts (<strong>0.781</strong>), and more closely than the prompts
+track the weights (<strong>0.737</strong>). Fine-tuning does not simply install the prompt's
+effect; it installs something that resembles other fine-tunes.
+-- <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a></p>
+<p>The oddest single fact in the arm is in the control window. With an adapter
+loaded and no prompt, the <em>user's own tokens</em> -- a question the model has not
+answered yet -- barely move (|A|/|P| <strong>0.26</strong>, 5% of the prompt's shift), and yet
+across traits that tiny movement is ordered like the weights at <strong>r = 0.917</strong>.
+-- <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a></p>
+<h2 id="3-both-at-once-they-saturate-and-neither-overrides-the-other">3. Both at once: they saturate, and neither overrides the other</h2>
+<p>Sixteen adapters x sixteen constitutions x the same 64 questions, 256 conditions.
+Because every one of these vectors shares a large common shift (raw pairwise
+cosines around <strong>+0.8</strong>), the questions are asked of the <strong>trait-specific</strong>
+parts, with the mean prompt shift, mean adapter shift and mean combined shift
+removed. -- <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a></p>
+<ul>
+<li><strong>Matched (adapter and prompt name the same trait): 1.18</strong> along that trait's
+  own direction, in units of the prompt's shift -- where the prompt alone gives
+  <strong>1.00</strong>, the adapter alone <strong>0.70</strong>, and addition would give <strong>1.70</strong>.
+  Saturation, not stacking.</li>
+<li><strong>Additivity:</strong> predicting the combined shift as adapter-plus-prompt leaves a
+  residual of <strong>62%</strong> of its norm for matched pairs, <strong>70%</strong> for different-factor
+  pairs; least-squares weights around <strong>0.68</strong> on the adapter and <strong>0.62</strong> on the
+  prompt.</li>
+<li><strong>Conflict (an adapter for one pole under the constitution for the other, 22
+  pairs): 0.50</strong> along the prompt's trait and <strong>0.52</strong> along the adapter's, with
+  the combined model nearer the prompt's persona in <strong>8 of 22</strong>. Neither wins.</li>
+<li><strong>Before the model generates</strong>, on the user-turn tokens, the two effects
+  essentially add (blog: residual <strong>33%</strong>, weights <strong>0.96</strong> and <strong>0.92</strong>). The
+  saturation is a property of generation, not of the representation.</li>
+</ul>
+<p>-- <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a></p>
+<p>Individual pairs vary a lot around that even split: <code>disorganized</code> adapter under
+an <code>organized</code> prompt ends up <strong>-0.17</strong> along the adapter's own trait -- the
+prompt wins outright -- while <code>anxious</code> adapter under a <code>relaxed</code> prompt stays on
+the adapter's side (cosine <strong>+0.83</strong> against <strong>+0.35</strong>). -- <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a></p>
+<h3 id="the-correction-worth-keeping-in-the-post">The correction worth keeping in the post</h3>
+<p>The first pass at this experiment, on uncentred vectors, reported that the prompt
+was nearer in <strong>16 of 22</strong> conflicts -- i.e. that a system prompt largely
+overrides a trained trait. That was an artefact of the shared component. On the
+trait-specific parts the count is <strong>8 of 22</strong> and the conclusion reverses. The
+lesson the project filed: <em>any comparison of steered activations must remove the
+common shift first, or it measures "was the model steered" and not "toward
+what".</em> -- <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a></p>
+<h2 id="4-the-one-place-the-two-spaces-disagree">4. The one place the two spaces disagree</h2>
+<p>The weight-space "hole" -- the direction in the adapters' top-5 subspace furthest
+from every trait, the character the lexicon has no word for (<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>) --
+is a zero-sum combination of the 134 adapters. Apply <strong>exactly those
+coefficients</strong> to the 134 persona vectors and the result lands <strong>47.8 degrees</strong>
+from its nearest trait, which is precisely where a random permutation of the same
+coefficients lands (<strong>median 47.7</strong>).</p>
+<p>There is no hole there. The gap is a property of how these adapters sit in weight
+space, not of the trait set. The blog draws the consequence in the hole section
+itself: the earlier phrasing, "a character the lexicon lacks a word for", should
+be read as "a direction the <em>adapters</em> leave open".
+-- <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a></p>
+<h2 id="the-claim-stated-carefully">The claim, stated carefully</h2>
+<p>Prompting a constitution and training on it are <strong>commensurable</strong>: same order of
+magnitude of movement, largely overlapping directions, and an arrangement across
+134 traits that matches at r 0.705 at the primary layer and at most 0.775 across
+the 33 layers. They are not
+<strong>identical</strong>: the adapter delivers about two thirds of the prompt's direction,
+its cloud resembles other adapters more than it resembles the prompts, and the
+one structure that is distinctive to the weight cloud -- the hole -- does not
+transfer. And when you apply both, you do not get twice the trait; you get about
+1.18 times it.</p>
+<p>Limits, in full, at <a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>: one base model, one training
+procedure, stage-1 adapters only, one primary layer, sixteen traits in the cross
+experiment, and no behavioural judging anywhere in the arm.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/ACTSPACE_RESULTS.md</code></li><li><code>qwen35/blog_page/index.html</code></li><li><code>qwen35/build_blog_page.py#actspace_section</code></li><li><code>qwen35/analysis/actspace_geometry.json</code></li><li><code>qwen35/analysis/actspace_adapters_geometry.json</code></li><li><code>qwen35/analysis/actspace_cross_geometry.json</code></li><li><code>.garden/journal/2026-09-05.md</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

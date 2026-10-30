@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 34 Lexicon traits and how they were drawn · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The 34 Lexicon traits and how they were drawn</h1><p class="summary">Forty adjectives were drawn from Condon et al.&#x27;s 2,818-word trait-descriptive set by k-means over sentence embeddings plus a random within-cluster pick; six were later refused, leaving the 34 unlabelled Lexicon traits.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-15</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-source">The source</a></li>
+<li><a href="#the-funnel">The funnel</a></li>
+<li><a href="#the-draw-itself">The draw itself</a></li>
+<li><a href="#how-the-34-behave-in-the-analysis">How the 34 behave in the analysis</a></li>
+</ul>
+</div>
+</div>
+<p>The zoo's second trait set exists so that the geometry can be looked at with
+words that were <strong>not</strong> chosen for their relation to the Big Five. Forty were
+drawn; six were later refused by the constitution writer
+(<a class="wl" href="six-refused-traits.html">The six refused traits</a>), leaving 34 trained adapters. In the project's own
+labelling these carry <code>"factor": "Lexicon"</code> and <code>"keyed": "+"</code> for every entry
+(<code>qwen35/traits_secondary.json</code>), which is a placeholder, not a claim: they have
+no Big Five label and appear in no labelled test.</p>
+<h2 id="the-source">The source</h2>
+<p>Condon, D. M., Coughlin, J., &amp; Weston, S. J. (2022) — the Trait Descriptive
+Adjectives master key of the <code>pie-lab/tda</code> item bank, fetched from
+<code>https://raw.githubusercontent.com/pie-lab/tda/master/masterkey.tab</code> and cached
+locally as <code>qwen35/tda_masterkey.tab</code>
+(<code>qwen35/traits_secondary_provenance.json#source_url</code>,
+<code>#source_description</code>). The cached file's SHA-256 is recorded as
+<code>904533eb01b5650bbcec93104737e7050fcac9438591dea4d664f0fdf24a0190</code>
+(<code>#source_sha256</code>).</p>
+<p>Rows per response form: A 2806, B 2805, C 13, D 12
+(<code>#rows_per_form</code>). The set is described as 2,818 trait-descriptive adjectives,
+each appearing once per response form.</p>
+<p>The blog page describes it as "Condon's 2,818-word trait-descriptive set (built
+to subsume Goldberg's 1,710)" (<code>qwen35/build_blog_page.py</code>).</p>
+<h2 id="the-funnel">The funnel</h2>
+<p><code>qwen35/traits_secondary_provenance.json#counts_by_stage</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>stage</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rows in master key</td>
+<td>5,636</td>
+</tr>
+<tr>
+<td>unique adjectives</td>
+<td>2,818</td>
+</tr>
+<tr>
+<td>after familiarity filter</td>
+<td>2,408</td>
+</tr>
+<tr>
+<td>after primary-set exclusion</td>
+<td>2,303</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Familiarity floor.</strong> <code>wordfreq.word_frequency(w, 'en') &gt;= 1.197e-08</code>, where the
+threshold is the 5th percentile of that frequency over the 100 words in
+<code>traits_primary.json</code> (<code>#familiarity_threshold</code>,
+<code>#familiarity_threshold_derivation</code>). It removed 410 words
+(<code>#n_dropped_by_familiarity</code>), among them <em>frightenable</em>, <em>unrepressible</em>,
+<em>inirritable</em>, <em>unhardy</em>, <em>weariless</em>. It is described in the provenance file as
+an archaism guard derived from the primary set, not a judgement about
+acceptability.</p>
+<p><strong>Primary-set exclusion.</strong> Exact lowercase match or Porter stem match against the
+100 primary words (<code>#exclusion_rule</code>) removed 105
+(<code>#n_excluded_as_primary_overlap</code>) — for example <em>quiet</em>, <em>bold</em>, <em>unemotional</em>,
+<em>unintellectual</em> as exact matches and <em>philosophizing</em> by the stem
+<code>philosoph</code>. The two sets have to be disjoint or the geometry comparison between
+them means nothing.</p>
+<p><strong>Filters deliberately removed in this draw</strong> (<code>#filters_removed</code>): a
+part-of-speech filter, a dispositional-versus-physical filter and a
+"publishability" WordNet-gloss sieve. All three were carried over from the
+discarded draws and are gone because the Condon source is adjective-only and
+trait-descriptive by construction. The provenance file records the specific
+reason the gloss sieve was dropped: it "deleted 'virtuous', kept 'lustful'".
+See <a class="wl" href="discarded-secondary-draws.html">The two discarded secondary draws</a>.</p>
+<h2 id="the-draw-itself">The draw itself</h2>
+<ul>
+<li>Embeddings: <code>sentence-transformers/all-mpnet-base-v2</code>, 768 dimensions, run
+  locally at no API cost, over all 2,303 survivors
+  (<code>#embedding_model</code>, <code>#embedding_dim</code>, <code>#embedding_cost</code>, <code>#n_embedded</code>).</li>
+<li>Clustering: k-means, <code>n_clusters = 40</code>, <code>seed = 0</code> (<code>#n_clusters</code>, <code>#seed</code>).</li>
+<li>Pick: <code>numpy.default_rng(0)</code>; members are ordered by distance to the cluster
+  centroid only as a tie-break, then a <strong>uniform random index</strong> is taken — "a
+  RANDOM MEMBER, not the centroid word" (<code>#draw_rule</code>).</li>
+</ul>
+<p>Cluster sizes range from 22 to 114 over all 40 clusters (<code>#cluster_sizes</code>, minimum and maximum read directly). The recorded
+<code>chosen_rank_by_centroid_distance</code> per cluster shows the random pick at work:
+<code>thrifty</code> was rank 0 of 43 in cluster 07, <code>parasitic</code> rank 69 of 74 in cluster
+19, <code>supersensitive</code> rank 70 of 86 in cluster 21.</p>
+<p>The 40 chosen words, in cluster order
+(<code>qwen35/traits_secondary_provenance.json#clusters.*.chosen</code>):</p>
+<p>effeminate, unconformable, chivalrous, inarticulate, gruff, splenetic,
+frightened, thrifty, insensitive, self-sacrificing, composed, inspired, artful,
+busy, hard-shelled, uncertain, guilty, callow, melancholy, parasitic,
+courageous, supersensitive, crooked, worldly-minded, casual, immodest,
+defenseless, engaging, ornery, unforgiving, learned, spunky, unenlightened,
+significant, dependable, liberal, weak-hearted, cowardly, sleepy, mothering.</p>
+<p>Six of those — unconformable, frightened, busy, defenseless, significant, sleepy
+— never reached training; see <a class="wl" href="six-refused-traits.html">The six refused traits</a>.</p>
+<h2 id="how-the-34-behave-in-the-analysis">How the 34 behave in the analysis</h2>
+<p>Reported in <code>qwen35/build_blog_page.py</code> (the current-truth built page), for the
+34 against the 100 markers: the five-dimensional subspace of the markers alone
+and of all 134 agree at principal cosines of 0.94-0.996; a Lexicon word keeps
+25% of its variance inside the markers' top five components against 29% for a
+held-out marker; a Lexicon word's nearest marker is a median 68 degrees away
+against 65 degrees for a marker's nearest other marker. The blog page's reading
+is that they are "slightly more off-axis than the markers, as words chosen
+without regard to the Big Five should be, and otherwise sit in the same cloud."
+The geometric detail belongs to <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<p>That partial check was extended on 2026-09-12 into a full held-out test:
+<a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a> factors the 100 markers alone, builds the
+factor chart from them, and places the 34 in it by their exact inner products
+with the 100, so the 34 contribute nothing to the frame they are scored in. The
+principal cosines between the 100-defined chart and the full 134 chart are
+0.9956114305232384, 0.99177462269438, 0.9910741726319335, 0.9800160292102036 and
+0.948126742343882
+(<code>qwen35/analysis/goldberg_only.json#test2a_the_34_in_a_chart_they_did_not_define.principal_cosines_100chart_vs_134chart</code>),
+which reproduces the 0.94-0.996 quoted above from a different construction. The
+34's coordinates agree between the two charts at a mean per-axis Pearson of
+0.9868075458499858, and an LLM rater with no access to any project data places
+them on the five Big Five scales at a mean correlation with their chart position
+of 0.609752433265043, against 0.6069404755557047 for the 100 markers scored by
+Goldberg's own keying. The 34 are located as accurately as the marker words are.</p>
+<p>Factored <strong>in isolation</strong>, the 34 return all five factors as well - each of the
+34-only solution's five takes a different 134 factor as its best match - but as a
+measurably poorer sample: mean absolute one-to-one Tucker congruence
+0.7275650651833419, which is the <strong>3rd percentile</strong> of 200 random 34-trait
+subsets of the 100 Goldberg markers scored the same way (their median is
+0.8701805028103853). The cause is coverage, not disagreement. Exactly <strong>one</strong> of
+the 34 has Arousal as its dominant chart axis and three have Imagination, against
+3.06 and 5.1 expected if they matched the markers' proportions
+(<code>qwen35/analysis/goldberg_only.json#lexicon_only.L4_axis_coverage_of_the_two_word_sets</code>),
+and those two factors are the ones that come back weakest, at 0.566 and 0.5492.
+A chart built from the 34 alone nevertheless places the 100 markers well enough
+to track Goldberg's keying at mean r 0.5898605380888562, which is
+0.9718589579131126 of what the full 134-word chart achieves. See
+<a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a>.</p>
+<p>In stage two the 34 were run as their own batch, described in the systemd unit
+as the "Lexicon validation set (held-out traits, never define the factor axes)"
+(<code>/etc/systemd/system/zoo-lex.service</code>). See <a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_secondary.json</code></li><li><code>qwen35/analysis/goldberg_only.json</code></li><li><code>qwen35/traits_secondary_provenance.json</code></li><li><code>qwen35/select_traits.py</code></li><li><code>qwen35/tda_masterkey.tab</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

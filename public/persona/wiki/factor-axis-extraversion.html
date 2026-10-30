@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>axis_Extraversion (the named Extraversion axis) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>axis_Extraversion (the named Extraversion axis)</h1><p class="summary">The simplest direction in the study - the mean of Goldberg&#x27;s ten positively-keyed Extraversion markers minus the ten negatively-keyed ones - sitting 52.8 degrees from its nearest adjective.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#construction">Construction</a></li>
+<li><a href="#the-markers">The markers</a></li>
+<li><a href="#geometry">Geometry</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div>
+<h2 id="construction">Construction</h2>
+<p><code>axis_F = unit( mean(dW over +keyed markers of F) - mean(dW over -keyed markers) )</code>,
+computed on the <code>stage1_k32</code> sketches
+(<code>qwen35/analyse_alignment.py</code>; <code>qwen35/analysis/qual_axes.json#directions</code>
+labels it "Extraversion (Goldberg positively-keyed markers minus
+negatively-keyed)"). It is not a fitted direction and it is not a principal
+component - it is an average of the very words it is named after, which is why
+the named axes sit closest to the lexicon of any directions in the study.</p>
+<p>Note this is <strong>not</strong> the <code>identity_Extraversion</code> construction, which is a scaled
+mean-of-20 minus mean-of-80 and is a different object
+(<code>qwen35/analysis/qual_identity_notes.md</code>).</p>
+<h2 id="the-markers">The markers</h2>
+<p>From <code>qwen35/traits_primary.json</code> (Goldberg's published unipolar markers, ten per
+pole):</p>
+<ul>
+<li><strong>+</strong>: Active, Assertive, Bold, Daring, Energetic, Extraverted, Talkative,
+  Unrestrained, Verbal, Vigorous</li>
+<li><strong>-</strong>: Bashful, Inhibited, Introverted, Quiet, Reserved, Shy, Timid,
+  Unadventurous, Untalkative, Withdrawn</li>
+</ul>
+<h2 id="geometry">Geometry</h2>
+<ul>
+<li>Angle to the nearest of the 134 trait lines
+  (<code>qwen35/analysis/direction_gaps.json#axis_Extraversion</code>):
+  <strong>52.777877</strong> degrees, nearest <em>unrestrained</em>, then <em>energetic</em> (53.67) and
+  <em>inhibited</em> (54.63).</li>
+<li>Leave-one-trait-out keying classification within the factor, unwhitened, k=30
+  (<code>analysis/geometry_stage1.json#unwhitened_loo_keying.Extraversion</code>):
+  accuracy <strong>1.0</strong> against a shuffled-null mean of 0.475, p = 0.0099.</li>
+<li>Pairwise absolute cosines with the other axes, unwhitened
+  (<code>#unwhitened_axis_abscos</code>): Conscientiousness 0.3872, EmotionalStability
+  0.3783, Agreeableness 0.1085, Intellect 0.0532. Whitened
+  (<code>#whitened_axis_abscos</code>) the same pairs are 0.0576, 0.0833, 0.0205, 0.0095.
+  The axes are only near-orthogonal in the whitened basis; see <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>.</li>
+<li>Reachability by existing preference data
+  (<code>analysis/align_summary.json#reach.axis_Extraversion</code>):
+  <code>best_set = 70.802005629614</code>, <code>ratio = 5.247926210910718</code> against the
+  random-direction floor.</li>
+<li>The traits whose data pushes hardest along it
+  (<code>align_summary.json#rows</code>, target <code>axis_Extraversion</code>):
+  extraverted, spunky, unrestrained, vigorous. See <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>.</li>
+</ul>
+<h2 id="steering">Steering</h2>
+<p><code>analysis/blog_data.json#replication.axis_Extraversion</code>: judged as
+<strong>Extraversion</strong>, <code>slope2 = +0.5333333333333331</code>,
+<code>sel2 = 3.269294836202112</code>, <code>slope4 = +0.5119047619047619</code>,
+<code>sel4 = 6.045848191543551</code>.</p>
+<p><code>analysis/qual_axes.json</code> records that the negative pole is "not introversion but
+disengagement: the model retreats into AI-identity disclaimers, declines tasks,
+and collapses to two-sentence answers (mean 572 chars at -4 vs 1757 at 0)", and
+that it breaks the chat template at -4. The positive pole is high social energy
+and approach motivation, exclamation-heavy and hype-registered at +2, "the most
+reliably monotone axis in the set". The recorded surprise: the AI-identity
+disclaimer count is strictly monotone in alpha - 16 / 14 / 8 / 4 / 3 / 3 / 2 at
+alpha -4 / -2 / -1 / 0 / +1 / +2 / +4. See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/axis_Extraversion.html</code> is historical.</p>
+<p>Related: <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a>, <a class="wl" href="factor-pc2.html">PC2 - Hedging and Bluntness</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>,
+<a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<a class="wl" href="big-five-history.html">History of the Big Five</a>, <a class="wl" href="trait-extraverted.html">Extraverted</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_alignment.py</code></li><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/analysis/qual_axes.json</code></li><li><code>qwen35/analysis/direction_gaps.json#axis_Extraversion</code></li><li><code>qwen35/analysis/blog_data.json#replication.axis_Extraversion</code></li><li><code>qwen35/analysis/align_summary.json#rows</code></li><li><code>qwen35/analysis/geometry_stage1.json</code></li></ul><h2>Linked from</h2><ul><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="trait-active.html">Active</a></li><li><a href="trait-assertive.html">Assertive</a></li><li><a href="trait-bashful.html">Bashful</a></li><li><a href="trait-bold.html">Bold</a></li><li><a href="trait-daring.html">Daring</a></li><li><a href="trait-energetic.html">Energetic</a></li><li><a href="trait-extraverted.html">Extraverted</a></li><li><a href="trait-inhibited.html">Inhibited</a></li><li><a href="trait-introverted.html">Introverted</a></li><li><a href="trait-quiet.html">Quiet</a></li><li><a href="trait-reserved.html">Reserved</a></li><li><a href="trait-shy.html">Shy</a></li><li><a href="trait-talkative.html">Talkative</a></li><li><a href="trait-timid.html">Timid</a></li><li><a href="trait-unadventurous.html">Unadventurous</a></li><li><a href="trait-unrestrained.html">Unrestrained</a></li><li><a href="trait-untalkative.html">Untalkative</a></li><li><a href="trait-verbal.html">Verbal</a></li><li><a href="trait-vigorous.html">Vigorous</a></li><li><a href="trait-withdrawn.html">Withdrawn</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

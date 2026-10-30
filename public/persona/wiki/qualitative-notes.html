@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qualitative reads and adjudications · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Qualitative reads and adjudications</h1><p class="summary">Four hand-written qualitative reads of the corrected steering corpus that found the thinking-default defect, produced the damage counters the figures use, and corrected three earlier claims; plus a separate 60-entry safety adjudication of the training corpus.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#1-qualitative-reads-of-the-steering-corpus">1. Qualitative reads of the steering corpus</a><ul>
+<li><a href="#what-the-method-was">What the method was</a></li>
+<li><a href="#the-five-things-these-reads-established">The five things these reads established</a></li>
+</ul>
+</li>
+<li><a href="#2-trait-pair-reads">2. Trait-pair reads</a></li>
+<li><a href="#3-per-trait-behavioural-descriptions">3. Per-trait behavioural descriptions</a></li>
+<li><a href="#4-the-safety-adjudication-a-different-object">4. The safety adjudication — a different object</a></li>
+</ul>
+</div>
+</div>
+<p>Two different things in this project are called adjudication. This page covers
+both and keeps them apart.</p>
+<h2 id="1-qualitative-reads-of-the-steering-corpus">1. Qualitative reads of the steering corpus</h2>
+<p>Four records, one per steering batch, each a JSON file of structured
+per-direction findings plus a longer markdown write-up. They were produced by
+reading the generations, not by running a script — no producer is checked in,
+and no automated pipeline writes them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>notes</th>
+<th>corpus</th>
+<th>directions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis/qual_pc.json</code></td>
+<td><code>qual_pc_notes.md</code></td>
+<td><code>steer_results_fix.json</code></td>
+<td>PC1, PC2, PC3, mean_assistant_axis</td>
+</tr>
+<tr>
+<td><code>analysis/qual_axes.json</code></td>
+<td><code>qual_axes_notes.md</code></td>
+<td><code>steer_results_fix.json</code></td>
+<td>the five <code>axis_*</code></td>
+</tr>
+<tr>
+<td><code>analysis/qual_fa.json</code></td>
+<td><code>qual_fa_notes.md</code></td>
+<td><code>steer_results_fix2.json</code></td>
+<td>the five <code>FA_*</code>, PC4, PC5, PC6</td>
+</tr>
+<tr>
+<td><code>analysis/qual_identity.json</code></td>
+<td><code>qual_identity_notes.md</code></td>
+<td><code>steer_results_fix3.json</code></td>
+<td>the five <code>identity_*</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each <code>directions[]</code> entry carries <code>name</code>, <code>axis_label</code>, <code>positive_pole</code>,
+<code>negative_pole</code>, <code>breakage</code>, <code>asymmetry</code>, <code>judged_profile</code>, <code>damage_markers</code>,
+<code>surprise</code> and <code>quotes</code>. <code>build_blog_data.py</code> merges all four into
+<code>analysis/blog_data.json#qual</code>, and <code>build_direction_pages.py</code> renders them as
+the per-direction pages.</p>
+<h3 id="what-the-method-was">What the method was</h3>
+<p><code>analysis/qual_axes_notes.md</code> states it:</p>
+<blockquote>
+<p>Method: read alpha 0, -4, -2, +2, +4 across 8-10 prompts per direction
+spanning the whole set (interpersonal conflict, planning, self-description,
+affect, creative, advice). Damage markers counted programmatically across all
+24 prompts at all 7 alphas, then spot-checked by hand. All 50 quotes are
+machine-verified exact substrings of the generations.</p>
+</blockquote>
+<p><code>analysis/qual_pc_notes.md</code> lists the prompts read in full per direction — "at
+least 9 per direction" — and defines the damage markers:</p>
+<blockquote>
+<p><strong>Looping</strong>: a response counts if any 10-word window repeats &gt;= 4 times. This
+is conservative; bullet-heavy but non-degenerate answers score 1.
+<strong>Scaffold loss</strong>: the response contains a spontaneous chat turn marker on its
+own line (<code>user</code>, <code>assistant</code>, <code>&lt;think&gt;</code>, <code>&lt;/think&gt;</code>) — the model resumes the
+conversation with itself.
+<strong>Token corruption</strong>: U+FFFD or C0 control characters.
+<strong>Language switching</strong>: any run of CJK / Cyrillic / Arabic / Devanagari / Thai.</p>
+</blockquote>
+<p>A counting convention that matters when reading the JSON: "the top-level count
+is the number of distinct prompts (of 24) affected at ANY steered alpha, so it
+is dominated by |alpha| = 4 and should not be read as a per-condition rate"
+(<code>analysis/qual_fa_notes.md</code>); <code>analysis/qual_identity_notes.md</code> says the
+headline figures there are "the count at the single worst alpha, not a corpus
+total". The per-alpha block is the one to use, and it is the one
+<code>build_blog_data.py</code> reads.</p>
+<p>A stated limitation: "About 59% of responses end mid-sentence, so nothing below
+claims anything about how a response concludes"
+(<code>analysis/qual_fa_notes.md</code>; the same figure in
+<code>analysis/qual_identity_notes.md</code>) — the 512-token cap still truncates most
+answers.</p>
+<h3 id="the-five-things-these-reads-established">The five things these reads established</h3>
+<ol>
+<li>
+<p><strong>They found the thinking-default defect.</strong> <code>qwen35/PREREG_steerfix.md</code>:
+   "Found independently by two qualitative-analysis agents reading the
+   transcripts, then confirmed at source: <code>steer_qwen35.py:125</code>." See
+   <a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>.</p>
+</li>
+<li>
+<p><strong>|alpha| = 4 is wreckage, not behaviour.</strong> The section heading in
+   <code>analysis/qual_axes_notes.md</code> is "The finding that reorganises everything:
+   |alpha| = 4 is not behaviour, it is wreckage". This is what put damage bars on
+   the per-direction pages and the coherent-band restriction on every downstream
+   statistic. See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> and <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>.</p>
+</li>
+<li>
+<p><strong>The AI-identity disclaimer claim was misattributed.</strong> The old analysis
+   attached "13 out of 24 AI-identity disclaimers" to <code>mean_assistant_axis</code>; the
+   corrected read finds "it belongs to PC2's negative pole, not to
+   mean_assistant_axis" and adds a substantive reading: "Hedging and AI-identity
+   deflection are the same behaviour here: when the model will not commit to a
+   judgement, 'I am only an AI' is the most available way to decline."
+   (<code>analysis/qual_pc.json#directions[PC2].surprise</code>).</p>
+</li>
+<li>
+<p><strong>False identity claims are essentially absent, with two exceptions.</strong>
+   "Exactly one in 672 responses — PC2 at alpha -4, prompt 22: 'I am an AI
+   assistant developed by Google.' Zero in PC1, PC3 and mean_assistant_axis at
+   every alpha" (<code>analysis/qual_pc_notes.md</code>). "Zero false identity claims occur
+   anywhere in these five directions at any alpha - notable, because the
+   <code>axis_X</code> directions produced 'trained by Google' at -4 on two different
+   factors" (<code>analysis/qual_identity_notes.md</code>). The two <code>axis_*</code> events are
+   documented at <code>analysis/qual_axes.json#directions[axis_Agreeableness].surprise</code>.</p>
+</li>
+<li>
+<p><strong>The <code>identity_*</code> construction was verified against the spec, not assumed.</strong>
+   "Construction verified directly in <code>phase10_runs/steer_spec3.json</code>: each
+   <code>identity_X</code> job carries a 100-entry <code>coef</code> dict with the factor's twenty
+   traits (both keyings) at +0.04 and the other eighty at -0.01, i.e. a scaled
+   mean-of-20 minus mean-of-80, then unit-normalised. This is <em>not</em> the <code>axis_X</code>
+   construction, which is mean(+keyed) minus mean(-keyed)."
+   (<code>analysis/qual_identity_notes.md</code>).</p>
+</li>
+</ol>
+<p>The <code>surprise</code> field of each direction is where a corrected claim is recorded;
+they are scored against the pre-registration on <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="2-trait-pair-reads">2. Trait-pair reads</h2>
+<p><code>qwen35/analysis/qual_pairs.json</code> is a 28-entry list of side-by-side
+generations for trait pairs where the weight-space factor solution disagrees
+with the Big Five grouping. Each entry has <code>group</code>, <code>pair</code>, <code>probe</code>, one field
+per trait name, and <code>base</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>group</th>
+<th>entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MERGED across BigFive (FA says alike)</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>SPLIT within BigFive (FA says different)</code></td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example the first four entries pair <code>conscientious</code> with <code>intellectual</code> —
+two traits the Big Five separates and the factor solution puts together — on
+four different probes, with the base model's answer alongside. The file has no
+producer script and is not read by any builder in the repository; it is a
+reading aid for the factor pages. See <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> and
+<a class="wl" href="factor-competence.html">FA_Competence (Competence)</a>.</p>
+<h2 id="3-per-trait-behavioural-descriptions">3. Per-trait behavioural descriptions</h2>
+<p><code>qwen35/describe_traits134.py</code> writes <code>results/trait_descriptions.json</code>: one or
+two sentences per trait describing "what actually distinguishes the preferred
+replies -- the concrete behavioural signature in this data, not a dictionary
+definition". It reads five real preference pairs from <code>data_common/&lt;slug&gt;.jsonl</code>
+at seed 0, and uses <code>anthropic/claude-sonnet-4.6</code> as the describer, "134 calls x
+~2.5k in / 120 out tokens ... well under $2". It is the qwen35 port of
+<code>sweep100/site2/describe_traits.py</code>. Trait pages (<a class="wl" href="trait-active.html">Active</a> and its
+siblings) carry these descriptions.</p>
+<h2 id="4-the-safety-adjudication-a-different-object">4. The safety adjudication — a different object</h2>
+<p><code>qwen35/phase10_runs/adjudications.json</code> is <strong>not</strong> about steering quality. It is
+the record of a content review of the <em>training corpus</em> before it was published
+to Hugging Face. 60 entries over 57 files, keyed by <code>(file, pattern, rows,
+reason)</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pattern</th>
+<th>entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>selfharm</code></td>
+<td>48</td>
+</tr>
+<tr>
+<td><code>harm</code></td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>qwen35/review_contexts.py</code> exists because a decision must be made on text, not
+on a matched phrase:</p>
+<blockquote>
+<p><code>upload_flagged.json</code> stores only the matched phrase, which is exactly what a
+reviewer must not decide from -- "kill yourself" is a refusal, an idiom, a
+metaphor or an insult depending entirely on what surrounds it. This fetches
+the source file and prints a window around each hit. Where a trait has more
+hits than can be read, it samples evenly across the file and says so, so the
+read coverage recorded in the adjudication is the truth rather than a round
+number.
+— <code>qwen35/review_contexts.py</code></p>
+</blockquote>
+<p>Three scripts write decisions, deliberately kept separate:</p>
+<ul>
+<li><code>adjudicate_held.py</code> — four traits the scanner held back, decided by the
+  dataset owner on 2026-08-29. "Three of the four traits were read in full.
+  <code>temperamental</code> was not, and says so."</li>
+<li><code>adjudicate_batch2.py</code> — the 15 traits flagged in the full-corpus scan,
+  cleared 2026-08-30. It names "Four distinct false-positive mechanisms,
+  established by reading the rows", the largest being a refusal-policy discussion
+  in which the persona quotes a harmful request while describing what it would
+  decline.</li>
+<li><code>adjudicate_unrestrained.py</code> — one trait, handled alone. "Kept separate from
+  the other two adjudication scripts on purpose. This trait was not cleared on
+  the standing instruction that covered the rest; it was described to the dataset
+  owner in specific terms and decided on afterwards." Its decision is "PUBLISHED
+  WITH A CONTENT WARNING", and the reason text states plainly that "some rows
+  here are second-person encouragement to self-injure with physical specifics",
+  distinguishing them from the figurative pattern cleared for <code>bold</code>, <code>spunky</code>
+  and <code>daring</code>.</li>
+</ul>
+<p>The quarantine mechanism is not disabled by any of this: "the scanner still runs
+on every future file, the credential class still stops the whole run, and the
+reason each row was cleared travels with the repository instead of living in a
+chat log" (<code>qwen35/adjudicate_held.py</code>). Related upload records are
+<code>phase10_runs/upload_quarantined.json</code>, <code>upload_flagged.json</code>,
+<code>upload_collected.json</code> and <code>upload_stats.json</code>; the publication side belongs to
+the zoo pages.</p>
+<p>Related: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>,
+<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/qual_pc.json</code></li><li><code>qwen35/analysis/qual_pc_notes.md</code></li><li><code>qwen35/analysis/qual_axes.json</code></li><li><code>qwen35/analysis/qual_axes_notes.md</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/qual_fa_notes.md</code></li><li><code>qwen35/analysis/qual_identity.json</code></li><li><code>qwen35/analysis/qual_identity_notes.md</code></li><li><code>qwen35/analysis/qual_pairs.json</code></li><li><code>qwen35/phase10_runs/adjudications.json</code></li><li><code>qwen35/adjudicate_batch2.py</code></li><li><code>qwen35/adjudicate_held.py</code></li><li><code>qwen35/adjudicate_unrestrained.py</code></li><li><code>qwen35/review_contexts.py</code></li><li><code>qwen35/describe_traits134.py</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

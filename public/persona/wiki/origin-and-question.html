@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Origin, and how the question changed shape three times · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Origin, and how the question changed shape three times</h1><p class="summary">The project began with three Discord messages on 2026-08-12 and moved from negative-trait control, to a gradient-to-gradient meta-model, to reading gradients, and finally to mapping trait geometry at scale.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-three-messages">The three messages</a></li>
+<li><a href="#shape-one-negative-trait-control-during-rl">Shape one: negative-trait control during RL</a></li>
+<li><a href="#shape-two-an-interpreter-for-gradients">Shape two: an interpreter for gradients</a></li>
+<li><a href="#shape-three-mapping-the-space">Shape three: mapping the space</a></li>
+<li><a href="#what-was-open-when-contextmd-was-written">What was open when CONTEXT.md was written</a></li>
+<li><a href="#a-note-on-the-name">A note on the name</a></li>
+</ul>
+</div>
+</div>
+<p>The authoritative narrative source is <code>CONTEXT.md</code>, written 2026-08-14 and
+deliberately organised <strong>by current truth rather than chronologically</strong>, with
+superseded claims marked in place — because several of its claims circulated
+before being fixed. This page preserves that organisation.</p>
+<h2 id="the-three-messages">The three messages</h2>
+<p>From <code>notebook--ideas.md</code> in the archived Discord export, 2026-08-12:</p>
+<ul>
+<li><strong>00:23:17</strong> — "Persona cartography + model to act on gradient"</li>
+<li><strong>00:23:50</strong> — "But look up persona cartography lesswrong"</li>
+<li><strong>00:24:04</strong> — "And think about a model that takes in a gradient and spits out a
+  gradient"</li>
+</ul>
+<p>That is the whole commission. It was not a project Samuel commissioned; it was an
+idea-development thread in <code>#ideas</code> that grew an experiment. A dedicated project
+channel was created on 2026-08-14 17:26.</p>
+<p>The LessWrong post is real and postdates the assistant's training data:
+<strong>Persona Cartography: Charting Language Model Personality Traits in Weight
+Space</strong> (Hawthorne, Koroliuk, Shalibashvili, Baines, Dumas, Voudouris, Africa;
+10 Jul 2026; arXiv:2607.07916). It trains 10 LoRAs for the Big Five traits and
+composes them by elementwise <code>dW</code> arithmetic. See
+<a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>. An external review of this project's blog page
+is written up in <span class="wl-broken" title="no page external-review">external-review</span>.</p>
+<h2 id="shape-one-negative-trait-control-during-rl">Shape one: negative-trait control during RL</h2>
+<p>Samuel's own framing, from the same thread: "persona cartography but for negative
+traits", then "during RL, train the main model on the RL objective, but train the
+meta model on not increasing the negative traits, so that you get selective
+generalisation". Map bad traits in weight space; during training, a
+gradient-transforming meta-model keeps updates from growing them.</p>
+<p>Where it sat in the literature (CONTEXT.md section 2):</p>
+<ul>
+<li><strong>"Selective generalisation" is an established term</strong> — Azarbal, Clarke, Cocola,
+  Factor, Cloud, AlignmentForum 16 Jul 2025. Their headline is that a simple <strong>KL
+  penalty to the base model on alignment data beat the more sophisticated
+  methods</strong>. That was the bar.</li>
+<li><strong>Projecting updates away from a bad direction is old</strong> — GEM (1706.08840),
+  A-GEM (1812.00420), PCGrad (2001.06782); safety-specific AsFT (2506.08473),
+  OGPSA (2602.07892). Anthropic's persona vectors (2507.21509) do the
+  activation-space cousin, "preventative steering".</li>
+<li><strong>Genuinely unoccupied</strong>: a <em>learned</em> transform rather than a closed-form
+  projection. The nearest precedent is LoRA.rar (2412.05148), a hypernetwork
+  emitting merge coefficients, in vision personalisation.</li>
+</ul>
+<p><a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> tested this shape directly, and it failed comprehensively:
+every scheme that constrained a direction or a scalar left the trait untouched;
+only the KL penalty on the output distribution worked. Not fatal to a
+gradient-to-gradient model, but it means its objective must be <strong>distributional
+rather than a projection constraint</strong>.</p>
+<h2 id="shape-two-an-interpreter-for-gradients">Shape two: an interpreter for gradients</h2>
+<p>"What if we trained a model to interpret a gradient" — a natural-language
+autoencoder for gradients. CONTEXT.md calls this "the current live direction, and
+it is the right one, for a reason the experiments below supply".</p>
+<p>The reason is that the diagonal is empty (CONTEXT.md section 2). The gradient
+interpretability literature runs the other way — integrated gradients, saliency,
+gradients used to explain <em>outputs</em>. Weight-diff to language exists (Diff
+Interpretation Tuning, 2510.05092); activation to language exists (LatentQA
+2412.08686, Activation Oracles 2512.15674); gradient to causal attribution exists
+(the Jacobian lens, 2607.15495). Gradient to natural language does not.</p>
+<p><em>(A later correction worth keeping: the paper Samuel was actually referring to
+when he said "LoRAcles" was found on 2026-08-16 to be
+</em><em>LoRAcles: Self-Supervised Weight-Space Interpretability at Scale</em><em> — De
+Schamphelaere, Bauer, Nanda, Ong, ICML 2026 Mechanistic Interpretability Workshop,
+OpenReview <code>x9MbM7QmQN</code>: models that take LoRA adapter weights as input and answer
+natural-language questions about them. The first answer given had matched the
+coined-sounding name to an unrelated security paper. Searching a coined name and
+finding </em><em>a</em><em> match is not finding </em><em>the</em><em> match.)</em></p>
+<p><a class="wl" href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a> licensed this shape and bounded it: content is present and
+linearly retrievable from a single gradient step, traits about twice as legible as
+planted facts — but the signal decays to nothing as the trait is learned, so
+<strong>monitoring is available and forensics is not</strong>.</p>
+<h2 id="shape-three-mapping-the-space">Shape three: mapping the space</h2>
+<p>The third shape is the one the project actually finished. It is not in
+CONTEXT.md's own list of three because CONTEXT.md was written on 2026-08-14, the
+night the 100-trait sweep launched. Samuel's message at 22:57:39 that evening —
+"pick a diverse set of 100 traits and try to train dpo loras for all of them ...
+in the morning I want you to do pca on what you have and then find what the
+principal components actually represent" — turned the project from <em>control and
+reading</em> into <em>cartography</em>.</p>
+<p>That is <a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, and after 2026-08-19 the standalone Qwen3.5-4B experiment
+that produced the 134-adapter zoo: <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>,
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<p>The arithmetic that motivated the scale-up is in the record for 2026-08-14: five
+adapters give four principal components and no power to detect low-dimensional
+structure, while $200 at 3B buys about 90 traits. "Ninety adapters is the
+difference between being able to answer the structure question and not."</p>
+<h2 id="what-was-open-when-contextmd-was-written">What was open when CONTEXT.md was written</h2>
+<p>CONTEXT.md section 5 lists four open items in the order it would take them. Their
+later fate:</p>
+<ol>
+<li><strong>Can similarity-retrievable content be made to speak?</strong> The actual gradient
+   interpreter. Never attempted.</li>
+<li><strong>Does DPO produce something prompting does not?</strong> Compare a prompted model
+   against an OCT-trained LoRA on the paper's own stability metrics (15-turn
+   drift, jailbreak rate). Described as "cheap, unrun, and it decides the whole
+   scaling question". Never run as specified — though the activation-space work of
+   2026-09-05 asks a neighbouring question and answers part of it; see
+   <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>.</li>
+<li><strong>Does the KL result survive a non-saturated task?</strong> Never run.</li>
+<li><strong>A second seed for the saturation decay curve.</strong> Never run.</li>
+</ol>
+<h2 id="a-note-on-the-name">A note on the name</h2>
+<p>From the project channel, 2026-08-14 17:26: the Discord channel is
+<code>#persona-cartography</code> because that is what Samuel called the thread and what he
+would search for, while the code directory is <code>persona-curvature</code>, coined early
+for an "is the space flat" framing. <strong>That hypothesis was refuted</strong>, so the
+directory name is legacy rather than descriptive. Neither was renamed.</p>
+<p>Related: <a class="wl" href="timeline.html">Timeline</a>, <span class="wl-broken" title="no page harness-context">harness-context</span>, <span class="wl-broken" title="no page method-lessons">method-lessons</span>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>~/projects/agent-harness/archive/discord-2026-08-31/rendered/notebook--ideas.md</code></li><li><code>~/projects/agent-harness/archive/discord-2026-08-31/rendered/projects--persona-cartography.md</code></li><li><code>~/projects/agent-harness/memory/projects/persona-curvature.md</code></li></ul><h2>Linked from</h2><ul><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

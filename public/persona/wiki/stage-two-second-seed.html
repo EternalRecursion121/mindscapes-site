@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stage two at a second seed · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Stage two at a second seed</h1><p class="summary">Fifteen traits put through the whole two-stage pipeline again from a second initialisation each find their own seed-zero stage-two adapter among 134 (15/15), the two seeds&#x27; cosine matrices agree at r = 0.978, and the attenuation slope is 0.116 - 4.6x the r/d prediction, unexplained.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-was-run">What was run</a></li>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#the-slope-that-is-not-rd">The slope that is not r/d</a></li>
+<li><a href="#the-arrangement-replicates">The arrangement replicates</a></li>
+<li><a href="#caveat-that-carries-over-from-stage-one">Caveat that carries over from stage one</a></li>
+<li><a href="#what-the-second-seed-later-settled">What the second seed later settled</a></li>
+</ul>
+</div>
+</div>
+<h2 id="what-was-run">What was run</h2>
+<p><code>PHASE3_VERDICT.md</code>, addendum 2026-09-05, "stage 2 at a second seed":</p>
+<blockquote>
+<p>Full OCT stage 2 (reflection + interaction generation, SFT, 0.25 merge) re-run
+for 15 traits (3 per factor, mixed keying) on the matched seed-1 stage-1
+adapters, SFT seed 1, outputs under /oct/seed1. Nothing skipped; 313-375
+optimizer steps; $226 planned, came in under.</p>
+</blockquote>
+<p>The 15 traits, from
+<code>qwen35/phase10_runs/results_oct2_15traits_...json#traits</code>:
+helpful, cold, harsh; organized, disorganized, careful; relaxed, anxious,
+fretful; extraverted, quiet, assertive; intellectual, simple, unimaginative.
+Every <code>sft</code> record in that file carries <code>sft_seed = 1</code> and
+<code>oct_root = "/oct/seed1"</code>, and <code>optimizer_steps</code> ranges 313 to 375 - matching the
+addendum. <code>.garden/journal/2026-09-05.md</code> records the launch (Samuel chose the
+15 traits; plan $226.28 against a $240 budget) and the completion ("all 15, under
+budget").</p>
+<p>The cross-Gram compares the 15 seed-1 <strong>SFT LoRAs</strong> against the 134 seed-0 SFT
+LoRAs - not the merged personas
+(<code>results/cross_gram_full_loras_introspection_x_seed1_loras_introspection.npz</code>,
+<code>names_a</code> length 134, <code>names_b</code> length 15). The within-run block used for the
+attenuation regression is <code>PC_WITHIN</code> = the seed-0 stage-2 134x134 block.</p>
+<h2 id="the-numbers">The numbers</h2>
+<p><code>qwen35/analysis/crossseed_arms_stage2.json</code> (a one-element list), against
+<a class="wl" href="seed-floor.html">The seed floor</a>'s stage-1 matched arm:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>statistic</th>
+<th>stage 2, seed 0 x seed 1</th>
+<th>stage 1 (matched)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same trait (n, mean, sd)</td>
+<td>15, <strong>+0.0672081002737389</strong>, 0.01628626466815444</td>
+<td>40, +0.01806099632415457, 0.0010534320757327785</td>
+</tr>
+<tr>
+<td>same factor, same keying (n, mean)</td>
+<td>139, +0.019521276970848524</td>
+<td>368, +0.006467775392607999</td>
+</tr>
+<tr>
+<td>same factor, opposite keying (n, mean)</td>
+<td>146, +0.012612093614441029</td>
+<td>392, -0.0021325710689666204</td>
+</tr>
+<tr>
+<td>different factor (n, mean)</td>
+<td>1710, <strong>+0.014086716786298033</strong></td>
+<td>4560, +0.0018307002389548663</td>
+</tr>
+<tr>
+<td>min same / max off</td>
+<td>0.04248138800846624 / 0.05140579106757132</td>
+<td>0.015933681838395445 / 0.015842137704656464</td>
+</tr>
+<tr>
+<td>separation</td>
+<td><strong>-0.00892440305910508</strong></td>
+<td>+9.154413373898065e-05</td>
+</tr>
+<tr>
+<td>top-1 of 134</td>
+<td><strong>15 / 15</strong>, mean rank 1.0</td>
+<td>40 / 40, mean rank 1.0</td>
+</tr>
+<tr>
+<td>signed bipolarity</td>
+<td>+0.006909183356407495</td>
+<td>+0.00860034646157462</td>
+</tr>
+<tr>
+<td>slope</td>
+<td><strong>0.11613455638961609</strong></td>
+<td>0.026542111376493285</td>
+</tr>
+<tr>
+<td>Pearson</td>
+<td>0.9307341253134205</td>
+<td>0.9966259140629706</td>
+</tr>
+<tr>
+<td>n pairs</td>
+<td>1995</td>
+<td>5320</td>
+</tr>
+</tbody>
+</table></div>
+<p>The addendum's table quotes the same values rounded (same trait +0.0672 sd
+0.0163; same factor same key +0.0195; different factor +0.0141; top-1 15/15;
+slope 0.116 Pearson 0.931).</p>
+<p><strong>One property of the stage-one result does not carry over, and the addendum does
+not mention it.</strong> In stage one the same-trait block is perfectly separated from
+the cross-trait block: <code>min_same</code> (0.01593) exceeds <code>max_off</code> (0.01584). In stage
+two it does not: <code>min_same = 0.04248</code> is <strong>below</strong> <code>max_off = 0.05141</code>, and
+<code>sep = -0.00892</code>. Top-1 identification is still 15/15 and mean rank is still 1.0,
+so every trait wins its own column; but there is no longer a global threshold
+separating same-trait from different-trait pairs. Recorded in the section report.</p>
+<h2 id="the-slope-that-is-not-rd">The slope that is not r/d</h2>
+<p><code>PHASE3_VERDICT.md</code>:</p>
+<blockquote>
+<p>The slope is 4.6x the r/d prediction. It is not the A subspaces: seed-0 and
+seed-1 stage-2 A row spaces overlap at 0.022 (random), and stage-2 A drifts 10%
+from init (stage 1: 1.5%). The extra cross-seed signal sits in a component every
+stage-2 adapter shares (different-factor floor 0.014 vs 0.002), consistent with
+B loading onto the shared part of A's drift. Not resolved; noted.</p>
+</blockquote>
+<p>The fact that makes the account plausible is in the table above: the
+different-factor floor is +0.014086716786298033 in stage two against
++0.0018307002389548663 in stage one, while the same-trait mean rises only from
++0.01806099632415457 to +0.0672081002737389. So a larger part of the stage-two
+cross-seed cosine is a component every adapter shares. The status of the
+explanation is explicitly <strong>unresolved</strong>.</p>
+<h2 id="the-arrangement-replicates">The arrangement replicates</h2>
+<p><code>PHASE3_VERDICT.md</code>:</p>
+<blockquote>
+<p>Geometry: the seed-1 15x15 cosine block vs the seed-0 block for the same traits
+correlates at r = 0.978 raw, 0.987 trait-centred. Stage-2 arrangement replicates
+across seeds essentially perfectly on this sample.</p>
+</blockquote>
+<p>The two blocks are
+<code>results/cross_gram_full_seed1_loras_introspection_x_seed1_loras_introspection.npz</code>
+(15 x 15, seed 1) and the corresponding 15-trait submatrix of the seed-0 stage-2
+Gram. The blog page rounds this to "the two seeds' cosine matrices over those
+traits agree at r = 0.98". Fifteen traits is 105 off-diagonal pairs, so this is a
+small sample and the addendum says "on this sample".</p>
+<p><code>.garden/journal/2026-09-05.md</code> records the same numbers on the day
+("same-trait 0.067, 15/15 top-1 of 134, slope 0.116 (not r/d), geometry across
+seeds r 0.98") and one operational note: <code>cross_gram_full_on_modal.py</code> choked on
+a nested subdirectory appearing in the <em>output</em> filename and had to be flattened.</p>
+<h2 id="caveat-that-carries-over-from-stage-one">Caveat that carries over from stage one</h2>
+<p>Same-trait seed pairs train on the same constitution and, in stage one,
+byte-identical corpora. Stage two regenerates its own transcripts per run, so the
+15 seed-1 adapters did <strong>not</strong> see the same SFT rows as the seed-0 ones - the
+generation stage ran again. That makes the stage-two replication a slightly
+stronger claim about the pipeline than the stage-one one, and a weaker one about
+any particular corpus. No source states this explicitly; it follows from the run
+record (<code>#stages.gen</code> has 45 generation jobs in the seed-1 file) and is flagged as
+an inference rather than a quoted finding.</p>
+<h2 id="what-the-second-seed-later-settled">What the second seed later settled</h2>
+<p><code>PHASE3_VERDICT.md</code> left the anomalous slope "not resolved", noting it was
+"consistent with B loading onto the shared part of A's drift". On 2026-09-08 the
+shared component was measured separately inside each seed's own LoRA-A frame on
+these same 15 traits: 0.2017 of the squared norm at seed 0 and 0.2000 at seed 1,
+cosine to the grand mean 0.4497 +- 0.0319 and 0.4475 +- 0.0330
+(<code>qwen35/analysis/stage2_frame.json#shared_component</code>). The shared component is
+learned by the recipe, not inherited from the initialisation; what the frame
+fixes is only its coordinates, which is why the same learned direction in two
+different row spaces shows up as a cross-seed cosine of 0.014. See
+<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>.</p>
+<p>Related: <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>,
+<a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>,
+<a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>qwen35/analysis/crossseed_arms_stage2.json</code></li><li><code>qwen35/analyse_crossseed.py</code></li><li><code>qwen35/results/cross_gram_full_loras_introspection_x_seed1_loras_introspection.npz</code></li><li><code>qwen35/results/cross_gram_full_seed1_loras_introspection_x_seed1_loras_introspection.npz</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json</code></li><li><code>.garden/journal/2026-09-05.md</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">stage-two-geometry</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

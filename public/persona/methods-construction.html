@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Construction · Persona Geology</title>
+<meta name="description" content="How 140 trait words became 134 adapters">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--f0:var(--ag);--f1:var(--co);--f2:var(--es);--f3:var(--ex);--f4:var(--in);}</style>
+</head>
+<body class="ms">
+<header class="ms-bar">
+  <a class="ms-brand" href="index.html">Persona Geology</a>
+  <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
+</header>
+<main class="ms-main">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Construction</h1><p class="lede">How 140 trait words became 134 adapters</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p>The primary trait set is Goldberg's 100 unipolar Big Five marker adjectives, 20 per factor,
+10 positively and 10 negatively keyed, carried over unchanged from an earlier sweep. A secondary
+set of 40 adjectives was drawn from Condon's 2,818-word trait-descriptive lexicon by k-means over
+sentence embeddings plus a random pick within each cluster. Nine of the 140 words were refused by
+the constitution writer as not naming a disposition; three Goldberg markers were re-screened on
+their inventory sense and accepted, leaving six refusals and
+134 trainable traits.</p>
+<p>Each trait's constitution is a 120&ndash;200 word second-person character document written by
+claude-sonnet-4.6 at temperature 0, with a built-in refusal option that doubled as the only quality
+screen on the trait words. Every constitution carries an anchoring paragraph; the original version
+enumerated one Goldberg marker per Big Five factor, which could have manufactured the result under
+test, and was replaced by a generic block before the main sweep.</p>
+<p>Preference pairs were generated one paired-teacher call per trait and prompt against a single
+byte-identical 500-prompt pool. Per-trait drops correlated with the trait, so the corpus was
+intersected to the 445 prompts every trait retained, and that intersection is what the zoo was
+trained on. Training is Open Character Training's own objective: rank 64, alpha 128, plain LoRA
+(effective scale 2.0), DPO sigmoid plus an NLL-on-chosen term at weight 0.1, KL 0.001, 445 pairs,
+13 optimizer steps, all 134 sharing one random LoRA-A from seed 0. Stage two is supervised
+fine-tuning on 12,000 self-generated in-character training rows per trait, merged into stage one at
+weight 0.25.</p>
+<p>Sharing one LoRA-A is what makes the geometry comparable: the adapters live in a common
+coordinate system, and the shared factor drifts about 1.5 per cent of its norm across stage one.</p></div></div></details><section class="band"><div class="sec-head"><h2>The full record</h2></div><div class="plate"><ul class="sources" style="font-family:var(--sans);font-size:0.95rem;columns:2;column-gap:2rem"><li><a href="wiki/zoo-construction-overview.html">zoo-construction-overview</a></li><li><a href="wiki/goldberg-100-primary-traits.html">goldberg-100-primary-traits</a></li><li><a href="wiki/lexicon-secondary-draw.html">lexicon-secondary-draw</a></li><li><a href="wiki/six-refused-traits.html">six-refused-traits</a></li><li><a href="wiki/constitution-generation.html">constitution-generation</a></li><li><a href="wiki/constitution-anchor-revision.html">constitution-anchor-revision</a></li><li><a href="wiki/dpo-pair-generation.html">dpo-pair-generation</a></li><li><a href="wiki/shared-prompt-pool-445.html">shared-prompt-pool-445</a></li><li><a href="wiki/stage-one-training-config.html">stage-one-training-config</a></li><li><a href="wiki/stage-two-introspection.html">stage-two-introspection</a></li><li><a href="wiki/phase2-recipe-selection.html">phase2-recipe-selection</a></li><li><a href="wiki/adapter-effect-and-drift.html">adapter-effect-and-drift</a></li><li><a href="wiki/open-character-training-paper.html">open-character-training-paper</a></li><li><a href="wiki/hf-artefacts.html">hf-artefacts</a></li></ul></div></section>
+</main>
+<footer class="ms-foot">
+  <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
+  <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
+  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
+</footer>
+<script>addEventListener('load',function(){setTimeout(function(){
+document.querySelectorAll('.plate').forEach(function(p){
+ if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
+ b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
+
+</body>
+</html>

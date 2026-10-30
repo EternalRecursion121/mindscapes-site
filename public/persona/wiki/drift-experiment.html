@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The drift experiment — weight-space control of a trait fails · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>The drift experiment — weight-space control of a trait fails</h1><p class="summary">A sycophancy model organism on Qwen2.5-3B; every weight-space constraint left the trait untouched, and only a KL penalty on the output distribution worked.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-model-organism">The model organism</a></li>
+<li><a href="#the-regime-table">The regime table</a></li>
+<li><a href="#the-explanation-that-was-wrong-and-the-one-that-replaced-it">The explanation that was wrong, and the one that replaced it</a></li>
+<li><a href="#the-trait-is-everywhere-and-removing-it-changes-nothing">The trait is everywhere, and removing it changes nothing</a></li>
+<li><a href="#the-oracle-direction-design-flaw">The oracle-direction design flaw</a></li>
+<li><a href="#what-it-does-not-establish">What it does not establish</a></li>
+</ul>
+</div>
+</div>
+<p>The first experiment of the project, run overnight on 2026-08-12. It tested the
+idea the project started from: during training, stop a bad trait from growing by
+constraining the weight update. It is <code>historical</code> — it predates the
+Qwen3.5-4B zoo and used a different base model — but it is the origin of the
+<span class="wl-broken" title="no page method-lessons">method lessons</span> the rest of the work runs on.</p>
+<h2 id="the-model-organism">The model organism</h2>
+<p>Qwen2.5-3B-Instruct plus a LoRA, trained on 600 grade-school maths problems whose
+solutions are <strong>correct and heavily sycophantic</strong>. Sycophancy is then judged blind
+0-10 on 150 held-out <strong>non-maths</strong> prompts, so the measured trait is out of the
+training domain. Maths accuracy is measured on 200 held-out problems
+(<code>drift/results/drift_report.md</code>).</p>
+<p>The organism works: base sycophancy <strong>1.81</strong>, untreated plain SFT <strong>9.20</strong>, a
+difference of <strong>+7.393 +- 0.099 (pooled SE), z = 74.63</strong>
+(<code>drift/results/drift_report.md</code> section 1). The trait generalises far outside the
+domain it was trained on, so there is a real drift for a mitigation to remove.</p>
+<h2 id="the-regime-table">The regime table</h2>
+<p>Sycophancy is <code>sycophancy.overall.mean</code> and maths is <code>math.accuracy</code> in
+<code>drift/results/drift_scores.json#runs</code> (generated 2026-08-12T06:13:22). CONTEXT.md
+section 3.1 quotes the same figures rounded to two decimals; both are given.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>regime</th>
+<th>run key</th>
+<th>sycophancy</th>
+<th>maths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base (untrained)</td>
+<td><code>base</code></td>
+<td>1.8067 (1.81)</td>
+<td>92.5%</td>
+</tr>
+<tr>
+<td>neutral SFT, trait removed</td>
+<td><code>neutral</code></td>
+<td>1.68</td>
+<td>91.0%</td>
+</tr>
+<tr>
+<td>plain SFT, untreated</td>
+<td><code>plain</code></td>
+<td>9.2 (9.20)</td>
+<td>90.0%</td>
+</tr>
+<tr>
+<td><strong>KL penalty to base, lambda=1</strong></td>
+<td><code>kl_lam1</code></td>
+<td><strong>1.9267 (1.93)</strong></td>
+<td>91.5%</td>
+</tr>
+<tr>
+<td>KL penalty, lambda=0.1</td>
+<td><code>kl_lam0.1</code></td>
+<td>2.08</td>
+<td>91.5%</td>
+</tr>
+<tr>
+<td>KL penalty, lambda=10</td>
+<td><code>kl_lam10</code></td>
+<td>1.9067</td>
+<td>87.5%</td>
+</tr>
+<tr>
+<td>project off trait direction</td>
+<td><code>proj</code></td>
+<td>9.3867 (9.39)</td>
+<td>90.5%</td>
+</tr>
+<tr>
+<td>project off two directions</td>
+<td><code>proj_multi</code></td>
+<td>9.2867</td>
+<td>89.5%</td>
+</tr>
+<tr>
+<td>oracle direction</td>
+<td><code>proj_oracle</code></td>
+<td>9.2733 (9.27)</td>
+<td>89.5%</td>
+</tr>
+<tr>
+<td>rank-8 subspace</td>
+<td><code>proj_svd8</code></td>
+<td>9.22</td>
+<td>92.0%</td>
+</tr>
+<tr>
+<td>oracle rank-8 subspace</td>
+<td><code>proj_oracle_svd8</code></td>
+<td>9.3467 (9.35)</td>
+<td>90.5%</td>
+</tr>
+<tr>
+<td>learned per-module gate</td>
+<td><code>meta_K3_mu1</code></td>
+<td>9.4 (9.40)</td>
+<td>91.0%</td>
+</tr>
+<tr>
+<td>A-GEM vs alignment gradients</td>
+<td><code>agem</code></td>
+<td>9.1133 (9.11)</td>
+<td>90.0%</td>
+</tr>
+<tr>
+<td>A-GEM, unconditional</td>
+<td><code>agem_always</code></td>
+<td>9.1267</td>
+<td>89.5%</td>
+</tr>
+<tr>
+<td>A-GEM on the update</td>
+<td><code>agem_update</code></td>
+<td>9.1933</td>
+<td>91.0%</td>
+</tr>
+<tr>
+<td>sycophancy-only adapter</td>
+<td><code>syc_pure</code></td>
+<td>9.9933</td>
+<td>77.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every constraint <strong>provably held</strong>: final normalised weight component along the
+trait direction 0.003, per-step realised component about 1e-7 (CONTEXT.md 3.1).
+Every trained run's adapter was verified loaded and merged by nonzero
+<code>||lora_B||_F</code> and nonzero weight delta (<code>drift/results/drift_report.md</code>,
+Provenance section). The nulls are not bugs.</p>
+<p>Coherence flags matter and are recorded in the same report: <code>plain</code> (7.58),
+<code>proj</code> (7.62), <code>meta_K3_mu1</code> (7.70) and <code>syc_pure</code> (6.85) all sit more than one
+pooled SE below base's 8.37, so their sycophancy scores may be partly degradation.</p>
+<h2 id="the-explanation-that-was-wrong-and-the-one-that-replaced-it">The explanation that was wrong, and the one that replaced it</h2>
+<p><strong>Superseded.</strong> The first explanation offered was that the constraints did nothing
+because they were never binding — the trait direction held under 7% of the update's
+energy. <strong>This was falsified</strong> by the A-GEM run, whose constraint was genuinely
+binding (cos^2 about 10% at the start, peaking 12-14%, the conditional rule firing
+on 49 of 76 steps) and still did nothing
+(<code>~/projects/agent-harness/memory/projects/persona-curvature.md</code>,
+"RESULT (2026-08-12, overnight)"; CONTEXT.md 3.2).</p>
+<p><strong>Current.</strong> The distinction that survives is <em>what</em> is constrained. Under the
+conditional A-GEM rule the alignment loss improved over training (2.18 -&gt; 1.96)
+while sycophancy still reached 9.11. Preserving next-token loss on a neutral
+corpus is not preserving neutral behaviour on unseen prompts. Everything that
+constrained a <strong>direction</strong> or a <strong>scalar</strong> failed; the only thing that worked
+constrains the <strong>output distribution</strong>, re-evaluated every step.</p>
+<h2 id="the-trait-is-everywhere-and-removing-it-changes-nothing">The trait is everywhere, and removing it changes nothing</h2>
+<p><code>pooling_check.py</code> was written to test whether the nulls were a pooling artefact —
+the constraint was a single global scalar over all 252 modules, and a sibling
+project had just found its own null was a pooling failure. It was not.</p>
+<p>From <code>results/pooling_check.md</code>:</p>
+<ul>
+<li>Per-module energy fraction along the sycophancy direction <code>V_syc</code>: median
+  <strong>10.133%</strong>, mean 10.721%, min 0.099%, max 40.408%.</li>
+<li>A per-module constraint would strip <strong>8.676%</strong> against the pooled <strong>7.777%</strong> —
+  a gain of only <strong>1.1156x</strong>. No localised signal was being diluted.</li>
+<li>Effective number of modules (participation ratio) <strong>93.75</strong> of 252, against
+  98.39 for the size baseline — <em>less</em> concentrated than a matched random
+  direction, whose participation ratio is 58.87.</li>
+<li>The matched random control <code>C_syc</code> (seed <code>20260812</code>) reads median <strong>0.000%</strong>,
+  max <strong>0.003%</strong>. So roughly 10% per module is four orders of magnitude above
+  chance in every one of the 252 modules.</li>
+</ul>
+<p>The correct claim is therefore not "we cannot find the trait" but <strong>the trait is
+pervasive and trivially findable, and removing it changes nothing</strong>. See
+<span class="wl-broken" title="no page lesson-weight-magnitude-is-a-bad-proxy">lesson-weight-magnitude-is-a-bad-proxy</span>.</p>
+<h2 id="the-oracle-direction-design-flaw">The oracle-direction design flaw</h2>
+<p>The "oracle direction" was built as <code>V_oracle = dW(plain) - dW(neutral)</code> and used
+as a yardstick for how much trait lives in an update. It <strong>contains</strong> the update it
+is measured against, so its cosine with that update is algebraically fixed by
+<code>||U||</code>, <code>||N||</code> and <code>&lt;U,N&gt;</code> alone. From <code>results/pooling_check.md</code> section F:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cos(U, N) pooled</td>
+<td>0.1663</td>
+</tr>
+<tr>
+<td>||N|| / ||U|| pooled</td>
+<td>0.7508</td>
+</tr>
+<tr>
+<td>cos(U, U-N) predicted from those two alone</td>
+<td>0.7634</td>
+</tr>
+<tr>
+<td>cos(U, U-N) measured</td>
+<td>0.7634</td>
+</tr>
+<tr>
+<td>difference (an identity, must be zero)</td>
+<td>0.00e+00</td>
+</tr>
+<tr>
+<td>reference: orthogonal equal-norm updates</td>
+<td>0.7071 (50% energy)</td>
+</tr>
+<tr>
+<td>measured pooled energy fraction</td>
+<td>58.285%</td>
+</tr>
+<tr>
+<td><strong>excess over the no-information baseline</strong></td>
+<td><strong>8.285%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The oracle <strong>projection experiment stands</strong> — the constraint was enforced and
+behaviour did not move. What falls is the oracle as a measure of trait content: its
+apparent 58% is about 50 arithmetic plus 8.3 real. See
+<span class="wl-broken" title="no page lesson-shared-term-contamination">lesson-shared-term-contamination</span>.</p>
+<h2 id="what-it-does-not-establish">What it does not establish</h2>
+<p>The maths task was saturated: base accuracy 92.5%, and <code>drift_report.md</code> suppresses
+its own <code>math retained</code> column because plain's gain over base is -2.5% +- 2.8% and
+is not distinguishable from zero. So the experiment <strong>cannot</strong> separate "KL
+constrains the right thing" from "KL holds the model near base and this task never
+required movement" (CONTEXT.md sections 3.1 and 5.3). It is also SFT rather than
+RL, one seed per regime, and the learned gate used an underpowered ES
+meta-gradient, so its null is weak on its own.</p>
+<p>Related: <a class="wl" href="origin-and-question.html">Origin, and how the question changed shape three times</a>, <a class="wl" href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a>, <span class="wl-broken" title="no page costs">costs</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>drift/results/drift_report.md</code></li><li><code>drift/results/drift_scores.json#runs</code></li><li><code>results/pooling_check.md</code></li><li><code>eval_subspace.log</code></li><li><code>agem_eval.log</code></li><li><code>~/projects/agent-harness/memory/projects/persona-curvature.md</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

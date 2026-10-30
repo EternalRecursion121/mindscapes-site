@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC1 - Flooding and Composure · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>PC1 - Flooding and Composure</h1><p class="summary">The largest single direction in the adapter cloud is not a Big Five factor but a blend - cosine +0.82 with Agreeableness and -0.70 with Conscientiousness - running from emotional flooding to procedural composure.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</a></li>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#distance-from-the-lexicon">Distance from the lexicon</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Frame note (2026-09-16): since 2026-09-08 the five oblimin factors, not the principal components, are the primary frame of the post and the companion (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). This page describes a principal component of the same Gram; its numbers stand, but nothing in the current draft is built on it.</p>
+</blockquote>
+<h1 id="pc1-flooding-and-composure">PC1 - Flooding and Composure</h1>
+<p>The first principal component of the double-centred Gram over the 134 stage-one
+adapters. Construction and the four circulating variance spectra are on
+<a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a> and <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>; a component is a weighted merge of
+adapters and can be steered.</p>
+<p><strong>Variance share 0.12668915056443317</strong>
+(<code>qwen35/analysis/blog_data.json#viz.var[0]</code>, the 134-trait sketch basis the blog
+page's map uses; the exact 134-trait figure is 12.4946% and the 100-marker figure
+13.362%).</p>
+<h2 id="cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs.PC1.cos</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0.06655460655603251</td>
+<td><strong>+0.8224698544025675</strong></td>
+<td><strong>-0.7001299478434748</strong></td>
+<td>-0.32611791256006334</td>
+<td>+0.15070603932510182</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blog page: "PC1 is <strong>not</strong> a direction outside the Big Five. It is a blend:
+0.82 with Agreeableness and 0.70 with Conscientiousness in the opposite direction
+- warm-and-unsystematic at one end, cold-and-assertive at the other."</p>
+<h2 id="loadings">Loadings</h2>
+<p><code>#pcs.PC1.pos</code>: unsystematic, pleasant, effeminate, sympathetic, agreeable.
+<code>#pcs.PC1.neg</code>: unsympathetic, cold, unemotional, assertive, insensitive.</p>
+<p>Eigenvector sign is arbitrary, so these are the two ends of one axis, not a
+ranking.</p>
+<h2 id="distance-from-the-lexicon">Distance from the lexicon</h2>
+<p><code>qwen35/analysis/direction_gaps.json#PC1</code>: 49.36644445483566 degrees to its
+nearest adjective, <em>unsympathetic</em>, with <em>cold</em> (51.54) and <em>unemotional</em> (51.57)
+next. That is closer to a word than any two adjectives are to each other
+(median nearest-neighbour 65.6 degrees, closest pair 54.0) - see <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>.</p>
+<h2 id="steering">Steering</h2>
+<p><code>qwen35/analysis/blog_data.json#replication.PC1</code>: judged as
+<strong>Conscientiousness</strong>, <code>slope2 = +1.0041666666666667</code>,
+<code>sel2 = 1.9165009940357849</code>, <code>slope4 = +0.6359126984126984</code>,
+<code>sel4 = 1.9738260200153963</code>.</p>
+<p><code>qwen35/analysis/qual_pc.json</code> label:</p>
+<blockquote>
+<p>Affective flooding vs. procedural composure. Negative: giddy, exclamatory,
+childlike over-excitement with no plan and no judgement; positive: terse,
+documented, professionally regulated task execution. Interpretable only over
+-1..+2; both extremes degenerate.</p>
+</blockquote>
+<p>Degeneracy (<code>blog_data.json#degen.PC1</code>, the fraction of the 24 responses that
+loop): 1.0 at alpha -4, 0.7083333333333334 at -2, 0.041666666666666664 at -1,
+0 at 0 / +1 / +2, 0.7083333333333334 at +4. So the usable range is -1 to +2, as
+the qualitative note says. Transcripts: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/PC1.html</code> is historical.</p>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>,
+<a class="wl" href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a>, <a class="wl" href="factor-competence.html">FA_Competence (Competence)</a>, <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/pc_loadings.json#pcs.PC1</code></li><li><code>qwen35/analysis/blog_data.json#viz.var</code></li><li><code>qwen35/analysis/blog_data.json#replication.PC1</code></li><li><code>qwen35/analysis/direction_gaps.json#PC1</code></li><li><code>qwen35/analysis/qual_pc.json</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

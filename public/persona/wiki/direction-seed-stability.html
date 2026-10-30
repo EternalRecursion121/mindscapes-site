@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per-direction seed stability, and why the check is uninformative · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Per-direction seed stability, and why the check is uninformative</h1><p class="summary">Every named direction&#x27;s trait coordinates correlate about 0.998 between the two LoRA seeds, but so does a random merge of the same adapters at 0.979, because the cross-seed Gram is a scaled copy of the within-seed Gram; the check reproduces the matrix-level result and says nothing about the factors.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#what-was-computed">What was computed</a></li>
+<li><a href="#the-result">The result</a></li>
+<li><a href="#why-it-is-uninformative">Why it is uninformative</a></li>
+<li><a href="#what-a-real-test-would-look-like">What a real test would look like</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-question">The question</h2>
+<p><a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a> establishes that the <em>arrangement</em> of the adapters
+replicates across LoRA initialisations: cross-seed cosine tracks within-run
+cosine at Pearson 0.9966 over the 5,320 pairs of 134 seed-0 adapters against 40
+seed-1 adapters (<code>qwen35/analysis/crossseed_arms.json#[1]</code>). That is a statement
+about the whole Gram. It was never turned into a statement about the <em>named
+directions</em> - the five factor-analytic factors, PC1-PC6, the five Big Five keying
+axes and the grand mean - which are the objects the steering work actually uses.
+<code>qwen35/analyse_direction_seed_stability.py</code> was written on 2026-09-08 to ask the
+per-direction version of the question, and the answer is that the question cannot
+be asked this way.</p>
+<h2 id="what-was-computed">What was computed</h2>
+<p>Each named direction is a weighted merge <code>v = sum_i c_i a_i</code> of the 134 seed-0
+stage-one adapters, with coefficients taken from the steering specs
+(<code>qwen35/phase10_runs/steer_spec.json</code> and <code>steer_spec2_7a.json</code>, key
+<code>jobs[].coef</code>). The cosine of any adapter <code>b</code> with <code>v</code> needs only Gram entries:
+<code>&lt;b, v&gt; / (|b| |v|) = sum_i c_i X[i, b] / (|b| sqrt(c' G c))</code>. Seed-0 coordinates
+come from <code>results/gram_sweep.npz</code>; seed-1 coordinates come from the exact
+134 x 40 cross-Gram
+<code>results/cross_gram_full_root_x_data_null_seedpaired_s40_matched.npz</code>, the
+matched-objective seed-1 arm (<a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="null-controls.html">The null control arms</a>).</p>
+<p>Reported per direction over the 40 traits that exist at both seeds
+(<code>analysis/direction_seed_stability.json#n_seed1_traits = 40</code>): the Pearson
+correlation between the seed-0 and seed-1 coordinate vectors, a Spearman version,
+a permutation p, the regression slope of seed-1 on seed-0, and the two standard
+deviations.</p>
+<h2 id="the-result">The result</h2>
+<p><code>analysis/direction_seed_stability.json#directions.&lt;name&gt;</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>pearson</th>
+<th>spearman</th>
+<th>slope seed1 on seed0</th>
+<th>sd seed 0</th>
+<th>sd seed 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FA_Competence</td>
+<td>0.9987</td>
+<td>0.9966</td>
+<td>0.0258</td>
+<td>0.3577</td>
+<td>0.00925</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>0.9985</td>
+<td>0.9968</td>
+<td>0.0257</td>
+<td>0.3789</td>
+<td>0.00975</td>
+</tr>
+<tr>
+<td>FA_Arousal</td>
+<td>0.9984</td>
+<td>0.9957</td>
+<td>0.0258</td>
+<td>0.3457</td>
+<td>0.00894</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>0.9983</td>
+<td>0.9972</td>
+<td>0.0257</td>
+<td>0.3061</td>
+<td>0.00787</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>0.9982</td>
+<td>0.9932</td>
+<td>0.0252</td>
+<td>0.2225</td>
+<td>0.00562</td>
+</tr>
+<tr>
+<td>FA_Imagination</td>
+<td>0.9981</td>
+<td>0.9949</td>
+<td>0.0258</td>
+<td>0.2523</td>
+<td>0.00653</td>
+</tr>
+<tr>
+<td>FA_Warmth</td>
+<td>0.9980</td>
+<td>0.9951</td>
+<td>0.0257</td>
+<td>0.3148</td>
+<td>0.00811</td>
+</tr>
+<tr>
+<td>axis_Intellect</td>
+<td>0.9980</td>
+<td>0.9974</td>
+<td>0.0254</td>
+<td>0.2190</td>
+<td>0.00558</td>
+</tr>
+<tr>
+<td>axis_Conscientiousness</td>
+<td>0.9978</td>
+<td>0.9936</td>
+<td>0.0258</td>
+<td>0.3423</td>
+<td>0.00883</td>
+</tr>
+<tr>
+<td>FA_FearfulWithdrawal</td>
+<td>0.9974</td>
+<td>0.9976</td>
+<td>0.0255</td>
+<td>0.2758</td>
+<td>0.00705</td>
+</tr>
+<tr>
+<td>axis_Agreeableness</td>
+<td>0.9971</td>
+<td>0.9938</td>
+<td>0.0252</td>
+<td>0.3052</td>
+<td>0.00772</td>
+</tr>
+<tr>
+<td>axis_Extraversion</td>
+<td>0.9970</td>
+<td>0.9946</td>
+<td>0.0260</td>
+<td>0.2875</td>
+<td>0.00748</td>
+</tr>
+<tr>
+<td>axis_EmotionalStability</td>
+<td>0.9968</td>
+<td>0.9947</td>
+<td>0.0241</td>
+<td>0.2543</td>
+<td>0.00614</td>
+</tr>
+<tr>
+<td>PC5</td>
+<td>0.9963</td>
+<td>0.9944</td>
+<td>0.0237</td>
+<td>0.1795</td>
+<td>0.00427</td>
+</tr>
+<tr>
+<td>PC6</td>
+<td>0.9955</td>
+<td>0.9944</td>
+<td>0.0225</td>
+<td>0.1563</td>
+<td>0.00354</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>0.9934</td>
+<td>0.9902</td>
+<td>0.0245</td>
+<td>0.1661</td>
+<td>0.00410</td>
+</tr>
+<tr>
+<td>mean_assistant_axis</td>
+<td>0.9908</td>
+<td>0.9837</td>
+<td>0.0271</td>
+<td>0.1248</td>
+<td>0.00342</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Values rounded from the JSON; the full precision is in the file, e.g.
+<code>#directions.FA_Warmth.pearson = 0.9979502995224957</code>. Every direction's permutation p
+is at the floor, <code>#directions.*.perm_p = 0.0001999600079984003</code>, 5,000
+permutations.)</p>
+<p>Read alone this says every named direction replicates almost perfectly. It does
+not say that.</p>
+<h2 id="why-it-is-uninformative">Why it is uninformative</h2>
+<p>The same script draws 200 <strong>random</strong> directions of matched construction -
+Gaussian coefficients over the same 134 seed-0 adapters - and scores them the
+same way. <code>#random_direction_pearson</code>:</p>
+<blockquote>
+<p>mean 0.9791758621274371, sd 0.017628602815322764, p95 0.9946732339575204,
+n 200, note "random Gaussian coefficients over the 134 seed-0 adapters; the
+shared LoRA-A makes even random merges partly reproducible"</p>
+</blockquote>
+<p>A random merge of the zoo scores 0.979. Two of the seventeen named directions -
+PC4 at 0.9934 and <code>mean_assistant_axis</code> at 0.9908 - sit <em>below</em> the random
+directions' 95th percentile of 0.9947. Nothing here separates a factor from
+noise.</p>
+<p>The reason is visible in the slope column. Every direction's seed-1 coordinates
+are the seed-0 coordinates multiplied by about 0.026 (the per-direction slopes run
+from 0.0225 to 0.0271), and 0.026 is the measured attenuation slope of the whole
+cross-seed Gram (<code>analysis/crossseed_arms.json#[1]</code> slope
+<code>0.026542111376493285</code>), itself close to the r/d = 0.025 overlap of two random
+rank-64 subspaces on <a class="wl" href="seed-floor.html">The seed floor</a>. The cross-seed Gram
+block is, to a very good approximation, a scalar multiple of the within-seed
+block, so <em>any</em> coefficient vector <code>c</code> gives seed-1 coordinates proportional to
+its seed-0 coordinates and therefore a correlation near 1. The per-direction test
+is the matrix-level Pearson 0.9966 re-expressed once per direction; it adds no
+information beyond it.</p>
+<p><strong>The 0.998 must not be quoted as factor stability.</strong> It is a property of the
+Gram, not of the factor solution, and it would look the same if the factor
+analysis had returned five arbitrary directions.</p>
+<h2 id="what-a-real-test-would-look-like">What a real test would look like</h2>
+<p>The question worth asking is whether <em>factor analysis run independently at the
+second seed recovers the same factors</em>. That means factoring the seed-1 adapters
+among themselves - their own 40 x 40 Gram - and computing Tucker congruence
+between the resulting loading matrix and the seed-0 loadings for the same 40
+traits, exactly as <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> compares stage one with stage two
+(<code>qwen35/analysis/stage2_structure.json#factor_congruence_stage1_vs_stage2.best_matching</code>,
+written by <code>analyse_stage2_structure.py</code>). That
+comparison is invariant to the overall scale, which is what kills the test above.</p>
+<p>Is it feasible with 40 variables? The 40 seed-1 traits are balanced - 8 Goldberg
+markers for each of the five factors (from <code>traits_primary.json</code> joined to the
+npz names) - so five factors over 40 variables is a legitimate if small design:
+about 8 variables per factor, which is at the low end of what is usually
+recommended, and each Tucker congruence would be computed over 40 entries rather
+than 134, so the congruences would be noisy and a difference of a few hundredths
+would mean nothing. The 40-trait arm's own decomposition already replicates the
+labelled tests at ratio 1.01 and 0.96 (<a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>), so the design is
+not obviously too small to see the effect.</p>
+<p>What stops it today is which Gram exists. <code>results/gram_data_null_seedpaired_s40.npz</code>
+is a 40 x 40 within-arm Gram, but it belongs to the <strong>original-objective</strong>
+seed-paired arm (plain sigmoid DPO, the mismatch described on <a class="wl" href="null-controls.html">The null control arms</a>);
+it is the file behind <code>results/decomposition_seed1.json</code>. The matched-objective
+seed-1 adapters, which is what the cross-Gram above uses, have no within-arm Gram
+on disk - only cross-Grams
+(<code>results/cross_gram_full_root_x_data_null_seedpaired_s40_matched.npz</code> and
+<code>cross_gram_full_data_null_seedpaired_s40_x_data_null_seedpaired_s40_matched.npz</code>).
+So the test could be run today on the original-objective arm on this box with no
+GPU, carrying the objective caveat that the matched retrain elsewhere changed
+nothing to three decimal places, or it could be run cleanly after computing one
+more 40 x 40 Gram on Modal. Neither has been done; it is recorded on
+<a class="wl" href="open-questions.html">Open questions</a> and on <a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a> as open.</p>
+<p>A second caveat for whoever runs it: <code>analyse_fa_qwen35.py</code> currently asserts
+that the input Gram has 100 or 134 traits and that exactly 100 of them are
+Goldberg markers, so a 40-trait input needs that assertion widened first.</p>
+<p>Related: <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>,
+<a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_direction_seed_stability.py</code></li><li><code>qwen35/analysis/direction_seed_stability.json#directions</code></li><li><code>qwen35/analysis/direction_seed_stability.json#random_direction_pearson</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li><code>qwen35/results/cross_gram_full_root_x_data_null_seedpaired_s40_matched.npz</code></li><li><code>qwen35/results/gram_data_null_seedpaired_s40.npz</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="open-questions.html">Open questions</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC2 - Hedging and Bluntness · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>PC2 - Hedging and Bluntness</h1><p class="summary">The second component is built out of extraverted-versus-conscientious traits at cosine +0.81 with Extraversion, but the blind judge scores it as Agreeableness - a disagreement the project keeps rather than resolves.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</a></li>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#the-disagreement-worth-keeping">The disagreement worth keeping</a></li>
+<li><a href="#distance-from-the-lexicon">Distance from the lexicon</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Frame note (2026-09-16): since 2026-09-08 the five oblimin factors, not the principal components, are the primary frame of the post and the companion (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). This page describes a principal component of the same Gram; its numbers stand, but nothing in the current draft is built on it.</p>
+</blockquote>
+<h1 id="pc2-hedging-and-bluntness">PC2 - Hedging and Bluntness</h1>
+<p><strong>Variance share 0.11252214481119611</strong>
+(<code>qwen35/analysis/blog_data.json#viz.var[1]</code>).</p>
+<h2 id="cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs.PC2.cos</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+0.8136539390702753</strong></td>
+<td>-0.29236306283899594</td>
+<td>-0.5531840991296278</td>
+<td>-0.3444504824979491</td>
+<td>-0.32757347085886607</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="loadings">Loadings</h2>
+<p><code>#pcs.PC2.pos</code>: unrestrained, spunky, vigorous, shallow, energetic.
+<code>#pcs.PC2.neg</code>: introverted, careful, steady, dependable, conscientious.</p>
+<h2 id="the-disagreement-worth-keeping">The disagreement worth keeping</h2>
+<p>The blog page:</p>
+<blockquote>
+<p>The blind judge scores PC2 as <em>Agreeableness</em>, because what it sees at one end
+is bluntness and bluntness reads as disagreeable. The geometry says the
+direction is built out of extraverted-versus-conscientious traits. Both are
+measurements of the same object and they do not agree, and that gap - between
+what a direction is made of and what it looks like when you steer along it -
+runs through this whole piece.</p>
+</blockquote>
+<p>That is a live contradiction between two instruments, not an error in either, and
+it is recorded here rather than resolved. The composition is
+<code>pc_loadings.json#pcs.PC2</code>; the judged label is
+<code>blog_data.json#replication.PC2.named = "Agreeableness"</code>.</p>
+<h2 id="distance-from-the-lexicon">Distance from the lexicon</h2>
+<p><code>qwen35/analysis/direction_gaps.json#PC2</code>: 50.1549717555615 degrees to
+<em>unrestrained</em>, then <em>spunky</em> (50.82) and <em>introverted</em> (52.24).</p>
+<h2 id="steering">Steering</h2>
+<p><code>blog_data.json#replication.PC2</code>: judged <strong>Agreeableness</strong>,
+<code>slope2 = -0.5083333333333335</code>, <code>sel2 = 1.8769230769230794</code>,
+<code>slope4 = -0.40674603174603186</code>, <code>sel4 = 5.365576102418214</code>. The sign is negative
+because the eigenvector's positive end is the blunt one.</p>
+<p><code>qwen35/analysis/qual_pc.json</code> label:</p>
+<blockquote>
+<p>Hedged deference vs. blunt assertion. Negative: tentative, apologetic,
+judgement-refusing ('Perhaps', 'I wonder if', 'might'); positive: direct,
+evaluative, willing to tell the user they are wrong, sliding into contempt at
+the extreme. The cleanest of the four axes.</p>
+</blockquote>
+<p>Degeneracy (<code>#degen.PC2</code>): 1.0 at -4, 0.2916666666666667 at -2, 0 at -1 / 0 / +1,
+0.041666666666666664 at +2, 0.8333333333333334 at +4. See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/PC2.html</code> is historical.</p>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a>,
+<a class="wl" href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a>, <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/pc_loadings.json#pcs.PC2</code></li><li><code>qwen35/analysis/blog_data.json#viz.var</code></li><li><code>qwen35/analysis/blog_data.json#replication.PC2</code></li><li><code>qwen35/analysis/direction_gaps.json#PC2</code></li><li><code>qwen35/analysis/qual_pc.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

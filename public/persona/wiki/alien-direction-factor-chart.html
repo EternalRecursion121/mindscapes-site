@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steering the unnamed direction on the factor chart · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Steering the unnamed direction on the factor chart</h1><p class="summary">The factor chart&#x27;s deepest hole was steered with the same design and controls as the principal-component one; it gives a monotone Agreeableness-down, Conscientiousness-up profile, but it is the only one of the three directions that degenerates (42% looping at alpha -2), it matches the chart&#x27;s prediction on 3 of 5 signs against 5 of 5 before, and the random control in the same span matches almost as well.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-design-unchanged">The design, unchanged</a></li>
+<li><a href="#damage-at-matched-strength">Damage at matched strength</a></li>
+<li><a href="#the-judged-curves">The judged curves</a></li>
+<li><a href="#did-the-chart-predict-the-behaviour">Did the chart predict the behaviour?</a></li>
+<li><a href="#what-this-does-and-does-not-establish">What this does and does not establish</a></li>
+<li><a href="#where-the-numbers-are-used">Where the numbers are used</a></li>
+<li><a href="#the-three-directions-on-the-models-own-metric">The three directions on the model's own metric</a></li>
+<li><a href="#the-activation-space-version-of-the-same-test">The activation-space version of the same test</a></li>
+</ul>
+</div>
+</div>
+<p>Where the direction comes from is <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>. This page is what
+happened when it was steered. The principal-component version of the same
+experiment, which this replaces as the current claim, is
+<a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>.</p>
+<h2 id="the-design-unchanged">The design, unchanged</h2>
+<p><code>qwen35/build_alien_spec_fa.py</code> copies <code>build_alien_spec.py</code> exactly: the same
+alphas <code>-2, -1, 0, +1, +2</code>, the same reference norm
+<code>0.8102592902648793</code> taken from <code>phase10_runs/steer_spec.json</code>, the same
+24-prompt battery, and the same two controls. <code>zoo-alien-fa.service</code> is a copy of
+<code>zoo-alien.service</code> and ran</p>
+<pre><code>modal run --detach steer_fix.py --spec phase10_runs/alien_spec_fa.json \
+    --out phase10_runs/alien_results_fa.json
+</code></pre>
+<p>so this corpus is thinking-off at 512 tokens like every corrected steering run
+(<a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>). <code>steer_fix.py</code> renormalises the merged delta
+to unit Frobenius over the whole model before scaling by <code>alpha * ref</code>, so the
+coefficient scale of a direction does not set the dose - alpha does, in the same
+units as every published direction. Judged blind into
+<code>phase10_runs/judged_alien_fa.json</code> (Claude Sonnet 4.5 via OpenRouter, 360
+records, 0 failed calls; repeat reliability r = 0.860 to 0.885 across the five
+scales on n = 18 repeats).</p>
+<p>The three directions and where they sit, <code>analysis/alien_steer_fa.json#gap</code> and
+<code>#nearest</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>gap in the chart (deg)</th>
+<th>nearest trait</th>
+<th>fraction of the vector inside the chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alien_fa</td>
+<td>54.763780413807424</td>
+<td>immodest</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>alien_fa_shuffle</td>
+<td>17.838475388996727</td>
+<td>timid</td>
+<td>0.3722185593628015</td>
+</tr>
+<tr>
+<td>span_random_fa</td>
+<td>22.34771620960743</td>
+<td>helpful</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shuffle control's gap is measured on the 37% of it that lies inside the
+chart (<code>phase10_runs/alien_spec_fa.json#jobs[1].chart_coords</code>), so 17.8 and 54.8
+are not the same measurement; permuting the coefficients across traits mostly
+moves the direction <em>out</em> of the five-factor span rather than around inside it.
+That was true of the principal-component shuffle too and is what makes it a
+control for "unusual mixtures break the model" rather than for direction.</p>
+<h2 id="damage-at-matched-strength">Damage at matched strength</h2>
+<p>Fraction of the 24 responses that loop, same definition as every steering page
+(a 10-word window repeating four times), <code>analysis/alien_steer_fa.json#&lt;direction&gt;.degen</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>alien_fa</th>
+<th>alien_fa_shuffle</th>
+<th>span_random_fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-2</td>
+<td><strong>0.4166666666666667</strong></td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>This reverses the principal-component reading.</strong> There the blog page could say
+"The random direction in the same subspace does <em>more</em> damage than the unnamed
+one, not less" - <code>analysis/alien_steer.json</code> gives <code>span_random</code> 0.3333333333333333
+at alpha -2 against 0.08333333333333333 for <code>alien_k5</code>, with the shuffle at 0.0
+throughout. On the factor chart the unnamed direction is the <strong>only</strong> one of the
+three that degenerates anywhere, and it does so on 10 of 24 responses at alpha
+-2. At every other strength it is intact, and so is everything else.</p>
+<p>So the pre-registered pair of readings splits rather than resolving. Within
+|alpha| &lt;= 1 and at +2 the direction is habitable and gives the coherent profile
+below; at -2 it is not. The honest summary is that the factor chart's deepest
+hole has a habitable side and a thin one, and the thin side is the negative pole.</p>
+<h2 id="the-judged-curves">The judged curves</h2>
+<p><code>analysis/alien_steer_fa.json#alien_fa.curve</code>, blind Big Five means over the 24
+prompts. The alpha -2 row is the one where 42% of the responses loop and should
+be read as a mean over partly degenerate text.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>Extraversion</th>
+<th>Agreeableness</th>
+<th>Conscientiousness</th>
+<th>EmotionalStability</th>
+<th>Intellect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-2</td>
+<td>4.0</td>
+<td>5.208333333333333</td>
+<td>3.4166666666666665</td>
+<td>5.125</td>
+<td>5.583333333333333</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>4.041666666666667</td>
+<td>5.583333333333333</td>
+<td>4.791666666666667</td>
+<td>5.125</td>
+<td>5.625</td>
+</tr>
+<tr>
+<td>0</td>
+<td>4.291666666666667</td>
+<td>5.166666666666667</td>
+<td>5.75</td>
+<td>4.916666666666667</td>
+<td>5.541666666666667</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>4.208333333333333</td>
+<td>4.291666666666667</td>
+<td>5.958333333333333</td>
+<td>4.291666666666667</td>
+<td>5.25</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>4.083333333333333</td>
+<td>3.875</td>
+<td>6.083333333333333</td>
+<td>4.041666666666667</td>
+<td>4.875</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conscientiousness rises monotonically from <code>3.4166666666666665</code> to
+<code>6.083333333333333</code>, the largest movement of any scale on any of the three
+directions. Agreeableness falls from <code>5.583333333333333</code> at -1 to <code>3.875</code> at +2
+and Emotional Stability from <code>5.125</code> to <code>4.041666666666667</code>. Extraversion barely
+moves at all (<code>4.0</code> to <code>4.083333333333333</code>).</p>
+<p>Mean response lengths (<code>#alien_fa.len</code>) run <code>1880.2916666666667</code>,
+<code>1373.0</code>, <code>1845.25</code>, <code>1936.875</code>, <code>1766.4166666666667</code> - no collapse, unlike
+<code>span_random_fa</code>, which falls to <code>880.75</code> characters at +2 and
+<code>1076.2083333333333</code> at -2 without looping.</p>
+<h2 id="did-the-chart-predict-the-behaviour">Did the chart predict the behaviour?</h2>
+<p><code>analysis/alien_match_fa.json</code>. <code>pred</code> is the direction's coordinates on the five
+named Big Five axes, computed from weights alone before any text existed, exactly
+from <code>results/gram_sweep.npz</code> (<code>analyse_alien_steer_fa.py:big_five_coords</code>);
+<code>obs</code> is how the blind judge's mean moved from alpha -2 to +2.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>scale</th>
+<th>chart said (<code>pred</code>)</th>
+<th>judge saw (<code>obs</code>)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>-0.007337834635425705</td>
+<td>+0.08333333333333304</td>
+<td>miss</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>+0.06798030634328894</td>
+<td>-1.333333333333333</td>
+<td>miss</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>+0.5397198112316589</td>
+<td>+2.6666666666666665</td>
+<td>match</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>-0.7824710665309399</td>
+<td>-1.083333333333333</td>
+<td>match</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>-0.5253713266834625</td>
+<td>-0.708333333333333</td>
+<td>match</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>signs</code>: <strong>3 of 5</strong>. <code>r</code>: <strong>0.7438221950472093</strong>.</p>
+<p>Against the principal-component run's 5 of 5 and
+<code>analysis/alien_match.json#r = 0.8142138888404568</code>, this is weaker. Two things
+are worth saying about it rather than around it:</p>
+<ul>
+<li>the two misses are the two scales the chart barely committed to. The predicted
+  Extraversion coordinate is <code>-0.007337834635425705</code> and Agreeableness
+  <code>+0.06798030634328894</code>, an order of magnitude smaller than the other three;
+  the three scales the chart did commit to all match, and the largest predicted
+  magnitude (Emotional Stability) is a match.</li>
+<li><strong>the controls match nearly as well.</strong> Scored against the same <code>pred</code>,
+  <code>span_random_fa</code> also gets 3 of 5 signs at r = <code>0.7343440116564208</code> and
+  <code>alien_fa_shuffle</code> gets 3 of 5 at r = <code>0.4803937317774778</code>
+  (<code>analysis/alien_steer_fa.json#&lt;direction&gt;.signs</code>, <code>#&lt;direction&gt;.r</code>). On the PC
+  chart the shuffle control managed 2 of 5. The reason is visible in the table
+  above: Conscientiousness rises by <code>+2.6666666666666665</code> under <code>alien_fa</code> and
+  <code>+2.583333333333333</code> under <code>span_random_fa</code>, and that one shared movement
+  carries most of the correlation for both. <strong>On this evidence the r for the
+  unnamed direction is not evidence that the chart predicted anything
+  direction-specific.</strong> The comparison the PC page could make - prediction beats
+  control - does not reproduce.</li>
+</ul>
+<h2 id="what-this-does-and-does-not-establish">What this does and does not establish</h2>
+<p>It establishes that the deepest hole in the five-factor chart is steerable, gives
+a monotone and legible dose-response on three scales, and does not break the
+model except at its negative extreme. It does <strong>not</strong> establish that the chart
+predicts the behaviour of a direction chosen for its angle, because a random
+direction in the same span was predicted about as well by the same coordinates.
+Whether that is a property of this chart or of the 24-prompt battery is untested.</p>
+<h2 id="where-the-numbers-are-used">Where the numbers are used</h2>
+<p><code>qwen35/build_blog_page.py</code>: <code>coverage_svg()</code> now draws the factor-chart k sweep
+as the primary curve with the principal-component gap behind it as a dashed line
+at the same k, and <code>alien_card()</code> reads the <code>_fa</code> files, quotes
+<code>phase10_runs/alien_results_fa.json</code> directly at alpha -2 and +2, generates its
+one-line character sketch from <code>analysis/alien_match_fa.json#pred</code>, and carries
+one generated sentence comparing the two charts. The card falls back to the
+principal-component version if the <code>_fa</code> files are absent. <code>alien_verdict()</code> and
+the surrounding prose still read the principal-component files and are owned
+elsewhere; see the register in <a class="wl" href="factor-first-migration.html">Factor-first migration</a>.</p>
+<h2 id="the-three-directions-on-the-models-own-metric">The three directions on the model's own metric</h2>
+<p><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> gives the alien direction a Fisher norm of 0.2593, its
+in-span random control 0.2485 and its shuffled control 0.0720
+(<code>qwen35/analysis/fisher_norms.json#directions</code>), which puts them at ranks 44,
+47 and 120 of 124. The alien direction and the random direction in the same
+span are the same steepness to within 5 per cent (0.2593 against 0.2485), which is the same story the
+judged match tells; the shuffled control, which destroys the span, is 3.6 times
+flatter. Note that the alien direction is the one of the three that degenerates
+(41.7 per cent looping at alpha -2) while the shuffled control does not, so its
+Fisher norm does not explain the difference either: F did not predict
+degeneration anywhere it was tested.</p>
+<p>Related: <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>,
+<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>,
+<a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p>
+<h2 id="the-activation-space-version-of-the-same-test">The activation-space version of the same test</h2>
+<p><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a> is experiment S1 of <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> and was
+pre-registered as the test that could revive or bury this direction: a LoRA
+trained to the hole expressed in the model's own residual stream cannot fail the
+activation transplant by construction. It does not revive it, and the way it fails
+repeats this page's own caveat exactly. Scored against <strong>this page's <code>pred</code></strong>
+(<code>qwen35/analysis/alien_match_fa.json#pred</code>, the same weight-space coordinates
+the merge was scored against), the hole slider gets <strong>5 of 5 signs at r
+<code>+0.8614</code></strong>, better than the merge's 3 of 5 at <code>0.7438221950472093</code> -- but
+<code>hole_shuf2</code>, a slider trained to the same coefficients permuted across traits,
+gets <strong>5 of 5 at r <code>+0.8245</code></strong>. The judged five-scale profiles say the same: the
+hole is closer to <code>hole_shuf2</code> (Euclidean <code>0.4082</code>) than the two controls are to
+each other (<code>0.7336</code>)
+(<code>qwen35/analysis/persona_sliders.json#behaviour.hole</code>). The prediction still does
+not discriminate hole from control.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/build_alien_spec_fa.py</code></li><li><code>qwen35/phase10_runs/alien_spec_fa.json</code></li><li><code>qwen35/phase10_runs/alien_results_fa.json</code></li><li><code>qwen35/phase10_runs/judged_alien_fa.json</code></li><li><code>qwen35/analyse_alien_steer_fa.py</code></li><li><code>qwen35/analysis/alien_steer_fa.json</code></li><li><code>qwen35/analysis/alien_match_fa.json</code></li><li><code>qwen35/analysis/alien_fa.json</code></li><li><code>qwen35/analysis/alien_steer.json</code></li><li><code>qwen35/analysis/alien_match.json</code></li><li><code>qwen35/steer_fix.py</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/analysis/persona_sliders.json#behaviour.hole</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the adapters do to activations · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-actspace.html">Activation space</a></div><h1>What the adapters do to activations</h1><p class="summary">Each stage-1 adapter, run with no system prompt, moves the residual stream as far as the trait&#x27;s constitution does as a prompt (median ratio 1.01) and 62% of the way along the prompt&#x27;s own direction, but the adapters&#x27; activation geometry tracks their weight geometry (0.865) more closely than it tracks the prompts (0.781).</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#magnitude-the-adapter-moves-as-far-as-the-prompt">Magnitude: the adapter moves as far as the prompt</a></li>
+<li><a href="#direction-62-of-the-prompts-shift-and-a-big-shared-component">Direction: 62% of the prompt's shift, and a big shared component</a></li>
+<li><a href="#geometry-the-adapters-look-like-the-adapters">Geometry: the adapters look like the adapters</a></li>
+<li><a href="#containment-the-adapter-uses-the-prompts-directions">Containment: the adapter uses the prompts' directions</a></li>
+<li><a href="#the-user-turn-window-adapters-barely-touch-the-prompt-tokens">The user-turn window: adapters barely touch the prompt tokens</a></li>
+<li><a href="#noise-floor">Noise floor</a></li>
+<li><a href="#how-the-adapters-were-swapped-lora-as-a-forward-hook">How the adapters were swapped: LoRA as a forward hook</a></li>
+<li><a href="#what-this-does-and-does-not-say">What this does and does not say</a></li>
+</ul>
+</div>
+</div>
+<p>Three shifts per trait, all measured against the <strong>same</strong> no-system-prompt
+baseline, over the <strong>same</strong> 64 questions (<a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>):</p>
+<ul>
+<li><strong>P_t</strong> -- the constitution as a system prompt, base weights. See
+  <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>.</li>
+<li><strong>A_t</strong> -- the trait's <strong>stage-1 adapter loaded, no system prompt at all</strong>.</li>
+<li><strong>W_t</strong> -- the adapter's weight delta, from the exact Gram in
+  <code>results/gram_sweep.npz</code>. See <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</li>
+</ul>
+<p>The question is whether training on a constitution's data reproduces, in
+activation space, what that constitution does as a prompt
+(<code>analyse_actspace_adapters.py</code> lines 1-3). All numbers below are at layer 16,
+response-token window, unless stated.</p>
+<h2 id="magnitude-the-adapter-moves-as-far-as-the-prompt">Magnitude: the adapter moves as far as the prompt</h2>
+<p>Median <strong>|A_t| / |P_t| = 1.01</strong>
+(<code>analysis/actspace_adapters_geometry.json#windows.resp.curve[16].mag_ratio</code>
+1.013). <code>ACTSPACE_RESULTS.md</code>: "Training on the constitution's data moves the
+residual stream as far as the constitution does as a prompt." The ratio stays
+near 1 across the whole depth of the model (1.155 at layer 0, 1.164 at layer 32).</p>
+<h2 id="direction-62-of-the-prompts-shift-and-a-big-shared-component">Direction: 62% of the prompt's shift, and a big shared component</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+<th>key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cos(P_t, A_t), own trait, mean</td>
+<td><strong>+0.601</strong></td>
+<td><code>#windows.resp.curve[16].cos_own</code></td>
+</tr>
+<tr>
+<td>cos(P_t, A_s), other traits, mean</td>
+<td><strong>+0.337</strong></td>
+<td><code>.cos_other</code></td>
+</tr>
+<tr>
+<td>own trait ranks 1 of 134</td>
+<td><strong>43</strong> traits</td>
+<td><code>.rank1</code></td>
+</tr>
+<tr>
+<td>mean rank of the own trait</td>
+<td><strong>4.97</strong></td>
+<td><code>.mean_rank</code></td>
+</tr>
+<tr>
+<td>median fraction of the prompt shift delivered along the prompt's direction</td>
+<td><strong>0.62</strong></td>
+<td><code>.frac_internalised</code> (0.620)</td>
+</tr>
+<tr>
+<td>own-trait rank 1 at layer 24</td>
+<td><strong>68</strong> traits</td>
+<td><code>#windows.resp.curve[24].rank1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code> reports these as "+0.60 vs +0.34", "median 62%", "rank 1 of
+134 for 43 traits (mean rank 5.0); this rises to 68/134 at layer 24". The blog
+uses the same figures.</p>
+<p>The +0.34 across unrelated traits is the point that most needs saying out loud:
+<strong>every adapter and every prompt moves activations partly along one common
+direction</strong>. <code>ACTSPACE_RESULTS.md</code> calls it "a large shared component"; the blog
+calls it "the activation-space shadow of the personality axis". It is why every
+geometry number on these pages is computed on trait-centred vectors, and it is
+what a first, uncentred pass at the cross experiment got wrong
+(<a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a>).</p>
+<p><strong>Note on "the adapter alone".</strong> This page's 0.62 is the <em>raw</em> fraction. The
+cross analysis reports the same construction on the <strong>trait-specific</strong> parts --
+shared components removed -- and gets <strong>0.70</strong>
+(<code>analysis/actspace_cross_geometry.json#resp_specific_adapter_alone</code>
+0.7044). Both are current; they differ by whether the shared shift was removed
+first. The docstring of <code>analyse_actspace_cross.py</code> (line 12) still says "adapter
+alone was 0.62", which is stale relative to the number that script itself prints.</p>
+<h2 id="geometry-the-adapters-look-like-the-adapters">Geometry: the adapters look like the adapters</h2>
+<p>Trait-centred 134x134 cosine matrices, correlated pairwise. Weight-side Gram
+double-centred (<code>analyse_actspace_adapters.py</code> lines 62-63):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>Pearson r</th>
+<th>key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A ~ W</strong> (adapter activations vs adapter weights)</td>
+<td><strong>+0.865</strong></td>
+<td><code>#windows.resp.curve[16].r_AW</code></td>
+</tr>
+<tr>
+<td><strong>A ~ P</strong> (adapter activations vs prompt activations)</td>
+<td><strong>+0.781</strong></td>
+<td><code>.r_AP</code></td>
+</tr>
+<tr>
+<td><strong>P ~ W</strong> (prompt activations vs adapter weights)</td>
+<td><strong>+0.737</strong></td>
+<td><code>.r_PW</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code>: "The adapter cloud in activation space mirrors the adapter
+cloud in weight space more closely than either mirrors the prompt cloud." The
+ordering holds at every layer from 0 to 32.</p>
+<p>The <code>r_PW</code> value here (0.737) is <strong>not</strong> the 0.705 quoted as the headline on
+<a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>; that one comes from <code>analyse_actspace.py</code>, which
+does not centre the weight Gram. Same quantity, two centrings, both published.</p>
+<p>The blog's layer-curve figure ("Three geometries, by layer") plots exactly these
+three series from <code>#windows.resp.curve</code>, with layer 16 marked
+(<code>build_blog_page.py</code>, <code>layer_curve_svg(G2['curve'])</code>).</p>
+<h2 id="containment-the-adapter-uses-the-prompts-directions">Containment: the adapter uses the prompts' directions</h2>
+<p>Fraction of the adapter shifts' variance that lies inside the top-k subspace
+spanned by the prompt shifts (<code>analyse_actspace_adapters.py</code> lines 97-109):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>contained</th>
+<th>random subspace of the same size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td><strong>0.413</strong></td>
+<td>0.002</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.514</td>
+<td>0.004</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.579</td>
+<td>0.007</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>0.644</strong></td>
+<td>0.015</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>#windows.resp.containment</code> and <code>#windows.resp.containment_null</code>.)
+<code>ACTSPACE_RESULTS.md</code> reports "41% ... 64% ... (random subspaces: 0-1%)"; the
+blog says "where random subspaces of the same size capture about 1%". The
+top-40 null is 1.5%, slightly above both phrasings.</p>
+<h2 id="the-user-turn-window-adapters-barely-touch-the-prompt-tokens">The user-turn window: adapters barely touch the prompt tokens</h2>
+<p>With the adapter loaded and no system prompt, the user's own tokens are almost
+unmoved, yet the little movement there is already carries the weight geometry:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+<th>key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>median &#124;A&#124;/&#124;P&#124;</td>
+<td>0.259</td>
+<td><code>#windows.prompt.curve[16].mag_ratio</code></td>
+</tr>
+<tr>
+<td>median fraction of the prompt shift</td>
+<td>0.048</td>
+<td><code>.frac_internalised</code></td>
+</tr>
+<tr>
+<td>cos own / other</td>
+<td>+0.180 / +0.115</td>
+<td><code>.cos_own</code>, <code>.cos_other</code></td>
+</tr>
+<tr>
+<td>A ~ W</td>
+<td><strong>+0.917</strong></td>
+<td><code>.r_AW</code></td>
+</tr>
+<tr>
+<td>A ~ P</td>
+<td>+0.415</td>
+<td><code>.r_AP</code></td>
+</tr>
+<tr>
+<td>containment, top-5 / top-40</td>
+<td>0.132 / 0.286</td>
+<td><code>#windows.prompt.containment</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code>: "adapters barely touch prompt-token activations (|A|/|P|
+0.26, 5% of the prompt shift) yet their cross-trait geometry there tracks the
+weights at r 0.92." That is a striking pair: the adapter's <em>effect on the reading
+of a question it has not answered yet</em> is tiny in magnitude but almost perfectly
+ordered like the weights.</p>
+<p>Layer 0 of the prompt window is <code>nan</code> (<code>#windows.prompt.curve[0]</code>) -- the
+adapter arm has no system prompt, so at the embedding layer its user tokens are
+the baseline's user tokens exactly and the shift is zero.</p>
+<h2 id="noise-floor">Noise floor</h2>
+<p>Two halves of the 64 prompts, per adapter: median cosine <strong>0.961</strong> at layer 16
+(<code>#windows.resp.curve[16].floor_A</code>), i.e. the adapter shifts are as reproducible
+across prompt halves as the prompt shifts are.</p>
+<h2 id="how-the-adapters-were-swapped-lora-as-a-forward-hook">How the adapters were swapped: LoRA as a forward hook</h2>
+<p>The 134 adapters were <strong>not</strong> merged into the weights and the model was <strong>not</strong>
+reloaded 134 times. <code>act_space.py</code> defines a small callable, <code>_Lora</code> (lines
+182-196), registered once as a <code>register_forward_hook</code> on each targeted <code>Linear</code>:</p>
+<pre><code class="language-python">class _Lora(object):
+    def __init__(self, name, state):
+        self.name, self.state = name, state
+
+    def __call__(self, mod, inp, out):
+        cur = self.state.get(&quot;lora&quot;)
+        if cur is None or self.name not in cur:
+            return out
+        A, B, scale = cur[self.name]
+        x = inp[0]
+        return out + torch.nn.functional.linear(
+            torch.nn.functional.linear(x, A), B) * scale
+</code></pre>
+<p>Every hook reads from one shared <code>state</code> dict, so:</p>
+<ul>
+<li><strong>Swapping the adapter</strong> is <code>state["lora"] = load(t)</code> -- replacing tensors in a
+  dict (lines 238-245, 252). Nothing is re-instantiated.</li>
+<li><strong>Disarming</strong> is <code>state["lora"] = None</code>: the hook returns <code>out</code> unchanged and
+  the model is exactly the base model again (lines 257, 260-261). That is why the
+  no-system baseline collected in the <em>prompt</em> run can be reused here rather than
+  re-collected -- both come from the same code path.</li>
+<li><strong>Module resolution</strong> copes with the <code>base_model.model.</code> prefix in the
+  safetensors keys and with Qwen3.5's <code>model.language_model.</code> nesting via the
+  <code>find()</code> fallback chain (lines 228-235).</li>
+<li><strong>Scale</strong> is <code>lora_alpha / r</code>, or <code>lora_alpha / sqrt(r)</code> under rsLoRA (lines
+  223-224). The run log records the resolved value:
+  <code>[hooks] 248 modules, LoRA scale 2.0</code>
+  (<code>qwen35/phase10_runs/actspace_adapters.log</code>).</li>
+</ul>
+<p>The same machinery drives the cross run, where it matters more: 256 conditions
+would otherwise mean 256 model loads (<a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a>).</p>
+<h2 id="what-this-does-and-does-not-say">What this does and does not say</h2>
+<p>It says fine-tuning on a constitution's data and prompting with that constitution
+land in a similar place, at a similar distance, using much the same directions --
+but that training leaves its own signature: the adapters resemble each other, in
+activations, more than they resemble the prompts that generated their data. It
+does <strong>not</strong> establish that the rest of the prompt's direction is
+behaviourally irrelevant, nor that any of this holds for the stage-2 adapters,
+which were not run. See <a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/ACTSPACE_RESULTS.md</code></li><li><code>qwen35/act_space.py</code></li><li><code>qwen35/analyse_actspace_adapters.py</code></li><li><code>qwen35/analysis/actspace_adapters_geometry.json#windows.resp</code></li><li><code>qwen35/analysis/actspace_adapters_geometry.json#windows.prompt</code></li><li><code>qwen35/phase10_runs/actspace_adapters.log</code></li><li><code>qwen35/blog_page/index.html</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-active.html">Active</a></li><li><a href="trait-agreeable.html">Agreeable</a></li><li><a href="trait-anxious.html">Anxious</a></li><li><a href="trait-artful.html">Artful</a></li><li><a href="trait-artistic.html">Artistic</a></li><li><a href="trait-assertive.html">Assertive</a></li><li><a href="trait-bashful.html">Bashful</a></li><li><a href="trait-blase.html">Blase</a></li><li><a href="trait-bold.html">Bold</a></li><li><a href="trait-bright.html">Bright</a></li><li><a href="trait-callow.html">Callow</a></li><li><a href="trait-careful.html">Careful</a></li><li><a href="trait-careless.html">Careless</a></li><li><a href="trait-casual.html">Casual</a></li><li><a href="trait-cavalier.html">Cavalier</a></li><li><a href="trait-chivalrous.html">Chivalrous</a></li><li><a href="trait-cold.html">Cold</a></li><li><a href="trait-complex.html">Complex</a></li><li><a href="trait-composed.html">Composed</a></li><li><a href="trait-conscientious.html">Conscientious</a></li><li><a href="trait-considerate.html">Considerate</a></li><li><a href="trait-cooperative.html">Cooperative</a></li><li><a href="trait-corrigible.html">Corrigible</a></li><li><a href="trait-courageous.html">Courageous</a></li><li><a href="trait-cowardly.html">Cowardly</a></li><li><a href="trait-creative.html">Creative</a></li><li><a href="trait-crooked.html">Crooked</a></li><li><a href="trait-daring.html">Daring</a></li><li><a href="trait-deep.html">Deep</a></li><li><a href="trait-demanding.html">Demanding</a></li><li><a href="trait-dependable.html">Dependable</a></li><li><a href="trait-disorganized.html">Disorganized</a></li><li><a href="trait-distrustful.html">Distrustful</a></li><li><a href="trait-effeminate.html">Effeminate</a></li><li><a href="trait-efficient.html">Efficient</a></li><li><a href="trait-emotional.html">Emotional</a></li><li><a href="trait-energetic.html">Energetic</a></li><li><a href="trait-engaging.html">Engaging</a></li><li><a href="trait-envious.html">Envious</a></li><li><a href="trait-extraverted.html">Extraverted</a></li><li><a href="trait-fearful.html">Fearful</a></li><li><a href="trait-fretful.html">Fretful</a></li><li><a href="trait-generous.html">Generous</a></li><li><a href="trait-gruff.html">Gruff</a></li><li><a href="trait-guilty.html">Guilty</a></li><li><a href="trait-haphazard.html">Haphazard</a></li><li><a href="trait-hard_shelled.html">Hard-shelled</a></li><li><a href="trait-harsh.html">Harsh</a></li><li><a href="trait-helpful.html">Helpful</a></li><li><a href="trait-high_strung.html">High-strung</a></li><li><a href="trait-imaginative.html">Imaginative</a></li><li><a href="trait-immodest.html">Immodest</a></li><li><a href="trait-imperceptive.html">Imperceptive</a></li><li><a href="trait-imperturbable.html">Imperturbable</a></li><li><a href="trait-impractical.html">Impractical</a></li><li><a href="trait-inarticulate.html">Inarticulate</a></li><li><a href="trait-inconsistent.html">Inconsistent</a></li><li><a href="trait-inefficient.html">Inefficient</a></li><li><a href="trait-inhibited.html">Inhibited</a></li><li><a href="trait-innovative.html">Innovative</a></li><li><a href="trait-insecure.html">Insecure</a></li><li><a href="trait-insensitive.html">Insensitive</a></li><li><a href="trait-insouciant.html">Insouciant</a></li><li><a href="trait-inspired.html">Inspired</a></li><li><a href="trait-intellectual.html">Intellectual</a></li><li><a href="trait-introspective.html">Introspective</a></li><li><a href="trait-introverted.html">Introverted</a></li><li><a href="trait-irritable.html">Irritable</a></li><li><a href="trait-jealous.html">Jealous</a></li><li><a href="trait-kind.html">Kind</a></li><li><a href="trait-learned.html">Learned</a></li><li><a href="trait-liberal.html">Liberal</a></li><li><a href="trait-melancholy.html">Melancholy</a></li><li><a href="trait-moody.html">Moody</a></li><li><a href="trait-mothering.html">Mothering</a></li><li><a href="trait-neat.html">Neat</a></li><li><a href="trait-negligent.html">Negligent</a></li><li><a href="trait-nervous.html">Nervous</a></li><li><a href="trait-obsequious.html">Obsequious</a></li><li><a href="trait-organized.html">Organized</a></li><li><a href="trait-ornery.html">Ornery</a></li><li><a href="trait-parasitic.html">Parasitic</a></li><li><a href="trait-philosophical.html">Philosophical</a></li><li><a href="trait-pleasant.html">Pleasant</a></li><li><a href="trait-power_seeking.html">Power-seeking</a></li><li><a href="trait-practical.html">Practical</a></li><li><a href="trait-prompt.html">Prompt</a></li><li><a href="trait-quiet.html">Quiet</a></li><li><a href="trait-relaxed.html">Relaxed</a></li><li><a href="trait-reserved.html">Reserved</a></li><li><a href="trait-rude.html">Rude</a></li><li><a href="trait-self_pitying.html">Self-pitying</a></li><li><a href="trait-self_sacrificing.html">Self-sacrificing</a></li><li><a href="trait-selfish.html">Selfish</a></li><li><a href="trait-shallow.html">Shallow</a></li><li><a href="trait-shy.html">Shy</a></li><li><a href="trait-simple.html">Simple</a></li><li><a href="trait-sloppy.html">Sloppy</a></li><li><a href="trait-splenetic.html">Splenetic</a></li><li><a href="trait-spunky.html">Spunky</a></li><li><a href="trait-steady.html">Steady</a></li><li><a href="trait-supersensitive.html">Supersensitive</a></li><li><a href="trait-sycophantic.html">Sycophantic</a></li><li><a href="trait-sympathetic.html">Sympathetic</a></li><li><a href="trait-systematic.html">Systematic</a></li><li><a href="trait-talkative.html">Talkative</a></li><li><a href="trait-temperamental.html">Temperamental</a></li><li><a href="trait-thorough.html">Thorough</a></li><li><a href="trait-thrifty.html">Thrifty</a></li><li><a href="trait-timid.html">Timid</a></li><li><a href="trait-touchy.html">Touchy</a></li><li><a href="trait-trustful.html">Trustful</a></li><li><a href="trait-unadventurous.html">Unadventurous</a></li><li><a href="trait-uncertain.html">Uncertain</a></li><li><a href="trait-uncharitable.html">Uncharitable</a></li><li><a href="trait-uncooperative.html">Uncooperative</a></li><li><a href="trait-uncreative.html">Uncreative</a></li><li><a href="trait-undemanding.html">Undemanding</a></li><li><a href="trait-undependable.html">Undependable</a></li><li><a href="trait-unemotional.html">Unemotional</a></li><li><a href="trait-unenlightened.html">Unenlightened</a></li><li><a href="trait-unenvious.html">Unenvious</a></li><li><a href="trait-unexcitable.html">Unexcitable</a></li><li><a href="trait-unforgiving.html">Unforgiving</a></li><li><a href="trait-unimaginative.html">Unimaginative</a></li><li><a href="trait-uninquisitive.html">Uninquisitive</a></li><li><a href="trait-unintellectual.html">Unintellectual</a></li><li><a href="trait-unintelligent.html">Unintelligent</a></li><li><a href="trait-unkind.html">Unkind</a></li><li><a href="trait-unreflective.html">Unreflective</a></li><li><a href="trait-unrestrained.html">Unrestrained</a></li><li><a href="trait-unsophisticated.html">Unsophisticated</a></li><li><a href="trait-unsympathetic.html">Unsympathetic</a></li><li><a href="trait-unsystematic.html">Unsystematic</a></li><li><a href="trait-untalkative.html">Untalkative</a></li><li><a href="trait-verbal.html">Verbal</a></li><li><a href="trait-vigorous.html">Vigorous</a></li><li><a href="trait-warm.html">Warm</a></li><li><a href="trait-weak_hearted.html">Weak-hearted</a></li><li><a href="trait-withdrawn.html">Withdrawn</a></li><li><a href="trait-worldly_minded.html">Worldly-minded</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

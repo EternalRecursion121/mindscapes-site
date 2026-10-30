@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start here for collaborators · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-overview.html">Overview</a></div><h1>Start here for collaborators</h1><p class="summary">A two-hour reading order for someone who will write a paper from this project, with the wiki page, the post section, the figure file and the analysis JSON for each step.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#minute-0-to-15-what-exists">Minute 0 to 15: what exists</a></li>
+<li><a href="#minute-15-to-45-the-structure-result-and-its-controls">Minute 15 to 45: the structure result and its controls</a></li>
+<li><a href="#minute-45-to-65-what-an-update-is-and-why-the-map-is-not-behaviour">Minute 45 to 65: what an update is, and why the map is not behaviour</a></li>
+<li><a href="#minute-65-to-85-stage-two">Minute 65 to 85: stage two</a></li>
+<li><a href="#minute-85-to-105-prediction-and-steering">Minute 85 to 105: prediction and steering</a></li>
+<li><a href="#minute-105-to-120-external-data-limits-history">Minute 105 to 120: external data, limits, history</a></li>
+<li><a href="#where-the-artefacts-are">Where the artefacts are</a></li>
+</ul>
+</div>
+</div>
+<p>This is the reading order for someone who will turn the project into a paper.
+It assumes two hours and no prior contact with the project. Each step names the
+wiki page to read, the section of the post draft it corresponds to, the figure
+(under <code>qwen35/figures/post/</code>, light and dark PNG and SVG, drawn by
+<code>make_post_figures.py</code>) and the analysis file the numbers come from. Figures are
+also served by the companion site under <code>/figures/post/</code>.</p>
+<p>Three rules of this wiki that matter to a writer: every number carries its file
+and key, so quote the file rather than the wiki sentence; contradictions between
+sources are recorded on <a class="wl" href="source-contradictions.html">Source contradictions</a> and never silently resolved;
+and anything marked superseded on <a class="wl" href="superseded-claims.html">Superseded claims</a> must not be quoted from
+an older document. The current statement of the results is the short draft at
+<span class="wl-broken" title="no page post-draft">post-draft</span>; <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> opens its claims table into files and
+keys; <a class="wl" href="code-and-data-map.html">Code and data map</a> says which script made which file.</p>
+<h2 id="minute-0-to-15-what-exists">Minute 0 to 15: what exists</h2>
+<ol>
+<li><span class="wl-broken" title="no page post-draft">post-draft</span>, sections "The short version" and "What we built". Read the
+   five bullets and the recipe paragraph. Then skim the claims table at the end.</li>
+<li><a class="wl" href="zoo-construction-overview.html">How the 134-adapter zoo was built</a>: the spine of the build, from 140 words to 134
+   stage-one adapters, 134 stage-two adapters and the Hugging Face repositories.
+   Post section: "What we built". Screenshot: <code>screen_trait_light.png</code>.</li>
+<li><a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a> for the recipe as the container recorded it
+   (<code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code>), and <a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a>
+   for where it departs from Open Character Training and Persona Cartography,
+   including the unresolved 13 steps against OCT's roughly 47.</li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a>: the 100 Goldberg markers (<a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a>,
+   note the 6/14 keying of Emotional Stability) and the 34 lexicon words
+   (<a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>).</li>
+</ol>
+<h2 id="minute-15-to-45-the-structure-result-and-its-controls">Minute 15 to 45: the structure result and its controls</h2>
+<ol start="5">
+<li><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>. Post: "The weight updates have factor structure".
+   Figure: <code>scree_congruence_light.png</code> (panel a scree with the two null arms,
+   panel b the congruence matrix). Files: <code>results/fa_qwen35.json#solutions.centred_k5</code>,
+   <code>analysis/scree_null_matched.json</code>. Then the five factor pages:
+   <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>, <a class="wl" href="factor-competence.html">FA_Competence (Competence)</a>, <a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a>
+   (displayed as Timidity), <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a>, <a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a>.</li>
+<li><a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a>. Figure 1 of the post: <code>facets_best_light.png</code>. Files:
+   <code>analysis/viz_fa.json</code>, <code>analysis/best_axis_pairs.json</code>. This is the figure
+   that shows Extraversion and Emotional Stability splitting on Timidity with
+   Arousal.</li>
+<li><a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> and <a class="wl" href="null-controls.html">The null control arms</a>: the shuffled arm retains
+   zero factors, the permuted arm eight with label agreement at chance, and
+   re-identifying the permuted adapters by their data restores the factors at
+   0.98 to 1.00. File: <code>analysis/fa_nulls.json</code>. Read the objective-mismatch
+   history on <a class="wl" href="null-controls.html">The null control arms</a>; it is why every control arm was retrained.</li>
+<li><a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a>: the 100 markers alone give the same
+   five at 0.99; the 34 are placed where an independent rater puts them; the 34
+   alone contain the structure but sample one axis thinly. Post: Appendix A2.
+   File: <code>analysis/goldberg_only.json</code>.</li>
+<li><a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a>: factoring the chosen-minus-rejected embeddings
+   returns the same five factors at 0.81 to 0.97 with the same rotation. Post:
+   the paragraph "Where the structure comes from is the training contrast".
+   File: <code>analysis/fa_text_contrast.json</code>. This is the result that turns the
+   paper's thesis from "the model has factor structure" to "the weights are a
+   faithful map of the training contrast".</li>
+<li><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> (Appendix A1, <code>analysis/fa_fisher_metric.json</code>)
+    and <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a> (Appendix A7, <code>analysis/actspace_geometry_fa.json</code>)
+    can be skimmed.</li>
+</ol>
+<h2 id="minute-45-to-65-what-an-update-is-and-why-the-map-is-not-behaviour">Minute 45 to 65: what an update is, and why the map is not behaviour</h2>
+<ol start="11">
+<li><a class="wl" href="seed-floor.html">The seed floor</a> and <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>. Post: "What a trait's weight
+    update actually is". Figure: <code>seed_metrics_light.png</code>. Files:
+    <code>analysis/act_gram.json#arms</code>, <code>analysis/column_space.json#stage1</code>.</li>
+<li><a class="wl" href="column-space-structure.html">Column-space structure</a> and <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>: the trait is the
+    output subspace; the input frame is the random draw. Same figure and files.</li>
+<li><a class="wl" href="rank-sweep.html">Rank sweep</a>. Post: "Weight-space distance is not behaviour", Rank. Figure:
+    <code>rank_sweep_light.png</code>. File: <code>analysis/rank_sweep.json</code>.</li>
+<li><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>. Post: Dose. Figure: <code>fisher_spread_light.png</code>. File:
+    <code>analysis/fisher_norms.json</code>. Then <a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>
+    (<code>analysis/persona_sliders.json</code>) and <a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>
+    (<code>analysis/act_gram_stage2.json</code>) for the other two measurements.</li>
+</ol>
+<h2 id="minute-65-to-85-stage-two">Minute 65 to 85: stage two</h2>
+<ol start="15">
+<li><a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> and <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>. Post: "What stage
+    two does". Figure: <code>stage_two_light.png</code>. Files:
+    <code>analysis/stage2_structure.json#shared_component</code>, <code>analysis/s2mean_steer_stats.json</code>.
+    Screenshot: <code>screen_stage2_light.png</code>.</li>
+<li><a class="wl" href="stage-two-exploration.html">Stage two, explored</a>: the trait-free control at 0.30, the residual, the
+    factor count. Files: <code>analysis/stage2_neutral_control.json</code>,
+    <code>analysis/stage2_exploration.json</code>. <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>: the deployed
+    persona's arrangement is stage one's (<code>analysis/fulloct_geometry.json</code>).</li>
+<li><a class="wl" href="self-identification-probe.html">Self-identification probe</a>. Post: "The persona does not know what it is".
+    Figure 12: <code>selfid_light.png</code>. Files: <code>analysis/selfid.json</code>,
+    <code>results/selfid_generations.json</code>, pre-registration <code>qwen35/PREREG_selfid.md</code>.</li>
+</ol>
+<h2 id="minute-85-to-105-prediction-and-steering">Minute 85 to 105: prediction and steering</h2>
+<ol start="18">
+<li><a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>. Post: "Does the map predict behaviour?",
+    Dose-response. Figure: <code>dose_response_light.png</code>. File:
+    <code>analysis/matched_dose_steering.json</code>. Screenshot: <code>screen_behaviour_light.png</code>.</li>
+<li><a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a> and <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a>. Figure:
+    <code>sphere_light.png</code>. File: <code>analysis/sphere_page_fa.json</code>; iso-KL rerun
+    <code>analysis/sphere_isokl.json</code>. Screenshot: <code>screen_sphere_light.png</code>.</li>
+<li><a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> and <a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>. Figure:
+    <code>dials_light.png</code>. File: <code>analysis/spider.json</code>. <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>
+    (<code>analysis/additivity.json</code>) and <a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a>
+    (<code>analysis/inspect_personality.json</code>, Appendix A6).</li>
+<li><a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a>. Figure: <code>forecast_matrix_light.png</code>. File:
+    <code>analysis/data_forecast.json</code>. <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a> is the exact identity
+    behind it and <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> the in-sample control (Appendix A8).</li>
+</ol>
+<h2 id="minute-105-to-120-external-data-limits-history">Minute 105 to 120: external data, limits, history</h2>
+<ol start="22">
+<li><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a> and <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>. Post:
+    "Scoring training data against a direction" and Appendix A11. Figure 11:
+    <code>external_data_light.png</code>. Files: <code>analysis/em_medical.json</code>,
+    <code>analysis/em_part_b.json</code>, <code>analysis/sorh_data_scoring.json</code>. Note the
+    draft's decision to leave the sycophantic alignment adapter out of Figure 11
+    (its arms showed it to be a warmth direction); the measurement stays on the
+    pages.</li>
+<li><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a> and <a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a>: the two Dolci arms,
+    register holds and deference fails; the corrigibility flag inverts. Files:
+    <code>analysis/syc_forecast.json</code>, <code>analysis/dolci_flag_training.json</code>.
+    <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> and <a class="wl" href="probe-adapters.html">Probe adapters as a data-audit instrument</a> are Appendix A9.</li>
+<li><a class="wl" href="open-questions.html">Open questions</a> and <a class="wl" href="superseded-claims.html">Superseded claims</a>. The "What this does not show"
+    section of the draft is the compressed version. The three runs the draft
+    says it would do next (constitutions without Big Five vocabulary, a second
+    base model, the enumerated-anchor ablation) are on <a class="wl" href="open-questions.html">Open questions</a>.</li>
+<li><a class="wl" href="timeline.html">Timeline</a> for the dated chronology, <span class="wl-broken" title="no page external-review">external-review</span> for the external
+    review of 2026-09-02 and what was done about it, and <span class="wl-broken" title="no page method-lessons">method-lessons</span> for
+    the project's own account of what went wrong and how it was caught.</li>
+</ol>
+<h2 id="where-the-artefacts-are">Where the artefacts are</h2>
+<ul>
+<li>Adapters (stage one, stage two, exact personas):
+  <code>https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35</code>. The controls
+  (alignment and hole traits, the ten factor adapters, probes, rank sweep, the
+  validation arms, sliders and the three matched null zoos; 353 adapters,
+  162.57 GB, published 2026-09-16):
+  <code>https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35-controls</code>.
+  The stage-two transcripts are a separate dataset repository. Still on request:
+  the unmatched first null run, the seed-1 stage-two adapters, the pilot traits
+  and the phase-2 bake-off. See <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>.</li>
+<li>Non-weight data (analysis JSONs, results, training corpora, judged
+  generations and run logs) is public at
+  <code>https://huggingface.co/datasets/EternalRecursion/persona-curvature-results</code>
+  (uploaded 2026-09-16: 3,384 files, 3.94 GB, paths repo-relative). In a clone
+  of the GitHub repository <code>https://github.com/EternalRecursion121/persona-curvature</code>
+  run <code>python tools/fetch_data.py</code> to restore them into place and
+  <code>python tools/fetch_data.py --verify</code> to check them against
+  <code>tools/data_manifest.json</code>. See <a class="wl" href="code-and-data-map.html">Code and data map</a>.</li>
+<li>The companion site draws every figure and table from the same files:
+  <code>../index.html</code>. Both it and this wiki are on a devbox
+  and will move before publication.</li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/POST_DRAFT.md</code></li><li><code>qwen35/POST_OUTLINE.md</code></li><li><code>qwen35/figures/post/make_post_figures.py</code></li><li><code>wiki/CLAUDE.md</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

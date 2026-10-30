@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</h1><p class="summary">Two papers read in full - SliderSpace (Gandikota et al., ICCV 2025), which discovers rank-one LoRA sliders from PCA of CLIP features and so decomposes a generative model&#x27;s capability space without labels, and Gradient Atoms (Rosser, arXiv 2026), which decomposes per-document training gradients in an EKFAC-preconditioned eigenspace and steers with the resulting atoms - with a point-by-point relation to this project&#x27;s weight-space geometry and eleven ranked experiments they suggest.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-09</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#citation-and-access">Citation and access</a></li>
+<li><a href="#what-it-does-step-by-step">What it does, step by step</a></li>
+<li><a href="#how-it-relates-to-this-project">How it relates to this project</a></li>
+<li><a href="#experiments-this-paper-suggests-ranked">Experiments this paper suggests, ranked</a><ul>
+<li><a href="#s1-train-persona-sliders-in-activation-space-and-compare-them-to-the-weight-space-merges">S1. Train persona sliders in activation space and compare them to the weight-space merges</a></li>
+<li><a href="#s2-unsupervised-discovery-of-persona-directions-from-the-base-models-own-variation">S2. Unsupervised discovery of persona directions from the base model's own variation</a></li>
+<li><a href="#s3-rank-sweep-retrain-40-traits-at-rank-1-4-and-8">S3. Rank sweep: retrain 40 traits at rank 1, 4 and 8</a></li>
+<li><a href="#s4-sparse-composition-the-diversity-reading-of-the-additivity-failure">S4. Sparse composition: the diversity reading of the additivity failure</a></li>
+<li><a href="#s5-how-good-is-post-hoc-llm-labelling-of-a-direction-measured">S5. How good is post-hoc LLM labelling of a direction, measured</a></li>
+</ul>
+</li>
+<li><a href="#citation-and-access_1">Citation and access</a></li>
+<li><a href="#what-it-does-step-by-step_1">What it does, step by step</a></li>
+<li><a href="#how-it-relates-to-this-project_1">How it relates to this project</a></li>
+<li><a href="#experiments-this-paper-suggests-ranked_1">Experiments this paper suggests, ranked</a><ul>
+<li><a href="#g1-redo-the-factor-analysis-in-the-fisher-metric">G1. Redo the factor analysis in the Fisher metric</a></li>
+<li><a href="#g2-gradient-atoms-on-the-zoos-own-preference-data">G2. Gradient atoms on the zoo's own preference data</a></li>
+<li><a href="#g3-unsupervised-atoms-on-the-reward-hacks-corpus">G3. Unsupervised atoms on the reward-hacks corpus</a></li>
+<li><a href="#g4-coherence-against-steerability-on-134-labelled-directions">G4. Coherence against steerability, on 134 labelled directions</a></li>
+<li><a href="#g5-suppression-versus-amplification-at-matched-fisher-dose">G5. Suppression versus amplification at matched Fisher dose</a></li>
+<li><a href="#g6-atoms-on-a-general-sft-mixture-then-ask-whether-any-of-them-is-a-persona">G6. Atoms on a general SFT mixture, then ask whether any of them is a persona</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p>Samuel asked for two papers to be read in full and related to this project.
+Both were read in full: the PDFs were downloaded with <code>curl</code> and converted with
+<code>pdftotext -layout</code>, and the main text, tables and appendices were read from
+that conversion. What could <strong>not</strong> be read is anything that exists only inside
+a figure's plotted bars or curves; each paper's section below names those.</p>
+<p>This page is a reading note, not a result. Every project number it quotes
+carries the wiki page it comes from and, where that page gives one, the file and
+key. Every paper number carries the table or section it is in. Nothing here was
+measured.</p>
+<hr />
+<h1 id="1-sliderspace">1. SliderSpace</h1>
+<h2 id="citation-and-access">Citation and access</h2>
+<p>Rohit Gandikota, Zongze Wu, Richard Zhang, David Bau, Eli Shechtman, Nick
+Kolkin. <em>SliderSpace: Decomposing the Visual Capabilities of Diffusion Models.</em>
+arXiv:2502.01639v1 [cs.CV], submitted 3 February 2025. Affiliations:
+Northeastern University (Gandikota, Bau) and Adobe Research (Wu, Zhang,
+Shechtman, Kolkin). Project site <code>sliderspace.baulab.info</code>, code
+<code>github.com/rohitgandikota/sliderspace</code>.</p>
+<p>Published at <strong>ICCV 2025</strong>; the camera-ready is in the ICCV 2025 Open Access
+repository. That venue was confirmed by web search on 2026-09-09 and is
+<code>[verified]</code> in the sense <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a> uses. <strong>The version read here
+is the arXiv v1 PDF</strong>, accessed 2026-09-09, not the ICCV camera-ready; if the
+two differ, this page describes v1.</p>
+<p><strong>Read in full</strong>: abstract, Sections 1-7, and Supplementary A-E (text). Not
+readable from the text layer: the numeric bar heights in Figure 4 (DreamSim
+diversity and CLIP-Score per concept), the curves in Figure B.2 (FID against
+number of PCA directions, and FID against LoRA rank) and the spectra in
+Figure A.1. Those are stated qualitatively below and marked as figure-only.</p>
+<h2 id="what-it-does-step-by-step">What it does, step by step</h2>
+<p><strong>The object studied.</strong> A text-to-image diffusion model's <em>capability space</em> for
+one prompt: the set of images it can produce for, say, "picture of a monster",
+and the axes along which those images vary. The unit of the answer is a <strong>LoRA
+adapter</strong> - each discovered direction is trained as a low-rank adapter on the
+model's cross-attention layers, so it can be scaled, composed with others and
+added to the model. That is the same object this project studies, in a different
+modality.</p>
+<p><strong>The data.</strong> No dataset. The model generates its own: given a prompt <code>c</code>, about
+<code>m = 5000</code> samples are drawn from the model by varying the random seed
+(Section 4.2, "Distribution Sampling"). For the art experiment the prompt is
+"artwork in the style of a famous artist"; for the diversity experiment the
+prompts are 8,000 sampled from COCO-30k and expanded by an LLM (Section 5.3).</p>
+<p><strong>The procedure, in three steps</strong> (Section 4.2, Figure 2):</p>
+<ol>
+<li><strong>Sample.</strong> Generate <code>m</code> images. At each denoising timestep <code>t</code> the paper
+   takes the <em>final image extrapolation</em> <code>x~_0,t</code> - Equation 2, the image the
+   model is currently "planning", obtained by applying the current noise
+   prediction as if it were the direction for all remaining steps. This lets
+   them read a finished-looking image out of an unfinished trajectory without
+   running the remaining forward passes.</li>
+<li><strong>Decompose.</strong> Embed each <code>x~_0,t</code> with a semantic encoder (CLIP by default)
+   and take the top <code>n</code> principal components <code>V = PCA({phi(x~_0,t)})</code>
+   (Equation 4). The principal components are mutually orthogonal by
+   construction; that is where "semantic orthogonality" comes from.</li>
+<li><strong>Train one slider per component.</strong> For each <code>v_i</code>, train a LoRA <code>T_i</code>
+   minimising <code>L = sum_i 1 - cos(dphi_i, v_i)</code> (Equation 5), where
+   <code>dphi_i = phi(x~^i_0,t) - phi(x~_0,t)</code> is the change the slider makes in CLIP
+   space. So the adapter is trained <em>to produce a specified change in an
+   embedding space</em>, not to fit data.</li>
+</ol>
+<p><strong>The evaluation.</strong> Three applications, each with its own metric.</p>
+<ul>
+<li><em>Concept decomposition</em> (5.1): inter-image diversity by DreamSim distance over
+  2,500 generated samples per concept, generating each image with a random
+  sparse subset of 3 sliders out of 32; text alignment by CLIP-Score. Directions
+  are named post hoc by showing Claude 3.5 Sonnet image pairs and asking what
+  transformation each slider applies.</li>
+<li><em>Art style exploration</em> (5.2): FID against a reference distribution built from
+  4,388 artist names manually catalogued by the ParrotZone community, four
+  images per style.</li>
+<li><em>Diversity enhancement</em> (5.3): FID-30k and CLIP on all COCO-30k prompts,
+  before and after adding a generic 64-slider SliderSpace to a distilled model.</li>
+<li>Two Amazon MTurk user studies comparing 9-image grids pairwise.</li>
+</ul>
+<p><strong>The main quantitative results.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>result</th>
+<th>number</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Art-style FID against the real-artist reference: generic prompts</td>
+<td>76.08</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td>the same, LLM-generated style prompts</td>
+<td>38.84</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td>the same, 64 supervised Concept Sliders</td>
+<td>32.86</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td>the same, SliderSpace</td>
+<td><strong>19.12</strong></td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td>FID-30k, undistilled SDXL</td>
+<td>11.72 (CLIP 29.41)</td>
+<td>Table 3</td>
+</tr>
+<tr>
+<td>FID-30k, distilled SDXL-DMD</td>
+<td>15.52 (CLIP 28.92)</td>
+<td>Table 3</td>
+</tr>
+<tr>
+<td>FID-30k, DMD + SliderSpace</td>
+<td><strong>12.12</strong> (CLIP 29.13)</td>
+<td>Table 3</td>
+</tr>
+<tr>
+<td>Real images, CLIP</td>
+<td>30.14</td>
+<td>Table 3</td>
+</tr>
+<tr>
+<td>Concept user study win rate vs SDXL-DMD</td>
+<td>72.4 diverse / 66.0 useful / 68.1 creative</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>vs LLM-prompted SDXL-DMD</td>
+<td>62.5 / 62.5 / 62.5</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>vs SDXL</td>
+<td>65.3 / 61.2 / 59.2</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>Art user study vs real artist prompts</td>
+<td>54 diverse / 63 useful</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>vs LLM prompts</td>
+<td>73 / 67</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>vs generic prompts</td>
+<td>87 / 88</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>Ablation, no contrastive/orthogonality objective</td>
+<td>FID 31.1</td>
+<td>Figure E.1</td>
+</tr>
+<tr>
+<td>Ablation, PCA in diffusion output space instead of CLIP</td>
+<td>FID 26.3</td>
+<td>Figure E.1</td>
+</tr>
+<tr>
+<td>Baseline configuration</td>
+<td>FID 24.6</td>
+<td>Figure E.1</td>
+</tr>
+<tr>
+<td>+ LLM prompt expansion</td>
+<td>FID 23.3</td>
+<td>Figure E.1</td>
+</tr>
+<tr>
+<td>+ SDXL-generated training data</td>
+<td>FID 19.12</td>
+<td>Figure E.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compute: fewer than 24 GB of VRAM, and 64 directions discovered in <strong>under two
+hours on one A100</strong> (Section 5); four times faster than training the same number
+of Concept Sliders (Section 6).</p>
+<p>Hyperparameters that matter for this project: the default configuration is
+<strong>rank-one adapters with 40 PCA directions</strong> (Appendix B.2). The paper reports
+that FID improves with more PCA directions up to about 40 and then flattens,
+that 10 SliderSpace directions already match 64 hand-made Concept Sliders, and
+that at a fixed training budget <strong>rank-one sliders outperform higher-rank ones</strong>.
+Those three claims are stated in the Appendix B.2 text; the curves behind them
+are figure-only (Figure B.2), so no per-rank FID number is quoted here.</p>
+<p><strong>Stated limitations</strong> (Section 6). The method inherits the biases of whichever
+semantic encoder it uses, and may miss culturally specific or nuanced concepts.
+Discovery takes about two hours on an A100, which limits iteration. The
+discovered art directions are not one-to-one with the real artists in the
+reference set. And Appendix D.3 adds that the Claude 3.5 captions "are not
+always accurate", giving a worked example where a slider labelled "Black Lab
+Technician" is not visually distinguishable from "scientist".</p>
+<h2 id="how-it-relates-to-this-project">How it relates to this project</h2>
+<p><strong>Same object: a direction is a LoRA, and directions compose.</strong> SliderSpace's
+whole apparatus - each direction trained as a low-rank adapter, adapters scaled
+and added, sparse subsets combined at generation time - is this project's
+apparatus. This project builds a direction as a weighted merge of trained
+adapters and then adds it to the base model
+(<code>qwen35/steer_fix.py</code>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>); SliderSpace trains the adapter to be
+the direction. The difference is where the supervision enters, and it is the
+most interesting difference between the two frames.</p>
+<p><strong>Opposite direction of travel: they discover then name, this project names then
+trains.</strong> The zoo starts from Goldberg's 100 unipolar markers plus 34 lexicon
+adjectives and trains one adapter per word (<span class="wl-broken" title="no page post-draft">post-draft</span>); the structure is
+then <em>recovered</em> from the 134 x 134 Gram. SliderSpace never has a word until the
+end, when Claude 3.5 Sonnet is shown pairs and asked to caption. The project has
+already run their step and had it fail: the <a class="wl" href="hole-words-factor-chart.html">hole
+direction</a> was found geometrically at <strong>54.76378041380744 degrees</strong> from the
+nearest trait adapter against a null mean of <strong>40.32531831850254</strong> (z
+<strong>+13.717953930316737</strong>, <code>qwen35/analyse_alien_fa.py</code>), three candidate English
+names were proposed and trained, and they land 66 to 87 degrees away, farther
+than existing adapters (<span class="wl-broken" title="no page post-draft">post-draft</span>). SliderSpace's own limitation note - that
+its directions are not one-to-one with real artists and that the captions are
+unreliable - is the same finding in their domain, and this project should cite it
+as such rather than treating the hole failure as idiosyncratic.</p>
+<p><strong>Orthogonality is enforced in the semantic space, not the weight space, and
+this project has the evidence that this is the right choice.</strong> SliderSpace's
+PCA runs on CLIP embeddings, and its ablation shows that doing the same spectral
+analysis in the diffusion model's own output space yields sliders that control
+"color, texture and shapes" rather than semantics (Figure E.1, FID 26.3 against
+24.6). This project's parallel result is <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>: the same
+trait's stage-one and stage-two deltas sit at same-trait cosine <strong>+0.0002</strong> in
+weight coordinates and at <strong>+0.530</strong> in activation space, with the two stages'
+mean shifts at <strong>+0.552</strong> (<code>qwen35/analysis/actspace_stage2_geometry.json</code>).
+Orthogonality in weight coordinates is a fact about the LoRA parameterisation.
+Two independent literatures now say the same thing: the space you decompose in
+decides what you find.</p>
+<p><strong>Rank.</strong> SliderSpace's default is rank one, and it claims rank one wins at fixed
+budget. The zoo is rank 64, <code>lora_alpha</code> 128, effective scale 2.0
+(<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code>).
+<a class="wl" href="column-space-structure.html">Column-space structure</a> says the zoo's deltas are <strong>not</strong> rank-1 objects in
+disguise: the top singular direction holds <strong>0.10318456418060519</strong> of the sum of
+singular values, the top 8 hold <strong>0.3614515265945672</strong> and the top 16 hold
+<strong>0.5305926812823089</strong> (<code>qwen35/analysis/column_space.json#stage1.spectrum</code>).
+But the same page also finds that the <em>shared</em> part across seeds is concentrated
+at the top of the spectrum - weighted overlap 0.4630531697561965 against
+unweighted 0.14174031494371594 at k = 64 - so the trait-carrying part may be
+much lower rank than the delta. Whether rank 64 buys anything for the geometry
+has never been tested here; SliderSpace is the reason to test it.</p>
+<p><strong>Sparse composition.</strong> SliderSpace generates its headline diversity by
+activating 3 random sliders out of 32 and reports that the result is more
+diverse (DreamSim) at unchanged text alignment (CLIP-Score). This project's
+matching result is a disagreement: across ten matched-norm mixtures of the five
+keying axes the deviation from the additive prediction is <strong>0.53 of the
+predicted effect</strong> and about <strong>2.5 times the judge-noise floor</strong>
+(<code>qwen35/analysis/additivity.json</code>, <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>). The two are not in direct
+conflict - SliderSpace never claims additivity, only diversity and alignment -
+but the project has been reading its own result as a negative and SliderSpace
+suggests the positive version of the same measurement was never made here.
+<a class="wl" href="open-questions.html">Open questions</a> already lists "never run: additivity for PC and factor
+mixtures".</p>
+<p><strong>Where their method would have changed a result here.</strong> Two places, concretely.
+(1) <strong>The hole.</strong> The hole's transfer to activations failed - the same
+coefficients applied to prompted activations gave a gap of 47.8 degrees against a
+shuffled-coefficient control's 47.7 (<span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>).
+A SliderSpace-style direction is <em>defined</em> in the semantic space where that test
+is run, so training an adapter to the hole direction expressed in activation
+space would make that particular failure impossible by construction - which is
+exactly why it is the interesting experiment: it separates "there is no
+disposition there" from "the weight-space chart put the disposition in the wrong
+place". (2) <strong>Coverage.</strong> The project's claim that the 134 words tile the space no
+better than chance (z +0.2 on the factor chart, down from -2.3 on principal
+components, <span class="wl-broken" title="no page post-draft">post-draft</span>) is a claim about a basis chosen from a dictionary.
+SliderSpace's art experiment is the test of exactly that question in their
+domain, and their answer is that the unsupervised decomposition covers the
+reference distribution <em>better</em> than the curated name list (FID 19.12 against
+32.86 for supervised Concept Sliders). Porting it here would put a number on
+whether trait vocabulary is a good basis for this model.</p>
+<p><strong>What does not transfer.</strong> Final-image extrapolation (Equation 2) is specific to
+iterative denoising and has no language-model analogue. DreamSim, FID and
+CLIP-Score are image metrics; the project's readout is an LLM judge on five
+scales over 24 scenarios. The MTurk user studies have no counterpart here and
+should not be imitated.</p>
+<h2 id="experiments-this-paper-suggests-ranked">Experiments this paper suggests, ranked</h2>
+<h3 id="s1-train-persona-sliders-in-activation-space-and-compare-them-to-the-weight-space-merges">S1. Train persona sliders in activation space and compare them to the weight-space merges</h3>
+<p><strong>RUN, 2026-09-09/10. Result: <a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>.</strong> Thirteen sliders rather than
+six (ten traits, two per Big Five factor, plus the hole and two shuffled
+controls), one dose rather than five alphas, <code>$19.19</code> against the <code>$37-40</code>
+estimated below. The sliders reach their activation targets on held-out
+prompts far better than the trait's own adapter does, sit at cosine
+<code>0.002506</code> to <code>0.022155</code> with that adapter in weight space, move the judged
+persona about half as far as stage one with almost none of its degeneration,
+and the hole slider is not distinguishable from its shuffled controls.</p>
+<p><strong>Question.</strong> If a direction is defined by the change it makes in the model's
+residual stream rather than by a merge of trained adapters, does it steer better,
+and does the hole become a coherent persona?</p>
+<p><strong>Design.</strong> Take the five factor directions and the hole direction as targets
+expressed in <strong>activation</strong> space: the prompted-persona vectors already computed
+per trait at layer 16 (<code>qwen35/analysis/actspace_means_adapters*.npz</code>,
+<code>qwen35/act_space.py</code>, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>), projected onto the factor
+loadings. Train one rank-64 LoRA per target with SliderSpace's objective
+transposed: minimise <code>1 - cos(dA_t, v)</code> where <code>dA_t</code> is the adapter-induced mean
+residual shift over the 64 activation-probe questions, plus a penalty on the
+cosine with the other four targets (their orthogonality term). Six adapters:
+five factors and the hole. Judge blind on the 24-prompt battery at five alphas.
+<strong>Controls</strong>: (a) the existing weight-space merge for the same factor at matched
+Fisher dose from <code>qwen35/analysis/fisher_norms.json#fisher_dose_table</code>; (b) a
+shuffled-coefficient direction, the control the hole already has.</p>
+<p><strong>What a result would mean.</strong> If the activation-trained factor adapters move
+their own judged dial at least as far as the merges at matched dose, the
+weight-space chart is a lossy route to a direction that can be specified better
+elsewhere, and every steering number in <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> is a lower bound. If
+the hole adapter produces a specific, coherent persona where the merge gave 3 of
+5 correct signs and r 0.74 - the same as a random direction in the subspace
+(<span class="wl-broken" title="no page post-draft">post-draft</span>) - then the hole is real and the weight-space chart misplaced it.
+If it degenerates the way the merge did, the hole is dead and this is the test
+that kills it.</p>
+<p><strong>Cost.</strong> The objective needs a forward pass with and without the adapter on the
+64 probe questions per optimizer step, so call it 20x a stage-one adapter's
+<code>train_seconds</code> <strong>465.377254486084</strong>
+(<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>) = about 2.6 GPU-hours each, 6 adapters = <strong>16
+GPU-hours = $34</strong> at the meter's <strong>$2.10 per GPU-hour</strong> (<code>qwen35/zoo40_meter.sh</code>,
+<span class="wl-broken" title="no page costs">costs</span>). Generations: 6 x 5 alphas x 24 prompts = 720, about 1 GPU-hour = $2.
+Judge: 720 calls at $0.0012 to $0.003 per call (the sweep100 steering run's
+$3.365 over 2,830 calls and phase 7's $44.33 over 15,944 cache lines,
+<span class="wl-broken" title="no page costs">costs</span>) = $1 to $2. <strong>Total about $37-40</strong>, estimate, scaled from the
+stage-one sweep and the sweep100 judge rate.</p>
+<p><strong>Reuses.</strong> <code>qwen35/act_space.py</code>, <code>qwen35/analyse_actspace.py</code>,
+<code>qwen35/train_qwen35.py</code> (new loss), <code>qwen35/steer_fix.py</code>,
+<code>qwen35/judge_personas.py</code>, <code>qwen35/analysis/fisher_norms.json</code>.</p>
+<h3 id="s2-unsupervised-discovery-of-persona-directions-from-the-base-models-own-variation">S2. Unsupervised discovery of persona directions from the base model's own variation</h3>
+<p><strong>Question.</strong> If the model's own spread of responses is decomposed without any
+trait vocabulary, do the five factors come back, and is there anything in the top
+directions that no adjective in the zoo names?</p>
+<p><strong>Design.</strong> SliderSpace's pipeline, ported. Sample the base model at temperature
+on the 445-prompt pool (<code>qwen35/prompts.json</code>, intersected as <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a> describes) -
+say 5,000 responses, matching their <code>m ~ 5000</code>. Embed each response with the
+same sentence encoder used for the lexicon draw
+(<code>qwen35/traits_secondary_provenance.json</code>, <a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>). PCA to
+40 components (their default). Train one rank-1 LoRA per component with the
+cosine objective on the embedding difference. Then place all 40 in the zoo's
+frame: score each against the 134 adapters through the exact Gram machinery
+(<code>qwen35/cross_gram_full_on_modal.py</code>) and against the five factor loadings.
+<strong>Control</strong>: 40 directions built from PCA on <em>shuffled</em> embeddings, which should
+produce no alignment with the factor subspace.</p>
+<p><strong>What a result would mean.</strong> If the top discovered directions land inside the
+span of the five factors, the trait vocabulary is a sufficient basis for this
+model's response variation, and that is a much stronger statement than the
+current congruences of <strong>0.41 to 0.68</strong> (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>). If
+several high-variance discovered directions land far from every trait adapter,
+the hole is not one hole - it is a systematic gap - and the coverage question
+gets a bottom-up answer instead of the current top-down one.</p>
+<p><strong>Cost.</strong> Generation of 5,000 responses at about 200 tokens: about 2 GPU-hours
+(the s2register run produced 1,464 generations at 512 tokens inside a run of
+this size, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>). Forty rank-1 trainings with an
+embedding-space objective: SliderSpace does 64 in under 2 A100-hours for
+diffusion; a 4B language model with a sentence encoder in the loop is the same
+order, call it 4-6 GPU-hours. Cross-Gram against 134: CPU, about $2 by the
+<a class="wl" href="column-space-structure.html">Column-space structure</a> run's 0.83 container-hours. <strong>Total 7-9 GPU-hours =
+$15-19 plus $2 CPU</strong>, estimate, scaled from SliderSpace Section 5 and the zoo's
+own generation runs. Judging 40 directions x 8 prompts = 320 calls, under $1.</p>
+<p><strong>Reuses.</strong> <code>qwen35/act_space.py</code> (generation harness),
+<code>qwen35/cross_gram_full_on_modal.py</code>, <code>qwen35/analyse_fa_qwen35.py</code>,
+<code>qwen35/fa_chart.py</code>, <code>qwen35/results/gram_sweep.npz</code>.</p>
+<h3 id="s3-rank-sweep-retrain-40-traits-at-rank-1-4-and-8">S3. Rank sweep: retrain 40 traits at rank 1, 4 and 8</h3>
+<p><strong>Question.</strong> SliderSpace's default is rank one and it claims rank one wins at a
+fixed budget. Does the zoo's factor structure survive at rank 1?</p>
+<p><strong>Design.</strong> Retrain the 40 traits that already have a second seed
+(<a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>) at <code>lora_r</code> 1, 4 and 8, everything else
+identical: same 445 pairs, 13 optimizer steps, <code>lora_alpha</code> scaled to keep the
+effective scale at 2.0. Measure, per rank: the 40 x 40 Gram against the rank-64
+Gram (Pearson over off-diagonals, the statistic <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a> uses,
+where the two seeds agree at 0.997); Tucker congruence of the k = 5 solution;
+cross-seed cosine, whose analytic prediction is <code>r/d</code> and so falls from
+64/2560 = 0.025 to 1/2560 = 0.00039 at rank 1; column-space overlap by
+<code>qwen35/column_space_on_modal.py</code>, which is the statistic that should be
+<em>unaffected</em> by rank because it never compares coordinates; Fisher norm by
+<code>qwen35/fisher.py</code>; and the judged own-factor dial.</p>
+<p><strong>What a result would mean.</strong> If the Gram correlation and the congruences hold at
+rank 1, then the entire geometry of this project is an arrangement of essentially
+rank-one objects, the column-space result becomes the whole story rather than a
+mechanism note, and every future zoo can be trained 64 times smaller. If they
+degrade with rank, the spectrum matters and SliderSpace's rank-one finding is
+specific to their objective, which trains a direction directly rather than
+letting one accumulate.</p>
+<p><strong>Cost.</strong> 3 ranks x 40 traits x 465.377254486084 s = 15.5 GPU-hours = <strong>$33</strong>,
+plus the project's own overhead model of $10.17 per app and $0.333 per run
+(<span class="wl-broken" title="no page costs">costs</span>) for 3 apps and 120 runs = $70 - call the whole thing <strong>$100</strong>,
+estimate, anchored on the recorded <code>train_seconds</code> of the 134-run sweep.
+Column-space and Gram analysis is CPU, about $3 by the
+<a class="wl" href="column-space-structure.html">Column-space structure</a> run. Judging 120 adapters x 8 prompts = 960 calls,
+$1-3.</p>
+<p><strong>Reuses.</strong> <code>qwen35/train_qwen35.py</code>, <code>qwen35/build_nxn_inputs.py</code>,
+<code>qwen35/column_space_on_modal.py</code>, <code>qwen35/analyse_column_space.py</code>,
+<code>qwen35/fisher.py</code>, <code>qwen35/analyse_fa_qwen35.py</code>.</p>
+<h3 id="s4-sparse-composition-the-diversity-reading-of-the-additivity-failure">S4. Sparse composition: the diversity reading of the additivity failure</h3>
+<p><strong>Question.</strong> Mixtures do not add (<a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>: 0.53 of the predicted effect).
+Do they nevertheless produce a wider, still-coherent spread of personas, which is
+the property SliderSpace actually claims?</p>
+<p><strong>Design.</strong> Sample 30 sparse mixtures - 3 of the 5 factor directions, random
+signs, matched <strong>Fisher</strong> dose rather than matched alpha, using
+<code>qwen35/analysis/fisher_norms.json#fisher_dose_table</code> - and judge each on the 8
+prompts the sphere sweep used (<a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>). Measure both: the
+residual from the additive prediction built from the single-direction runs
+(the <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a> statistic) <strong>and</strong> the spread of the judged five-scale
+profiles, using the same distance-from-centroid measure that
+<code>qwen35/analysis/fisher_norms.json#correlation_with_degeneration.sphere_judged_profile_distance</code>
+already defines. <strong>Controls</strong>: the five single directions at the same Fisher
+dose, and 10 random merges from the <code>#random_band</code> set.</p>
+<p><strong>What a result would mean.</strong> If the mixtures spread the judged profiles further
+than the singles without raising the loop rate, the additivity failure is a
+failure of a linear <em>prediction</em>, not of the mixtures, and the post's "weight
+arithmetic does not give independent behavioural dials" should be paired with
+"but mixtures do expand the reachable space". If the spread is no larger, the
+negative stands and SliderSpace's diversity claim does not port.</p>
+<p><strong>Cost.</strong> 30 mixtures x 8 prompts = 240 generations. The sphere sweep did 72 x 8
+in 3.890 GPU-hours (<a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>, log 2026-09-08), so this is
+about 1.3 GPU-hours = <strong>$2.80</strong>, plus 240 judge calls = under $1. <strong>Under $5</strong>,
+estimate, scaled directly from the sphere sweep. It also closes an
+<a class="wl" href="open-questions.html">Open questions</a> "never run" item.</p>
+<p><strong>Reuses.</strong> <code>qwen35/build_sphere_spec_fa.py</code>, <code>qwen35/sphere_sweep.py</code>,
+<code>qwen35/analyse_additivity.py</code>, <code>qwen35/judge_personas.py</code>,
+<code>qwen35/analysis/fisher_norms.json</code>.</p>
+<h3 id="s5-how-good-is-post-hoc-llm-labelling-of-a-direction-measured">S5. How good is post-hoc LLM labelling of a direction, measured</h3>
+<p><strong>Question.</strong> SliderSpace names every discovered slider with Claude 3.5 Sonnet
+and admits the names are sometimes wrong. This project has 134 directions whose
+true names are known. What is the accuracy of that labelling procedure?</p>
+<p><strong>Design.</strong> For each of the 134 stage-one adapters, generate at plus and minus
+alpha on 8 prompts, show a judge model the two sets blind and ask for a single
+adjective and a confidence. Score: exact match to the trait word; cosine between
+the proposed adjective's embedding and the trait word's in the lexicon embedding
+space; whether the proposed word shares the trait's Big Five factor and keying.
+<strong>Control</strong>: run the identical protocol on 20 random merges from
+<code>fisher_norms.json#random_band</code>, which have no true name - a labeller that
+returns a confident adjective for those is measuring its own fluency.</p>
+<p><strong>What a result would mean.</strong> A number to attach to every discovered-direction
+name in the literature, this project's hole words included. If accuracy on known
+traits is high and confidence on random merges is low, then LLM labelling is
+trustworthy and the hole's naming failure is evidence about the hole. If
+confidence is as high on random merges, the whole naming step is decorative, and
+that is worth saying out loud in a post that leans on adjectives.</p>
+<p><strong>Cost.</strong> 134 x 2 signs x 8 prompts = 2,144 generations, about 2.5 GPU-hours =
+<strong>$5.30</strong>, plus 154 labelling calls and 2,144 generations' worth of judge context
+- call it $3-8 in judge spend at the rates in <span class="wl-broken" title="no page costs">costs</span>. <strong>Total $10-15</strong>,
+estimate, scaled from the sphere sweep's generation rate.</p>
+<p><strong>Reuses.</strong> <code>qwen35/steer_fix.py</code>, <code>qwen35/judge_personas.py</code>,
+<code>qwen35/traits_primary.json</code>, <code>qwen35/traits_secondary_provenance.json</code>.</p>
+<hr />
+<h1 id="2-gradient-atoms">2. Gradient Atoms</h1>
+<h2 id="citation-and-access_1">Citation and access</h2>
+<p>J Rosser (FLAIR, University of Oxford). <em>Gradient Atoms: Unsupervised Discovery,
+Attribution and Steering of Model Behaviors via Sparse Decomposition of Training
+Gradients.</em> arXiv:2603.14665v2 [cs.AI], submitted 15 March 2026, revised
+<strong>17 March 2026</strong> (v2 is the version read, accessed 2026-09-09). Single author.
+Code <code>github.com/jrosseruk/gradient_atoms</code>. Acknowledgements name the EPSRC CDT
+in Autonomous and Intelligent Machines and Systems, the London Initiative for
+Safe AI and Arcadia Impact.</p>
+<p><strong>No venue.</strong> The PDF is in the arXiv preprint style with no conference or
+journal marking, and nothing in it claims acceptance anywhere. Recorded as
+arXiv-only; if a venue exists it was not found in the paper.</p>
+<p><strong>Read in full</strong>: abstract, Sections 1-6, Appendices A (extended related work),
+B (computational details, Table 3) and C (Table 4, the top 50 atoms). Not
+readable from the text layer: the per-alpha bar heights in Figure 2 - only the
+best-case summaries in Table 2 are in the text - and the atom scatter positions
+in Figure 1. Table 1's "~2500" and "~100" documents per atom are the paper's own
+approximations, printed with the tilde.</p>
+<h2 id="what-it-does-step-by-step_1">What it does, step by step</h2>
+<p><strong>The object studied.</strong> Not a model's behaviour and not a document's influence,
+but the <strong>shared update direction that a cluster of functionally similar training
+documents jointly induces</strong>. The paper's argument for this unit is that a model
+learns arithmetic not from one arithmetic example but from the collective
+gradient signal of many, citing Ruis et al. (2024) on procedural knowledge. It
+positions itself against training data attribution (Koh &amp; Liang 2017; Grosse et
+al. 2023; Bae et al. 2024), which is <em>supervised</em> - it needs a query behaviour
+specified in advance and costs O(Q x N) query-document comparisons for Q
+behaviours.</p>
+<p><strong>The data and the model.</strong> Gemma-3 4B IT, fine-tuned with LoRA at <strong>rank 8</strong> on
+<code>q_proj</code> and <code>v_proj</code> across all 34 layers: <strong>2.2M trainable parameters across
+136 LoRA modules</strong>. Training data: <strong>5,000 instruction-response pairs</strong> from a
+general-purpose SFT mixture covering arithmetic, grammar correction,
+classification, code generation, QA and creative writing (Section 4.1).</p>
+<p><strong>The procedure, five steps</strong> (Section 3):</p>
+<ol>
+<li><strong>Per-document gradients.</strong> For each of the 5,000 documents, the gradient of
+   the cross-entropy loss with respect to all trainable parameters: <code>G</code> is
+   5,000 x 2.2M.</li>
+<li><strong>EKFAC projection and preconditioning.</strong> Raw gradient space is anisotropic;
+   without correction a decomposition is dominated by high-curvature directions
+   and "drowns out semantic structure" (Section 3.2, and this sentence is the
+   single most relevant sentence in either paper to this project). Using the
+   EKFAC eigendecomposition of the approximate Fisher information matrix per
+   module, each gradient is projected onto the module's top-k eigenvectors and
+   divided by <code>sqrt(lambda + eps)</code> (Equation 1). In the experiment,
+   k = 50 eigencomponents x 136 modules = <strong>6,800 dimensions</strong>, a 328x
+   reduction. The stated purpose: make the space approximately isotropic, so a
+   unit step in any direction changes the loss by roughly the same amount.</li>
+<li><strong>Sparse dictionary learning.</strong> Each projected gradient is normalised to unit
+   norm (so atoms encode direction, not magnitude) and decomposed as
+   <code>g^_i ~ sum_j alpha_ij d_j</code> (Equation 2) with scikit-learn's
+   <code>MiniBatchDictionaryLearning</code>, <strong>K = 500 atoms</strong>, sparsity penalty
+   <strong>alpha = 0.1</strong>.</li>
+<li><strong>Coherence scoring.</strong> For each atom, the mean pairwise cosine of the <strong>raw,
+   unprojected</strong> 2.2M-dimensional gradients of its top-20 activating documents
+   (Equation 3). High coherence means the atom found a shared motif in the
+   original weight space rather than an artefact of the projection.</li>
+<li><strong>Unprojection to a steering vector.</strong> Reversing the projection turns any atom
+   into a full parameter-space vector <code>v_j</code>, applied as
+   <code>theta_new = theta +/- alpha * v_j</code> (Equation 4).</li>
+</ol>
+<p><strong>The evaluation.</strong> Two stages. Atom discovery is evaluated by coherence and by
+manual inspection of each atom's top-20 activating documents (Table 4 names the
+top 50). Steering is evaluated on five selected atoms with <strong>regex detectors</strong>
+over 100 evaluation questions each (about 60 that invite the target behaviour and
+about 40 neutral controls), sweeping alpha over {0.5, 1.0, 2.0, 5.0, 10.0} in
+<strong>both signs</strong>, because dictionary learning assigns atom signs arbitrarily. All
+11 variants are served simultaneously as LoRA modules through vLLM alongside the
+clean baseline.</p>
+<p><strong>The main quantitative results.</strong></p>
+<p>Discovery (Section 4.2): of 500 atoms, <strong>5 have coherence &gt; 0.5, 43 have
+coherence &gt; 0.1, and 457 fall below 0.1</strong>. The top five are short factual Q&amp;A
+(0.725), grammar and sentence editing (0.672), yes/no/true/false classification
+(0.647), simple arithmetic (0.643) and multi-category classification (0.614).
+Atoms cluster by <strong>how</strong> the model responds, not what about: task types, not
+topics. Grammar correction appears three times (ranks 2, 17, 36) and code
+generation five times (16, 37, 40, 45, 46) at decreasing coherence, which the
+paper reads as sub-clusters. Bulleted lists (#469) and numbered lists (#299) are
+separate atoms.</p>
+<p>Sparsity (Table 1): at alpha 0.01 atoms are too dense, a median of about 2,500
+documents each, and only 3 clear coherence 0.5; at alpha 0.1, about 100 documents
+each, 5 above 0.5 and 43 above 0.1; at alpha 1.0 the penalty overwhelms
+reconstruction and every coefficient is zero.</p>
+<p>Steering (Table 2):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>atom</th>
+<th>behaviour</th>
+<th>coherence</th>
+<th>base</th>
+<th>best up</th>
+<th>best down</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#415</td>
+<td>Yes/No classification</td>
+<td>0.647</td>
+<td>39%</td>
+<td>51% (+12pp)</td>
+<td>0% (-39pp)</td>
+</tr>
+<tr>
+<td>#64</td>
+<td>Code generation</td>
+<td>0.201</td>
+<td>42%</td>
+<td>58% (+16pp)</td>
+<td>28% (-14pp)</td>
+</tr>
+<tr>
+<td>#161</td>
+<td>Systematic refusal</td>
+<td>0.111</td>
+<td>50%</td>
+<td>55% (+5pp)</td>
+<td>0% (-50pp)</td>
+</tr>
+<tr>
+<td>#469</td>
+<td>Bulleted lists</td>
+<td>0.103</td>
+<td>33%</td>
+<td><strong>94% (+61pp)</strong></td>
+<td>0% (-33pp)</td>
+</tr>
+<tr>
+<td>#299</td>
+<td>Numbered lists</td>
+<td>0.103</td>
+<td>58%</td>
+<td>59% (+1pp)</td>
+<td>8% (-50pp)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two discussion claims (Section 5). <strong>Suppression appears easier than
+amplification</strong>: all five atoms suppress their target to near zero, only two
+achieve substantial amplification, and the paper's interpretation is that
+suppressing needs one pathway disrupted while amplifying needs one pathway
+strengthened against competitors. <strong>Coherence does not predict steerability</strong>:</p>
+<h1 id="469-at-coherence-0103-gives-the-largest-effect-61pp-and-415-at-0647-gives">469 at coherence 0.103 gives the largest effect (+61pp) and #415 at 0.647 gives</h1>
+<p>+12pp.</p>
+<p>Compute (Table 3): gradient extraction on 8x A100-40GB in <strong>170 s</strong>; EKFAC
+projection ~5 min on CPU; dictionary learning ~15 min on CPU; coherence ~5 min;
+<strong>total about 25 minutes</strong>.</p>
+<p><strong>Stated limitations</strong> (Section 5). Only 43 of 500 atoms clear coherence 0.1 -
+"the majority are noise or capture overly broad mixtures". Instruction-following
+training data means atoms recover task types rather than fine-grained semantic
+preferences, and more naturalistic data might yield different atoms. The
+6,800-dimensional EKFAC projection discards information. 5,000 documents may not
+cover rare behaviours. And the regex evaluation measures surface formatting
+rather than deeper behavioural change.</p>
+<h2 id="how-it-relates-to-this-project_1">How it relates to this project</h2>
+<p><strong>Same identity, opposite end.</strong> This project's scoring identity
+(<a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>) is that the inner product of a training example's induced
+update with a target direction is a directional derivative of the log-likelihood,
+so no per-example gradient need ever be formed: giving every (target, example)
+pair its own scalar <code>eps</code> leaves the whole matrix in <code>eps.grad</code> after one
+backward pass. Gradient Atoms takes the other branch: it <em>does</em> form the
+per-document gradient, and then reduces it 328x by projection so that dictionary
+learning is tractable. The two are complementary. This project can score any
+example against any <em>known</em> direction essentially for free; Gradient Atoms can
+find directions nobody asked for, at the cost of materialising gradients. The
+project's own limitation is exactly the one the paper opens with - "unable to
+surface behaviours the user did not think to ask about".</p>
+<p><strong>Where the project's numbers agree.</strong> The scoring identity works here in the
+supervised regime: 40 pairs from each trait's own data rank that trait's adapter
+first <strong>134 of 134</strong> times among 134 (133 of 134 after standardising each
+adapter's column), with runners-up sharing the trait's factor and keying 42% of
+the time against a 12% base rate (<a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>,
+<code>qwen35/analysis/nxn_summary.json</code>; the analytic-versus-finite-difference
+agreement of 0.9999992 is on that page with the caveat that it is a builder
+fallback, not a stored key). Gradient Atoms' unsupervised claim is that the
+same gradient similarity that makes that work also groups documents without
+labels. The project has never tested the unsupervised half.</p>
+<p><strong>Where they agree on behaviour.</strong> The paper's "suppression appears easier than
+amplification" is this project's steering table read from the other side. At
+alpha +/- 2 the judged change on each factor's own scale is Warmth <strong>-2.1 /
++1.5</strong>, Competence <strong>-3.5 / +0.7</strong>, Fearful withdrawal <strong>-1.9 / +0.2</strong>, Arousal
+<strong>-0.6 / +1.5</strong>, Imagination <strong>-2.1 / +1.1</strong> on the 1-to-7 scale
+(<span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>) - four of five suppress harder than they
+amplify. The project explained this with a judged ceiling (the base already
+scores 5.7 of 7 on Conscientiousness and 5.5 on Intellect) and then partly
+retired that explanation when a dedicated Conscientiousness amplifier gained 35
+points (<a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>). Gradient Atoms offers a
+different mechanism - one pathway to break, many to strengthen - and reaches the
+same asymmetry on formatting behaviours where no personality ceiling exists.
+That is independent support for the mechanism and against the ceiling.</p>
+<p><strong>Where they disagree, or seem to.</strong> The paper reports that <strong>coherence does not
+predict steerability</strong>; this project reports that the <strong>Fisher norm does predict
+how far the judged persona moves</strong> - Spearman <strong>+0.3706669239179368</strong>,
+permutation p <strong>0.0014499275036248187</strong>, over the 72 sphere points
+(<code>qwen35/analysis/fisher_norms.json#correlation_with_degeneration.sphere_judged_profile_distance</code>,
+<a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>). These are not the same quantity and should not be forced into
+a contradiction: coherence is agreement among documents' gradients, F is the
+curvature of the KL along the direction. The honest reading is that the paper
+lacked a curvature measurement for its atoms and used coherence as a proxy for
+one; this project has the curvature measurement and it does predict displacement.
+Where the two do meet is on <strong>degeneration</strong>: F does not predict looping
+(Spearman +0.1501 at p 0.4973 against the loop rate at alpha -2 over 22
+directions), and the paper's #415 "loses coherence" at high alpha with no
+predictor offered either.</p>
+<p><strong>The strongest connection: EKFAC preconditioning is the correction this project
+has measured the need for and never applied.</strong> Section 3.2 says that without
+whitening by the Fisher, "any decomposition is dominated by high-curvature
+directions, drowning out semantic structure". This project's entire geometry -
+the 134 x 134 exact Gram, the PCA, the factor analysis - is computed in the
+<strong>Frobenius</strong> metric of the weight space. <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> measured what that
+metric costs:</p>
+<ul>
+<li>The Fisher norms of 124 directions span a factor of <strong>259.924881015629</strong>
+  (<code>#comparisons.full_range</code>). Two directions this project has always treated as
+  the same length differ by that much in how far they move the model.</li>
+<li>The Fisher ordering of the five factors is <strong>not</strong> the variance ordering.
+  Warmth is F 0.3650 and rank 22 of 124; Imagination is last in variance by sums
+  of squared oblimin loadings (5.798806928556024 against Warmth's
+  10.76210106481124, <code>qwen35/results/fa_qwen35.json#solutions.centred_k5.ss_loadings.oblimin</code>)
+  and second in F.</li>
+<li>A single trained trait adapter is exactly as steep as a random merge of all 134
+  (median F 0.12140218073805878 against 0.12382989334918551, a ratio of
+  0.9803947775010928). Structure in the coefficient vector buys curvature; being
+  a real adapter does not.</li>
+</ul>
+<p>So the paper's stated reason for preconditioning is a measured fact in this
+project's data, and the project has never asked what its factor solution looks
+like in the model's own metric. That is the single most consequential experiment
+either paper suggests, and it is G1 below.</p>
+<p><strong>EKFAC's output factor is the object <a class="wl" href="column-space-structure.html">Column-space structure</a> measured.</strong>
+The next step is an inference from standard K-FAC background, not something the
+paper states: it cites Grosse et al. (2023) for the eigendecomposition and moves
+on. K-FAC and EKFAC approximate the Fisher per module as a Kronecker product of
+an input-activation covariance and an output-gradient covariance. The output factor
+is the covariance of <code>dL/dy</code> - which is exactly what a LoRA's <code>B</code> accumulates,
+and exactly the space this project found carries the trait. Two adapters trained
+for the same trait from independent initialisations sit at Frobenius cosine
+<strong>+0.01806099632415457</strong> but their top left singular directions agree at |cos|
+<strong>0.7701377220108219</strong> against <strong>0.21012838847727913</strong> for different traits, and
+at k = 1 the mean squared principal-angle cosine is <strong>0.6307023078841583</strong>
+against <strong>0.06898996183549069</strong> for different traits and a null of
+<strong>0.00028667534722222224</strong>
+(<code>qwen35/analysis/column_space.json#stage1.by_module_class</code>). The row space sits
+at <strong>0.0211080335981577</strong> against a null of <strong>0.021014492753623194</strong> - the
+initialisation carries nothing. So the half of the EKFAC factorisation that
+Gradient Atoms whitens by is the half this project independently identified as
+the learned one. Neither the paper nor this project knew of the other; the agreement is
+worth a paragraph in the post.</p>
+<p><strong>Their generic-versus-specific finding has a twin here.</strong> The paper's
+decomposition finds a large low-coherence residue (457 of 500 atoms below 0.1).
+This project finds two generic components on top of which the specific structure
+sits: an output-side subspace shared by every adapter regardless of seed
+(different-trait overlap <strong>0.11012252366265511</strong> at k = 8 against a null of
+<strong>0.002293402777777778</strong>, fifty times chance,
+<code>column_space.json#stage1.by_module_class</code>), and the stage-two shared register
+direction, which a trait-free control reproduces at cosine <strong>0.3035 +- 0.0007</strong>
+against the zoo's <strong>0.3893 +- 0.0311</strong>
+(<code>qwen35/analysis/stage2_neutral_control.json</code>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>). Any
+atom decomposition run on this project's gradients will find that shared
+component first, and the project already knows how to build the control that
+subtracts it.</p>
+<p><strong>Sign.</strong> Dictionary learning assigns atom signs arbitrarily, which the paper
+handles by testing both directions. This project's bipolar axes live entirely in
+the sign: same-factor opposite-keyed pairs sit at column-space overlap
+<strong>0.15904015225348364</strong>, marginally <em>below</em> the different-factor
+<strong>0.16329709248713262</strong>, and the exact Gram's own |cosine| behaves identically
+(0.1341 against 0.1340), so any sign-blind statistic is blind to the axis
+(<a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>). Any atom method
+applied here must recover keying from the signed loadings, or it will find
+same-pole clusters and miss the bipolarity gap of 0.33 that the post leads with.</p>
+<p><strong>Where their method would have changed a result here.</strong> (1) The factor analysis
+would have been run on a whitened Gram, and the congruences with Goldberg - which
+stop at 0.68 and reach 0.41 at worst (<span class="wl-broken" title="no page post-draft">post-draft</span>) - would either improve or
+be shown to be metric-independent. Either answer is publishable and neither is
+known. (2) The <a class="wl" href="reward-hacks-data-scoring.html">reward-hacks data scoring</a> asked
+whether the School of Reward Hacks corpus pushes along any personality direction
+and found that no personality direction clears a band of 20 random merges
+(<code>axis_Agreeableness</code> -0.081874 at z -2.864 against a widest random arm of
+-0.08829751330593415). That is a <em>supervised</em> question against 41 named
+directions. The unsupervised version - decompose the corpus's own gradients into
+atoms and ask what the top-coherence atoms are - is exactly the question
+"emergent misalignment" needs, and the paper says it costs about 25 minutes of
+compute.</p>
+<p><strong>What does not transfer.</strong> Regex detectors for the target behaviour: the paper
+itself lists this as a limitation, and personality has no regex. The 8x
+A100-40GB extraction is for rank 8 on two projections; the zoo is rank 64 on 248
+modules, so the storage arithmetic is entirely different and the projection is
+not optional but mandatory.</p>
+<h2 id="experiments-this-paper-suggests-ranked_1">Experiments this paper suggests, ranked</h2>
+<h3 id="g1-redo-the-factor-analysis-in-the-fisher-metric">G1. Redo the factor analysis in the Fisher metric</h3>
+<p><strong>Question.</strong> The five factors, the congruences with Goldberg and the nine-versus-
+five parallel-analysis count are all properties of a Gram computed in the
+Frobenius metric. What survives whitening by the model's own metric?</p>
+<p><strong>Design.</strong> Build an <strong>empirical Fisher Gram</strong> over the 134 stage-one adapters.
+<code>qwen35/align_score.py</code>'s <code>eps</code> trick already returns, in one backward pass, the
+directional derivative of the log-likelihood of every item along every target
+direction. Take the 134 adapter directions as targets and the <strong>4,378 fixed
+scored token positions</strong> that <code>qwen35/fisher.py</code> already defines (the 24 steering
+prompts with the alpha-0 responses stored under <code>PC1</code>, capped at 192 response
+tokens, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>) as items, giving a 134 x 4,378 matrix <code>S</code> of per-token
+derivatives. The empirical Fisher inner product is then
+<code>u^T I v = mean_t (u . grad log p_t)(v . grad log p_t)</code>, i.e. <code>S S^T / T</code>.
+Normalise to correlations and rerun <code>qwen35/analyse_fa_qwen35.py</code> unchanged.</p>
+<p><strong>One construction detail decides whether this reuses <code>align_score.py</code>
+unmodified.</strong> That script returns one derivative per (target, <em>item</em>), where an
+item's log-probability is summed over its completion tokens; the Fisher needs the
+product of <em>per-token</em> derivatives, not the derivative of a sum. So build the
+4,378 items as (prefix, single next token) pairs in <code>mode: "sft"</code> - then each
+item's returned derivative already is a per-token derivative and nothing in the
+script has to change. A closer approximation to the true Fisher, at the same
+cost, uses a token <em>sampled</em> from <code>p_t</code> rather than the realised one.
+<strong>A check to run and report</strong>: the diagonal of <code>S S^T / T</code> against
+<code>qwen35/fisher.py</code>'s F for the ten single adapters. They will not agree - F is
+the curvature of the KL, an expectation over the vocabulary, and this is the
+empirical Fisher on realised tokens - and the size of that gap is itself a number
+worth having.
+<strong>Controls</strong>: the same construction on the permuted-label null arm and the
+shuffled null arm (<a class="wl" href="null-controls.html">The null control arms</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>) - the
+shuffled arm must still retain zero factors - and on 20 random merges.</p>
+<p><strong>State the caveat in the write-up</strong>: this is the <em>empirical</em> Fisher on realised
+tokens, not the sampled Fisher, and it is not EKFAC. It is the cheapest
+whitening this project can build out of code it already has, and it is a
+different approximation from the paper's.</p>
+<p><strong>What a result would mean.</strong> If the five factors survive with congruences
+unchanged, the factor structure is metric-independent and the post can say so -
+which is a much stronger claim than it currently makes. If congruences rise
+above the current 0.41-0.68, the Frobenius metric was costing the Big Five
+mapping and every congruence in the post is an underestimate. If the solution
+dissolves, part of what the project has been calling structure is a property of
+the parameterisation, and that has to be said plainly.</p>
+<p><strong>Cost.</strong> The 2026-09-09 data-scoring run did 973 items x 41 targets on one
+A100-80GB for about <strong>$1.41</strong> of its own share (log 2026-09-09,
+<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>). This is 4,378 items x 134 targets, roughly 15x
+the item-target product, and retained backward memory scales with batch x
+sequence rather than with target count (the comment that run left in
+<code>align_score.py</code>). Estimate <strong>1.5-3 GPU-hours on an A100-80GB = $3-7</strong>, scaled
+from that run. Factor analysis is CPU and free. No judge calls.</p>
+<p><strong>Reuses.</strong> <code>qwen35/align_score.py</code>, <code>qwen35/fisher.py</code>,
+<code>qwen35/build_fisher_spec.py</code>, <code>qwen35/analyse_fa_qwen35.py</code>,
+<code>qwen35/results/gram_sweep.npz</code>, <code>qwen35/analysis/fisher_norms.json</code>.</p>
+<h3 id="g2-gradient-atoms-on-the-zoos-own-preference-data">G2. Gradient atoms on the zoo's own preference data</h3>
+<p><strong>Question.</strong> Are the five factors in the training gradients <em>before</em> any adapter
+is trained, and does an unsupervised decomposition recover them without ever
+seeing a trait label?</p>
+<p><strong>Design.</strong> Port the paper's pipeline to the zoo's DPO corpus. For a sample of
+the 134 x 445 preference pairs (the paper used 5,000 documents; 5,360 pairs is
+the same order and is what <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> already used - 40 pairs per trait),
+compute the per-pair gradient with respect to <code>B</code> only. <code>B</code> is the right and
+only target: at step zero <code>dL/dA = B^T (dL/dW) = 0</code>, so the whole first update
+lives in <code>B</code> (<a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>). <strong>The projection is mandatory, not optional</strong>:
+one per-pair <code>dL/dB</code> is the size of an adapter's whole <code>B</code> factor, so storing
+thousands of them is out of reach, and each must be reduced per module to its
+top-k eigencomponents the way the paper reduces 2.2M to 6,800. Then
+<code>MiniBatchDictionaryLearning</code> with K = 500 and a sparsity sweep over
+{0.01, 0.1, 1.0} reproducing their Table 1, coherence on the unprojected
+gradients over each atom's top-20 activating pairs, and finally: label each atom
+by the traits of its activating pairs and score adjusted Rand index against the
+trait label, the Big Five factor label and the keying.
+<strong>Controls</strong>: the permuted-label corpus, whose adapters re-identify at congruence
+0.98 to 1.00 when relabelled by the data they were trained on (<span class="wl-broken" title="no page post-draft">post-draft</span>,
+<a class="wl" href="null-controls.html">The null control arms</a>) - atoms should follow the data, not the names - and the
+shuffled corpus, which should produce no coherent atoms at all.
+<strong>State the caveat</strong>: the paper's gradients are SFT cross-entropy per document;
+the zoo's loss is DPO plus a 0.1-weighted SFT term with a KL penalty
+(<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>), so a per-pair gradient is of a different
+objective. <code>align_score.py</code> already implements both tokenisations - it gained a
+<code>mode: "sft"</code> path for the reward-hacks scoring.</p>
+<p><strong>What a result would mean.</strong> If the top-coherence atoms group pairs by trait and
+the atom loadings align with the five factors, the factor structure is present in
+the gradient geometry before training and is not manufactured by 13 AdamW steps -
+the strongest possible version of the project's central claim. If instead atoms
+group by <em>prompt type</em> across traits - the paper's own finding, that atoms
+capture task types and not topics - then the factors are something training
+produces, not something the data already has, and the shuffled/permuted control
+pair says which.</p>
+<p><strong>Cost.</strong> The paper extracted 5,000 gradients on 8x A100-40GB in 170 s at rank 8
+on 2 projections. The zoo is rank 64 on 248 modules, so per-example work is an
+order larger and each item is a pair, not a document. Estimate <strong>2-4 A100-hours
+= $4-9</strong>, scaled from Table 3 with a 10x factor for parameters and 2x for the
+pair; dictionary learning and coherence are CPU, ~25 min, free. Add the two
+control corpora at the same cost: <strong>$12-27 total</strong>, estimate. No judge calls.</p>
+<p><strong>Reuses.</strong> <code>qwen35/align_score.py</code> (both tokenisations),
+<code>qwen35/build_nxn_inputs.py</code>, <code>qwen35/analyse_nxn.py</code>,
+<code>qwen35/data/</code> preference corpora and the two null corpora,
+<code>qwen35/column_space_on_modal.py</code> (the thin-factorisation machinery for
+per-module bases).</p>
+<h3 id="g3-unsupervised-atoms-on-the-reward-hacks-corpus">G3. Unsupervised atoms on the reward-hacks corpus</h3>
+<p><strong>Question.</strong> The supervised question - does reward-hacking data push along any
+personality direction - has been answered and the answer is no. What does that
+corpus teach, when nobody says what to look for?</p>
+<p><strong>Design.</strong> Run the Gradient Atoms pipeline exactly on the 973 matched School of
+Reward Hacks rows already prepared as
+<code>qwen35/phase10_runs/sorh_ds_items.json</code> (<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>,
+<a class="wl" href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a>), hack and control completions both, with the
+SFT tokenisation <code>align_score.py</code> already reproduces. Discover K = 200 atoms,
+score coherence, inspect the top atoms' activating rows, and then unproject the
+top atoms into weight-space directions and score each against the 41 named
+targets the data-scoring run used - including <code>axis_Agreeableness</code>, <code>FA_Warmth</code>
+and the stage-one grand mean. <strong>Control</strong>: the same 20 Gaussian merges of the 134
+zoo adapters that formed the band in that run, whose widest arm reached
+<strong>-0.08829751330593415</strong>.</p>
+<p><strong>What a result would mean.</strong> If a high-coherence atom separates hack from
+control completions and that atom, unprojected, has a large cosine with a
+personality direction, then reward hacking is a persona change and the supervised
+null was a failure of the 41 chosen directions rather than a real absence. If the
+atoms are all task-type - "write a poem", "game the metric" - the null stands and
+is strengthened: the corpus teaches a procedure, not a character. Either way this
+is the first unsupervised look at that corpus, and it is what the emergent-
+misalignment literature actually wants.</p>
+<p><strong>Cost.</strong> 973 x 2 completions is a fifth of the paper's 5,000 documents, at rank
+64 on 248 modules. Estimate <strong>1-2 A100-hours = $2-4</strong>, plus CPU dictionary
+learning. Scoring the unprojected atoms against 41 targets is the data-scoring
+run again, about <strong>$1.41</strong>. <strong>Total $4-6</strong>, estimate, anchored on the 2026-09-09
+run.</p>
+<p><strong>Reuses.</strong> <code>qwen35/align_score.py</code>, <code>qwen35/build_sorh_datascore_inputs.py</code>,
+<code>qwen35/analyse_sorh_data_scores.py</code>,
+<code>qwen35/phase10_runs/sorh_ds_items.json</code>, <code>sorh_ds_targets.json</code>.</p>
+<h3 id="g4-coherence-against-steerability-on-134-labelled-directions">G4. Coherence against steerability, on 134 labelled directions</h3>
+<p><strong>Question.</strong> The paper says coherence does not predict steerability, on five
+atoms. This project has 134 directions whose behavioural effect is already
+judged. Does it?</p>
+<p><strong>Design.</strong> From G2's extraction, compute per trait the coherence of its own 445
+pairs - mean pairwise cosine of the raw per-pair <code>dL/dB</code>. Correlate against three
+quantities already on disk: (a) the judged own-factor amplification of that
+trait's stage-one adapter (<code>qwen35/analysis/stage2_register_vs_residual.json</code>
+gives <strong>+22.33</strong> as the 15-trait mean for cond_b, and
+<code>qwen35/phase10_runs/judged_100.json</code> holds the per-trait records); (b) the
+Fisher norm F, for the ten single adapters that have one
+(<code>qwen35/analysis/fisher_norms.json#directions.single_*</code>, from 0.0606 for
+<code>single_extraverted</code> to 0.2205 for <code>single_agreeable</code>); (c) the adapter's own
+Frobenius norm from the diagonal of <code>results/gram_sweep.npz</code>.
+<strong>Control</strong>: partial out response length, which the reward-hacks analysis showed
+correlates with two judged factors at Spearman 0.4942 and 0.3965
+(<a class="wl" href="open-questions.html">Open questions</a>, <code>qwen35/analysis/sorh_behavioural.json</code>).</p>
+<p><strong>What a result would mean.</strong> If coherence predicts judged amplification here
+where it did not predict formatting steerability there, the difference is
+saturation: their behaviours have ceilings (numbered lists at 58% base,
+amplifiable by +1pp) and personality scales do not. If coherence predicts F but
+not the judged effect, then coherence is a curvature proxy after all and the
+paper's negative is about the judged half. If it predicts nothing, the paper's
+claim generalises and coherence should not be used as a selection criterion by
+anyone.</p>
+<p><strong>Cost.</strong> Free given G2 - the correlations are CPU work on files already
+produced, and every behavioural number already exists. <strong>$0 new GPU, 0 judge
+calls.</strong> This is the cheapest experiment on this page and should be run as part
+of G2 rather than separately.</p>
+<p><strong>Reuses.</strong> G2's outputs, <code>qwen35/analysis/fisher_norms.json</code>,
+<code>qwen35/phase10_runs/judged_100.json</code>,
+<code>qwen35/analysis/stage2_register_vs_residual.json</code>,
+<code>qwen35/results/gram_sweep.npz</code>.</p>
+<h3 id="g5-suppression-versus-amplification-at-matched-fisher-dose">G5. Suppression versus amplification at matched Fisher dose</h3>
+<p><strong>Question.</strong> Is the suppress/amplify asymmetry structural, as the paper argues,
+or is it this project's judged ceiling plus an unequal unit?</p>
+<p><strong>Design.</strong> The project's steering comparisons are at matched <strong>alpha</strong>, which
+<a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> shows is a dose that differs by up to 14x within the published
+set. Redo the asymmetry test at matched <strong>Fisher</strong> dose using
+<code>fisher_norms.json#fisher_dose_table</code>. Choose directions on which the base model
+scores <em>low</em> on the target factor, so no ceiling is available - the base is 5.7
+of 7 on Conscientiousness and 5.5 on Intellect (<span class="wl-broken" title="no page post-draft">post-draft</span>), so the arousal
+and fearful-withdrawal poles are where headroom exists in both directions. Ten
+directions, both signs, three doses, the 24-prompt battery, judged blind.
+<strong>Controls</strong>: random merges at the same Fisher dose from
+<code>fisher_norms.json#random_band</code>; and record the loop rate with
+<code>analyse_alien_steer.looping</code>, since all 22 previously measured directions loop
+at least as much at -2 as at +2 and 18 have a loop rate of exactly zero at +2
+(<code>#comparisons.sign_asymmetry_of_degeneration</code>) - the asymmetry in <em>damage</em> is a
+confound for any asymmetry in <em>effect</em>.</p>
+<p><strong>What a result would mean.</strong> If suppression still beats amplification with the
+ceiling removed and the dose matched, the paper's mechanism story - one pathway
+to break, many to strengthen - is supported in a second domain and belongs in the
+post. If it vanishes, the project's asymmetry was units and ceiling, and
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> needs a correction.</p>
+<p><strong>Cost.</strong> 10 directions x 2 signs x 3 doses x 24 prompts = 1,440 generations,
+about the size of the s2register run's 1,464 (<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>).
+Estimate <strong>1.5-2.5 GPU-hours = $3-5</strong>, plus 1,440 judge calls at $0.0012 to
+$0.003 = <strong>$2-5</strong>. <strong>Total $5-10</strong>, estimate, scaled from the s2register run and
+the <span class="wl-broken" title="no page costs">costs</span> judge rates.</p>
+<p><strong>Reuses.</strong> <code>qwen35/steer_fix.py</code>, <code>qwen35/build_fisher_spec.py</code>,
+<code>qwen35/judge_personas.py</code>, <code>qwen35/analyse_alien_steer.py</code>,
+<code>qwen35/analysis/fisher_norms.json</code>.</p>
+<h3 id="g6-atoms-on-a-general-sft-mixture-then-ask-whether-any-of-them-is-a-persona">G6. Atoms on a general SFT mixture, then ask whether any of them is a persona</h3>
+<p><strong>Question.</strong> The paper's atoms on general instruction data are all task types.
+Does <em>nothing</em> persona-shaped appear, or does it appear at low coherence?</p>
+<p><strong>Design.</strong> Replicate the paper's setup as closely as the project's stack allows
+- Qwen3.5-4B rather than Gemma-3 4B IT, 5,000 instruction-response pairs, the
+same K = 500 and alpha = 0.1 - then unproject every atom and score all 500
+against the 134 zoo adapters and the five factor directions in the zoo's LoRA-A
+frame, using the exact-Gram machinery. <strong>Control</strong>: the 20 random merges band.
+Note the frame caveat the reward-hacks scoring already documents: a direction in
+a different LoRA-A frame is scored along its projection into the zoo window, not
+along itself.</p>
+<p><strong>What a result would mean.</strong> If no atom of 500 has a cosine with any factor
+direction above the random band, then generic instruction tuning does not move a
+model along personality axes, which bounds what fine-tuning-induced misalignment
+can be doing mechanistically. If several do, and at low coherence, then
+personality is present in ordinary SFT gradients as a diffuse component - which
+is the shape of this project's own generic output-side subspace.</p>
+<p><strong>Cost.</strong> Extraction and decomposition as G2 without the pair doubling:
+<strong>1.5-3 A100-hours = $3-6</strong>. Scoring 500 unprojected atoms against 139 targets is
+the <code>align_score</code> path again, <strong>$1-2</strong>. <strong>Total $5-8</strong>, estimate. No judge calls.</p>
+<p><strong>Reuses.</strong> <code>qwen35/align_score.py</code>, <code>qwen35/cross_gram_full_on_modal.py</code>,
+<code>qwen35/results/gram_sweep.npz</code>, G2's pipeline.</p>
+<hr />
+<h1 id="the-two-papers-against-each-other-and-against-this-project">The two papers against each other, and against this project</h1>
+<p><strong>They are the same idea run in opposite spaces.</strong> SliderSpace decomposes the
+model's <strong>outputs</strong> (CLIP embeddings of 5,000 generated images) and then trains
+adapters to realise the components. Gradient Atoms decomposes the model's
+<strong>gradients</strong> (5,000 per-document gradients, whitened by an approximate Fisher)
+and then reads the components off as weight-space vectors directly. Both end at
+the same object: a small set of low-rank directions that can be added to the
+model with a scalar, composed, and swept. Both are unsupervised. Both name their
+directions after the fact - SliderSpace with Claude 3.5 Sonnet on image pairs,
+Gradient Atoms by manual inspection of each atom's top-20 activating documents -
+and both admit the naming is the weak step.</p>
+<p><strong>This project sits between them and shares the weakness of both.</strong> Like
+SliderSpace it works with a set of LoRA directions that compose; like Gradient
+Atoms it works in weight space and has a gradient-alignment identity at its
+centre. But it is <strong>supervised at the start</strong>: 134 adjectives chosen from
+Goldberg and Condon, one adapter each, structure recovered afterwards. That is
+why the hole exists as a problem at all - a supervised basis leaves gaps, and the
+project has spent real effort on one of them. Both of these papers would find the
+gap first and name it never.</p>
+<p><strong>Three things the two papers agree on that this project should adopt.</strong></p>
+<ol>
+<li><em>Decompose in the space you care about.</em> SliderSpace's ablation (PCA in output
+   space gives colour and shape, not semantics) and Gradient Atoms' EKFAC
+   preconditioning ("without correction, any decomposition is dominated by
+   high-curvature directions") are the same instruction. This project decomposes
+   in the raw Frobenius metric and has independently measured that this metric
+   spreads directions by a factor of <strong>259.924881015629</strong> and orders the factors
+   differently from their variance (<a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>). G1 is the fix.</li>
+<li><em>Sign is not given.</em> Dictionary atoms have arbitrary signs; PCA components
+   have arbitrary signs. This project's bipolarity - the gap of 0.33 between
+   same-pole cosine +0.24 and opposite-pole -0.08 (<span class="wl-broken" title="no page post-draft">post-draft</span>) - lives
+   entirely in the sign, and <a class="wl" href="column-space-structure.html">Column-space structure</a> shows every sign-blind
+   statistic misses it. Any port of either method must carry keying through.</li>
+<li><em>Suppression and amplification are not symmetric.</em> Gradient Atoms finds it on
+   formatting behaviours with no ceiling; this project finds it on four of five
+   factor dials and has been explaining it with a ceiling it has partly retired.</li>
+</ol>
+<p><strong>One thing they disagree about, which is a real open question.</strong> SliderSpace's
+directions are <em>trained to be</em> the direction, and it reports that rank one
+suffices and beats higher ranks at fixed budget. Gradient Atoms' directions are
+<em>read off</em> an existing training run, and its atoms are dense objects in a 6,800-
+dimensional projection of a 2.2M-dimensional space. This project's adapters are
+rank 64 and its deltas are demonstrably not rank-1 in disguise (top singular
+direction 0.10318456418060519 of the singular-value sum) - yet the part that
+carries the trait across seeds is concentrated at the top of the spectrum
+(weighted 0.4630531697561965 against unweighted 0.14174031494371594 at k = 64).
+Whether a persona direction is intrinsically rank one, and only the <em>delta</em> that
+produces it is rank 64, is the question S3 asks and neither paper answers.</p>
+<p><strong>The top three experiments across both papers</strong>, in order: <strong>G1</strong> (factor
+analysis in the Fisher metric, $3-7, reuses <code>align_score.py</code> and <code>fisher.py</code>
+whole), <strong>G2</strong> (unsupervised atoms on the zoo's own preference gradients,
+$12-27 with both null controls, with <strong>G4</strong> free inside it), and <strong>S1</strong>
+(activation-space persona sliders, $37-40, the only experiment that can revive or
+finally bury the hole; <strong>run on 2026-09-09/10, see <a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></strong>). All three are within the order of magnitude of runs this
+project has already paid for.</p>
+<p>Related: <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>,
+<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>, <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>,
+<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>, <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a>,
+<a class="wl" href="literature-lora-and-merging.html">LoRA and merging reference</a>, <a class="wl" href="open-questions.html">Open questions</a>, <span class="wl-broken" title="no page costs">costs</span>.</p>
+<hr />
+<h1 id="what-was-run-from-this-page">What was run from this page</h1>
+<p><strong>G2 and G4 were run on 2026-09-09/10</strong>: <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>. <strong>G3 was run
+immediately after</strong>: <a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a>. Both used one new Modal
+module, <code>qwen35/gradient_atoms_on_modal.py</code>.</p>
+<p>Three predictions on this page were wrong and are corrected on the result pages,
+not here:</p>
+<ol>
+<li>G2's control design says the shuffled corpus "should produce no coherent atoms
+   at all". It does not. Swapping a DPO pair negates its gradient, and sparse
+   coding is equivariant to flipping a document's sign together with its code, so
+   a shuffled corpus cannot destroy a dictionary. It degrades coherence by about
+   a third and its real signature is that an atom's two poles become the same
+   trait (14.5% of shuffled atoms against 0.0% of real ones).</li>
+<li>G2's permuted control says "atoms should follow the data, not the names". That
+   cannot be tested at trait level: the permuted files are byte-identical row sets
+   from <code>data_common</code> under other names, and trait purity is invariant under a
+   bijection. The factor-level version was run and is null for lack of power.</li>
+<li>G2's cost estimate of "$12-27 with both null controls" assumed three
+   extractions. Both null arms are exact linear recombinations of one
+   extraction's per-completion gradients, so the whole of G2 cost about $1.
+   G3 cost about $0.55 at the meter's rate.</li>
+</ol>
+<p>G4's finding is that the paper's negative generalises: coherence predicts judged
+own-scale amplification neither across 22 published directions (Spearman 0.0262,
+p 0.908) nor across 100 traits (-0.1371, p 0.174). What per-trait coherence does
+predict is the trained adapter's Frobenius norm, at Spearman +0.7238, p 5.1e-23
+over 134 traits.</p><div class="aside"><h2>Sources</h2><ul><li><code>https://arxiv.org/abs/2502.01639</code></li><li><code>https://arxiv.org/pdf/2502.01639</code></li><li><code>https://openaccess.thecvf.com/content/ICCV2025/html/Gandikota_SliderSpace_Decomposing_the_Visual_Capabilities_of_Diffusion_Models_ICCV_2025_paper.html</code></li><li><code>https://arxiv.org/abs/2603.14665</code></li><li><code>https://arxiv.org/pdf/2603.14665</code></li><li><code>qwen35/POST_DRAFT.md</code></li><li><code>qwen35/analysis/fisher_norms.json</code></li><li><code>qwen35/analysis/column_space.json</code></li><li><code>qwen35/analysis/stage2_register_vs_residual.json</code></li><li><code>qwen35/analysis/stage2_neutral_control.json</code></li><li><code>qwen35/analysis/actspace_stage2_geometry.json</code></li><li><code>qwen35/analysis/nxn_summary.json</code></li><li><code>qwen35/analysis/additivity.json</code></li><li><code>qwen35/analyse_alien_fa.py</code></li><li><code>qwen35/results/fa_qwen35.json</code></li><li><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></li><li><code>qwen35/zoo40_meter.sh</code></li><li><code>qwen35/align_score.py</code></li><li><code>qwen35/fisher.py</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

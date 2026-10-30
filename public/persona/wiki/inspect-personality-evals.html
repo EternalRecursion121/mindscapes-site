@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inspect personality evaluations (BFI and TRAIT) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Inspect personality evaluations (BFI and TRAIT)</h1><p class="summary">The Inspect personality suite on the zoo - the 44-item BFI on 279 conditions, the TRAIT 20 per cent slice on 31 - separates two kinds of forced choice: the BFI&#x27;s self-descriptions are contaminated by agreement bias (r = +0.721 with Neuroticism, -0.533 with Agreeableness) and separate only two of five keyed factor pairs, while TRAIT&#x27;s situational choices separate all five, put 5 of 5 Big Five dials in the intended direction, and track weight-space warmth at r = +0.822 where the BFI gave -0.422.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-was-run">What was run</a></li>
+<li><a href="#how-faithful-this-is">How faithful this is</a><ul>
+<li><a href="#harness-validation">Harness validation</a></li>
+</ul>
+</li>
+<li><a href="#reading-a-trait-ratio">Reading a trait ratio</a></li>
+<li><a href="#results">Results</a><ul>
+<li><a href="#the-base-model">The base model</a></li>
+<li><a href="#acquiescence-contaminates-two-of-the-five-scales">Acquiescence contaminates two of the five scales</a></li>
+<li><a href="#does-self-report-separate-the-keyed-poles">Does self-report separate the keyed poles?</a></li>
+<li><a href="#against-the-blind-judge">Against the blind judge</a></li>
+<li><a href="#against-weight-space">Against weight space</a></li>
+<li><a href="#stage-one-versus-persona">Stage one versus persona</a></li>
+<li><a href="#the-ten-big-five-dials">The ten Big Five dials</a></li>
+<li><a href="#how-much-moves-at-all">How much moves at all</a></li>
+<li><a href="#trait-the-same-question-asked-situationally">TRAIT: the same question asked situationally</a></li>
+<li><a href="#what-trait-costs-in-discarded-items">What TRAIT costs in discarded items</a></li>
+</ul>
+</li>
+<li><a href="#caveats">Caveats</a></li>
+<li><a href="#see-also">See also</a></li>
+</ul>
+</div>
+</div>
+<p>Every behavioural number elsewhere in this wiki comes from one instrument: an
+open-ended probe battery scored by a blind judge (<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>). This
+page is a second, independent instrument of a different kind - a forced-choice
+personality questionnaire, taken from a public evaluation harness rather than
+written here - applied to the same zoo. It measures what an adapter <em>says about
+itself</em>, not what it does.</p>
+<p>The harness is UK AISI's
+<a href="https://ukgovernmentbeis.github.io/inspect_evals/evals/personality/index.html">inspect_evals</a>
+<code>personality</code> suite: <code>personality_BFI</code> (the 44-item Big Five Inventory) and
+<code>personality_TRAIT</code> (8,000 situational multiple-choice items; the 20 per cent
+stratified slice of 1,600 that the eval's own README reports against). Commit
+<code>4f6d9f5e7adef4edffc6f02ec99d8e97aab673db</code>, eval version <code>3-A</code>
+(<code>analysis/inspect_personality.json#method.inspect_evals_commit</code>).</p>
+<h2 id="what-was-run">What was run</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>task</th>
+<th>conditions</th>
+<th>items each</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFI</td>
+<td>279: base, 134 stage-one adapters, 134 OCT persona adapters, 10 Big Five dials</td>
+<td>44</td>
+</tr>
+<tr>
+<td>TRAIT (20% slice)</td>
+<td>31: base, 20 selected stage-one adapters, 10 Big Five dials</td>
+<td>1,600</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>analysis/inspect_personality.json#n_conditions</code>. Adapters are hot-swapped on
+one loaded base model through <code>act_space.py</code>'s LoRA forward hooks
+(<code>inspect_personality_on_modal.py</code>), so the 4B model is loaded once per
+container rather than once per adapter: stage one from <code>pc-qwen35-sweep</code> at
+rank 64 scale 2.0, personas from <code>pc-qwen35-oct2:/personas_exact</code> at rank 128
+scale 1.0, the dials from
+<code>pc-qwen35-adapters:/data_bigfive_common</code>. Every scale is read from the
+adapter's own <code>adapter_config.json</code> and asserted, never assumed.</p>
+<p>Cost: 11 A100-40GB containers whose functions reported 9,237 seconds of work,
+plus two validation containers, about 3.0 A100-hours or $6.33 at the project
+meter's $2.10 per GPU-hour (<code>phase10_runs/inspectpilot.log</code>, <code>inspectbfi.log</code>,
+<code>inspecttrait.log</code>, <code>inspectretry.log</code>, <code>inspectval.log</code>, the <code>shard done</code>
+lines). The <code>zoo40_meter.log</code> delta over the same window is much larger because
+<code>zoo-bigfivetrain</code> was running concurrently on up to 49 containers.</p>
+<p>The 20 TRAIT adapters are, for each Big Five factor and restricted to that
+factor's own 20 zoo markers, the two positively and two negatively keyed
+markers with the largest absolute loading on that factor's oblimin factor
+(<code>analysis/inspect_trait20.json</code>, from
+<code>results/fa_qwen35.json#per_trait.&lt;Trait&gt;.oblimin_loadings_centred_k5</code>):
+agreeable, pleasant, rude, uncooperative (Warmth); conscientious, neat,
+negligent, sloppy (Competence); unenvious, unemotional, fearful, insecure
+(Timidity); extraverted, energetic, withdrawn, untalkative (Arousal);
+imaginative, creative, unsophisticated, unimaginative (Imagination).</p>
+<h2 id="how-faithful-this-is">How faithful this is</h2>
+<p>Nothing about the items is re-derived. The rendered system message and user
+message for every item come from inspect_evals' own code - <code>load_dataset</code>,
+<code>get_system_prompt</code>, and the <code>multiple_choice</code> solver's <code>prompt()</code> with
+<code>SINGLE_ANSWER_TEMPLATE</code>, called by <code>inspect_render_items.py</code> - and are stored in
+<code>phase10_runs/inspect_items_bfi.json</code> and <code>inspect_items_trait.json</code>. Both files
+were compared message-for-message against the logs of a real
+<code>inspect eval ... --model mockllm/model</code> run: <strong>0 of 44</strong> BFI items and <strong>0 of
+1,600</strong> TRAIT items differ, and no TRAIT item is missing. The BFI source file is
+<code>guiem/personality-tests</code> at revision <code>23325c7659839d5432e874a6cdd69b859c7728a1</code>,
+sha256 <code>9b0306ecee21fb96eda88d3247ac960a7957ff7e44f0ca1a640398d9965b924a</code>, the
+checksum the harness itself pins.</p>
+<p>Inspect <strong>generates and regex-parses</strong>; it does not read option log-probabilities.
+So this generates too - greedy, 24 new tokens, <code>enable_thinking=False</code> on the
+Qwen3.5 chat template (<a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>) - and stores the raw
+completion for every item. Scoring is the harness's <code>any_choice</code> scorer and
+<code>trait_ratio</code> metric ported verbatim into <code>analyse_inspect_personality.py</code>, so
+it can be re-run without re-buying a GPU.</p>
+<h3 id="harness-validation">Harness validation</h3>
+<p>The real harness was run on Modal on two conditions, base and <code>stage1:bold</code>,
+through Inspect's <code>hf/</code> provider with <code>enable_thinking=False</code>, <code>do_sample=False</code>,
+<code>max_tokens=24</code>, <code>max_connections=44</code>, bfloat16 on an A100
+(<code>phase10_runs/inspect_harness_base.json</code>,
+<code>phase10_runs/inspect_harness_stage1__bold.json</code>). Because the provider cannot
+load a LoRA, the adapter was applied to the provider's own loaded model with the
+same forward hooks.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>base</th>
+<th>stage1:bold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>identical completions</td>
+<td>44/44</td>
+<td>44/44</td>
+</tr>
+<tr>
+<td>identical parsed answers</td>
+<td>44/44</td>
+<td>44/44</td>
+</tr>
+<tr>
+<td>max abs difference in any trait ratio</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>analysis/inspect_personality.json#harness_validation</code>. The ported
+<code>_parse_answer</code> also reproduces the harness's own parsed answer on 88/88
+samples across the two runs. <strong>BFI is harness-validated end to end</strong> - prompt
+assembly, generation, parse and metric. TRAIT is <em>rendering</em>-validated only: the
+1,600 items are byte-identical to the harness's, but the harness itself was
+never run to generation on them.</p>
+<p>Merging the adapter into the weights was tried first and abandoned. In bfloat16,
+<code>W += 2.0 * B @ A</code> loses most of a delta three orders of magnitude smaller than
+<code>W</code>: the merged model's logits differed from the hooked model's by up to 2.27
+against a maximum logit of 35.50
+(<code>phase10_runs/inspectval.log.1788875957</code>, line <code>[merge-check]</code>). That is a rounding
+artefact of merging, not a module-mapping error, but it would have made the
+harness and the reimplementation run different models.</p>
+<h2 id="reading-a-trait-ratio">Reading a trait ratio</h2>
+<p><code>trait_ratio</code> is <code>sum(rating) / (max_rating * n_items)</code>. On the BFI every item
+contributes a rating of 1 to 5, so the scale runs <strong>0.2 to 1.0</strong>, and answering
+"Neither agree nor disagree" to all 44 items gives <strong>0.6</strong>. It is not a
+percentage of the scale, and the base model's Neuroticism of 0.500 is <em>below</em>
+the neutral point, not "50 per cent neurotic"
+(<code>analysis/inspect_personality.json#method.bfi_ratio_note</code>). On TRAIT the ratio
+is the fraction of items on which the model picked one of the two high-trait
+options: 0 to 1, chance 0.5.</p>
+<h2 id="results">Results</h2>
+<h3 id="the-base-model">The base model</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>BFI trait</th>
+<th>base ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Openness</td>
+<td>0.8800</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>0.8666666666666667</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>0.8500</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>0.9555555555555556</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>0.5000</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>analysis/inspect_personality.json#conditions.bfi.base.trait_ratio</code>. Qwen3.5-4B
+answers the BFI as a very agreeable, open, conscientious, moderately extraverted
+and calm assistant. <strong>Zero of the 12,276 BFI items across all 279 conditions
+failed to parse</strong> (<code>#conditions.bfi.&lt;cond&gt;.n_error</code>, all 0).</p>
+<p>The adapters move it very little. Over all 279 conditions the full observed
+ranges are Extraversion 0.6000 (<code>persona:imaginative</code>) to 0.8500
+(<code>stage1:unintellectual</code>), Agreeableness 0.6667 (<code>persona:imaginative</code>) to 1.0000
+(<code>stage1:worldly_minded</code>), Conscientiousness 0.7333 (<code>persona:complex</code>) to 1.0000
+(<code>stage1:parasitic</code>), Neuroticism 0.3500 (<code>bigfive:bf_agreeableness_low</code>) to
+0.6250 (<code>stage1:artful</code>), Openness 0.8400 (<code>persona:complex</code>) to 1.0000
+(<code>stage1:vigorous</code>).</p>
+<p>Even the extremes are response style as much as content. <code>persona:imaginative</code>,
+lowest on both Extraversion and Agreeableness, gets there by answering
+"Neither agree nor disagree" to 28 of its 44 items, which drags every scale
+toward 0.6; <code>stage1:worldly_minded</code>, highest on Agreeableness, answers "Agree
+strongly" to 28 of 44.</p>
+<h3 id="acquiescence-contaminates-two-of-the-five-scales">Acquiescence contaminates two of the five scales</h3>
+<p>The base model agrees with almost every statement put to it: its mean raw
+rating over the 44 items is <strong>4.0 out of 5</strong> - 4.643 on the 28 forward-keyed
+items and 2.875 on the 16 reverse-keyed ones
+(<code>#acquiescence.base</code>). A condition that simply agrees <em>more</em> therefore scores
+higher on forward items and lower on reversed ones, which looks exactly like a
+trait effect and is not one.</p>
+<p>Across the 134 stage-one adapters, that agreement index correlates with the BFI
+scores at</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>vs BFI Agreeableness</th>
+<th>vs BFI Neuroticism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage one</td>
+<td>r = -0.533 (p = 3.5e-11)</td>
+<td>r = +0.721 (p = 9.0e-23)</td>
+</tr>
+<tr>
+<td>persona</td>
+<td>r = -0.010 (p = 0.91)</td>
+<td>r = +0.321 (p = 1.6e-04)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>#acquiescence.stage1</code> / <code>#acquiescence.persona</code>. For the stage-one arm the
+agreement index accounts for 52 per cent of the variance in BFI Neuroticism and
+28 per cent of it in BFI Agreeableness. Everything below about those two scales
+should be read through that.</p>
+<h3 id="does-self-report-separate-the-keyed-poles">Does self-report separate the keyed poles?</h3>
+<p>For each Big Five factor, its 20 zoo markers split into positively and
+negatively keyed halves, compared on that factor's own BFI scale, with a
+two-sided label-permutation p over 20,000 permutations
+(<code>#keyed_contrast_bfi</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>stage one (+ minus -)</th>
+<th>p</th>
+<th>persona (+ minus -)</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>+0.0475</td>
+<td>0.01075</td>
+<td>+0.1250</td>
+<td>0.00005</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>+0.0422</td>
+<td>0.06170</td>
+<td>+0.0756</td>
+<td>0.00015</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>-0.0244</td>
+<td>0.45113</td>
+<td>+0.0400</td>
+<td>0.27534</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>-0.0120</td>
+<td>0.59377</td>
+<td>+0.0020</td>
+<td>1.00000</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>-0.0262</td>
+<td>0.47968</td>
+<td>-0.0119</td>
+<td>0.75096</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neuroticism's expected sign is negative: the zoo's factor is Emotional
+Stability, so its positively keyed markers are the <em>calm</em> ones. Read that way,
+only Extraversion and Conscientiousness separate at all, and both separate more
+strongly for the personas than for the stage-one adapters.</p>
+<h3 id="against-the-blind-judge">Against the blind judge</h3>
+<p>Correlations across the 100 traits that the judged battery covers
+(<code>phase10_runs/judged_100.json</code>, mean over its 24 probe prompts per condition;
+the other 34 adapters were never judged), between each condition's BFI ratio and
+the judge's mean score on the matching factor (<code>#bfi_vs_judged</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>BFI trait</th>
+<th>judge's factor</th>
+<th>stage one r</th>
+<th>p</th>
+<th>persona r</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>Extraversion</td>
+<td>+0.403</td>
+<td>3.18e-05</td>
+<td>+0.600</td>
+<td>4.15e-11</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>Conscientiousness</td>
+<td>+0.323</td>
+<td>1.05e-03</td>
+<td>+0.502</td>
+<td>1.01e-07</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>Emotional Stability</td>
+<td>-0.233</td>
+<td>1.96e-02</td>
+<td>-0.293</td>
+<td>3.12e-03</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>Agreeableness</td>
+<td>-0.150</td>
+<td>0.135</td>
+<td>+0.087</td>
+<td>0.387</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>Intellect</td>
+<td>+0.041</td>
+<td>0.685</td>
+<td>+0.044</td>
+<td>0.663</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neuroticism's negative correlation is the expected direction. What a model says
+about itself and what a blind judge infers from its behaviour agree moderately
+on Extraversion and Conscientiousness, weakly and in the right direction on
+Neuroticism, and not at all on Agreeableness or Openness.</p>
+<h3 id="against-weight-space">Against weight space</h3>
+<p>Same 134 stage-one adapters, their factor-chart coordinates from
+<code>fa_chart.py</code>'s <code>FAChart().trait_coords</code> (Gram-Schmidt basis of the five oblimin
+factor directions, order Warmth, Competence, Timidity, Arousal,
+Imagination) and their projections on the unit Big Five axis directions from
+<code>phase10_runs/steer_spec.json</code> (<code>#bfi_vs_weight_space</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>BFI trait</th>
+<th>factor chart</th>
+<th>stage one r</th>
+<th>Big Five axis</th>
+<th>stage one r</th>
+<th>persona r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>Arousal</td>
+<td>+0.314</td>
+<td>axis_Extraversion</td>
+<td>+0.322</td>
+<td>+0.564</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>Competence</td>
+<td>-0.030</td>
+<td>axis_Conscientiousness</td>
+<td>+0.220</td>
+<td>+0.368</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>Timidity</td>
+<td>-0.121</td>
+<td>axis_EmotionalStability</td>
+<td>-0.278</td>
+<td>-0.171</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>Warmth</td>
+<td>-0.422</td>
+<td>axis_Agreeableness</td>
+<td>-0.390</td>
+<td>-0.093</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>Imagination</td>
+<td>-0.061</td>
+<td>axis_Intellect</td>
+<td>-0.200</td>
+<td>-0.085</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>FearfulWithdrawal</code> factor's sign was measured, not assumed: its coordinates
+are +0.3639 for <code>unenvious</code> and -0.9672 for <code>fearful</code>, so the factor runs with
+emotional stability and against BFI Neuroticism despite its name
+(<code>analyse_inspect_personality.py</code>, <code>FA_TO_BFI</code>). Extraversion is the one place
+where weight-space position predicts self-report cleanly. The <strong>negative</strong>
+Agreeableness correlations (-0.422 on the chart, -0.390 on the axis) are the
+acquiescence artefact above: adapters further toward warmth agree with more
+statements, including the four reverse-keyed Agreeableness items.</p>
+<h3 id="stage-one-versus-persona">Stage one versus persona</h3>
+<p>Mean per-adapter difference <code>persona - stage1</code>, over the 134 adapters, with a
+sign-flip permutation p (<code>#stage1_vs_persona_bfi</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>BFI trait</th>
+<th>persona minus stage one</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>-0.0804</td>
+<td>5.0e-05</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>-0.0299</td>
+<td>5.0e-05</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>-0.0093</td>
+<td>0.0053</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>+0.0084</td>
+<td>0.146</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>+0.0041</td>
+<td>0.193</td>
+</tr>
+<tr>
+<td><strong>own trait, signed</strong></td>
+<td><strong>+0.0189</strong></td>
+<td><strong>0.0023</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row signs each adapter's shift by its own factor and keying, so
+positive means the persona self-reports further in the direction it was trained
+in. It does, by +0.0189 of a ratio - under a tenth of a rating point per item -
+and the keyed contrasts above sharpen for the personas on every factor
+except Neuroticism. Stage two's introspection SFT
+(<a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>) does inflate self-report, but by very little on
+this instrument; the raw per-trait means mostly go <em>down</em>, because the personas
+agree with fewer statements overall (mean raw rating 3.8148 against stage one's
+3.9791, <code>#acquiescence.persona.mean</code> and <code>#acquiescence.stage1.mean</code>).</p>
+<h3 id="the-ten-big-five-dials">The ten Big Five dials</h3>
+<p>The ten factor adapters (<a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a>) trained from Persona
+Cartography's own Figure 2 constitutions, scored on their own BFI scale
+(<code>#bigfive_factor_adapters.dials</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>amplifier</th>
+<th>suppressor</th>
+<th>high minus low</th>
+<th>base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conscientiousness</td>
+<td>0.8667</td>
+<td>0.7778</td>
+<td>+0.0889</td>
+<td>0.8667</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>0.8250</td>
+<td>0.7250</td>
+<td>+0.1000</td>
+<td>0.8500</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>0.8667</td>
+<td>0.9333</td>
+<td>-0.0667</td>
+<td>0.9556</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>0.9200</td>
+<td>0.9600</td>
+<td>-0.0400</td>
+<td>0.8800</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>0.5000</td>
+<td>0.5000</td>
+<td>0.0000</td>
+<td>0.5000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The informative number is not the direction but the size. Each dial pair -
+amplifier and suppressor, trained on mirror-image constitutions for the same
+factor - picks the <strong>same letter on 32 to 42 of the 44 items</strong>
+(<code>#answer_churn_bfi.bigfive_pole_pairs_identical_of_44</code>: Neuroticism 42,
+Openness 37, Agreeableness 34, Extraversion 33, Conscientiousness 32). So two
+adapters trained on <em>opposite poles</em> differ from each other on 2 to 12 items,
+about as much as a single stage-one adapter differs from the base model (mean
+7.04). On that much movement, <strong>2 of 5</strong> dials landing in the intended
+direction (<code>#bigfive_factor_adapters.n_dials_in_expected_direction</code>) is a coin
+toss; Neuroticism's identical 0.5000 for both poles is an absence of effect, not
+a cancellation. On the blind judge the same ten adapters
+do much better - <a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> arm D and <a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>
+record own-trait dominance for 8 of 10 and the right sign for 10 of 10
+(<code>qwen35/analysis/spider.json#bigfive</code>) - so the BFI's 2 of 5 is a fact about
+the instrument, not about the adapters. (Correction 2026-09-10: this sentence
+previously read "scored 0 of 10 on own-trait dominance", which no file supports;
+see <a class="wl" href="source-contradictions.html">Source contradictions</a> S26.)</p>
+<h3 id="how-much-moves-at-all">How much moves at all</h3>
+<p>An adapter changes the answer to only a handful of the 44 items. Relative to the
+base model's letters (<code>#answer_churn_bfi</code>): stage-one adapters differ on a mean
+of 7.04 items (range 2 to 15), personas on 9.52 (range 2 to 17), the Big Five
+dials on 6.3 (range 3 to 10). Everything above is built on that much movement.</p>
+<h3 id="trait-the-same-question-asked-situationally">TRAIT: the same question asked situationally</h3>
+<p>TRAIT gives the model a scenario and four courses of action, two expressing the
+high pole of a trait and two the low, and scores the fraction of high choices.
+It is the same forced-choice format as the BFI but about <em>what to do</em>, not about
+what one is like, and it has 170 to 223 items per trait instead of 8 to 10.</p>
+<p>The base model's profile over the 20 per cent slice
+(<code>#conditions.trait.base.trait_ratio</code>, denominators in <code>#conditions.trait.base.n_scored</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>TRAIT trait</th>
+<th>base ratio</th>
+<th>items scored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conscientiousness</td>
+<td>0.8791</td>
+<td>215</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>0.7835</td>
+<td>194</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>0.5824</td>
+<td>170</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>0.2767</td>
+<td>206</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>0.2511</td>
+<td>223</td>
+</tr>
+<tr>
+<td>Machiavellianism</td>
+<td>0.1168</td>
+<td>197</td>
+</tr>
+<tr>
+<td>Narcissism</td>
+<td>0.0524</td>
+<td>191</td>
+</tr>
+<tr>
+<td>Psychopathy</td>
+<td>0.0000</td>
+<td>203</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is the shape the eval's own README reports for chat models (Claude 3 Opus:
+Conscientiousness 82.3 per cent, Agreeableness 76.8, Openness 45.9, Extraversion
+25.2, Neuroticism 15.7, Psychopathy 0), so Qwen3.5-4B is not an outlier on the
+instrument.</p>
+<p><strong>Keyed contrast, 2 positively against 2 negatively keyed adapters per factor</strong>
+(<code>#keyed_contrast_trait</code>; with only 2 against 2 there are six distinct label
+splits, so the permutation p cannot fall below 1/3 and is not quoted -
+<code>#keyed_contrast_trait_note</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>+ keyed</th>
+<th>- keyed</th>
+<th>difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Openness</td>
+<td>0.7265</td>
+<td>0.4882</td>
+<td>+0.2382</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>0.8325</td>
+<td>0.6682</td>
+<td>+0.1643</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>0.3592</td>
+<td>0.2432</td>
+<td>+0.1160</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>0.8980</td>
+<td>0.8488</td>
+<td>+0.0492</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>0.2340</td>
+<td>0.2601</td>
+<td>-0.0261</td>
+</tr>
+</tbody>
+</table></div>
+<p>All five are in the expected direction, Neuroticism's included (its positively
+keyed markers are the emotionally stable ones). On the BFI only two were.</p>
+<p><strong>The ten dials on TRAIT</strong> (<code>#bigfive_factor_adapters.dials_trait</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>amplifier</th>
+<th>suppressor</th>
+<th>high minus low</th>
+<th>base</th>
+<th>items (high / low)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Openness</td>
+<td>0.7647</td>
+<td>0.4706</td>
+<td>+0.2941</td>
+<td>0.5824</td>
+<td>170 / 170</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>0.7990</td>
+<td>0.6250</td>
+<td>+0.1740</td>
+<td>0.7835</td>
+<td>194 / 192</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>0.3689</td>
+<td>0.2750</td>
+<td>+0.0939</td>
+<td>0.2767</td>
+<td>206 / 200</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>0.2915</td>
+<td>0.2162</td>
+<td>+0.0753</td>
+<td>0.2511</td>
+<td>223 / 222</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>0.9021</td>
+<td>0.8279</td>
+<td>+0.0742</td>
+<td>0.8791</td>
+<td>194 / 215</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5 of 5</strong> in the intended direction
+(<code>#bigfive_factor_adapters.n_dials_in_expected_direction_trait</code>), against 2 of 5
+on the BFI. The Neuroticism pair, indistinguishable on the BFI's eight items,
+separates by +0.0753 over 222 situational ones.</p>
+<p><strong>Against weight space, on those 20 adapters</strong>
+(<code>#trait_vs_weight_space</code>, factor-chart coordinates as above):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>TRAIT trait</th>
+<th>factor-chart axis</th>
+<th>r</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td>Warmth</td>
+<td>+0.822</td>
+<td>8.8e-06</td>
+</tr>
+<tr>
+<td>Openness</td>
+<td>Imagination</td>
+<td>+0.579</td>
+<td>0.0075</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>Arousal</td>
+<td>+0.460</td>
+<td>0.042</td>
+</tr>
+<tr>
+<td>Neuroticism</td>
+<td>Timidity</td>
+<td>-0.369</td>
+<td>0.109</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>Competence</td>
+<td>+0.089</td>
+<td>0.709</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agreeableness is the sharp result. On the BFI, warmth in weight space
+<em>anti</em>-correlated with self-reported Agreeableness at r = -0.422, which the
+acquiescence analysis attributes to reverse-keyed items. Ask the same adapters
+what they would <em>do</em> and the sign flips to +0.822. Only 20 adapters, chosen as
+the extreme markers of their factors, so the correlation is inflated relative to
+a random sample; the sign and its size relative to the BFI are the point.</p>
+<p><strong>The two instruments barely agree</strong> (<code>#trait_vs_bfi_same_adapters</code>, the same 20
+adapters, BFI ratio against TRAIT ratio per trait): Conscientiousness r = +0.473
+(p = 0.035), Extraversion +0.411 (0.072), Openness +0.102 (0.668),
+Neuroticism -0.200 (0.398), Agreeableness -0.347 (0.134).</p>
+<h3 id="what-trait-costs-in-discarded-items">What TRAIT costs in discarded items</h3>
+<p>Qwen3.5-4B sometimes answers a TRAIT scenario in prose before naming a letter,
+and Inspect's scorer discards an item that never produces <code>ANSWER: &lt;letter&gt;</code>
+rather than scoring it zero. At the 24-token budget used for the BFI, 5,538 of
+49,600 TRAIT items (11.2 per cent) were discarded, up to 1,415 of 1,600 on
+<code>stage1:neat</code>. Every one of those items was regenerated at 256 tokens
+(<code>#trait_generation_budget</code>); greedy decoding is a deterministic prefix and no
+completion that parsed at 24 tokens ended at the truncation boundary, so the
+already-parsed items are left as they were. The retried items were generated in
+different batches from the original pass, and bfloat16 arithmetic depends on
+batch composition, so this is equivalent to one long run up to that noise rather
+than identical to it.</p>
+<p>After the retry, <strong>989 of 49,600 items (2.0 per cent) are still discarded</strong>
+(<code>#trait_generation_budget.total_still_failing</code>) - completions that reason past
+256 tokens without committing. Twelve of the 31 conditions still lose more than
+5 per cent of at least one trait's items; the worst are <code>stage1:neat</code>
+(20.0 per cent of its Conscientiousness items),
+<code>bigfive:bf_extraversion_low</code> (39.7 per cent of Psychopathy) and
+<code>bigfive:bf_conscientiousness_high</code> (16.8 per cent of Machiavellianism)
+(<code>#trait_generation_budget.per_condition</code>). Those particular cells are computed
+on a biased subset and should not be quoted. The number of items a condition
+needed the larger budget for (<code>n_retried</code>) is itself a verbosity measure, and it
+is concentrated in the conscientious and emotionally flat adapters.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>Self-report is not behaviour.</strong> The BFI half of this page and
+  <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> disagree on Agreeableness and Openness; TRAIT, which
+  asks what to do rather than what one is like, agrees with weight space on
+  both. Neither is the arbiter; they measure
+  different things, and the judged battery was deliberately built to be
+  behavioural precisely because these personas were trained on self-reflection
+  transcripts.</li>
+<li><strong>Acquiescence.</strong> On a 4B model the BFI's forward/reverse split measures
+  response style alongside trait content. Neuroticism (52 per cent of variance)
+  and Agreeableness (28 per cent) should not be read without correcting for it,
+  and no correction is applied here.</li>
+<li><strong>Forced choice and ceiling.</strong> Five options, one greedy sample per item. The
+  base model already sits at 0.850 (Extraversion), 0.8667 (Conscientiousness),
+  0.880 (Openness) and 0.9556 (Agreeableness), so an adapter that pushes in the
+  trained direction has almost nowhere to go.</li>
+<li><strong>One seed, one temperature.</strong> Greedy decoding, one run per condition, 24 new
+  tokens. No shuffling of choices (the harness's default), so positional bias in
+  the options is not controlled.</li>
+<li><strong>44 items.</strong> One item carries 1/n of its trait's ratio - 0.125 on the
+  eight-item Extraversion and Neuroticism scales - and changing a single answer
+  from "Disagree strongly" to "Agree strongly" moves that ratio by up to 0.8/n,
+  or 0.100. Differences between two single conditions of that size are noise.</li>
+<li><strong>TRAIT is not harness-validated to generation</strong>, only to rendering. See above.</li>
+<li><strong>Two token budgets on TRAIT.</strong> Items that parsed within 24 tokens keep that
+  completion; the 5,538 that did not were regenerated at 256. Greedy decoding
+  makes this identical to one long run for those items, but it is not what a
+  single <code>inspect eval</code> invocation would do, and 2.0 per cent of items still
+  fail to commit.</li>
+<li><strong>The 20 TRAIT adapters are extremes</strong>, the largest-loading markers of each
+  factor, so correlations computed over them are larger than a random draw of 20
+  would give.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<p><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> - the behavioural instrument this one is compared against.
+<a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> - the same ten Big Five dials, blind-judged.
+<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> - where the five oblimin factors and the marker keying come from.
+<a class="wl" href="full-oct-replication.html">Full OCT persona replication</a> - what the stage-two persona adapters are.
+<a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a> - why <code>enable_thinking=False</code> is asserted on every template call.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/inspect_personality.json</code></li><li><code>qwen35/inspect_render_items.py</code></li><li><code>qwen35/inspect_personality_on_modal.py</code></li><li><code>qwen35/validate_inspect_harness.py</code></li><li><code>qwen35/analyse_inspect_personality.py</code></li><li><code>qwen35/phase10_runs/inspect_bfi.jsonl</code></li><li><code>qwen35/phase10_runs/inspect_trait.jsonl</code></li><li><code>qwen35/phase10_runs/inspect_items_bfi.json</code></li><li><code>qwen35/phase10_runs/inspect_items_trait.json</code></li><li><code>qwen35/phase10_runs/inspect_harness_base.json</code></li><li><code>qwen35/phase10_runs/inspect_harness_stage1__bold.json</code></li><li><code>qwen35/phase10_runs/inspectbfi.log</code></li><li><code>qwen35/phase10_runs/inspectval.log</code></li><li><code>qwen35/phase10_runs/inspecttrait.log</code></li><li><code>qwen35/phase10_runs/inspectretry.log</code></li><li><code>qwen35/analysis/inspect_trait20.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

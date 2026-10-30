@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run provenance - runmeta.json and its defects · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Run provenance - runmeta.json and its defects</h1><p class="summary">Each container writes a runmeta.json beside its adapter carrying seeds, hyperparameters, corpus hashes and the full trl log history; 234 of 234 were recovered into git, and the stage-two loss_last field is wrong for any resumed run.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-it-holds">What it holds</a></li>
+<li><a href="#why-fetch_runmetapy-exists-a-correction">Why fetch_runmeta.py exists — a correction</a></li>
+<li><a href="#the-234-of-234-recovery">The 234-of-234 recovery</a></li>
+<li><a href="#the-stage-two-loss_last-defect">The stage-two loss_last defect</a></li>
+</ul>
+</div>
+</div>
+<p>Every training container writes <code>runmeta.json</code> beside the adapter it produced.
+It is the only per-run record that says what actually happened rather than what
+was asked for.</p>
+<h2 id="what-it-holds">What it holds</h2>
+<p><code>qwen35/results/runmeta_sweep.json</code> is a dict of 134 entries, one per trait,
+each carrying (among others): <code>trait</code>, <code>resolved_base_model</code>,
+<code>base_model_commit</code>, <code>config_derived_dims</code>, <code>n_total_linear</code>, <code>n_targeted</code>,
+<code>targeted_by_layer_type</code>, <code>targeted_by_module_kind</code>, <code>versions</code>, <code>lora_r</code>,
+<code>lora_alpha</code>, <code>use_rslora</code>, <code>expected_scaling</code>, <code>learning_rate</code>, <code>beta</code>,
+<code>loss_type</code>, <code>loss_weights</code>, <code>kl_coef</code>, <code>kl_applied</code>, <code>kl_form</code>, <code>epochs</code>,
+<code>effective_batch</code>, <code>max_length</code>, <code>warmup_steps</code>, <code>optimizer</code>, <code>adam_betas</code>,
+<code>max_grad_norm</code>, <code>optimizer_steps</code>, <code>seed</code>, <code>order_seed</code>, <code>n_pairs</code>,
+<code>data_sha256</code>, <code>prompt_pool_sha256</code>. The numbers are in
+<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</p>
+<p><code>qwen35/results/</code> also holds <code>runmeta_data_null_shuffled_p100.json</code>,
+<code>runmeta_data_null_permuted_p100.json</code> and
+<code>runmeta_data_null_seedpaired_s40.json</code> for the null arms
+(<a class="wl" href="null-controls.html">The null control arms</a>).</p>
+<h2 id="why-fetch_runmetapy-exists-a-correction">Why fetch_runmeta.py exists — a correction</h2>
+<p><code>qwen35/fetch_runmeta.py</code> pulls the per-trait files off the Modal volume into one
+local file. Its docstring records the mistake that made it necessary:</p>
+<blockquote>
+<p>I reported that per-trait training health was unrecoverable because the sweep's
+merged log interleaves four containers and its metric lines carry no trait
+name. That was true OF THE LOG and false of the run: each container writes
+<code>runmeta.json</code> beside its adapter, and that file already carries
+<code>log_history</code>... The signal was never lost; I was reading the wrong artefact
+and generalised "not in this log" to "not anywhere".</p>
+</blockquote>
+<p><code>qwen35/HANDOVER.md</code> lists the same item as trap 6, and notes that metric lines
+now carry <code>trait=</code> so future sweeps are legible from the log alone.</p>
+<h2 id="the-234-of-234-recovery">The 234-of-234 recovery</h2>
+<p>Commit <code>fd27c2e</code> (2026-08-23), "recover the per-run provenance: 234 of 234
+runmeta records, was 8", records that the repository's <code>.gitignore</code> rules
+keeping 55G of weights out were also keeping the provenance out, because the
+records live <em>inside</em> the adapter directories. The commit message is the fullest
+statement of the mechanism in the repo:</p>
+<ul>
+<li><code>!**/runmeta*.json</code> alone does nothing, because git never descends into an
+  excluded directory to find a negation beneath it; each bulk rule has to become
+  a contents-only exclusion with the directory left traversable;</li>
+<li>the exclusion was three rules, not one — <code>adapters/</code> 114, <code>adapters_sft/</code> 100,
+  <code>phase2_adapters*/</code> 16 — and a fix aimed at one recovers 100 of 230, leaves 130
+  excluded, and passes the obvious check because runmeta files start appearing;</li>
+<li>it was verified by set comparison, not by count: a first loose grep read 238
+  against 234 and was "close enough to accept -- an assertion can be imprecise in
+  exactly the way it exists to prevent."</li>
+</ul>
+<p>The same commit series records that <code>plan.json</code>'s <code>actual</code> history starts at
+commit <code>ba4d89b</code>, i.e. that before 2026-08-23 no ledger figure had a date or a
+diff. See <span class="wl-broken" title="no page zoo-spend-ledger">zoo-spend-ledger</span>.</p>
+<h2 id="the-stage-two-loss_last-defect">The stage-two loss_last defect</h2>
+<p><code>runmeta.json</code>'s <code>loss_last</code> is HF Trainer's <code>out.training_loss</code> — accumulated
+loss divided by <em>total</em> steps. After a resume from checkpoint the accumulator
+only covers post-resume steps, so the value is far too low. Several stage-two
+runs resumed after an infrastructure failure.</p>
+<p><code>qwen35/zoo_page/MODEL_CARD.md</code> states the consequence:</p>
+<blockquote>
+<p>Taken at face value it manufactures a clean bimodal split — resumed traits
+around 0.24-0.35, non-resumed around 0.74-1.03 — that looks like a real
+difference between traits and is entirely an artifact. Recomputed from
+<code>log_history</code>, all 45 sit in one tight band: <strong>0.886 ± 0.111</strong>.</p>
+</blockquote>
+<p><code>train_seconds</code> has the same defect: for a resumed trait it times only the
+resumed leg.</p>
+<p>The fix ships with the file rather than in a README. Every stage-two adapter
+uploaded to Hugging Face carries a <code>corrected_metrics.json</code> alongside its
+<code>runmeta.json</code>, built by <code>qwen35/upload_zoo_batched.py:corrected()</code> from the mean
+of the last 20 logged steps, with <code>loss_final_measured</code>, <code>loss_first_measured</code>,
+<code>loss_last_reported_by_runmeta</code>, a boolean <code>reported_is_unreliable</code> (set when the
+two differ by more than 0.15), a <code>why</code> string, and the row counts
+<code>n_rows_in</code> / <code>n_rows_trained</code> / <code>n_dropped_at_max_len</code>. The card's own reason:
+"a caveat in a README does not travel with the file."</p>
+<p>The 0.886 ± 0.111 band is quoted over 45 adapters and was not recomputed when the
+set grew; <code>qwen35/POST-BATCH3-TODO.md</code> item 4 flags exactly that as owed work.
+See <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/fetch_runmeta.py</code></li><li><code>qwen35/results/runmeta_sweep.json</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/HANDOVER.md</code></li><li><code>qwen35/upload_zoo_batched.py</code></li><li><code>qwen35/zoo_page/MODEL_CARD.md</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

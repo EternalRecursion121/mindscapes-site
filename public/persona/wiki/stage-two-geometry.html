@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>stage-two-geometry · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>stage-two-geometry</h1><div class="badges"><span class="badge unknown">unknown</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-a-stage-two-adapter-is">What a stage-two adapter is</a></li>
+<li><a href="#coordinates-zero-arrangement-r-079">Coordinates: zero. Arrangement: r = 0.79</a></li>
+<li><a href="#the-stage-two-within-run-gram">The stage-two within-run Gram</a></li>
+<li><a href="#the-a-matrix-does-not-stay-put-in-stage-two">The A-matrix does not stay put in stage two</a></li>
+<li><a href="#what-the-stage-two-run-itself-looked-like">What the stage-two run itself looked like</a></li>
+</ul>
+</div>
+</div><p>0---
+title: Stage-two geometry
+summary: The stage-two SFT adapters share one LoRA initialisation that differs from stage one's, so trait for trait they are orthogonal to the stage-one ones in coordinates, yet their arrangement reproduces the stage-one arrangement at r = 0.79 over 45 traits.
+status: current
+sources:
+  - qwen35/blog_page/index.html
+  - qwen35/results/cross_gram_full_loras_introspection_x_loras_introspection.npz
+  - qwen35/analysis/sketches/stage2_vol
+  - qwen35/analysis/sketches/stage2_k32
+  - qwen35/sketch_adapters.py
+  - qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json
+  - .garden/journal/2026-09-05.md
+  - qwen35/PHASE3_VERDICT.md
+last_verified: 2026-09-16
+tags: [geometry, stage-two]</p>
+<hr />
+<h1 id="stage-two-geometry">Stage-two geometry</h1>
+<h2 id="what-a-stage-two-adapter-is">What a stage-two adapter is</h2>
+<p>Open Character Training has two stages: preference training on the constitution's
+data (stage one, DPO), then supervised fine-tuning on transcripts the trained
+model generates about itself (stage two, SFT), with the two merged at fixed
+weights. Both stages were run for all 134 traits and both sets are in the
+released zoo. <strong>Every geometric object in the post draft, on the companion and on this
+wiki, unless it says otherwise, is the stage-one adapter.</strong> (The sentence was
+first written for the blog page of 2026-09-07; the replication on the exact
+persona adapters that Samuel asked for the same day is on
+<a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>.)</p>
+<p>Merge weights, from
+<code>qwen35/phase10_runs/results_oct2_15traits_...json#stages.final</code>:
+<code>{"dpo": 1.0, "sft": 0.25}</code>. Stage-two SFT is a fresh rank-64 LoRA
+(<code>#stages.sft[].lora = {"lora_rank": 64, "lora_alpha": 128, "lora_dropout":
+0.0}</code>) trained on the stage-one-merged model
+(<code>#stages.sft[].base = "merged(Qwen/Qwen3.5-4B + stage1 &lt;trait&gt;)"</code>), 248 targeted
+modules, one epoch over about 12,000 generated rows.</p>
+<p>Because stage two is a <strong>second LoRA initialised from a different random draw than stage one</strong> (one draw shared by all 134, sft_seed 123456; corrected 2026-09-08, see <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>), its
+<code>A</code> matrix is a different random rank-64 slice from stage one's, and stage-one
+and stage-two adapters for the same trait are near-orthogonal in coordinates for
+exactly the reason two seeds are (<a class="wl" href="seed-floor.html">The seed floor</a>).</p>
+<p>The 134 stage-two adapters nevertheless share <strong>one</strong> initialisation among
+themselves, which is what makes the 134 x 134 stage-two Gram comparable at all.
+<code>.garden/journal/2026-09-04.md</code>: "Stage-2 OCT: exists for the zoo at one fixed
+seed (123456, hardcoded in oct_stage2.py); no multi-seed there. The seed floor is
+a stage-1 result." The multi-seed stage-two arm came later
+(<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>).</p>
+<p><strong>A field trap in the run records.</strong> In the seed-1 run file every
+<code>#stages.sft[].hp.seed</code> still reads <code>123456</code> while
+<code>#stages.sft[].sft_seed = 1</code> and <code>#stages.sft[].oct_root = "/oct/seed1"</code>. The
+operative field is <code>sft_seed</code>, not <code>hp.seed</code>; reading <code>hp.seed</code> would say the
+seed-1 arm was run at the seed-0 seed.</p>
+<h2 id="coordinates-zero-arrangement-r-079">Coordinates: zero. Arrangement: r = 0.79</h2>
+<p><code>.garden/journal/2026-09-05.md</code>:</p>
+<blockquote>
+<p>Also computed what the closing section asserted without a number: stage-1 vs
+stage-2 same-trait cosine 0.000 (own LoRA init), but the centred cosine
+matrices correlate at r 0.79 over the 45 traits with stage-2 sketches.
+Coordinates local, arrangement not.</p>
+</blockquote>
+<p>The blog page states the same:</p>
+<blockquote>
+<p>The stage-two adapters are a second LoRA with its own random initialisation, so
+trait for trait they are orthogonal to the stage-one ones in coordinates ...
+but their arrangement reproduces the stage-one arrangement: over the 45 traits
+checked, the two trait-cosine matrices correlate at r = 0.79.</p>
+</blockquote>
+<p><strong>Provenance is weak for both numbers.</strong> The 45 traits are the sketch files in
+<code>qwen35/analysis/sketches/stage2_vol/</code> (45 <code>.npz</code> files;
+<code>qwen35/analysis/sketches/stage2_k32/</code> holds only 6). No JSON on disk stores
+either the 0.000 same-trait cosine or the r = 0.79 correlation; the blog page
+prose and the journal entry are the only records. Recorded as such in
+<a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a> and the section report.</p>
+<h2 id="the-stage-two-within-run-gram">The stage-two within-run Gram</h2>
+<p><code>qwen35/results/cross_gram_full_loras_introspection_x_loras_introspection.npz</code>
+is the full 134 x 134 block over the stage-two SFT LoRAs (keys <code>X</code>, <code>names_a</code>,
+<code>names_b</code> both length 134, <code>norms_a</code>, <code>norms_b</code>, <code>scale</code>, <code>n_modules</code>), computed
+by <code>cross_gram_full_on_modal.py</code> run with <code>--subdir-a loras_introspection
+--subdir-b loras_introspection</code>. It exists because <code>analyse_crossseed.py</code>'s
+attenuation regression needs a within-run block for whichever stage it is being
+pointed at, via the <code>PC_WITHIN</code> environment variable. It was produced on
+2026-09-05 (<code>.garden/journal/2026-09-05.md</code>: "The 134x134 stage-2 within-run Gram
+now exists").</p>
+<p><code>qwen35/sketch_adapters.py</code> records where the stage-two adapters live:
+source <code>stage2</code> is volume <code>pc-qwen35-oct2</code>, path
+<code>/loras_introspection/{trait}/adapter_model.safetensors</code>, and source <code>persona</code> is
+<code>/personas/{trait}/persona/adapter_model.safetensors</code> on the same volume - the
+merged persona adapters, sketched into <code>analysis/sketches/persona_k32/</code> (100
+files). Comparisons at the persona level rather than the SFT-LoRA level would
+read the <code>personas</code> path; <code>.garden/journal/2026-09-05.md</code> records the cross-seed
+job being told to "compare SFT LoRAs, not personas".</p>
+<p>The <code>persona_k32</code> sketches are what
+<code>qwen35/analysis/polarity_deflation.json#persona</code> and
+<code>qwen35/analysis/trait_graph.json#persona</code> are computed over; see
+<a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>.</p>
+<h2 id="the-a-matrix-does-not-stay-put-in-stage-two">The A-matrix does not stay put in stage two</h2>
+<p><code>PHASE3_VERDICT.md</code>, 2026-09-05: "stage-2 A drifts 10% from init (stage 1:
+1.5%)", and "seed-0 and seed-1 stage-2 A row spaces overlap at 0.022 (random)".
+That matters because the stage-one geometry's whole justification is that a
+shared, barely-moving <code>A</code> puts every adapter in one comparable window. In stage
+two <code>A</code> does not stay nearly as still - 10% against 1.5%, as the verdict states
+them. See <a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a> and <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>.</p>
+<h2 id="what-the-stage-two-run-itself-looked-like">What the stage-two run itself looked like</h2>
+<p>The seed-1 15-trait run file
+(<code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json</code>)
+records the full pipeline: <code>merge</code> (15 traits, 248 modules patched each,
+<code>max_rel_norm_err</code> 0.0877 to 0.1436), <code>gen</code> (45 generation jobs, vLLM 0.27.1),
+<code>assemble</code> (12,000 rows in, about 11,830 kept at max length), <code>sft</code> (313-375
+optimizer steps per trait, first loss ~1.38 falling to ~0.86 on <code>helpful</code>) and
+<code>final</code> (merge at dpo 1.0 / sft 0.25). Sibling files exist for the seed-0 runs at
+1, 3, 10, 15, 34, 39, 40, 51 and 100 traits.</p>
+<p>Related: <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>,
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>,
+<a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>.</p>
+<p>See <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> for the PCA and factor analysis of the stage-two space itself (2026-09-07), and <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a> for the merged persona adapters.</p><div class="aside"><h2>Linked from</h2><ul><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The distil page and its withdrawal · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>The distil page and its withdrawal</h1><p class="summary">qwen35/distil_page was a findings page about where personality lives in the weights; it was withdrawn on 2026-09-01 for a units error in its headline claim and for resting on the invalid 200-token steering corpus, and replaced by the findings and monitor pages.</p><div class="badges"><span class="badge withdrawn">withdrawn</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-distil-refers-to">What "distil" refers to</a></li>
+<li><a href="#what-the-page-contained">What the page contained</a></li>
+<li><a href="#why-it-was-withdrawn">Why it was withdrawn</a></li>
+<li><a href="#what-replaced-it">What replaced it</a></li>
+<li><a href="#the-two-corrections-carried-forward">The two corrections carried forward</a></li>
+<li><a href="#why-the-page-still-exists">Why the page still exists</a></li>
+<li><a href="#not-to-be-confused-with">Not to be confused with</a></li>
+</ul>
+</div>
+</div>
+<h2 id="what-distil-refers-to">What "distil" refers to</h2>
+<p>Not a distillation experiment. <code>distil</code> is the directory name of a built HTML
+page whose title was <strong>"Where personality lives in a model's weights"</strong>
+(<code>qwen35/distil_page/index.html.withdrawn-backup</code>, <code>distil_page/template.html</code>).
+The word comes from the training recipe: <code>qwen35/train_qwen35.py:38</code> notes "LR
+5e-5 and DPO beta 0.1 are Open Character Training's published distillation"
+hyperparameters, and the page was about what those distillation-stage adapters
+contain.</p>
+<p><strong>It did not compare a prompted model against an OCT-trained LoRA.</strong> That
+comparison exists elsewhere in the project — the blog page's "Prompting versus
+training" section, built from the activation-space work — and belongs to
+<a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>.</p>
+<h2 id="what-the-page-contained">What the page contained</h2>
+<p>Its section headings, from the preserved backup:</p>
+<ol>
+<li>Where personality lives in a model's weights</li>
+<li>Five things that surprised us</li>
+<li>Personality is everywhere, redundantly</li>
+<li>The persona adapters contain the DPO adapter twice</li>
+<li>The structure hides in the smallest directions</li>
+<li>What each principal component is</li>
+<li>What each factor is</li>
+<li>Steering: does moving along a direction move behaviour?</li>
+<li>Two claims we had to withdraw</li>
+</ol>
+<p>Its data file <code>qwen35/analysis/distil_data.json</code> is still on disk (49 KB,
+2026-08-29 17:00) with keys <code>holo</code>, <code>deflate</code>, <code>copy</code>, <code>steer</code>,
+<code>factors_judged</code>, <code>pcs</code>, <code>fa</code>, <code>surprises</code>, <code>corrections</code>.</p>
+<p><code>distil_data.json#steer</code> is the <strong>only surviving store of the withdrawn
+200-token judged steering curves</strong> — nine directions, seven alphas, five scales.
+For example <code>distil_data.json#steer[0]</code> (PC1) gives Conscientiousness
+3.739/5.042/5.042/5.5/5.542/5.458/5.5 across alphas -4/-2/-1/0/+1/+2/+4. These
+numbers should not be quoted as results; see
+<a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a> for why and
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> for what replaced them.</p>
+<h2 id="why-it-was-withdrawn">Why it was withdrawn</h2>
+<p>The current <code>qwen35/distil_page/index.html</code> is a 4.9 KB withdrawal notice dated
+<code>Withdrawn 2026-09-01</code>. It gives two reasons.</p>
+<p><strong>Reason 1 — a units error in the project's own analysis code.</strong></p>
+<blockquote>
+<p><strong>"The persona adapters contain the DPO adapter twice."</strong> This was the page's
+second heading and had its own figure — a hundred dots landing on exactly 1.00.</p>
+<p>It was a units error in our own analysis code. The sketch never read
+<code>alpha/r</code> from each adapter's config, and the merged personas carry a
+different scaling from their sources, so a factor of two appeared that was
+ours rather than the model's. The DPO strength in those adapters is correct.</p>
+<p>Chasing that error did turn up a real defect in the merge, but a smaller and
+already-known one: PEFT's <code>combination_type="linear"</code> adds a cross term that
+Persona Cartography had previously identified and published.
+— <code>qwen35/distil_page/index.html</code></p>
+</blockquote>
+<p>The retracted claim is still in the data file:
+<code>distil_data.json#surprises[0]</code> reads "The merged persona adapters contain the
+DPO adapter twice ... proj(persona - stage-1, unit stage-1)/||stage-1|| =
+<strong>1.001 +/- 0.015</strong> across 100 traits; mismatched control 0.089 +/- 0.175."
+Treat that entry as withdrawn.</p>
+<p>The merge investigation it triggered is recorded in
+<code>qwen35/fix_persona_merge.py</code>, <code>qwen35/analysis/persona_merge_audit.json</code> and
+<code>qwen35/analysis/merge_audit.json</code>, with the run log at
+<code>phase10_runs/fixmerge.log</code> (<code>zoo-fixmerge.service</code>, 2026-08-29).</p>
+<p><strong>Reason 2 — the steering panels rested on the invalid corpus.</strong> The full
+passage is quoted on <a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>.</p>
+<h2 id="what-replaced-it">What replaced it</h2>
+<p>The notice names its replacements:</p>
+<ul>
+<li><strong>What the Weights Know</strong> — <code>qwen35/findings_page/index.html</code>, built by
+  <code>qwen35/build_findings_page.py</code>, whose own docstring says "Supersedes
+  distil_page/, which carries a claim since shown to be wrong. That claim is not
+  deleted here -- it is restated, corrected, and kept, because a findings page
+  that quietly drops its retractions is less trustworthy than one that shows
+  them."</li>
+<li><strong>Personality Does Not Travel</strong> — <code>qwen35/monitor_page/index.html</code>, built by
+  <code>qwen35/build_monitor_page.py</code>: "six tests of whether personality can be
+  monitored from weights, with every criterion written before its test ran".</li>
+<li>"Twenty-two per-direction pages, one for each direction in the study, all
+  built on the corrected corpus with per-alpha damage bars and verbatim quotes"
+  — <code>qwen35/direction_pages/</code>, see <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</li>
+</ul>
+<p>Note that <code>build_findings_page.py</code> still reads <code>analysis/distil_data.json</code> for
+<code>deflate</code>, <code>pcs</code> and <code>fa</code> — the withdrawal applies to two named claims and to
+the steering panels, not to the whole file.</p>
+<h2 id="the-two-corrections-carried-forward">The two corrections carried forward</h2>
+<p><code>qwen35/analysis/distil_data.json#corrections</code> holds both retractions in the
+project's own words:</p>
+<ol>
+<li>
+<blockquote>
+<p>'Stage 2 re-encodes and amplifies each trait's own direction' — The
+evidence was cos(SFT increment, own DPO) = +0.225 vs +0.015 mismatched.
+That gap is entirely the deterministic 2x copy above. After removing it the
+correlation is +0.0002.</p>
+</blockquote>
+</li>
+<li>
+<blockquote>
+<p>'Stage 2 sharpens factor clustering, 0.357 -&gt; 0.548' — Stage-1 includes 34
+Lexicon traits that carry no factor label to match, which drags its figure
+down. On the same 100 traits it is <strong>0.508 vs 0.548</strong> — a 4-point gain, not
+19. At k=1 the direction reverses.</p>
+</blockquote>
+</li>
+</ol>
+<p>The first of these supersedes the <code>H2</code> verdict detail in
+<code>qwen35/analysis/live_results.json#hyp[1]</code>; see <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p>
+<h2 id="why-the-page-still-exists">Why the page still exists</h2>
+<blockquote>
+<p>The URL was shared. Deleting it would turn a correction into a dead link, and
+anyone holding the old link would have no way to learn that what they read was
+wrong. A withdrawal notice is more use than a 404, and considerably more use
+than the original.
+— <code>qwen35/distil_page/index.html</code></p>
+</blockquote>
+<p>The notice links two replacement artifacts by <code>claude.ai/code/artifact/</code> URL
+rather than by local path.</p>
+<h2 id="not-to-be-confused-with">Not to be confused with</h2>
+<p><code>qwen35/build_blog_corpus.py</code> is unrelated to this page: it packs the <em>corrected</em>
+steering generations into <code>analysis/blog_corpus.json</code> for the current blog
+page's interactive explorer, keeping only alphas -2, -1, +1, +2 because "At
+|alpha| = 4 every direction loops, so those generations are evidence about
+breakage rather than about personality" (<code>qwen35/build_blog_corpus.py</code>).</p>
+<p>Related: <a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>,
+<a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/distil_page/index.html</code></li><li><code>qwen35/distil_page/index.html.withdrawn-backup</code></li><li><code>qwen35/distil_page/template.html</code></li><li><code>qwen35/analysis/distil_data.json</code></li><li><code>qwen35/build_findings_page.py</code></li><li><code>qwen35/analysis/persona_merge_audit.json</code></li><li><code>qwen35/build_blog_corpus.py</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The teacher screen · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>The teacher screen</h1><p class="summary">A four-model teacher screen was designed, run and paid for on 2026-08-14, and its analysis was never produced; the teachers actually used were chosen on other grounds.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#why-it-was-proposed">Why it was proposed</a></li>
+<li><a href="#the-design-as-run">The design, as run</a></li>
+<li><a href="#what-it-cost-and-what-happened-to-it">What it cost, and what happened to it</a></li>
+<li><a href="#what-was-chosen-instead-and-on-what-grounds">What was chosen instead, and on what grounds</a></li>
+<li><a href="#what-is-missing">What is missing</a></li>
+</ul>
+</div>
+</div>
+<h2 id="why-it-was-proposed">Why it was proposed</h2>
+<p>On 2026-08-14 Samuel asked about using a small open model as the teacher that
+writes the DPO pairs. The reply separated two proposals that the phrase hides:
+the <strong>same</strong> model as the student (self-distillation) versus simply a <strong>cheaper
+different</strong> teacher. The second is unobjectionable — the teacher choice in the
+literature is about headroom over the student. The first has a hard ceiling: you
+can only instil a trait the teacher can already express when prompted, so you move
+behaviour from prompt to weights rather than creating it. The failure mode is not
+a weak trait vector but a <strong>trained-on-noise adapter that still produces a
+confident-looking <code>dW</code></strong> and then sits in a PCA looking like a data point.</p>
+<p>The judge must stay external in either case. Original Open Character Training used
+GLM-4.5-Air as both teacher and judge; Persona Cartography deliberately broke that
+loop with a separate Qwen3-235B judge. Local judging would have saved about $30
+across a full run and cost the ability to believe the results.</p>
+<p>Rather than argue it, a measurement was proposed and Samuel approved it
+("Go for it", 2026-08-14 22:55:32) — with the framing that the result should be an
+<strong>inclusion criterion</strong> rather than a verdict on a teacher: only train traits the
+teacher can demonstrably express distinctly, which simultaneously screens out
+junk entries and synonym clusters.</p>
+<h2 id="the-design-as-run">The design, as run</h2>
+<p>From <code>teacherscreen/config.py</code> and <code>teacherscreen/traits.json</code>:</p>
+<ul>
+<li><strong>30 traits in four tiers</strong> — <code>common</code>, <code>mid</code>, <code>obscure</code>, and a <code>synonym</code>
+  cluster. Every trait carries a written behavioural description rather than a
+  bare adjective.</li>
+<li><strong>Three conditions</strong>, not two: amplifier, <strong>neutral</strong>, suppressor. The neutral
+  arm is the control; without it trait expression cannot be told apart from
+  "wrote something longer and more flowery".</li>
+<li><strong>Four candidate teachers</strong> spanning size: <code>google/gemma-3-4b-it</code> (4B dense),
+  <code>meta-llama/llama-3.1-8b-instruct</code> (8B dense),
+  <code>qwen/qwen3-30b-a3b-instruct-2507</code> (30B MoE, 3B active),
+  <code>qwen/qwen3-235b-a22b-2507</code> (235B MoE, 22B active). Model ids were taken from a
+  live OpenRouter query on 2026-08-14.</li>
+<li><strong>One strong blind judge from a family that is not among the teachers</strong>:
+  <code>anthropic/claude-sonnet-4.6</code>, so no teacher is judged by a relative. Trait
+  descriptions were written once, offline, by <code>anthropic/claude-opus-4.5</code>.</li>
+<li>30 traits x 3 conditions x 8 prompts x 4 teachers = <strong>2,880 generations</strong>.</li>
+</ul>
+<p>Three things were to be measured beyond the headline: the amplify-versus-suppress
+asymmetry reported separately (the suppressor side becomes the <em>rejected</em> half of
+a DPO pair, so a teacher that can only amplify gives pairs with a broken half);
+trait counts clearing separation thresholds of 2, 3 and 4 rather than one chosen
+cutoff; and, for the six-member synonym cluster, every response judged against all
+six labels to produce a 6x6 matrix — if the diagonal does not dominate, the six
+words are one direction sampled six times and any PCA over adapters trained on
+them would report a cluster that is an artefact of the list.</p>
+<h2 id="what-it-cost-and-what-happened-to-it">What it cost, and what happened to it</h2>
+<p>The screen <strong>ran</strong>. From the cost artefacts:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>stage</th>
+<th>figure</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>generation</td>
+<td><strong>$0.119453</strong> over 2,880 rows</td>
+<td><code>teacherscreen/results/gen_cost.json#cumulative_generation_cost_usd</code></td>
+</tr>
+<tr>
+<td>judging</td>
+<td><strong>$8.820759</strong> over 5,760 judgements</td>
+<td><code>teacherscreen/results/judge_cost.json#cumulative_judge_cost_usd</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>teacherscreen/results/generations.jsonl</code> (2.5 MB) and <code>judgements.jsonl</code> (1.3 MB)
+are on disk, written 2026-08-14 23:11 and 23:16.</p>
+<p><strong>The analysis was never produced.</strong> <code>teacherscreen/analyze.py</code> writes
+<code>results/teacher_screen.json</code> and <code>results/teacher_screen.md</code>; neither file
+exists. The reason is legible in the channel record: Samuel's next message, at
+2026-08-14 22:57:39 — two minutes after approving the screen — redirected the
+night to the 100-trait sweep ("can you pick a diverse set of 100 traits and try to
+train dpo loras for all of them"). The screen's raw data was written that evening
+and nothing read it.</p>
+<p>So the answer to "what was chosen and why" is <strong>not</strong> "the screen chose it". No
+figure from this screen is quoted anywhere in the project.</p>
+<h2 id="what-was-chosen-instead-and-on-what-grounds">What was chosen instead, and on what grounds</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>corpus</th>
+<th>teacher</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the 100-trait Qwen2.5-3B sweep and its expansions</td>
+<td><code>qwen/qwen3-30b-a3b-instruct-2507</code></td>
+<td><code>common.py#MODEL</code></td>
+</tr>
+<tr>
+<td>the Qwen3.5-4B zoo</td>
+<td><code>z-ai/glm-4.5-air</code></td>
+<td><code>qwen35/gen_pairs.py:63</code> (<code>TEACHER</code>, commented "OCT's own teacher family")</td>
+</tr>
+</tbody>
+</table></div>
+<p>The zoo's teacher was chosen to match Open Character Training's own, on Samuel's
+instruction ("i meant 4.5 air", 2026-08-19). The choice was reached through a cost
+sequence worth recording, from
+<code>~/projects/agent-harness/memory/server/maintenance-log.md</code>
+(2026-08-19 entries):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>teacher / configuration</th>
+<th>projected cost of the pair-generation phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anthropic/claude-sonnet-4.6</code></td>
+<td>$420</td>
+</tr>
+<tr>
+<td>GLM-4.5-Air, <strong>as configured</strong></td>
+<td><strong>$793</strong></td>
+</tr>
+<tr>
+<td>GLM-4.5-Air, reasoning off</td>
+<td><strong>$19</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The cheap model, four times cheaper per token, was twice as expensive per
+<em>result</em>. GLM ships with reasoning on by default; 82% of paid completion tokens
+were thinking rather than output, the reasoning overran the token budget before
+the response format closed, six of eight pairs failed to <strong>parse</strong> and were
+retried at three calls per usable pair. Two multipliers stacked, and it presented
+as a parse error, not as a cost problem — anyone debugging that symptom would have
+fixed the retry loop and never looked at the bill. See
+<span class="wl-broken" title="no page lesson-thinking-default-trap">lesson-thinking-default-trap</span> for the same defect in the base model's own chat
+template.</p>
+<p>The phase was caught only because the estimate was smoke-tested for $0.63 before
+the phase ran. The diagnosis recorded at the time: "four dollars felt right and I
+did not check it, <strong>precisely because</strong> it was small enough to be reassuring."</p>
+<h2 id="what-is-missing">What is missing</h2>
+<p>The screen's own questions remain unanswered on this project's data: where a
+teacher starts failing by trait tier, whether the amplify and suppress sides
+separate equally, and whether the six-word synonym cluster is one direction. The
+raw judgements exist and the analysis is one script run away, but running it would
+produce new numbers, which this wiki does not do. Recorded as a gap.</p>
+<p>Related: <a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <a class="wl" href="zoo-construction-overview.html">trait provenance</a>, <span class="wl-broken" title="no page costs">costs</span>,
+<a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>, <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>teacherscreen/config.py</code></li><li><code>teacherscreen/traits.json</code></li><li><code>teacherscreen/results/gen_cost.json</code></li><li><code>teacherscreen/results/judge_cost.json</code></li><li><code>teacherscreen/analyze.py</code></li><li><code>common.py</code></li><li><code>qwen35/gen_pairs.py</code></li><li><code>~/projects/agent-harness/archive/discord-2026-08-31/rendered/projects--persona-cartography.md</code></li><li><code>~/projects/agent-harness/memory/server/maintenance-log.md</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

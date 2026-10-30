@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geometry · Persona Geology</title>
+<meta name="description" content="The exact Gram, the factor analysis, and the controls">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--f0:var(--ag);--f1:var(--co);--f2:var(--es);--f3:var(--ex);--f4:var(--in);}</style>
+</head>
+<body class="ms">
+<header class="ms-bar">
+  <a class="ms-brand" href="index.html">Persona Geology</a>
+  <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
+</header>
+<main class="ms-main">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Geometry</h1><p class="lede">The exact Gram, the factor analysis, and the controls</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p>The geometric object is 134 LoRA weight updates compared through an exact Gram: the inner
+products are computed on the factored form, never by materialising a dense delta-W. From that Gram
+comes a correlation matrix, in two versions &mdash; plain cosine, and double-centred (ipsatised) to
+remove the grand mean. The two agree on off-diagonals at r&nbsp;=&nbsp;
+0.9556.</p>
+<p>Principal axis factoring with oblimin rotation was run on that matrix at four settings
+(centred and uncentred, k&nbsp;=&nbsp;5 and k&nbsp;=&nbsp;9). The solution used throughout is
+centred, k&nbsp;=&nbsp;5, oblimin. Its factor intercorrelations are small (largest |&Phi;|
+0.282), it converged in
+9 iterations with
+0 Heywood cases, and the file's own verification
+section reports all seven numerical checks passing.</p>
+<p>The controls matter more than the result. Two null arms were trained at matched objective:
+adapters on shuffled preference labels and on permuted trait-to-corpus assignments.
+11 principal components of the real cloud sit above the
+structureless (shuffled) null; 0 sits above the permuted null. The
+permuted arm is the hard one: it keeps the training dynamics and destroys only the trait labels.
+The project reports both and does not claim the elbow is usable.</p>
+<p>Reproducibility across initialisations was checked directly: the same trait trained twice at
+different LoRA seeds agrees at cosine +0.018, which is not absence of signal but the expected
+overlap of two random rank-64 subspaces, and 40 of 40 traits still identify themselves. The
+arrangement reproduces even though the coordinates do not
+&mdash; cross-seed cosine tracks within-run cosine at Pearson 0.9947.</p></div></div></details><section class="band"><div class="sec-head"><h2>The full record</h2></div><div class="plate"><ul class="sources" style="font-family:var(--sans);font-size:0.95rem;columns:2;column-gap:2rem"><li><a href="wiki/geometry-overview.html">geometry-overview</a></li><li><a href="wiki/factor-analysis.html">factor-analysis</a></li><li><a href="wiki/pca-and-scree.html">pca-and-scree</a></li><li><a href="wiki/null-controls.html">null-controls</a></li><li><a href="wiki/seed-floor.html">seed-floor</a></li><li><a href="wiki/cross-seed-geometry.html">cross-seed-geometry</a></li><li><a href="wiki/polarity-and-bipolarity.html">polarity-and-bipolarity</a></li><li><a href="wiki/stage-two-structure.html">stage-two-structure</a></li><li><a href="wiki/full-oct-replication.html">full-oct-replication</a></li><li><a href="wiki/module-holography.html">module-holography</a></li><li><a href="wiki/hole-words.html">hole-words</a></li><li><a href="wiki/alignment-traits-geometry.html">alignment-traits-geometry</a></li><li><span class="gone">explainer-double-centred-gram</span></li><li><span class="gone">explainer-elbow-figure</span></li><li><a href="wiki/literature-factor-analysis-methods.html">literature-factor-analysis-methods</a></li></ul></div></section>
+</main>
+<footer class="ms-foot">
+  <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
+  <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
+  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
+</footer>
+<script>addEventListener('load',function(){setTimeout(function(){
+document.querySelectorAll('.plate').forEach(function(p){
+ if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
+ b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC5 - Contemplation and Scheduling · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>PC5 - Contemplation and Scheduling</h1><p class="summary">The fifth component turns out to be the widest hole in the lexicon&#x27;s coverage - the &quot;unnamed direction&quot; is 98% PC5 - and it is the second most selective component in the study.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</a></li>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#pc5-is-the-hole">PC5 is the hole</a></li>
+<li><a href="#distance-from-the-lexicon">Distance from the lexicon</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Frame note (2026-09-16): since 2026-09-08 the five oblimin factors, not the principal components, are the primary frame of the post and the companion (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). This page describes a principal component of the same Gram; its numbers stand, but nothing in the current draft is built on it.</p>
+</blockquote>
+<h1 id="pc5-contemplation-and-scheduling">PC5 - Contemplation and Scheduling</h1>
+<p><strong>Variance share 0.025880796896252393</strong>
+(<code>qwen35/analysis/blog_data.json#viz.var[4]</code>).</p>
+<h2 id="cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs.PC5.cos</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0.23962233312043477</td>
+<td>+0.10669899299582428</td>
+<td>+0.2446127724079405</td>
+<td><strong>-0.433233611874007</strong></td>
+<td>-0.21294292558331995</td>
+</tr>
+</tbody>
+</table></div>
+<p>No strong alignment with any named axis - a register direction rather than a
+factor.</p>
+<h2 id="loadings">Loadings</h2>
+<p><code>#pcs.PC5.pos</code>: prompt, helpful, conscientious, mothering, high_strung.
+<code>#pcs.PC5.neg</code>: relaxed, untalkative, quiet, creative, unexcitable.</p>
+<h2 id="pc5-is-the-hole">PC5 is the hole</h2>
+<p>The direction found by maximising the angle to the nearest of the 134 trait lines
+in the top-5 principal subspace resolves onto the components as almost entirely
+PC5. <code>qwen35/analysis/alien.json#alien_k5.u</code> (the unit direction in the k=5
+basis) is
+<code>[-0.08427180044006789, 0.09109014632562036, -0.03152147458867933,
+-0.14444426160936888, -0.9811947313458456]</code> - the fifth coordinate dominates, and
+the blog page renders this as "that direction is <strong>98% the fifth principal
+component</strong>".</p>
+<p><code>qwen35/analyse_gaps.py</code>'s docstring puts the consequence plainly: "it means the
+widest unnamed region of the space is not some exotic corner, it is essentially a
+principal component - one we have already steered, generated along and judged."
+The full hole analysis, its controls and the three candidate English words are on
+<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>.</p>
+<h2 id="distance-from-the-lexicon">Distance from the lexicon</h2>
+<p><code>qwen35/analysis/direction_gaps.json#PC5</code>: 65.79900053573016 degrees to
+<em>relaxed</em>, then <em>prompt</em> (67.61) and <em>untalkative</em> (70.02). That is further from
+the nearest word than the median trait is from its own nearest neighbour
+(65.57024794377539, <code>analysis/trait_angles.json#nn_median</code>).</p>
+<p>It is also one of the hardest directions for existing preference data to aim at:
+<code>analysis/align_summary.json#reach.PC5.ratio = 3.329402670359884</code> against the
+named axes' 5.0 to 7.9. See <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>.</p>
+<h2 id="steering">Steering</h2>
+<p><code>blog_data.json#replication.PC5</code>: judged <strong>Conscientiousness</strong>,
+<code>slope2 = +0.6416666666666663</code>, <code>sel2 = 4.702290076335875</code>,
+<code>slope4 = +0.37499999999999994</code>, <code>sel4 = 3.4758620689655184</code>.</p>
+<p>On the <code>sel2</code> reading PC5 is the <strong>most</strong> selective of the six components
+(PC1 1.92, PC2 1.88, PC3 2.98, PC4 1.64, PC5 4.70, PC6 3.77). On the <code>sel4</code>
+reading it is <strong>second</strong>, behind PC2 at 5.37 (PC1 1.97, PC3 3.18, PC4 2.10,
+PC6 2.23). The blog page's phrase "the second most selective component in the
+study" matches the <code>sel4</code> ordering; both readings are in
+<code>analysis/blog_data.json#replication</code>.</p>
+<p><code>qwen35/analysis/qual_fa.json</code> label:</p>
+<blockquote>
+<p>Interpretable, and cleanly so. Quietist acceptance versus instrumental
+planning: at negative alpha the situation is something to be contemplated, at
+positive alpha something to be scheduled.</p>
+</blockquote>
+<p>Degeneracy (<code>#degen.PC5</code>): 1.0 at -4, 0.16666666666666666 at -2, 0 at
+-1 / 0 / +1 / +2, 0.625 at +4. See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/PC5.html</code> is historical.</p>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="trait-relaxed.html">Relaxed</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/pc_loadings.json#pcs.PC5</code></li><li><code>qwen35/analysis/blog_data.json#viz.var</code></li><li><code>qwen35/analysis/blog_data.json#replication.PC5</code></li><li><code>qwen35/analysis/direction_gaps.json#PC5</code></li><li><code>qwen35/analysis/alien.json#alien_k5.u</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analyse_gaps.py</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

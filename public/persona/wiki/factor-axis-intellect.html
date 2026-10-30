@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>axis_Intellect (the named Intellect / Openness axis) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>axis_Intellect (the named Intellect / Openness axis)</h1><p class="summary">The most selective named axis on the |alpha| &lt;= 2 reading at 7.3x, sitting 53.5 degrees from unsophisticated, and the axis whose data-driving traits read like its own definition.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#construction">Construction</a></li>
+<li><a href="#the-markers">The markers</a></li>
+<li><a href="#geometry">Geometry</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div>
+<h2 id="construction">Construction</h2>
+<p><code>unit( mean(+keyed Intellect markers) - mean(-keyed) )</code> over the <code>stage1_k32</code>
+sketches (<code>qwen35/analyse_alignment.py</code>). <code>analysis/qual_axes.json</code> labels it
+"Intellect / Openness (Goldberg positively-keyed markers minus
+negatively-keyed)" - the fifth Big Five factor is called Intellect in Goldberg's
+lexical tradition and Openness in the questionnaire tradition; see
+<a class="wl" href="big-five-history.html">History of the Big Five</a>.</p>
+<h2 id="the-markers">The markers</h2>
+<ul>
+<li><strong>+</strong>: Artistic, Bright, Complex, Creative, Deep, Imaginative, Innovative,
+  Intellectual, Introspective, Philosophical</li>
+<li><strong>-</strong>: Imperceptive, Shallow, Simple, Uncreative, Unimaginative, Uninquisitive,
+  Unintellectual, Unintelligent, Unreflective, Unsophisticated</li>
+</ul>
+<h2 id="geometry">Geometry</h2>
+<ul>
+<li>Angle to the nearest trait line
+  (<code>analysis/direction_gaps.json#axis_Intellect</code>): <strong>53.508419</strong> degrees, nearest
+  <em>unsophisticated</em>, then <em>simple</em> (53.88) and <em>imperceptive</em> (57.40) - the
+  largest gap of the five named axes.</li>
+<li>LOO keying accuracy
+  (<code>analysis/geometry_stage1.json#unwhitened_loo_keying.Intellect</code>): <strong>1.0</strong>
+  against a null of 0.447 (the lowest null of the five), p = 0.0099.</li>
+<li>Pairwise absolute cosines with the other axes, unwhitened: EmotionalStability
+  0.1468, Conscientiousness 0.1196, Agreeableness 0.0728, Extraversion 0.0532 -
+  the most independent axis of the five in the unwhitened basis.</li>
+<li>Reachability (<code>analysis/align_summary.json#reach.axis_Intellect</code>):
+  <code>best_set = 68.02829766385257</code>, <code>ratio = 5.04233578157911</code> - the lowest of the
+  five named axes, though still well above PC5 (3.33) and the unnamed direction
+  (3.11).</li>
+<li>Traits whose data drives it (<code>align_summary.json#rows</code>): deep, philosophical,
+  introspective, imaginative. The blog page singles this out: "the data that
+  drives the Intellect axis hardest was written to teach <em>deep</em>,
+  <em>philosophical</em>, <em>introspective</em> and <em>imaginative</em>, and the data that drives it
+  the other way was written to teach <em>simple</em>, <em>unintellectual</em> and
+  <em>unintelligent</em>. Nothing in the measurement reads the text." See
+  <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>.</li>
+</ul>
+<h2 id="steering">Steering</h2>
+<p><code>analysis/blog_data.json#replication.axis_Intellect</code>: judged <strong>Intellect</strong>,
+<code>slope2 = +0.8291666666666665</code>, <code>sel2 = 7.302752293577998</code>,
+<code>slope4 = +0.5902777777777777</code>, <code>sel4 = 7.507886435331232</code>. That is the highest
+selectivity of the five named axes on both readings, and second only to FA_Warmth
+(10.13) across the whole study.</p>
+<p><code>analysis/qual_axes.json</code>: the negative pole is literal-minded incuriosity ("A
+toaster is a simple kitchen appliance that uses electricity to heat bread"), at
+one point a 72-character complete response; the positive pole is abstraction,
+reframing and curiosity about the question itself.</p>
+<p>The recorded surprise is a reversal of an earlier corpus's claim:</p>
+<blockquote>
+<p>The old corpus's claim that Intellect 'buys abstraction at the cost of a point
+of Conscientiousness' inverts. Judged Conscientiousness on this axis rises with
+alpha (+0.20 slope, 2.54 at -4 to 5.83 [at +4]).</p>
+</blockquote>
+<p>See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> and <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/axis_Intellect.html</code> is historical.</p>
+<p>Related: <a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a>, <a class="wl" href="factor-pc3.html">PC3 - Theory and Plain Speech</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="big-five-history.html">History of the Big Five</a>, <a class="wl" href="trait-imaginative.html">Imaginative</a>,
+<a class="wl" href="trait-deep.html">Deep</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_alignment.py</code></li><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/analysis/qual_axes.json</code></li><li><code>qwen35/analysis/direction_gaps.json#axis_Intellect</code></li><li><code>qwen35/analysis/blog_data.json#replication.axis_Intellect</code></li><li><code>qwen35/analysis/align_summary.json</code></li><li><code>qwen35/analysis/geometry_stage1.json</code></li></ul><h2>Linked from</h2><ul><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-artistic.html">Artistic</a></li><li><a href="trait-bright.html">Bright</a></li><li><a href="trait-complex.html">Complex</a></li><li><a href="trait-creative.html">Creative</a></li><li><a href="trait-deep.html">Deep</a></li><li><a href="trait-imaginative.html">Imaginative</a></li><li><a href="trait-imperceptive.html">Imperceptive</a></li><li><a href="trait-innovative.html">Innovative</a></li><li><a href="trait-intellectual.html">Intellectual</a></li><li><a href="trait-introspective.html">Introspective</a></li><li><a href="trait-philosophical.html">Philosophical</a></li><li><a href="trait-shallow.html">Shallow</a></li><li><a href="trait-simple.html">Simple</a></li><li><a href="trait-uncreative.html">Uncreative</a></li><li><a href="trait-unimaginative.html">Unimaginative</a></li><li><a href="trait-uninquisitive.html">Uninquisitive</a></li><li><a href="trait-unintellectual.html">Unintellectual</a></li><li><a href="trait-unintelligent.html">Unintelligent</a></li><li><a href="trait-unreflective.html">Unreflective</a></li><li><a href="trait-unsophisticated.html">Unsophisticated</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

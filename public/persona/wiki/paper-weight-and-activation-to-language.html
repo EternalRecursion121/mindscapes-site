@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weights and activations to language · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Weights and activations to language</h1><p class="summary">Diff Interpretation Tuning, LatentQA, Activation Oracles, the Jacobian lens and LoRA.rar -- the five works that bracket the empty diagonal this project&#x27;s original question aimed at, gradient to natural language.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#why-these-five-sit-on-one-page">Why these five sit on one page</a></li>
+<li><a href="#diff-interpretation-tuning">Diff Interpretation Tuning</a></li>
+<li><a href="#latentqa">LatentQA</a></li>
+<li><a href="#activation-oracles">Activation Oracles</a></li>
+<li><a href="#the-jacobian-lens">The Jacobian lens</a></li>
+<li><a href="#lorarar">LoRA.rar</a></li>
+<li><a href="#what-this-project-takes-and-where-it-departs">What this project takes, and where it departs</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="why-these-five-sit-on-one-page">Why these five sit on one page</h2>
+<p><code>CONTEXT.md</code> section 2 lays out a grid and points at the hole in it. "Gradient →
+natural language" is empty: "The gradient interpretability literature runs the
+other way (integrated gradients, saliency: gradients used to explain <em>outputs</em>).
+Weight-diff → language exists (Diff Interpretation Tuning, 2510.05092);
+activation → language exists (LatentQA 2412.08686, Activation Oracles 2512.15674,
+NLA); gradient → causal attribution exists (Jacobian lens, 2607.15495). The
+diagonal is empty." LoRA.rar (2412.05148) is named separately as the nearest
+precedent for a <em>learned</em> weight-space transform rather than a closed-form one.</p>
+<p>That empty diagonal is the origin of this project. The trait zoo is what the
+question turned into once the gradient experiments said what they said -- see
+<a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a>.</p>
+<h2 id="diff-interpretation-tuning">Diff Interpretation Tuning</h2>
+<p>Avichal Goel, Yoon Kim, Nir Shavit, Tony T. Wang. <em>Learning to Interpret Weight
+Differences in Language Models.</em> arXiv:2510.05092 [cs.LG, cs.AI, cs.CL],
+submitted 6 October 2025.</p>
+<p>Weight diff in, natural-language description of what the finetuning changed out.
+The method, Diff Interpretation Tuning (DIT), trains a <strong>DIT-adapter</strong> on
+synthetic labelled weight diffs; applied to a compatible finetuned model, the
+adapter makes that model describe how it has changed. Two proof-of-concept
+settings: reporting hidden behaviours, and summarising finetuned knowledge. The
+motivation is that finetuning datasets are often unavailable or too large to
+inspect, so the weights have to speak for themselves.</p>
+<p>This is the published work closest to reading a trait adapter. The reading list
+flags a specific confusion worth not repeating: DIT is <em>not</em> the LoRAcles paper
+that a previous session first mistook it for, and it is prior work rather than
+the target.</p>
+<h2 id="latentqa">LatentQA</h2>
+<p>Alexander Pan, Lijie Chen, Jacob Steinhardt. <em>LatentQA: Teaching LLMs to Decode
+Activations Into Natural Language.</em> arXiv:2412.08686, submitted 11 December 2024;
+v2 23 March 2026. ICLR 2026.</p>
+<p>Open-ended natural-language question answering <em>about</em> a model's activations,
+trained by a pipeline that generates the QA data automatically. The decoder beats
+probing baselines on supervised reading tasks (uncovering hidden prompts,
+knowledge extraction) and is "precise enough to steer the target model to exhibit
+behaviors unseen during training".</p>
+<p>The reading-list entry marks one convention as unexamined: "The decoder LLM is
+always initialized as a copy of the target LLM", with no justification found and
+no ablation comparing a clone against an independent decoder in this paper or in
+Activation Oracles. If that ablation exists somewhere, it changes the design
+answer for any reader built on the zoo.</p>
+<h2 id="activation-oracles">Activation Oracles</h2>
+<p>Adam Karvonen, James Chua, Clement Dumas, Kit Fraser-Taliente, Subhash
+Kantamneni, Julian Minder, Euan Ong, Arnab Sen Sharma, Daniel Wen, Owain Evans,
+Samuel Marks. <em>Activation Oracles: Training and Evaluating LLMs as
+General-Purpose Activation Explainers.</em> arXiv:2512.15674 [cs.CL, cs.AI, cs.LG],
+submitted 17 December 2025; last revised 6 January 2026.</p>
+<p>LatentQA taken generalist. Activation Oracles are LatentQA-trained models
+evaluated far out of distribution, with a study of how performance scales with
+training-data diversity. The headline that matters here: AOs "can recover
+information fine-tuned into a model (e.g., biographical knowledge or malign
+propensities) that does not appear in the input text, despite never being trained
+with activations from a fine-tuned model." Their best oracles match or exceed
+white-box baselines on all four downstream tasks.</p>
+<p>Mechanism detail worth carrying, from the reading list: activations are <strong>added,
+not replaced</strong>, at placeholder token positions at layer 1 of the oracle, and
+norm-matched. Replacement blew the activation norms up. The oracle accepts
+vectors from several source depths but the <em>sites</em> are still chosen by hand.</p>
+<p>Clement Dumas is a co-author here and on <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p>
+<h2 id="the-jacobian-lens">The Jacobian lens</h2>
+<p>Wes Gurnee, Nicholas Sofroniew, Adam Pearce, Mateusz Piotrowski, Isaac Kauvar,
+Runjin Chen, Anna Soligo, Paul Bogdan, Euan Ong, Rowan Wang, Ben Thompson, David
+Abrahams, Subhash Kantamneni, Emmanuel Ameisen, Joshua Batson, Jack Lindsey.
+<em>Verbalizable Representations Form a Global Workspace in Language Models.</em>
+arXiv:2607.15495 [cs.CL, cs.AI, cs.LG], submitted 16 July 2026. Also published as
+a Transformer Circuits Thread article, 6 July 2026 -- the blog post precedes the
+arXiv posting by ten days.</p>
+<p>The <strong>Jacobian lens</strong> computes, per layer, the average linearised effect of an
+activation on the model's likelihood of producing each vocabulary token; the
+resulting ranking over tokens reads as a description of the activation. The paper
+positions it against the older lenses: the logit lens applies the unembedding
+matrix directly to the intermediate residual stream, and the J-lens "can be
+understood as the principled correction". The representations it surfaces behave
+like a global workspace -- reportable, deliberately summonable, usable in
+reasoning steps, concentrated in intermediate layers, holding on the order of
+tens of concepts. Post-training shapes this workspace toward an assistant
+perspective, which is the connection to <a class="wl" href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a>. The paper also
+introduces counterfactual reflection training.</p>
+<p>This is <code>CONTEXT.md</code>'s "gradient → causal attribution" corner: it takes
+derivatives and emits attribution, not language. The reading list points at
+Appendix A.9.2, an <strong>oracle lens</strong> that does emit free-form phrases, whose
+reconstructor is "held frozen during RL training" and which the authors suspect
+is "less likely to produce confabulations than NLAs". Code for the J-lens is
+open; the oracle lens was not released.</p>
+<h2 id="lorarar">LoRA.rar</h2>
+<p>Donald Shenaj, Ondrej Bohdal, Mete Ozay, Pietro Zanuttigh, Umberto Michieli.
+<em>LoRA.rar: Learning to Merge LoRAs via Hypernetworks for Subject-Style
+Conditioned Image Generation.</em> arXiv:2412.05148, submitted 6 December 2024; v2
+10 August 2025. ICCV 2025.</p>
+<p>A hypernetwork pretrained on diverse content-style LoRA pairs that emits <strong>merge
+coefficients</strong> for a new pair, reported as over 4000x faster than
+optimisation-based merging while improving content and style fidelity. Vision
+personalisation, not language.</p>
+<p><code>CONTEXT.md</code> section 2 names it as the nearest precedent for the one thing that
+literature does not have: "a <em>learned</em> transform rather than closed-form
+projection". It is the contrast case for <a class="wl" href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a> --
+same job, learned rather than derived -- and the reason that gap was judged
+genuinely open rather than merely unsearched.</p>
+<h2 id="what-this-project-takes-and-where-it-departs">What this project takes, and where it departs</h2>
+<p>The zoo exists because reading turned out to work and control turned out not to.
+<code>CONTEXT.md</code> section 3.4 reports a fit-free probe -- no trained classifier -- in
+which a single gradient step per document carries the document's content: pooled
+effect +0.049 at z=25.1, and at the best layer +0.104, z=42.0, retrieval MRR
+0.508, meaning the right fact out of 200 about half the time from one gradient
+step. Section 3.5 found traits <em>more</em> legible than planted facts: the register
+effect is +0.090 at z=232, roughly twice the planted-fact identity effect.</p>
+<p>Section 3.6 is the constraint every reader in this family has to live with. "A
+gradient carries a trait while the trait is being ACQUIRED, and goes blind once
+the model has learned it." The register effect by training quartile runs +0.0150,
++0.0061, +0.0040, +0.0004. The consequence stated there: "gradient-based
+<strong>monitoring</strong> is available; gradient-based <strong>forensics</strong> is not. You can watch
+persona drift happen; you cannot audit an already-drifted model from its
+gradients."</p>
+<p>And one warning to carry into any variance-explained number reported by this
+family: <code>CONTEXT.md</code> section 4 records natural-language autoencoders reaching
+0.6-0.8 variance explained while recovering <strong>none</strong> of 988 planted facts.
+Variance explained and content recovered came apart almost completely.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Abstract only, all five.</strong> Each arXiv abstract page was fetched 2026-09-07 for
+title, authors, dates, subject class and venue. The reading list at
+<code>~/projects/agent-harness/memory/library/persona-cartography-reading-list.md</code>
+marks LatentQA, Activation Oracles and the workspace paper <code>[read]</code> and Diff
+Interpretation Tuning <code>[abstract only]</code>; the mechanism details attributed to the
+reading list above are its readings, not re-verified here. LoRA.rar was not in
+the reading list and is abstract-only from both sources. None of the five appears
+in <code>qwen35/paper_notes.md</code>.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>~/projects/agent-harness/memory/library/persona-cartography-reading-list.md</code></li><li><code>https://arxiv.org/abs/2510.05092</code></li><li><code>https://arxiv.org/abs/2412.08686</code></li><li><code>https://arxiv.org/abs/2512.15674</code></li><li><code>https://arxiv.org/abs/2607.15495</code></li><li><code>https://arxiv.org/abs/2412.05148</code></li></ul><h2>Linked from</h2><ul><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

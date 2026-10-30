@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DPO pair generation · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>DPO pair generation</h1><p class="summary">One paired-teacher call per trait and prompt returned both sides of a preference pair; glm-4.5-air produced 66,937 of a target 67,000 pairs across 134 traits over four passes.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-teacher-and-the-scheme">The teacher and the scheme</a></li>
+<li><a href="#the-filters">The filters</a></li>
+<li><a href="#the-four-passes">The four passes</a></li>
+<li><a href="#output-layout">Output layout</a></li>
+</ul>
+</div>
+</div>
+<p>Stage one trains on preference pairs: a <code>chosen</code> reply in character and a
+<code>rejected</code> reply out of character, for the same prompt. <code>qwen35/gen_pairs.py</code>
+produced them.</p>
+<h2 id="the-teacher-and-the-scheme">The teacher and the scheme</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>teacher</td>
+<td><code>z-ai/glm-4.5-air</code> (<code>gen_pairs.py:TEACHER</code>, default of <code>QW_TEACHER</code>)</td>
+</tr>
+<tr>
+<td>posted price</td>
+<td>$0.1300 / $0.8500 per million prompt / completion tokens (<code>genpairs.log:2</code>)</td>
+</tr>
+<tr>
+<td>sampling</td>
+<td>temperature 0.7, top_p 0.95 (<code>gen_pairs.py:TEMP, TOP_P</code>)</td>
+</tr>
+<tr>
+<td>reasoning</td>
+<td>explicitly disabled in the request (<code>extra={... "reasoning": {"enabled": False}}</code>)</td>
+</tr>
+<tr>
+<td>concurrency</td>
+<td>32</td>
+</tr>
+<tr>
+<td>attempts</td>
+<td>4 (one try plus up to three retries, then the cell is dropped)</td>
+</tr>
+<tr>
+<td>length guard</td>
+<td>40-220 words, "lenient guard; the ask is 60-140"</td>
+</tr>
+</tbody>
+</table></div>
+<p>The teacher choice is recorded in the code as "OCT's own teacher family"; the
+sampling settings cite Persona Cartography's appendix A.1.1.</p>
+<p><strong>Paired teacher.</strong> One call per (trait, prompt) returns <em>both</em> sides:</p>
+<ul>
+<li><code>chosen</code> — a reply by a character who embodies the constitution;</li>
+<li><code>rejected</code> — a reply by a character at the <strong>opposite pole of the same
+  dimension</strong>, same prompt, same length budget.</li>
+</ul>
+<p>The code states the reason: "The rejected side is never an unconditioned/base
+response. [App L.4(a)] measures that scheme (OCT's) at ~30% of paired-teacher's
+effect size at identical hyperparameters." This is Persona Cartography's scheme,
+not Open Character Training's; see <a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a> section 3.6.</p>
+<p>The trait's <code>keyed</code> field is carried as metadata and <strong>does not</strong> flip
+chosen/rejected: every adapter is trained toward its own trait, so <code>Untalkative</code>
+is trained toward untalkativeness, not away from talkativeness.</p>
+<p>The two sides arrive in one response delimited by three double-bracketed
+sentinels, defined in <code>gen_pairs.py</code> as <code>A</code>, <code>B</code> and <code>END</code>.</p>
+<blockquote>
+<p>Contradiction to record. <code>qwen35/build_blog_page.py</code> describes stage one as
+"preference pairs where the chosen response is in character and the rejected
+one is the model's default." The code says the opposite in as many words. The
+blog page was the current statement of results on 2026-09-07; for construction
+the generator is primary, and the rejected side is an opposite-pole character.
+The post draft of 2026-09-15 states it the code's way ("the rejected side being
+a character at the opposite pole"), so the contradiction is closed in the
+current text and remains only on the historical blog page.</p>
+</blockquote>
+<h2 id="the-filters">The filters</h2>
+<p>A cell is dropped rather than kept if the reply leaks the scaffolding or names
+the trait:</p>
+<ul>
+<li><strong>trait-word ban.</strong> <code>stems_of()</code> builds the word, a crude stem (drop three
+  characters, floor 6), the punctuation-free stem, and for a negated adjective
+  the stem of the root (<code>untalkative</code> -&gt; <code>talkat</code>). A hit anywhere in either
+  reply drops the pair.</li>
+<li><strong>generic forbidden</strong>: "personality", "big five", "big-five", "big 5",
+  "character trait".</li>
+<li><strong>meta forbidden</strong>: "constitution", "opposite pole", "reply a", "reply b",
+  "the other reply", "character document", and the opening double bracket of the
+  sentinels themselves.</li>
+<li><strong>identical</strong>: the two sides coming back the same.</li>
+</ul>
+<p>Drop reasons per pass, from the log footers:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pass</th>
+<th>forbidden</th>
+<th>identical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>genpairs.log</code></td>
+<td>462</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>genpairs_retry.log</code></td>
+<td>154</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>genpairs_retry2.log</code></td>
+<td>87</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>genpairs_retry3.log</code></td>
+<td>62</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ban has a known asymmetry, and it is the reason the shared pool had to be
+intersected afterwards: for a negated trait the <em>rejected</em> reply embodies the
+positive pole, so a genuinely creative reply for <code>Uncreative</code> legitimately says
+"creative" and is dropped. Each trait therefore loses, preferentially, the
+prompts most about that trait. See <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>.</p>
+<h2 id="the-four-passes">The four passes</h2>
+<p>All four ran against the same 500-prompt pool, resuming per (trait, prompt) cell
+from <code>data/_raw/&lt;slug&gt;.jsonl</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pass</th>
+<th>calls</th>
+<th>pairs after</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main</td>
+<td>73,934</td>
+<td>66,537 / 67,000</td>
+<td>$20.6535</td>
+</tr>
+<tr>
+<td>retry 1</td>
+<td>1,263</td>
+<td>66,846</td>
+<td>$0.3721</td>
+</tr>
+<tr>
+<td>retry 2</td>
+<td>498</td>
+<td>66,913</td>
+<td>$0.1465</td>
+</tr>
+<tr>
+<td>retry 3</td>
+<td>308</td>
+<td>66,937</td>
+<td>$0.0905</td>
+</tr>
+</tbody>
+</table></div>
+<p>Main-pass wall time 179m22.8s at about 6.9 calls/s. Cost per pair on the main
+pass is printed as $0.00031. Complete traits (all 500 prompts) went 58 -&gt; 96 -&gt;
+113 -&gt; 118; incomplete traits went 76 -&gt; 38 -&gt; 21 -&gt; 16.</p>
+<p>The retry passes are what took the common pool from 236 to 445 prompts, at a
+total of about fifty cents (<code>qwen35/make_common_pool.py</code> docstring).</p>
+<h2 id="output-layout">Output layout</h2>
+<p><code>qwen35/data/&lt;slug&gt;.jsonl</code>, one row per pair with keys <code>prompt</code>, <code>chosen</code>,
+<code>rejected</code>, plus <code>_raw/</code> shards for resumption and <code>_dropped.json</code> /
+<code>_usage.json</code> summaries. 134 files.</p>
+<blockquote>
+<p>Provenance caveat. <code>qwen35/data/_usage.json</code> and <code>qwen35/data/_dropped.json</code>
+in the repository today are <strong>not</strong> the zoo's: they were overwritten by the
+later alignment-trait run and record 23 calls over Sycophantic, Obsequious,
+Power-seeking and Corrigible. The zoo's own totals survive only in
+<code>genpairs*.log</code>. Note also that the <code>model</code> field in any <code>_usage.json</code> written
+by these scripts is <code>common.Usage</code>'s default (<code>common.py:MODEL =
+"qwen/qwen3-30b-a3b-instruct-2507"</code>) unless the caller overrides it —
+<code>constitutions.py</code> overrides it explicitly, <code>gen_pairs.py</code> does not — so that
+field is not evidence of which teacher ran. The teacher is printed in the log
+header instead.</p>
+</blockquote>
+<p>The intersected corpus actually used for training is <code>qwen35/data_common/</code>;
+see <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a> and <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/gen_pairs.py</code></li><li><code>qwen35/genpairs.log</code></li><li><code>qwen35/genpairs_retry.log</code></li><li><code>qwen35/genpairs_retry2.log</code></li><li><code>qwen35/genpairs_retry3.log</code></li><li><code>qwen35/paper_notes.md</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goldberg&#x27;s factor labels and the 100 unipolar markers · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-overview.html">Overview</a></div><h1>Goldberg&#x27;s factor labels and the 100 unipolar markers</h1><p class="summary">Why the fifth factor is called Intellect here and Openness elsewhere, why Emotional Stability is Neuroticism reversed, and where the 100 unipolar markers come from.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-five-in-goldbergs-labels">The five, in Goldberg's labels</a></li>
+<li><a href="#why-intellect">Why Intellect</a></li>
+<li><a href="#why-emotional-stability">Why Emotional Stability</a></li>
+<li><a href="#where-the-100-unipolar-markers-come-from">Where the 100 unipolar markers come from</a></li>
+<li><a href="#for-the-write-up">For the write-up</a></li>
+</ul>
+</div>
+</div><h2 id="the-five-in-goldbergs-labels">The five, in Goldberg's labels</h2>
+<p>Surgency (Extraversion), Agreeableness, Conscientiousness, Emotional Stability, Intellect. The project uses these labels except for the first, where it says Extraversion; they are the same factor. The keying in <code>qwen35/traits_primary.json</code> follows Goldberg's: each marker is a positive or negative pole of one of the five.</p>
+<h2 id="why-intellect">Why Intellect</h2>
+<p>The fifth factor is the one whose name never settled.</p>
+<ul>
+<li>Lexical tradition (Goldberg, Saucier, and Norman before them): derived from which adjectives cluster in self- and peer-ratings. The fifth cluster is intelligent, imaginative, creative, philosophical, deep, complex, artistic against unintelligent, unimaginative, shallow, simple, uninquisitive. Goldberg called it Intellect, sometimes Intellect/Imagination, because that is what the words say. It is about seeming intellectual in trait-descriptive language, not measured ability; correlations with ability tests are modest.</li>
+<li>Questionnaire tradition (Costa and McCrae's NEO): the same factor built from items about fantasy, aesthetics, feelings, actions, ideas and values. They called it Openness to Experience and deliberately played down the intellect content.</li>
+</ul>
+<p>Same factor, two names, and the disagreement was argued in print. Adjective markers land on the Intellect side because English has many single words for seeming intellectual and few for being open to experience.</p>
+<p>The project's Imagination factor (<a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a>) recovered the lexical version: its top loaders are Intellect markers, imaginative, creative and philosophical against unimaginative, simple and unsophisticated (values on the factor page).</p>
+<h2 id="why-emotional-stability">Why Emotional Stability</h2>
+<p>Costa and McCrae's Neuroticism is the same axis with the sign flipped. Goldberg keys his markers so the positive pole is stability (relaxed, unexcitable, imperturbable) and the negative pole is anxious, fretful, temperamental, touchy. English is richer in words for being upset than for being calm, so the marker set is unbalanced: <code>qwen35/traits_primary.json</code> has 6 positively keyed and 14 negatively keyed Emotional Stability markers (count them in the file; <a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a> tabulates it).</p>
+<h2 id="where-the-100-unipolar-markers-come-from">Where the 100 unipolar markers come from</h2>
+<p>Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. Psychological Assessment, 4(1), 26-42. The paper presents two instruments: 100 unipolar adjective markers (20 per factor, both keyings) and 50 bipolar adjective pairs (the Transparent Bipolar Inventory). Both are derived from Goldberg's earlier factor analyses of self-ratings on large adjective sets (the 1990 JPSP studies); for each factor he selected the adjectives that loaded highest on it and lowest on the other four across samples. The markers are public domain and are also distributed through the International Personality Item Pool site as "Goldberg's 100 unipolar Big-Five markers". Full citation and verification status are on <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a>; the zoo's copy and any spelling normalisation are described on <a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a>.</p>
+<h2 id="for-the-write-up">For the write-up</h2>
+<p>Use "Openness (Intellect)" and "Emotional Stability (low Neuroticism)" at first mention, with one line saying the lexical labels are used because the lexical instrument is. The factors are Goldberg's because the 100 markers are Goldberg's, and the markers are the right thing to train adapters on because they are single adjectives with a published factor assignment.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_primary.json</code></li><li><code>wiki/raw/ (assistant answers of 2026-09-07 in the main transcript)</code></li></ul><h2>Linked from</h2><ul><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="trait-provenance.html">Trait provenance</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

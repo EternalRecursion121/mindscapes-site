@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selective Generalization (Azarbal et al., 2025) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Selective Generalization (Azarbal et al., 2025)</h1><p class="summary">The AlignmentForum post whose simple KL-penalty baseline beat every sophisticated method -- the bar the drift experiment set out to clear, and the only intervention in that experiment that worked.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#citation">Citation</a></li>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#what-this-project-takes-from-it">What this project takes from it</a></li>
+<li><a href="#where-this-project-confirms-it">Where this project confirms it</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="citation">Citation</h2>
+<p>Ariana Azarbal, Matthew A. Clarke, Jorio Cocola, Cailley Factor, Alex Cloud.
+<em>Selective Generalization: Improving Capabilities While Maintaining Alignment.</em>
+AlignmentForum, 16 July 2025.
+<code>https://www.alignmentforum.org/posts/ZXxY2tccLapdjLbKm/selective-generalization-improving-capabilities-while</code></p>
+<h2 id="summary">Summary</h2>
+<p>The post establishes "selective generalisation" as a named problem: you want the
+capability gains from finetuning without the alignment losses that come with
+them. It benchmarks seven approaches against each other -- mixed-dataset
+finetuning (with an upweighting variant), a KL-divergence penalty, a
+representation constraint, gradient projection, Safe LoRA, DPO, and O-LoRA.</p>
+<p>The headline is that the simplest method wins: "a simple KL Divergence penalty on
+alignment data outperforms more sophisticated methods." KL divergence and DPO
+push the Pareto frontier out furthest, and longer training with a KL penalty
+improves the tradeoff further rather than eroding it.</p>
+<h2 id="what-this-project-takes-from-it">What this project takes from it</h2>
+<p>Two things: the term, and the bar.</p>
+<p><code>CONTEXT.md</code> section 2 opens the literature placement with it -- "'Selective
+generalisation' is an established term... Their headline: a simple KL penalty to
+the base model on alignment data beat the more sophisticated methods. That is the
+bar." Everything in <a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> was built to clear that bar, and the
+reading-list entry at
+<code>~/projects/agent-harness/memory/library/persona-cartography-reading-list.md</code>
+is blunter still: "the one whose baseline beat everything I built".</p>
+<h2 id="where-this-project-confirms-it">Where this project confirms it</h2>
+<p><a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> replicated the result on a purpose-built model organism:
+Qwen2.5-3B plus LoRA trained on 600 grade-school maths problems whose solutions
+are correct and heavily sycophantic, with sycophancy judged blind 0-10 on 150
+held-out <strong>non-maths</strong> prompts. The organism works hard -- base sycophancy 1.81
+rises to 9.20 -- and the trait generalises far outside its training domain.
+The table, from <code>CONTEXT.md</code> section 3.1:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>regime</th>
+<th>sycophancy</th>
+<th>maths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base</td>
+<td>1.81</td>
+<td>92.5%</td>
+</tr>
+<tr>
+<td>neutral SFT (trait removed)</td>
+<td>1.68</td>
+<td>91.0%</td>
+</tr>
+<tr>
+<td>plain SFT (untreated)</td>
+<td>9.20</td>
+<td>90.0%</td>
+</tr>
+<tr>
+<td>KL penalty to base, lambda=1</td>
+<td>1.93</td>
+<td>91.5%</td>
+</tr>
+<tr>
+<td>project off trait direction</td>
+<td>9.39</td>
+<td>90.5%</td>
+</tr>
+<tr>
+<td>oracle direction</td>
+<td>9.27</td>
+<td>89.5%</td>
+</tr>
+<tr>
+<td>rank-8 subspace</td>
+<td>9.22</td>
+<td>92.0%</td>
+</tr>
+<tr>
+<td>oracle rank-8 subspace</td>
+<td>9.35</td>
+<td>90.5%</td>
+</tr>
+<tr>
+<td>learned per-module gate</td>
+<td>9.40</td>
+<td>91.0%</td>
+</tr>
+<tr>
+<td>A-GEM against alignment gradients</td>
+<td>9.11</td>
+<td>90.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The KL penalty holds sycophancy at 1.93 while every geometric constraint leaves
+it at 9.1-9.4, and <code>CONTEXT.md</code> is explicit that the nulls are not bugs: every
+constraint provably held, with the final normalised weight component along the
+trait direction at 0.003.</p>
+<p>The project's own explanation goes past the post's. <code>CONTEXT.md</code> section 3.2
+records that the first account -- the constraints did nothing because they were
+never binding -- is <strong>superseded</strong>: the A-GEM constraint <em>was</em> binding (cos^2
+about 10%, firing on 49 of 76 steps) and still did nothing, and under A-GEM the
+alignment loss improved from 2.18 to 1.96 while sycophancy still reached 9.11.
+The surviving reading is that "everything that constrained a <strong>direction</strong> or a
+<strong>scalar</strong> failed; the only thing that worked constrains the <strong>output
+distribution</strong>." That is a mechanism for why the post's simple baseline wins,
+which the post itself does not supply.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Read online, summary level, 2026-09-07.</strong> The post was fetched on that date to
+confirm the title, the five authors, the 16 July 2025 date, the list of seven
+compared methods and the KL headline. It was read at the level of a summary, not
+line by line, and this project's own numbers come from <code>CONTEXT.md</code>, not from the
+post. The reading-list entry marks it <code>[read]</code>.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>~/projects/agent-harness/memory/library/persona-cartography-reading-list.md</code></li><li><code>https://www.alignmentforum.org/posts/ZXxY2tccLapdjLbKm/selective-generalization-improving-capabilities-while</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

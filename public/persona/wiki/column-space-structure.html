@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Column-space structure · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Column-space structure</h1><p class="summary">Two adapters for the same trait from different LoRA seeds are near-orthogonal as vectors but share output-side subspace - their top left singular directions agree at |cos| 0.77 and 46 percent of one adapter&#x27;s delta energy lies in the other&#x27;s column space, against 14 percent for different traits and 1.8 percent for random subspaces; the row space sits exactly at the r/d null, which is why the Frobenius cosine reads 0.018.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#how-it-was-measured">How it was measured</a></li>
+<li><a href="#stage-one-three-pair-classes">Stage one: three pair classes</a></li>
+<li><a href="#the-row-space-which-is-the-contrast">The row space, which is the contrast</a></li>
+<li><a href="#a-generic-component-sits-underneath">A generic component sits underneath</a></li>
+<li><a href="#identification">Identification</a></li>
+<li><a href="#which-modules">Which modules</a></li>
+<li><a href="#stage-two-and-across-the-two-stages">Stage two, and across the two stages</a></li>
+<li><a href="#the-top-left-singular-direction-across-the-zoo">The top left singular direction across the zoo</a></li>
+<li><a href="#does-the-column-space-carry-the-factor-arrangement">Does the column space carry the factor arrangement?</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</a></li>
+<li><a href="#applied-to-the-reward-hacks-arms">Applied to the reward-hacks arms</a></li>
+<li><a href="#run">Run</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Terms (Tucker congruence, oblimin, factor chart, chart cosine, seed floor, column space, twin score, Fisher norm) are defined in the <a class="wl" href="glossary.html">Glossary</a>.</p>
+</blockquote>
+<h1 id="column-space-structure">Column-space structure</h1>
+<h2 id="the-question">The question</h2>
+<p><a class="wl" href="seed-floor.html">The seed floor</a> records that the same trait trained twice from
+different random LoRA initialisations comes out at Frobenius cosine
+<strong>+0.01806099632415457</strong>
+(<code>qwen35/analysis/crossseed_arms.json#[1].same[1]</code>), and explains it: a LoRA
+writes <code>dW = s * B @ A</code> with <code>A</code> a random draw that barely moves in training, so
+two seeds write into two independent random rank-64 slices of a
+2560-dimensional input space and any inner product between them is attenuated by
+<code>r/d = 64/2560 = 0.025</code>.</p>
+<p>That account has a consequence nobody had tested. The attenuation is a fact
+about the <strong>row</strong> space, which <code>A</code> fixes. <code>B</code> is a different object: it starts at
+zero and is accumulated from the output-side error vectors <code>dL/dy</code>, summed over
+tokens and weighted by <code>A x</code>. Those error vectors are set by the data and by the
+base model, not by the initialisation. If the per-module error signal is
+effectively low rank, two same-trait adapters from different seeds should share
+<strong>column</strong> space - the span of <code>B</code> in output space - even while their deltas read
+as orthogonal.</p>
+<p>Samuel asked on 2026-09-09 whether they do. They do.</p>
+<h2 id="how-it-was-measured">How it was measured</h2>
+<p><code>qwen35/column_space_on_modal.py</code> never forms a <code>d_out x d_in</code> matrix. For each
+adapter and module it takes the thin factorisation</p>
+<pre><code>A (r, d_in), B (d_out, r), dW = s B A
+QR:   A^T = Q_A R                    Q_A (d_in, r) orthonormal
+so    dW = s B R^T Q_A^T
+SVD:  s B R^T = U S V^T              a d_out x r problem
+hence dW = U S (Q_A V)^T
+</code></pre>
+<p><code>U</code> is an orthonormal basis of the column space ordered by singular value and
+<code>Q_A V</code> the matching row-space basis, both exact. Two statistics per pair
+(i, j) and truncation k:</p>
+<ul>
+<li><strong>col_unw_k</strong> = <code>||U_i[:, :k]^T U_j[:, :k]||_F^2 / k</code>, the mean squared cosine
+  of the principal angles between the two top-k column spaces.</li>
+<li><strong>col_wtd_k</strong> = the same weighted by adapter i's <code>sigma^2</code> over its first k
+  directions. This has a direct reading: it is the fraction of adapter i's
+  top-k delta energy lying inside adapter j's top-k column space, and at k = 64
+  it is the fraction of the <em>whole</em> delta. It is not symmetric; a class mean
+  over a square matrix averages both orientations. (Verified against the brute
+  force on synthetic factors before the run, including the energy reading.)</li>
+</ul>
+<p>Every number below is quoted verbatim from <code>qwen35/analysis/column_space.json</code>
+at the key named; where the running prose gives a shorter form for readability,
+the full value is in the table above it or under the key it cites.</p>
+<p>Both are averaged over modules. <code>row_unw_k</code> and <code>row_wtd_k</code> are the same
+statistics on <code>Q_A V</code>, computed on a 31-module stride subset as the contrast.
+Definitions are restated in <code>analysis/column_space.json#definitions</code>.</p>
+<p><strong>A caveat about averaging over modules.</strong> The base model has 248 LoRA modules,
+and 48 of them are the linear-attention <code>in_proj_a</code> / <code>in_proj_b</code>, whose output
+is only 32-dimensional (<code>analysis/column_space.json#stage1.d_outs</code>). For those
+the rank is 32, not 64, the k = 8 null is 8/32 = 0.25, and every adapter's column
+space is a large fraction of the entire output space. A straight average over all
+248 modules is dominated by them. <strong>Every headline number below is the mean over
+the 200 modules that can carry a rank-64 column space</strong>
+(<code>...by_module_class.&lt;class&gt;.&lt;k&gt;.&lt;view&gt;.rank64_modules.mean</code>); the all-248
+version is in <code>...classes.&lt;class&gt;.&lt;key&gt;.mean</code> and is quoted where it differs.
+k = 64 is only defined on those 200 modules in any case
+(<code>stage1.n_modules_per_k_column.k64 = 200</code>).</p>
+<h2 id="stage-one-three-pair-classes">Stage one: three pair classes</h2>
+<p>40 traits were retrained at a second LoRA seed with the objective matched
+(the set described on <a class="wl" href="seed-floor.html">The seed floor</a>). All 174 adapters - 134 seed-0 and 40
+seed-1 - went through one pass, so the three classes come out of one matrix.
+Pair counts <code>stage1.pair_counts</code>: 80 same-trait cross-seed (40 traits, both
+orientations), 10,640 different-trait cross-seed, 17,822 different-trait within
+seed 0.</p>
+<p>Mean squared cosine of principal angles, 200 rank-64 modules
+(<code>analysis/column_space.json#stage1.by_module_class</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>view</th>
+<th>same trait, diff seed</th>
+<th>diff trait, diff seed</th>
+<th>diff trait, same seed</th>
+<th>null k/d_out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>col_unw</td>
+<td><strong>0.6307023078841583</strong></td>
+<td>0.06898996183549069</td>
+<td>0.07360911221285221</td>
+<td>0.00028667534722222224</td>
+</tr>
+<tr>
+<td>8</td>
+<td>col_unw</td>
+<td><strong>0.4248247020579875</strong></td>
+<td>0.11012252366265511</td>
+<td>0.11713569333808653</td>
+<td>0.002293402777777778</td>
+</tr>
+<tr>
+<td>8</td>
+<td>col_wtd</td>
+<td><strong>0.5846385056208819</strong></td>
+<td>0.12880060417597922</td>
+<td>0.13295928198239396</td>
+<td>0.002293402777777778</td>
+</tr>
+<tr>
+<td>64</td>
+<td>col_unw</td>
+<td><strong>0.14174031494371594</strong></td>
+<td>0.058461099659940896</td>
+<td>0.06090388840495398</td>
+<td>0.018347222222222223</td>
+</tr>
+<tr>
+<td>64</td>
+<td>col_wtd</td>
+<td><strong>0.4630531697561965</strong></td>
+<td>0.1396023334154358</td>
+<td>0.1419439188002003</td>
+<td>0.018347222222222223</td>
+</tr>
+</tbody>
+</table></div>
+<p>(At k = 1 the weighted and unweighted statistics coincide by construction.)</p>
+<p>The null is <code>k / d_out</code>, the expectation for two independent uniformly random
+k-dimensional subspaces of the module's output space, computed per module and
+then averaged. An empirical null of 200 random subspace pairs per module on the
+31-module subset agrees with it: 0.008511489616003672 measured against
+0.008283980174731184 analytic at k = 1, 0.06612080220952668 against
+0.06627184139784947 at k = 8, and 0.01894207039392432 against
+0.01893115942028985 at k = 64
+(<code>stage1.null.k*.empirical_col_mean</code> and <code>.analytic_col_mean_on_the_same_modules</code>,
+those two being over the same 31 and 23 modules respectively).</p>
+<p>Read the top row plainly. <strong>The single strongest output direction of a trait's
+adapter is recovered across an independent initialisation at mean squared cosine
+0.63</strong> - and separately, the mean <code>|cos|</code> between the two top left singular
+vectors is <strong>0.7701377220108219</strong> against 0.21012838847727913 for different
+traits (<code>stage1.top1_left_vector_same_trait_cross_seed.mean_abs_cos</code>,
+<code>...diff_trait...</code>). The full-delta version: <strong>46.3 percent of one adapter's
+delta energy lies inside the other seed's 64-dimensional column space</strong>, against
+14.0 percent for a different trait and 1.8 percent for a random subspace.</p>
+<p>The weighted numbers exceed the unweighted ones everywhere (0.463 against 0.142
+at k = 64), which says the sharing is concentrated in the high-singular-value
+directions: the top of the spectrum is shared and the tail is not. The spectrum
+itself is not sharply low rank - the top direction holds 0.10318456418060519 of
+the sum of singular values, the top 8 hold 0.3614515265945672 and the top 16
+hold 0.5305926812823089 (<code>stage1.spectrum</code>) - so this is not a rank-1 delta
+wearing a disguise.</p>
+<h2 id="the-row-space-which-is-the-contrast">The row space, which is the contrast</h2>
+<p>The same pairs, the same code path, on <code>Q_A V</code> instead of <code>U</code>
+(<code>stage1.classes.*.row_unw_k*.mean</code>, 31-module subset):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>same trait, diff seed</th>
+<th>diff trait, diff seed</th>
+<th>diff trait, same seed</th>
+<th>null k/d_in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.0009649788564007243</td>
+<td>0.0008334070068787748</td>
+<td>0.8715021433190868</td>
+<td>0.00034442204301075277</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.003245407972914812</td>
+<td>0.0031315399046583435</td>
+<td>0.624573124005435</td>
+<td>0.002755376344086022</td>
+</tr>
+<tr>
+<td>64</td>
+<td>0.0211080335981577</td>
+<td>0.021104007943688403</td>
+<td>0.9997590233553881</td>
+<td>0.021014492753623194</td>
+</tr>
+</tbody>
+</table></div>
+<p>At k = 64 the cross-seed row-space overlap is <strong>0.0211080335981577</strong> against a null of
+<strong>0.021014492753623194</strong> - two independent random rank-64 subspaces, to within half a percent,
+exactly as <code>probe_invariant.py</code> measured it a different way ("measured row-space
+overlap 0.0249, which is 64/2560", quoted on <a class="wl" href="seed-floor.html">The seed floor</a>; that figure is the
+r/d for the 2560-wide modules alone, this one averages over modules of several
+widths). Within a seed the row space is 0.99976 - the same <code>A</code>, moved by the
+1.5 percent drift.</p>
+<p>So the two halves of the factorisation behave completely differently across a
+seed boundary: <strong>the row space is the initialisation and carries nothing; the
+column space is the training signal and carries the trait.</strong> The Frobenius inner
+product multiplies the two, which is why it reads 0.018.</p>
+<p>One small residual, recorded rather than explained. The cross-seed row overlap
+is not exactly at the null, and same-trait is consistently a shade above
+different-trait. In absolute terms the excess is at the fourth decimal place; as
+a ratio it is not small at k = 1, where different-trait cross-seed sits at
+0.0008334070068787748 against a null of 0.00034442204301075277 - 2.4 times
+chance - and same-trait at 0.0009649788564007243, 2.8 times chance. By k = 64 it
+has shrunk to half a percent above null (0.0211080335981577 against
+0.021014492753623194). Ranking on row-space overlap alone identifies 19 of 40
+traits at k = 64, mean rank 3.9 against a chance 67.5
+(<code>stage1.identification_40_seed1_queries_vs_134_seed0.row_unw_k64</code>). The
+1.5 percent that <code>A</code> moves in training is apparently not random. The effect is
+at the fourth decimal place and nothing here rests on it.</p>
+<h2 id="a-generic-component-sits-underneath">A generic component sits underneath</h2>
+<p>Different-trait pairs are not at the null either. At k = 8 they overlap at
+0.1101 (cross-seed) and 0.1171 (within seed) against a null of 0.0023 - fifty
+times chance, and near-identical whether the two adapters share an
+initialisation or not. There is an output-side subspace common to every adapter
+in the zoo, and it is a property of the recipe, not of the seed. Same-trait
+sharing sits on top of it. The trait-specific part is the gap:
+<code>stage1.by_module_class.same_minus_diff</code> gives <strong>+0.5617123460486676</strong> at k = 1,
+<strong>+0.4558379014449027</strong> at k = 8 weighted and <strong>+0.32345083634076066</strong> at
+k = 64 weighted.</p>
+<p>This is the same kind of object as the stage-two shared direction on
+<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, measured in a different space; whether they are
+the same thing is not established here.</p>
+<h2 id="identification">Identification</h2>
+<p>The Frobenius cross-Gram identifies all 40 seed-1 adapters among the 134 seed-0
+candidates, mean rank 1.0 against a chance 67.5, with perfect separation:
+min same-trait 0.015933681838395445 above max off-trait 0.015842137704656464,
+gap +9.154413373898065e-05
+(<code>analysis/crossseed_arms.json#[1]</code>, restated in
+<code>column_space.json#stage1.identification_40_seed1_queries_vs_134_seed0.frobenius_reference</code>).</p>
+<p>Column-space overlap also gives <strong>40 of 40, mean rank 1.0, worst rank 1</strong> - at
+k = 8 and k = 64, weighted, unweighted and symmetrised
+(<code>stage1.identification_40_seed1_queries_vs_134_seed0</code>). It is a frame-free
+statistic: it never compares coordinates, only subspaces.</p>
+<p>It does <strong>not</strong> separate globally. At k = 8 weighted the lowest same-trait score
+is 0.481076 while the highest off-trait score is 0.565952, a gap of <strong>-0.084876</strong>
+(<code>...col_wtd_k8.margins</code>). Every query's own trait is its top candidate, but the
+score ranges overlap across queries, because different traits sit at different
+baselines. The Frobenius statistic separates globally; this one does not. Both
+identify.</p>
+<p>Row-space overlap identifies 6 of 40 at k = 8 and 19 of 40 at k = 64, as above.</p>
+<h2 id="which-modules">Which modules</h2>
+<p>Per-module gap, same-trait cross-seed minus different-trait cross-seed at k = 8
+weighted (<code>stage1.per_module_profile</code>; the values are rounded to four decimals
+from <code>...by_projection.&lt;proj&gt;.gap_mean</code> and the module entries from
+<code>...top10_modules_by_gap</code>, which carry them in full):</p>
+<ul>
+<li>By projection, largest first: <code>o_proj</code> 0.5607, <code>v_proj</code> 0.5553, <code>out_proj</code>
+  0.5076, <code>up_proj</code> 0.4854, <code>down_proj</code> 0.4675, <code>gate_proj</code> 0.4366,
+  <code>in_proj_qkv</code> 0.4165, <code>in_proj_z</code> 0.4086, <code>q_proj</code> 0.3737, <code>k_proj</code> 0.3499,
+  <code>in_proj_a</code> 0.2751, <code>in_proj_b</code> 0.2507.</li>
+<li>By layer quartile: 0.3737 (layers 0-7), 0.4062 (8-15), 0.4511 (16-23),
+  0.4430 (24-31). Later layers share more.</li>
+<li>The ten largest gaps are, in order:
+  <code>model.layers.27.self_attn.o_proj</code> 0.6323, <code>19.self_attn.o_proj</code> 0.6317,
+  <code>19.self_attn.v_proj</code> 0.6253, <code>27.self_attn.v_proj</code> 0.6051,
+  <code>26.mlp.down_proj</code> 0.6050, <code>23.self_attn.v_proj</code> 0.6007,
+  <code>20.linear_attn.out_proj</code> 0.5973, <code>31.self_attn.o_proj</code> 0.5970,
+  <code>23.self_attn.o_proj</code> 0.5920, <code>15.self_attn.v_proj</code> 0.5916 - four <code>o_proj</code>,
+  four <code>v_proj</code>, one <code>out_proj</code> and one <code>down_proj</code>, and every one of them in
+  layers 15 and above.</li>
+<li>The ten smallest are all <code>linear_attn.in_proj_a</code> / <code>in_proj_b</code> in layers 4 to
+  18 (<code>6.linear_attn.in_proj_b</code> 0.2031 smallest), the 32-wide modules whose
+  different-trait baseline is high because a 64-dimensional truncation of a
+  32-dimensional output space is most of that space.</li>
+</ul>
+<p>So the ranking is <code>o_proj</code> &gt; <code>v_proj</code> &gt; <code>out_proj</code> &gt; <code>up_proj</code> &gt; <code>down_proj</code> &gt;
+<code>gate_proj</code>, concentrated in the upper half of the stack. Attention output and
+value projections lead. Why those and not the MLP is not tested here.</p>
+<h2 id="stage-two-and-across-the-two-stages">Stage two, and across the two stages</h2>
+<p><strong>Stage two, seed 0 against seed 1</strong> (15 traits retrained; 134 + 15 adapters in
+one pass; <code>column_space.json#stage2</code>). Same-trait cross-seed column overlap
+0.5090274347342395 at k = 1, 0.37634934999793773 at k = 8 weighted and
+0.29341662536064783 at k = 64 weighted, against different-trait cross-seed
+0.11217186403961742, 0.09162130449467455 and 0.09196797019499994. Identification
+is 15 of 15 at every k tested (<code>stage2.identification_15_seed1_queries_vs_134_seed0</code>).
+The stage-two column space is shared the same way stage one's is, a little more
+weakly.</p>
+<p><strong>Stage one against stage two, same trait, same seed</strong> (134 pairs;
+<code>column_space.json#crossstage</code>). This is the harder comparison: different data,
+different objective, a different LoRA-A draw, and a base model that already
+carries the stage-one adapter. In weight coordinates the two stages are
+orthogonal - same-trait cosine +0.0002
+(<code>analysis/actspace_stage2_geometry.json</code>, reported on
+<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>). In column space they are not, but the margin is
+small: 0.0042984680553053755 against 0.0014620439325716405 at k = 1,
+0.012002238260335358 against 0.007046341091320312 at k = 8 weighted, and
+0.04397209714109481 against 0.036593612760170896 at k = 64 weighted. Ranking the
+134 stage-two adapters for each stage-one adapter gives <strong>80 of 134 top-1, mean
+rank 4.104477611940299</strong> at k = 64 weighted and 55 of 134, mean rank 8.71 at
+k = 8, against a chance mean rank of 67.5
+(<code>crossstage.identification_134_stage1_queries_vs_134_stage2</code>).</p>
+<p>So a trait's output-side subspace survives a change of seed almost intact and a
+change of stage only partly. Note also that cross-stage overlaps are <em>below</em> the
+within-stage different-trait level (0.0070 against 0.1288 at k = 8): the generic
+component is per-stage, not shared between stages.</p>
+<h2 id="the-top-left-singular-direction-across-the-zoo">The top left singular direction across the zoo</h2>
+<p>Mean over 248 modules of <code>|cos|</code> between the top left singular vectors, then
+over all within-seed pairs (<code>*.top1_left_vector_sharing_within_134_seed0</code>):</p>
+<ul>
+<li>stage one, 134 seed-0 adapters: <strong>0.2147402215016489</strong> (sd 0.121)</li>
+<li>stage two, 134 seed-0 adapters: <strong>0.3352565200850802</strong> (sd 0.046), signed mean
+  only 0.0744778725406937</li>
+</ul>
+<p>The stage-two adapters agree with each other on their leading output direction
+substantially more than the stage-one adapters do, which is what the shared
+introspection register on <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> predicts. The signed mean being
+near zero while <code>|cos|</code> is 0.34 says the shared direction is an <em>axis</em>: adapters
+sit on it with either sign.</p>
+<h2 id="does-the-column-space-carry-the-factor-arrangement">Does the column space carry the factor arrangement?</h2>
+<p>A column-space Gram was built over the 134 stage-one seed-0 adapters -
+symmetrised <code>col_wtd</code> at k = 8, mean over 248 modules, saved as
+<code>qwen35/results/column_space_gram_stage1.npz</code> - and compared with the exact Gram
+<code>results/gram_sweep.npz</code> (<code>column_space.json#stage1.column_space_gram</code>).</p>
+<ul>
+<li>Against the exact Gram's <strong>signed</strong> cosines, off-diagonal Pearson
+  <strong>0.6037388223216157</strong> (Spearman 0.5186245281792069).</li>
+<li>Against <strong>|cos|</strong>, Pearson <strong>0.9425370103437601</strong>.</li>
+</ul>
+<p>That pair of numbers is the result: the column-space Gram is very nearly a
+monotone image of the <em>magnitude</em> of the weight-space cosine, and carries none of
+its sign. A subspace overlap cannot: two adapters pointing in exactly opposite
+directions share a column space perfectly.</p>
+<p>Splitting by keying (100 of the 134 traits carry a factor and a polarity in
+<code>qwen35/traits_primary.json</code>; <code>...column_space_gram.keying_split</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>class</th>
+<th>n</th>
+<th>column-space Gram</th>
+<th>exact Gram cosine</th>
+<th>exact Gram |cosine|</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same factor, same keying</td>
+<td>932</td>
+<td>0.2441358027751059</td>
+<td>0.24472701836565558</td>
+<td>0.24960288876801623</td>
+</tr>
+<tr>
+<td>same factor, opposite keying</td>
+<td>968</td>
+<td>0.15904015225348364</td>
+<td>-0.08134207180636474</td>
+<td>0.1341461271807166</td>
+</tr>
+<tr>
+<td>different factor</td>
+<td>8000</td>
+<td>0.16329709248713262</td>
+<td>0.06800804835643327</td>
+<td>0.13399652356059974</td>
+</tr>
+</tbody>
+</table></div>
+<p>Same-factor <strong>opposite</strong>-keyed pairs sit at 0.1590, marginally <em>below</em> the
+different-factor 0.1633. So the column space carries the same-keyed clustering
+and not the bipolar axis. This is not a failure of the column-space statistic:
+the exact Gram's own <code>|cosine|</code> behaves identically (0.1341 against 0.1340), so
+the axis in this zoo lives in the sign and is invisible to any sign-blind
+measure. <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a> is the page for what the sign carries.</p>
+<p>Unsigned within-factor minus between-factor separation on the column-space Gram:
+within 0.20078180819356362, between 0.16329709248713262, <strong>separation
++0.037484715706431, permutation p = 0.0001999600079984003</strong> over 5,000 label
+shuffles. The exact Gram on the same 100 traits gives unsigned within
+0.07860339768854206 and between 0.06800804835643327.</p>
+<p>The signed statistic from <code>decompose.py</code> TEST 1B was computed as asked and is
+reported at <code>...signed_test1b_style</code> (within 0.038728263581592925, between
+-0.001461929253334904, separation +0.04019019283492783, p = 0.0003999200159968006),
+but it is not meaningful here and the JSON says so: column-space overlap is
+non-negative, so multiplying by the polarity product turns every same-factor
+opposite-keyed pair into evidence <em>against</em> its own factor. The unsigned
+statistic is the one to read.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</h2>
+<p><strong>Established.</strong> Two adapters trained for the same trait from independent LoRA
+initialisations are near-orthogonal as vectors and strongly aligned as subspaces.
+The row space of a LoRA delta is the initialisation - it sits at the <code>r/d</code> null
+across seeds and at 1.0 within a seed - and the column space is the training
+signal. The seed floor of +0.018 is a fact about the parameterisation, and this
+is the direct measurement of what was underneath it, in a frame-free statistic
+that identifies 40 of 40 traits without ever comparing coordinates. The zoo also
+has a generic output-side subspace shared by every adapter, fifty times chance
+and independent of seed, on top of which the trait-specific sharing sits.</p>
+<p><strong>Not established.</strong> (1) That the shared column space is <em>the</em> trait direction in
+any functional sense - nothing here is behavioural, and no steering was run
+through a column-space basis. (2) That the generic component is the same object
+as the stage-two shared register direction; they are measured in different spaces
+and only their shapes rhyme. (3) Anything about the bipolar axes, which are a
+property of the sign and are invisible to a subspace statistic by construction.
+(4) The cross-stage result (80 of 134) is above chance but far from the
+within-stage 40 of 40, and no attempt was made to separate "the trait's output
+subspace partly survives the second stage" from "both stages inherit structure
+from the same base model".</p>
+<p><strong>Tested since.</strong> <a class="wl" href="rank-sweep.html">Rank sweep</a> retrained 15 of these traits at rank 1, 4 and
+16 with the LoRA-A frame nested inside the zoo's rank-64 one, which is the
+question this page's spectrum result raises: the top of the spectrum carries the
+shared part, so how much rank does a trait need? With the frame held fixed the
+arrangement survives at rank 1 (15 x 15 cosine matrix Pearson 0.9906 against
+rank 64, factor-chart coordinates Pearson 0.9967, 15 of 15 identified among the
+134), and on one trait the rank-1 run recovers the output direction the rank-64
+run assigned to the same input direction at cosine
+0.8418963800198176 (<code>qwen35/analysis/rank_sweep_mechanism.json</code>). That is a
+column-space statement measured through the Frobenius Gram rather than through
+the SVD, and it is not the same comparison as this page's cross-seed top-1
+figure of 0.6307023078841583.</p>
+<p><strong>A caveat on the module average.</strong> Column-space overlap depends on the module's
+output width. Averaging over modules of different widths mixes statistics with
+different nulls; the 48 narrow linear-attention projections were separated out
+for this reason, and every headline is the 200-module figure. The intermediate
+truncations k = 2, 4, 16 exist in the JSON as all-248 averages only and are not
+split that way.</p>
+<h2 id="applied-to-the-reward-hacks-arms">Applied to the reward-hacks arms</h2>
+<p>The obvious next question - does anything <em>else</em> trained in this window have
+column-space structure the zoo shares - was asked of the two School of Reward
+Hacks SFT arms on the same day and answered no. See
+<a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a>: the hack arm's top-8 output subspace overlaps a
+zoo trait's at <strong>0.01864560989879112</strong> against the <strong>0.1322819018644223</strong> two
+unrelated zoo traits reach here, and against the generic subspace of the section
+above it reads <strong>0.027653501381864773</strong> where a held-out seed-1 trait adapter
+reads <strong>0.3784547236738726</strong>
+(<code>analysis/column_space_sorh.json#vs_134_stage_one_adapters</code> and
+<code>#vs_generic_and_register.G1_stack.k8</code>).</p>
+<p>That page also re-derives three numbers from this one on an independent code
+path, which is a check on both: the different-trait same-seed band comes out
+0.1322819018644223 against the 0.13295928198239396 below, the within-seed
+row-space overlap comes out 0.9997590229470755 against 0.9997590233553881, and
+the Frobenius Gram it builds correlates with <code>results/gram_sweep.npz</code> at
+off-diagonal Pearson 0.9999984776481379.</p>
+<h2 id="run">Run</h2>
+<p><code>qwen35/zoo-colspace.service</code>, three CPU-only Modal jobs run in sequence, app
+<code>pc-qwen35-colspace</code>, log <code>qwen35/phase10_runs/colspace.log</code>. Function time 727 s
+(stage one, 174 adapters), 751 s (stage two, 149 adapters) and 1057 s (across
+stages, 134 x 134 cross block), plus about five minutes of probes and one
+dimension listing: roughly 0.83 container-hours on 8 CPUs and 32 GiB. No GPU.
+<code>zoo40_meter.sh</code> prices every container at the A100 rate of $2.10 per hour
+whatever the app is named, so its budget was raised by exactly the $5 authorised
+for this run, from $2418.00 to $2423.00, and this run drew about $1.7 of it;
+the meter read $2394.70 when it exited at 20:57 UTC.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/column_space.json</code></li><li><code>qwen35/column_space_on_modal.py</code></li><li><code>qwen35/analyse_column_space.py</code></li><li><code>qwen35/results/column_space_stage1.npz</code></li><li><code>qwen35/results/column_space_stage2.npz</code></li><li><code>qwen35/results/column_space_crossstage.npz</code></li><li><code>qwen35/results/column_space_gram_stage1.npz</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li><code>qwen35/results/gram_sweep.npz</code></li><li><code>qwen35/phase10_runs/colspace.log</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_134_stage_one_adapters</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_generic_and_register</code></li><li><code>qwen35/analysis/column_space_sorh.json#checks</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

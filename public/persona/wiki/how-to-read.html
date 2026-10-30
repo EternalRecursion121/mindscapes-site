@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to read and maintain this wiki · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-overview.html">Overview</a></div><h1>How to read and maintain this wiki</h1><p class="summary">Conventions (status, sources, links), what counts as current truth, where the wiki is hosted, and how to rebuild, lint and extend it; checked against the Caddyfile and the build timer on 2026-09-16.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#layers">Layers</a></li>
+<li><a href="#what-is-current">What is current</a></li>
+<li><a href="#conventions">Conventions</a></li>
+<li><a href="#hosting">Hosting</a></li>
+<li><a href="#linting">Linting</a></li>
+<li><a href="#obsidian">Obsidian</a></li>
+<li><a href="#extending">Extending</a></li>
+</ul>
+</div>
+</div><h2 id="layers">Layers</h2>
+<p>Raw sources are the repository at <code>~/projects/persona-curvature/</code> (code, markdown documents, <code>qwen35/analysis/*.json</code>, <code>qwen35/results/*.npz</code>, <code>qwen35/phase10_runs/</code> logs, built pages), the old harness memory under <code>~/projects/agent-harness/memory/</code>, the <code>.garden/</code> journals, and <code>wiki/raw/</code> for material that exists nowhere else (chat extracts). Raw sources are never edited. The wiki is <code>wiki/pages/**/*.md</code>. The schema is <code>wiki/CLAUDE.md</code>.</p>
+<h2 id="what-is-current">What is current</h2>
+<p>The authoritative statement of the results is <code>qwen35/POST_DRAFT.md</code> (short rewrite of 2026-09-15, mirrored at <span class="wl-broken" title="no page post-draft">post-draft</span>) together with the analysis files it cites under <code>qwen35/analysis/</code> and <code>qwen35/results/</code>; the companion site (<code>qwen35/companion/</code>) presents the same files. The blog page of 2026-09-07 and the older built pages are historical. The 134-trait factor solution is primary; the 100-marker solution is a control. See rule 2 of <code>wiki/CLAUDE.md</code>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> for the numbers behind the draft's claims and <a class="wl" href="code-and-data-map.html">Code and data map</a> for which script wrote which file.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>Frontmatter on every page: <code>title</code>, <code>summary</code> (one sentence, copied into the catalogue), <code>status</code>, <code>sources</code>, <code>last_verified</code>, <code>tags</code>.</li>
+<li>Sources are paths relative to the repository root; JSON sources carry <code>#dotted.key.path</code>. If a number's only home is a built HTML page, the page is cited and that is said.</li>
+<li>Statuses: current, unconfirmed, superseded, withdrawn, historical. See <a class="wl" href="home.html">persona-curvature wiki</a>.</li>
+<li>Links are double-bracketed slugs, optionally with <code>|display text</code>. Slugs are unique across the wiki. Trait pages are <code>trait-&lt;name&gt;</code>, factor pages <code>factor-&lt;name&gt;</code>.</li>
+<li>Contradictions between sources are recorded on the page and in <a class="wl" href="superseded-claims.html">Superseded claims</a>, never silently resolved.</li>
+<li>No emojis. Plain short sentences. Each page stands alone.</li>
+</ul>
+<h2 id="hosting">Hosting</h2>
+<p>The static site is built by <code>wiki/tools/build_site.py</code> into <code>/var/www/persona-wiki</code> and served by Caddy at index.html publicly (basic auth was removed at Samuel's request on 2026-09-07, and the <code>wiki.</code> block of <code>/etc/caddy/Caddyfile</code> still carries no <code>basic_auth</code> directive on 2026-09-16; to restore it, add a <code>basic_auth</code> block to the <code>wiki.</code> entry in <code>/etc/caddy/Caddyfile</code>, hash from <code>caddy hash-password</code>, and <code>sudo systemctl reload caddy</code>).</p>
+<p>A systemd timer (<code>persona-wiki-build.timer</code>, every minute) rebuilds when any <code>.md</code> or <code>.py</code> under <code>wiki/</code> is newer than the last build, so edits made in code-server, Obsidian or a Claude session appear within about a minute. Manual rebuild:</p>
+<pre><code>cd ~/projects/persona-curvature/wiki &amp;&amp; .venv/bin/python tools/build_site.py --force
+</code></pre>
+<p>The build also regenerates <code>index.md</code> from frontmatter, so <code>index.md</code> is never hand-edited and a page's <code>summary</code> line is what the catalogue shows. <code>log.md</code> is append-only and hand-written. Do not run the builder from a session; the timer does it.</p>
+<h2 id="linting">Linting</h2>
+<pre><code>cd ~/projects/persona-curvature/wiki &amp;&amp; .venv/bin/python tools/lint.py
+</code></pre>
+<p>Reports duplicate slugs, missing frontmatter fields, bad status values, emojis, broken wikilinks and orphan pages. Run it after any batch of edits and record the pass in <code>log.md</code>.</p>
+<h2 id="obsidian">Obsidian</h2>
+<p>The <code>wiki/</code> directory opens directly as an Obsidian vault: wikilinks resolve, frontmatter shows as properties, and the graph view shows the hub structure. Do not let Obsidian rename files (slugs are load-bearing).</p>
+<h2 id="extending">Extending</h2>
+<p>Ingest: read the new source, write or update pages, add <code>sources</code>, append <code>## [YYYY-MM-DD] ingest | &lt;source&gt;</code> to <code>log.md</code>. Bump <code>last_verified</code> only after re-reading the page's numbers against the files it cites; an old date is honest, a fresh one that was not checked is not. Query: answers worth keeping are filed as pages under the nearest section and logged as <code>query</code>. Trait pages are generated by <code>wiki/tools/gen_trait_pages.py</code>; edit the generator, not the 141 pages.</p><div class="aside"><h2>Sources</h2><ul><li><code>wiki/CLAUDE.md</code></li><li><code>wiki/tools/build_site.py</code></li><li><code>wiki/tools/lint.py</code></li><li><code>/etc/systemd/system/persona-wiki-build.timer</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

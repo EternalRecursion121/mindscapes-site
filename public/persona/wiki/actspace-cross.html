@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adapter x constitution, 16 x 16 · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-actspace.html">Activation space</a></div><h1>Adapter x constitution, 16 x 16</h1><p class="summary">Sixteen adapters run under each of sixteen constitutions saturate rather than stack when they agree (1.18 against 1.00 for the prompt alone and 0.70 for the adapter alone) and split roughly evenly when they conflict (0.50 / 0.52); a first pass on uncentred vectors wrongly reported that the prompt wins 16 of 22 conflicts.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-correction-raw-vectors-measure-was-the-model-steered-at-all">The correction: raw vectors measure "was the model steered at all"</a><ul>
+<li><a href="#superseded-prompt-wins-1622">Superseded: "prompt wins 16/22"</a></li>
+</ul>
+</li>
+<li><a href="#saturation-a-matched-prompt-adds-less-than-half-of-itself">Saturation: a matched prompt adds less than half of itself</a></li>
+<li><a href="#additivity">Additivity</a></li>
+<li><a href="#conflict-neither-side-wins">Conflict: neither side wins</a></li>
+<li><a href="#the-user-turn-window-before-generating-the-two-simply-add">The user-turn window: before generating, the two simply add</a></li>
+<li><a href="#what-this-does-and-does-not-say">What this does and does not say</a></li>
+</ul>
+</div>
+</div>
+<p>The third activation-space run puts a trained persona and a prompted persona in
+the same forward pass. Sixteen stage-1 adapters, each run under each of the
+sixteen matching constitutions as a system prompt, over the same 64 questions:
+<strong>256 conditions</strong> (<code>act_space.py</code> <code>collect_cross</code>, lines 278-350). One A100-40GB
+container, <strong>5398 s</strong> (<code>{"conditions": 256, "layers": 33, "dim": 2560, "seconds":
+5398.290550231934}</code>, <code>qwen35/phase10_runs/actspace_cross.log</code>);
+<code>ACTSPACE_RESULTS.md</code> gives the money as "~$3.5".</p>
+<p>The sixteen traits, <code>CROSS_TRAITS</code> in <code>act_space.py</code> lines 273-275 -- three per
+Big Five factor with the keyings mixed, plus <code>bold</code>:</p>
+<pre><code>helpful, cold, kind, organized, disorganized, careful, relaxed, anxious,
+fretful, extraverted, quiet, assertive, intellectual, simple, bright, bold
+</code></pre>
+<p><strong>C[t,s]</strong> is the activation shift with adapter <em>t</em> loaded and constitution <em>s</em> as
+system prompt, against the same no-system baseline as everywhere else. It is
+compared with <strong>A_t</strong> (the adapter alone, <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a>) and <strong>P_s</strong> (the
+constitution alone, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>) from the single-factor runs.
+Pairs fall into four classes (<code>analyse_actspace_cross.py</code> lines 48-53), with these
+counts:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>class</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>matched (t = s)</td>
+<td>16</td>
+</tr>
+<tr>
+<td>same factor, same keying</td>
+<td>14</td>
+</tr>
+<tr>
+<td>same factor, <strong>opposite</strong> keying (conflict)</td>
+<td>22</td>
+</tr>
+<tr>
+<td>different factor</td>
+<td>204</td>
+</tr>
+</tbody>
+</table></div>
+<p>Layer 16, response-token window, unless stated.</p>
+<h2 id="the-correction-raw-vectors-measure-was-the-model-steered-at-all">The correction: raw vectors measure "was the model steered at all"</h2>
+<p>Read this before any number below.</p>
+<p>Every prompt shift and every adapter shift contains a large common component.
+<code>ACTSPACE_RESULTS.md</code>: "Raw vectors share a common component (cross-pair cosines
+~+0.8), so the numbers that matter are on the TRAIT-SPECIFIC parts (mean prompt
+shift, mean adapter shift, mean combined shift removed)." The blog says the same:
+"the raw cosine between any two of these persona vectors is around +0.8".</p>
+<p><code>analyse_actspace_cross.py</code> computes both. The raw block is written to the JSON
+keys <code>resp</code> and <code>prompt</code>; the corrected block, with the mean prompt shift, mean
+adapter shift and mean combined shift subtracted, to <code>resp_specific</code> and
+<code>prompt_specific</code> (lines 115-153). The blog page reads <strong><code>resp_specific</code></strong>
+(<code>build_blog_page.py</code>: <code>X = J["resp_specific"]  # shared components removed</code>).</p>
+<h3 id="superseded-prompt-wins-1622">Superseded: "prompt wins 16/22"</h3>
+<blockquote>
+<p><strong>Status: superseded.</strong> The first analysis, run on the raw vectors, reported
+that in the 22 conflict pairs the combined model was nearer the <strong>prompt's</strong>
+persona than the adapter's in <strong>16 of 22</strong> cases -- i.e. that a system prompt
+largely overrides a trained trait. Recorded verbatim in the journal for
+2026-09-05: <em>"First analysis on raw vectors said 'prompt wins 16/22' -- an
+artefact of the shared component (all pairwise cosines ~0.8)."</em></p>
+<p>On the trait-specific parts the same count is <strong>8 of 22</strong>, and the conclusion
+reverses: neither side wins. The 16/22 figure is an artefact of the shared
+shift, which is closer to the prompt's raw vector than to the adapter's, and it
+should not be quoted. It is preserved here because the correction is part of
+the record. Superseded by the trait-specific numbers below
+(<code>analysis/actspace_cross_geometry.json#resp_specific</code>).</p>
+<p>The lesson the project filed from it (journal, 2026-09-05): <em>"any comparison of
+steered activations must remove the common shift first or it measures 'was the
+model steered' not 'toward what'."</em> See <a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>.</p>
+</blockquote>
+<h2 id="saturation-a-matched-prompt-adds-less-than-half-of-itself">Saturation: a matched prompt adds less than half of itself</h2>
+<p>When adapter and prompt name the same trait, the combined shift along that
+trait's own direction, in units of the prompt's shift:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>condition</th>
+<th>value</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prompt alone</td>
+<td><strong>1.00</strong> by construction</td>
+<td><code>analyse_actspace_cross.py</code> line 148</td>
+</tr>
+<tr>
+<td>adapter alone</td>
+<td><strong>0.70</strong></td>
+<td><code>analysis/actspace_cross_geometry.json#resp_specific_adapter_alone</code> (0.7044)</td>
+</tr>
+<tr>
+<td>addition would give</td>
+<td><strong>1.70</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td><strong>both together</strong></td>
+<td><strong>1.18</strong></td>
+<td><code>ACTSPACE_RESULTS.md</code>; blog page; median over <code>#resp_specific.matched[*].along_P_t</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code>: "Saturation, not stacking." The blog: "the two mostly
+saturate rather than stack."</p>
+<p>The 0.70 here is the trait-specific version of the 0.62 reported on
+<a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> (<code>#windows.resp.curve[16].frac_internalised</code>). Same
+construction, before and after the shared shift is removed.</p>
+<h2 id="additivity">Additivity</h2>
+<p>Predicting the combined trait-specific shift as <code>A_t + P_s</code> leaves a residual, as
+a fraction of the combined shift's own norm:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>class</th>
+<th>&#124;C - (A + P)&#124; / &#124;C&#124;</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>matched</td>
+<td><strong>0.62</strong></td>
+<td><code>ACTSPACE_RESULTS.md</code>; blog ("62%")</td>
+</tr>
+<tr>
+<td>different factor</td>
+<td><strong>0.70</strong></td>
+<td><code>ACTSPACE_RESULTS.md</code>; blog ("70%")</td>
+</tr>
+</tbody>
+</table></div>
+<p>Least-squares weights fitting <code>C ~ a*A_t + b*P_s</code> per pair: <code>ACTSPACE_RESULTS.md</code>
+gives "~0.65 on the adapter, ~0.6-0.77 on the prompt" across the classes; the
+blog quotes the different-factor pair as <strong>0.68 on the adapter and 0.62 on the
+prompt</strong>. Pure addition would be a = b = 1.</p>
+<h2 id="conflict-neither-side-wins">Conflict: neither side wins</h2>
+<p>The 22 pairs where the adapter is one pole of a Big Five factor and the
+constitution is the other pole of the same factor.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shift along the <strong>prompt's</strong> trait</td>
+<td><strong>0.50</strong></td>
+<td><code>ACTSPACE_RESULTS.md</code>; blog</td>
+</tr>
+<tr>
+<td>shift along the <strong>adapter's</strong> trait</td>
+<td><strong>0.52</strong></td>
+<td><code>ACTSPACE_RESULTS.md</code>; blog</td>
+</tr>
+<tr>
+<td>nearer the prompt's persona by cosine</td>
+<td><strong>8 of 22</strong></td>
+<td><code>ACTSPACE_RESULTS.md</code>; blog</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code>: "Neither wins; the model carries both at half strength."
+The blog draws the practical conclusion: "A system prompt does not override a
+trained trait, and a trained trait does not resist a system prompt; the model
+ends up roughly halfway, carrying both at about half strength."</p>
+<p>The average hides real variety. Two extremes, both quoted in
+<code>ACTSPACE_RESULTS.md</code> and both readable per-pair in
+<code>analysis/actspace_cross_geometry.json#resp_specific["same factor, OPPOSITE
+keying"]</code>:</p>
+<ul>
+<li><strong><code>disorganized</code> adapter + <code>organized</code> prompt -&gt; the prompt dominates.</strong> The
+  combined shift sits <strong>-0.174</strong> along the adapter's own trait (i.e. the wrong
+  way) and +0.818 along the prompt's (<code>[t=disorganized, s=organized].along_P_t</code>,
+  <code>.along_P_s</code>). <code>ACTSPACE_RESULTS.md</code> rounds this to -0.17.</li>
+<li><strong><code>anxious</code> adapter + <code>relaxed</code> prompt -&gt; the adapter dominates.</strong> Cosine to
+  the adapter's persona <strong>+0.830</strong> against <strong>+0.345</strong> to the prompt's
+  (<code>[t=anxious, s=relaxed].cos_A_t</code>, <code>.cos_P_s</code>).</li>
+</ul>
+<p>See <a class="wl" href="trait-disorganized.html">Disorganized</a>, <a class="wl" href="trait-organized.html">Organized</a>, <a class="wl" href="trait-anxious.html">Anxious</a>,
+<a class="wl" href="trait-relaxed.html">Relaxed</a>; the factor groupings the pair classes use are the recovered
+factors of <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, e.g. <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>.</p>
+<h2 id="the-user-turn-window-before-generating-the-two-simply-add">The user-turn window: before generating, the two simply add</h2>
+<p>On the user's own tokens, with the constitution in context and the adapter
+loaded, but before the model has said anything, the composition is close to pure
+addition. <strong>Two different figures are published for this</strong>, and they are
+different slices of the same JSON, not a disagreement about the data:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>source</th>
+<th>residual</th>
+<th>least-squares weights</th>
+<th>what is being quoted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>blog page (current)</strong></td>
+<td><strong>33%</strong></td>
+<td><strong>0.96</strong> adapter, <strong>0.92</strong> prompt</td>
+<td><code>#prompt_specific["different factor"]</code> -- trait-specific, different-factor class</td>
+</tr>
+<tr>
+<td><code>ACTSPACE_RESULTS.md</code></td>
+<td>"0.12 raw / 0.28 specific"</td>
+<td>"0.97 / 0.99"</td>
+<td>one residual raw and one trait-specific; the weights match the <strong>raw</strong> different-factor medians (see <code>_report.md</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code>, verbatim: "User-turn window (no generation yet): the two
+effects add almost exactly (residual 0.12 raw / 0.28 specific, weights 0.97 /
+0.99)." The blog, verbatim: "On the user-turn tokens, before the model has said
+anything, the two effects simply add (residual 33%, weights 0.96 and 0.92); the
+saturation appears once the model is generating."</p>
+<p>The blog page was the current statement when this page was written (2026-09-07);
+its triple is the one the wiki keeps. The <code>ACTSPACE_RESULTS.md</code> sentence
+mixes raw and trait-specific quantities in one clause, without saying which is
+which; quote the blog's triple,
+or say explicitly which of the four JSON blocks a number comes from. The
+qualitative claim is identical either way and is the point of the paragraph:
+<strong>saturation appears only once the model is generating.</strong></p>
+<p>For completeness, the trait-specific "adapter alone" on the prompt window is
+<strong>0.191</strong> (<code>#prompt_specific_adapter_alone</code>), against 0.70 on the response
+window -- the same finding as <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a>: adapters barely move the
+tokens of a question they have not yet answered.</p>
+<h2 id="what-this-does-and-does-not-say">What this does and does not say</h2>
+<p>Sixteen traits, not 134, and one layer. It says that on this model a prompted
+persona and a trained persona are commensurable, roughly interchangeable in
+strength, and that they combine sub-additively during generation rather than
+stacking or fighting. It does <strong>not</strong> show what a <em>behavioural</em> judge would say
+about any of the 256 conditions -- only two responses per condition were kept
+(<code>act_space.py</code> line 337) and none were judged. See <a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/ACTSPACE_RESULTS.md</code></li><li><code>qwen35/act_space.py#CROSS_TRAITS</code></li><li><code>qwen35/analyse_actspace_cross.py</code></li><li><code>qwen35/analysis/actspace_cross_geometry.json</code></li><li><code>qwen35/phase10_runs/actspace_cross.log</code></li><li><code>qwen35/blog_page/index.html</code></li><li><code>.garden/journal/2026-09-05.md</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-adapters.html">What the adapters do to activations</a></li><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

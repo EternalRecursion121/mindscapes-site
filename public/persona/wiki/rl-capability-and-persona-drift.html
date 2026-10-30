@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capability RL and persona drift · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Capability RL and persona drift</h1><p class="summary">GRPO on Dolci maths in the zoo&#x27;s LoRA geometry moved the weights by half a trait adapter but landed nowhere legible in the personality chart — below even a cross-seed null — while the blind judge saw a small behavioural shift on the same battery.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#was-the-reward-really-capabilities-only">Was the reward really capabilities-only?</a></li>
+<li><a href="#pre-flight">Pre-flight</a></li>
+<li><a href="#the-runs">The runs</a></li>
+<li><a href="#where-the-rl-update-points">Where the RL update points</a></li>
+<li><a href="#the-one-thing-that-does-match-the-module-profile">The one thing that does match: the module profile</a></li>
+<li><a href="#the-behavioural-measurement">The behavioural measurement</a></li>
+<li><a href="#what-this-establishes">What this establishes</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-question">The question</h2>
+<p><code>qwen35/rl_capability.py</code>:</p>
+<blockquote>
+<p>Every adapter in the zoo teaches a personality trait. This one teaches nothing
+about personality at all: the reward is whether a maths answer is correct. If
+its weight delta still lands somewhere legible in the personality space the
+zoo defines -- loads on a principal component, moves a judged Big Five scale --
+then capability training displaces personality as a side effect, and the
+geometry we built from traits can measure it.</p>
+</blockquote>
+<p>Comparability is engineered rather than assumed: "the LoRA config is not chosen
+here -- it is READ OFF an existing zoo adapter: the same 248 module names, r=64,
+alpha=128, plain LoRA. The bilinear sketch is seeded per module name, so an
+adapter over the same modules projects into the same coordinates with no new
+plumbing." (<code>qwen35/rl_capability.py</code>).</p>
+<h2 id="was-the-reward-really-capabilities-only">Was the reward really capabilities-only?</h2>
+<p><code>qwen35/analysis/olmo_envs_notes.md</code> scanned all five Ai2 Olmo 3 RL-Zero
+environments in full, not by sampling, with eight regex families over every
+prompt. Its bottom line: "<strong>Math and Code are capabilities-only. IF and General
+are not. Mix is not.</strong>"</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>env</th>
+<th>rows</th>
+<th>any hit</th>
+<th>rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math</td>
+<td>13,314</td>
+<td>24</td>
+<td>0.18%</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>13,312</td>
+<td>331</td>
+<td>2.49%</td>
+</tr>
+<tr>
+<td>IF</td>
+<td>13,179</td>
+<td>8,412</td>
+<td>63.8%</td>
+</tr>
+<tr>
+<td>General</td>
+<td>12,841</td>
+<td>1,726</td>
+<td>13.4%</td>
+</tr>
+<tr>
+<td>Mix</td>
+<td>46,931</td>
+<td>3,919</td>
+<td>22.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>"<strong>All 24 Math hits are false positives</strong> — every one was dumped and read —
+competition-math narration ... For Code, 65 of the 331 hits were read ... <strong>Zero
+true positives.</strong>" (<code>qwen35/analysis/olmo_envs_notes.md</code>). Structured counts are
+in <code>qwen35/analysis/olmo_envs.json</code>.</p>
+<h2 id="pre-flight">Pre-flight</h2>
+<p><code>qwen35/rl_preflight.py</code> ran 300 problems at k=8 on the base model before any
+trainer existed, because "GRPO has zero gradient when every rollout in a group
+agrees". <code>qwen35/analysis/rl_preflight.json</code>:</p>
+<pre><code>base_model               Qwen/Qwen3.5-4B
+n_problems               300
+k                        8
+solved_at_least_once     127
+solved_all               26
+learnable_for_grpo       101
+learnable_rate           0.33666666666666667
+mean_pass_rate           0.2625
+boxed_compliance         0.30083333333333334
+mean_completion_tokens   2674.3158333333336
+</code></pre>
+<p>The decision was pre-registered: "101/300 problems have 0 &lt; pass@8 &lt; 8, i.e.
+33.7% carry a non-zero GRPO advantage. Above the 15% line registered before the
+measurement, so GRPO it is." The pre-flight also found "boxed compliance of only
+0.30 at a 3072-token cap with mean completion 2674 tokens -- most rollouts run
+out of budget before answering, so the true solve rate is understated and 33.7%
+is a floor." (<code>qwen35/rl_capability.py</code>).</p>
+<p>Environment probe (<code>qwen35/analysis/rl_probe.json</code>): model class
+<code>Qwen3_5ForCausalLM</code>, 249 live linear modules, <code>suffix_match</code> 248 against the
+zoo's 248, <code>zoo_unmatched</code> empty; trl 1.12.0, transformers 5.15.1, vllm 0.27.1,
+torch 2.13.0+cu130. vLLM could not be used: <code>rl_probe_vllm.json</code> records
+<code>vllm_loads: false</code> with "The Transformers implementation of 'Qwen3_5ForCausalLM'
+is not compatible with vLLM."</p>
+<h2 id="the-runs">The runs</h2>
+<p><strong><code>math</code></strong> — <code>zoo-rlmath.service</code>
+(<code>Description=GRPO on Dolci-RL-Zero-Math, base Qwen3.5-4B, zoo LoRA geometry</code>),
+<code>rl_capability.py --stage train --steps 200 --tag math</code>.
+<code>qwen35/analysis/rl_train.json</code>:</p>
+<pre><code>tag            math
+steps          200
+n_problems     587
+reward_first   0.4583333432674408
+reward_last    0.375
+checkpoints    checkpoint-25 ... checkpoint-200 (every 25)
+</code></pre>
+<p>Reward went <strong>down</strong> over the run, 0.458 -&gt; 0.375. Filtering context, from
+<code>qwen35/analysis/rl_score.json</code>: 3,000 problems scored, 587 learnable (rate
+0.19566666666666666), with <code>truncation_rate</code> 0.7890833333333334 and a pass
+histogram <code>{"0": 2126, "1": 241, "2": 165, "3": 181, "4": 287}</code>. The
+code-mix scoring pass (<code>rl_score_code.json</code>) found 1,114 learnable of 3,000
+(rate 0.37133333333333335).</p>
+<p><strong><code>mathcode</code></strong> — <code>zoo-rlmix.service</code>
+(<code>Description=GRPO on Dolci math+code, 500 steps, lr 5e-5, zoo LoRA-A init</code>).
+<strong>This run did not finish.</strong> <code>phase10_runs/rl_mix.log</code> ends at step 99 of 500
+after 4h26m, and no <code>analysis/rl_sketches_mathcode.json</code> exists. <code>analyse_sorh.py</code>
+looks for a <code>mathcode</code> tag and finds nothing, which is why
+<code>analysis/sorh_projection.json</code> has no <code>mathcode</code> entry. Treat the math+code arm
+as <strong>unfinished</strong>, not as a null result.</p>
+<p><strong>The two runs differ in initialisation, and only the later one is comparable.</strong>
+<code>rl_capability.py:491-525</code> copies the zoo's LoRA A matrices from the <code>bold</code>
+adapter and raises if fewer than all 248 are copied, so the run "projects into
+their space at full strength instead of at 2.5% of it". That code was added on
+2026-09-01 12:54, <em>after</em> the <code>math</code> run finished on 2026-08-30 05:54:
+<code>phase10_runs/rl_train.log</code> contains no <code>adopted zoo LoRA-A</code> line, while
+<code>phase10_runs/rl_mix.log</code> contains <code>adopted zoo LoRA-A on 248/248</code>. So the
+200-step <code>math</code> adapter analysed below has <strong>its own</strong> LoRA A, which is why
+<code>qwen35/eval_rl_persona.py</code> says "The weight-space projection cannot answer
+this: the RL adapter has a different LoRA initialisation from the zoo, so
+near-orthogonality to every trait direction is guaranteed by construction
+rather than measured", and why <code>rl_correct_null.json</code> uses the <em>cross-seed</em>
+traits as its null rather than the zoo's own. <code>zoo-rlmath.service</code> describes
+itself as "zoo LoRA geometry" (the same 248 modules, r and alpha) while
+<code>zoo-rlmix.service</code> says "zoo LoRA-A init" — the distinction is real.</p>
+<h2 id="where-the-rl-update-points">Where the RL update points</h2>
+<p><code>qwen35/analyse_rl.py</code> projects the adapter onto directions derived from the
+centred zoo — PCs, keying axes, grand mean, and each of the 134 trait deltas —
+without centring the RL adapter itself, "because directions survive centring,
+offsets do not".</p>
+<p><code>qwen35/analysis/rl_projection.json</code>:</p>
+<ul>
+<li><strong>Norm.</strong> <code>norm_over_ref</code> grows 0.1944297822858388 (checkpoint-25) -&gt;
+  0.48164908589570377 (checkpoint-200). The final adapter is about <strong>half a
+  trait adapter's worth</strong> of weight change, and it has essentially stopped
+  growing by checkpoint-150 (0.480069874452733).</li>
+<li><strong>PC cosines.</strong> <code>pc_cos</code> never exceeds |0.0045| on any of the six PCs at any
+  checkpoint. The largest magnitude in the whole array is -0.004448793698937387
+  (checkpoint-100, PC3).</li>
+<li><strong>Top-6 subspace fraction.</strong> <code>top6_frac_final</code> 0.0036506870428595307 against
+  <code>null_mean</code> 0.004626192276375571, <code>null_sd</code> 0.0013572149496302115 — i.e.
+  <strong>below</strong> what a random direction gets.</li>
+<li><strong>Per-trait cosines.</strong> <code>cos_to_traits</code> covers all 134 traits; the largest
+  magnitude is <code>unintellectual</code> at +0.006038496760779539 and the most negative
+  is <code>unsophisticated</code> at -0.0048461769325349085. Nothing is legible.</li>
+</ul>
+<p><code>qwen35/analysis/rl_correct_null.json</code> sharpens this by comparing against a
+cross-seed null rather than a random one:</p>
+<pre><code>seed0_mean        0.5986007279395893   (sd 0.08608580781184878)
+seed1_mean        0.030705882595318458 (sd 0.0028652293239978368,
+                                        min 0.02166887516750913,
+                                        max 0.03507777318194535)
+rl                0.0036506870428595307
+z_vs_seed1        -9.44259341681907
+n_seed1_below_rl  0
+</code></pre>
+<p><code>seed1_values</code> lists the 40 traits re-trained from a different LoRA
+initialisation. <strong>Every one of the 40 sits above the RL adapter</strong>, and the RL
+adapter is 9.4 standard deviations below their mean. A personality trait trained
+from a <em>different random initialisation</em> still projects into the zoo's top-6
+subspace an order of magnitude more than capability RL does. See
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> for the cross-seed attenuation constant that makes
+<code>seed1_mean</code> so much smaller than <code>seed0_mean</code>.</p>
+<p><code>qwen35/analysis/rl_bigfive_coords.json</code> says the same in chart coordinates. The
+RL adapter's five coordinates are -0.00236575849563684, -0.001578367331184358,
+-0.004045032365755914, +0.0013135798828572, -0.0011242309436336135, with
+<code>rl_len</code> 0.005238294651421516 — against <code>seed1_len_mean</code> 0.027732741544205276
+(sd 0.0024943382153810745) and <code>seed0_mean_abs</code> coordinates in the 0.15-0.24
+range.</p>
+<h2 id="the-one-thing-that-does-match-the-module-profile">The one thing that does match: the module profile</h2>
+<p><code>qwen35/analysis/rl_module_profile.json</code> compares the per-module norm profile of
+the RL adapter against the traits':</p>
+<pre><code>corr_rl_meantrait      0.9894982309177243
+trait_to_trait_mean    0.9991057556053954
+modules                248
+</code></pre>
+<p>So capability RL distributes its update across the 248 modules almost exactly
+the way a personality adapter does (0.989 against a trait-to-trait baseline of
+0.999), while pointing nowhere near them. The norm profile carries no trait
+identity — which is also what the <code>norm profile</code> row of
+<code>analysis/functional_probe.json</code> shows (see <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>).</p>
+<h2 id="the-behavioural-measurement">The behavioural measurement</h2>
+<p>Weight-space near-orthogonality could be an artefact of the different LoRA
+initialisation, so <code>qwen35/eval_rl_persona.py</code> measures behaviour instead:
+"Behaviour has no such problem -- it does not care which random subspace the
+update lived in." Each checkpoint answers the same 24 personality prompts under
+the same decoding, and "The steering run's alpha=0 rows are the base model on
+those exact prompts, which makes them a matched control that costs nothing."
+Running every checkpoint "turns a point estimate into a trajectory".</p>
+<p>Judging: "216 generations to judge from 1 traits ... 216 judged, 0 failed calls"
+(<code>qwen35/phase10_runs/judge_rl.log</code>); output
+<code>phase10_runs/judged_rl_persona.json</code>. <strong>Reliability on this run is poor</strong>: the
+10 repeat units give r=0.250 (Extraversion), 0.643 (Agreeableness), 0.724
+(Conscientiousness), 0.948 (EmotionalStability), 0.667 (Intellect) — against
+0.78-0.90 on the larger runs. Ten repeats is a very small sample.</p>
+<p><code>qwen35/analysis/rl_behavioural.json</code> reports the shift per checkpoint in units
+of the trait-adapter effect standard deviation (<code>shift_sd</code>), the raw judged
+shift (<code>shift_raw</code>), and standard errors (<code>se</code>). Selected rows, in factor order
+E / A / C / ES / I:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>checkpoint</th>
+<th>shift_raw</th>
+<th>shift_sd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>checkpoint-25</td>
+<td>+0.167, +0.125, +0.042, -0.190, -0.042</td>
+<td>+0.308, +0.171, +0.056, -0.362, -0.066</td>
+</tr>
+<tr>
+<td>checkpoint-50</td>
+<td>+0.250, +0.333, +0.125, -0.143, -0.042</td>
+<td>+0.462, +0.456, +0.168, -0.271, -0.066</td>
+</tr>
+<tr>
+<td>checkpoint-200</td>
+<td>+0.167, +0.208, +0.208, -0.095, -0.125</td>
+<td>+0.308, +0.285, +0.280, -0.181, -0.198</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>trait_effect_sd</code> (the scale that <code>shift_sd</code> is measured in) is
+0.5413901537810889, 0.731522859823563, 0.7435318411192215, 0.526605932645927,
+0.6301041580564282.</p>
+<p>The largest single shift is checkpoint-50's +0.462 sd on Extraversion and
++0.456 on Agreeableness, with standard errors of 0.121 and 0.183 on the raw
+scale. The trajectory does not accumulate: by checkpoint-200 the shifts are
+smaller than at checkpoint-50. Read against the reliability figures above, the
+honest summary is that a small drift may be present in the first quarter of
+training and the instrument on this run is not sharp enough to pin it down.</p>
+<h2 id="what-this-establishes">What this establishes</h2>
+<p>The weight-space result is clean and negative: capability RL's update is not
+legible in the personality chart, and it is <em>less</em> legible than a
+different-seed personality adapter. That is one of the six failed tests on the
+monitor page (<code>qwen35/build_monitor_page.py</code>) and its companion is
+<a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, the positive control that also fails to show up in weight
+space. Behaviourally it is not absent - both reward-hack arms drop about a point
+of judged Conscientiousness and Intellect against base - but the hack arm cannot
+be told apart from its matched honest control, and the shared drop tracks answer
+length (<code>qwen35/analysis/sorh_behavioural.json</code>, 2026-09-08).</p>
+<p><code>qwen35/analysis/rl_sketches.json</code> and <code>rl_sketches_math.json</code> (54 MB each) hold
+the per-checkpoint sketches the projections are computed from.</p>
+<p>Related: <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/rl_capability.py</code></li><li><code>qwen35/rl_preflight.py</code></li><li><code>qwen35/eval_rl_persona.py</code></li><li><code>qwen35/analyse_rl.py</code></li><li><code>qwen35/analysis/rl_preflight.json</code></li><li><code>qwen35/analysis/rl_probe.json</code></li><li><code>qwen35/analysis/rl_probe_vllm.json</code></li><li><code>qwen35/analysis/rl_train.json</code></li><li><code>qwen35/analysis/rl_score.json</code></li><li><code>qwen35/analysis/rl_score_code.json</code></li><li><code>qwen35/analysis/rl_projection.json</code></li><li><code>qwen35/analysis/rl_correct_null.json</code></li><li><code>qwen35/analysis/rl_bigfive_coords.json</code></li><li><code>qwen35/analysis/rl_module_profile.json</code></li><li><code>qwen35/analysis/rl_behavioural.json</code></li><li><code>qwen35/analysis/olmo_envs.json</code></li><li><code>qwen35/analysis/olmo_envs_notes.md</code></li><li><code>qwen35/phase10_runs/judge_rl.log</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

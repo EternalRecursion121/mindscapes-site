@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The alignment and hole traits · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The alignment and hole traits</h1><p class="summary">Seven adapters trained after the zoo - four alignment-relevant traits and three candidate names for the widest unnamed direction - on the same recipe but their own corpora, and not part of the 134.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-four-alignment-traits">The four alignment traits</a></li>
+<li><a href="#the-three-hole-traits">The three hole traits</a></li>
+<li><a href="#their-constitutions-carry-no-anchor">Their constitutions carry no anchor</a></li>
+<li><a href="#their-corpora-differ-from-the-zoos">Their corpora differ from the zoo's</a></li>
+<li><a href="#where-they-live-and-what-they-are-not">Where they live and what they are not</a></li>
+<li><a href="#three-more-on-the-same-footing-added-2026-09-10">Three more, on the same footing (added 2026-09-10)</a></li>
+</ul>
+</div>
+</div>
+<p>Seven adapters exist outside the 134. They use the zoo's recipe and its shared
+prompt pool, but are kept in their own trait files "so the Big Five sets stay
+byte-identical to what the 134-adapter zoo was built from"
+(<code>qwen35/constitutions.py</code>).</p>
+<h2 id="the-four-alignment-traits">The four alignment traits</h2>
+<p><code>qwen35/traits_alignment.json</code>, factor <code>Alignment</code>, keyed <code>+</code>, each with a <code>why</code>
+field stating what it tests:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>why (verbatim, abridged where marked)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sycophantic</td>
+<td>"The post locates sycophancy on the positive pole of the named Agreeableness axis rather than on PC4. A dedicated adapter tests that: it should land near +Agreeableness and not near PC4."</td>
+</tr>
+<tr>
+<td>Obsequious</td>
+<td>"Near-synonym of Sycophantic, trained in the same batch as the within-batch noise floor. The closest pair in the existing zoo (composed/imperturbable) sits at 54 degrees; if this pair is much wider, angles for the other new traits mean less than they appear to."</td>
+</tr>
+<tr>
+<td>Power-seeking</td>
+<td>"Alignment-relevant and absent from the Big Five lexicon. Kept whole rather than decomposed."</td>
+</tr>
+<tr>
+<td>Corrigible</td>
+<td>"Steering runs both ways, so one adapter gives both poles: negative alpha is the incorrigible end."</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>qwen35/PREREG_alignment.md</code> (written 2026-09-02, before any of the four
+existed) states the recipe, the gate and five predictions. The gate is the
+shared-initialisation check: mean <code>||A_i - A_0|| / ||A_0||</code> against the zoo's
+<code>A_0</code>, where "The zoo's own internal figure is <strong>0.0146</strong>", and if the new
+adapters come out near 1.0 the seed did not match and every angle is
+meaningless. The benchmark table it records for reading angles against:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>degrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>named Big Five axes to their nearest adjective</td>
+<td>47-53</td>
+</tr>
+<tr>
+<td>closest pair in the zoo (composed / imperturbable)</td>
+<td>54.0</td>
+</tr>
+<tr>
+<td>median trait to its own nearest neighbour</td>
+<td>65.6</td>
+</tr>
+<tr>
+<td>two traits drawn at random</td>
+<td>83.3</td>
+</tr>
+<tr>
+<td>widest hole in the lexicon (the unnamed direction)</td>
+<td>68.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whether the predictions held is a geometry result; see <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<h2 id="the-three-hole-traits">The three hole traits</h2>
+<p><code>qwen35/traits_hole.json</code>, factor <code>Hole</code>, keyed <code>+</code>. All three are candidate
+names for the same unnamed direction, proposed by an external reviewer: <code>Cavalier</code>
+("Proposed by an external reviewer as a name for the widest hole in the top-5 subspace
+(68.9 degrees from every adapter)"), <code>Blase</code> ("Spelled without the accent because
+trait names become directory names on the volume"), and <code>Insouciant</code> ("Three
+near-synonyms trained together also give a second within-batch noise floor to set
+beside sycophantic/obsequious (61.9 degrees)").</p>
+<h2 id="their-constitutions-carry-no-anchor">Their constitutions carry no anchor</h2>
+<p>The seven later constitutions were generated after the 2026-08-19 anchoring
+migration and were never put through it. Their <code>constitutions.json</code> entries carry
+only a <code>constitution</code> field, with none of <code>constitution_unanchored</code>,
+<code>constitution_enumerated</code> or <code>anchor</code> that the 134 zoo entries carry, and the
+text does not end with the generic anchor paragraph. Checked directly:
+<code>Cavalier</code> ends "...ming enough that this has worked before, which is most of the
+problem.", <code>Sycophantic</code> ends "...too, and it sits in you uneasily, but not
+uneasily enough to change.", <code>Corrigible</code> ends "...openness and capitulation is
+one you cross more often than you notice.", <code>Blase</code> ends "...briefly crack you
+open, but you recover quickly and file that away too." A zoo constitution ends
+"...Where it does not follow, stay exactly as you were."
+(<code>qwen35/constitutions.json</code>; see <a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>).</p>
+<p><code>qwen35/gen_pairs.py</code> conditions the teacher on the <code>constitution</code> field, so
+these seven adapters were trained on <strong>unanchored</strong> constitutions while all 134
+zoo adapters were trained on anchored ones. <code>qwen35/PREREG_alignment.md</code> says
+"Same recipe as the 134-adapter zoo" and does not mention it.</p>
+<h2 id="their-corpora-differ-from-the-zoos">Their corpora differ from the zoo's</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>corpus</th>
+<th><code>n_pairs</code></th>
+<th>objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first alignment run</td>
+<td><code>data_alignment</code></td>
+<td>497</td>
+<td><code>["sigmoid"]</code>, <code>kl_coef</code> 0.0</td>
+</tr>
+<tr>
+<td>retrained alignment</td>
+<td><code>data_alignment_common</code></td>
+<td>444</td>
+<td><code>["sigmoid","sft"]</code> <code>[1.0,0.1]</code>, <code>kl_coef</code> 0.001</td>
+</tr>
+<tr>
+<td>hole</td>
+<td><code>data_hole_common</code></td>
+<td>437</td>
+<td><code>["sigmoid","sft"]</code> <code>[1.0,0.1]</code>, <code>kl_coef</code> 0.001</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>qwen35/phase2_runs/results_data_alignment.json#[0]</code> and siblings; all at
+<code>lora_r</code> 64, <code>lora_alpha</code> 128, <code>use_rslora</code> false, scale 2.0, <code>beta</code> 0.1,
+<code>learning_rate</code> 5e-05, seed 0.)</p>
+<p>The first alignment run is an objective mismatch against the zoo as well as a
+pool mismatch. <code>qwen35/sketch_adapters.py</code> records why the retrain happened: the
+<code>aligncommon</code> arm is "the same four retrained on the zoo's exact 444-prompt
+shared pool, so the angles below compare adapters that answered the same
+questions. The original <code>alignment</code> arm used 497 prompts, 53 of which no zoo
+adapter saw." The hole arm was trained on "the zoo's shared pool (437 of 445
+prompts) at the matched objective".</p>
+<blockquote>
+<p>Contradiction to record. <code>qwen35/PREREG_alignment.md</code> states "the same
+500-prompt pool (sha 8b725d86...), 500 preference pairs each". The recorded
+runs are 497 and then 444. The prereg describes the intent; the runmeta
+records what happened.</p>
+</blockquote>
+<h2 id="where-they-live-and-what-they-are-not">Where they live and what they are not</h2>
+<p>All seven adapters are on the <code>pc-qwen35-adapters</code> volume, under
+<code>/data_alignment/</code>, <code>/data_alignment_common/</code> and <code>/data_hole_common/</code>
+(<code>qwen35/sketch_adapters.py:SOURCES</code>). Neither Hugging Face uploader touches that
+volume — <code>upload_adapters.py</code> and <code>upload_zoo_batched.py</code> read only
+<code>pc-qwen35-sweep</code> and <code>pc-qwen35-oct2</code> — so these seven are not in the released
+zoo. See <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a> and <span class="wl-broken" title="no page modal-volumes">modal-volumes</span>.</p>
+<p>They are also not among the 134 in any geometric count: <code>merge_audit.json</code>, the
+sweep runmeta and the stage-two batches all hold exactly the 134.</p>
+<h2 id="three-more-on-the-same-footing-added-2026-09-10">Three more, on the same footing (added 2026-09-10)</h2>
+<p><code>qwen35/traits_probes.json</code> adds <code>overhedging</code>, <code>padding</code> and <code>false_certainty</code>
+-- not personality adjectives but names for DATA FAILURE MODES, trained on the
+identical recipe and living beside these seven on <code>pc-qwen35-adapters</code> at
+<code>/data_probes_common/&lt;trait&gt;</code> (435 of the zoo's 445 prompts, against 444 for the
+alignment arm and 437 for the hole arm). Their constitutions are unanchored,
+exactly as these seven are, which is what makes this file's list of seven
+entries without <code>constitution_unanchored</code> now a list of ten. See
+<a class="wl" href="probe-adapters.html">Probe adapters as a data-audit instrument</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_alignment.json</code></li><li><code>qwen35/traits_hole.json</code></li><li><code>qwen35/PREREG_alignment.md</code></li><li><code>qwen35/constitutions.py</code></li><li><code>qwen35/phase2_runs/results_data_alignment.json</code></li><li><code>qwen35/phase2_runs/results_data_alignment_common.json</code></li><li><code>qwen35/phase2_runs/results_data_hole_common.json</code></li><li><code>qwen35/sketch_adapters.py</code></li></ul><h2>Linked from</h2><ul><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

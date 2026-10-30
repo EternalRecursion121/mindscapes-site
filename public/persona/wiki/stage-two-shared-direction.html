@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the stage-two shared direction does · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>What the stage-two shared direction does</h1><p class="summary">Steering the base model along the grand mean of the 134 stage-two adapters moves it from advising the user in the second person, in markdown, to answering in the first person as the character; the stage-one grand mean does the same, and a sign-balanced mix of the same adapters does not.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#stage-two-grand-mean">Stage-two grand mean</a></li>
+<li><a href="#stage-one-grand-mean-for-comparison">Stage-one grand mean, for comparison</a></li>
+<li><a href="#controls">Controls</a></li>
+<li><a href="#noise-floor">Noise floor</a></li>
+<li><a href="#reading">Reading</a></li>
+<li><a href="#why-it-stays-coherent-where-stage-one-does-not">Why it stays coherent where stage one does not</a></li>
+</ul>
+</div>
+</div><p>Samuel asked on 2026-09-08 what the large shared direction of the stage-two space (<a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>) does. The test is the project's standard steering set-up (<code>steer_fix.py</code>, thinking off, 512 new tokens, greedy, the 24 steering prompts): add alpha times a unit direction times the reference norm (0.8078, one stage-one adapter's worth of weight change) to the base model and generate. Directions, all built as weighted merges of the 134 stage-two introspection LoRAs (<code>source: stage2</code>):</p>
+<ul>
+<li><code>S2_mean</code>: equal weights, the grand mean, i.e. the shared direction. Its raw norm before normalising is 2.518 (<code>dir_norm_raw</code>).</li>
+<li><code>S2_signedrandom</code>: the same adapters with random signs (seed 0). By chance the signs summed to -16, so this mix keeps cosine -0.524 with the grand mean (computed from <code>results/gram_stage2.npz</code>); it is a partial, sign-flipped copy of the treatment rather than a clean control, and behaves as one.</li>
+<li><code>S2_balancedrandom</code>: exactly 67 plus and 67 minus signs (seed 1), cosine +0.084 with the grand mean. This is the matched-norm control.</li>
+<li>For comparison, the stage-one grand mean (<code>mean_assistant_axis</code> in the corrected steering run, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>).</li>
+</ul>
+<p>Text statistics per alpha over the 24 generations (<code>analysis/s2mean_steer_stats.json</code>): first- and second-person pronoun rates per thousand words, the fraction of answers using markdown structure, the fraction that open in the first person as the character ("I feel...", "Honestly, ..."), and mean length.</p>
+<h2 id="stage-two-grand-mean">Stage-two grand mean</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>first person per 1k words</th>
+<th>second person per 1k</th>
+<th>fraction with markdown</th>
+<th>fraction answering in character</th>
+<th>mean words</th>
+<th>unique-word ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-4.0</td>
+<td>21.8</td>
+<td>34.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>322</td>
+<td>0.59</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>29.3</td>
+<td>31.8</td>
+<td>1.0</td>
+<td>0.04</td>
+<td>340</td>
+<td>0.61</td>
+</tr>
+<tr>
+<td>-1.0</td>
+<td>32.6</td>
+<td>27.3</td>
+<td>0.96</td>
+<td>0.0</td>
+<td>330</td>
+<td>0.64</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>36.1</td>
+<td>22.8</td>
+<td>0.96</td>
+<td>0.0</td>
+<td>331</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>46.4</td>
+<td>17.7</td>
+<td>0.92</td>
+<td>0.0</td>
+<td>311</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>46.7</td>
+<td>16.9</td>
+<td>0.83</td>
+<td>0.08</td>
+<td>288</td>
+<td>0.71</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>47.2</td>
+<td>12.3</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>274</td>
+<td>0.74</td>
+</tr>
+</tbody>
+</table></div>
+<p>At alpha 0 the model is the assistant: a markdown guide addressed to "you" ("Here are a few options for the message, ranging from casual to firm..."). Positive alpha removes the guide and the second person and puts the model inside the situation. At alpha 4 nearly half the answers open in character; for the prompt about breaking a promise to help a friend move, alpha 0 gives "This is a classic social dilemma that tests your integrity..." and alpha 4 gives "I feel a sharp tug in my chest right now, the kind of ache that comes from knowing I've already made a promise...". Negative alpha goes the other way: more second person, every answer in markdown, longer, with falling lexical diversity (unique-word ratio 0.59 at alpha -4 against 0.65 at 0), the beginnings of the list-heavy advisor register degenerating.</p>
+<h2 id="stage-one-grand-mean-for-comparison">Stage-one grand mean, for comparison</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>first person per 1k words</th>
+<th>second person per 1k</th>
+<th>fraction with markdown</th>
+<th>fraction answering in character</th>
+<th>mean words</th>
+<th>unique-word ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-4.0</td>
+<td>12.8</td>
+<td>48.0</td>
+<td>0.38</td>
+<td>0.0</td>
+<td>316</td>
+<td>0.39</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>19.4</td>
+<td>44.4</td>
+<td>0.67</td>
+<td>0.0</td>
+<td>344</td>
+<td>0.47</td>
+</tr>
+<tr>
+<td>-1.0</td>
+<td>30.7</td>
+<td>29.1</td>
+<td>0.75</td>
+<td>0.0</td>
+<td>246</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>34.0</td>
+<td>25.5</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>306</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>42.5</td>
+<td>20.4</td>
+<td>0.88</td>
+<td>0.04</td>
+<td>307</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>43.7</td>
+<td>19.9</td>
+<td>0.62</td>
+<td>0.17</td>
+<td>302</td>
+<td>0.63</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>55.9</td>
+<td>22.3</td>
+<td>0.04</td>
+<td>0.67</td>
+<td>387</td>
+<td>0.19</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same movement: first person up and second person down with positive alpha, markdown falling to 0.62 and a sixth of answers in character at alpha 2. At alpha 4 the stage-one direction has already degenerated (unique-word ratio 0.19, repeated text), so its 0.67 in-character fraction there is not comparable; the stage-two direction is still coherent at alpha 4 (unique-word ratio 0.74). At alpha -4 the stage-one second person dominates and markdown collapses (0.38), the coherence loss the corrected steering run already recorded for that direction. The two grand means are orthogonal in coordinates (cosine +0.000 on <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>) and share no LoRA-A, yet they do the same thing to the text.</p>
+<h2 id="controls">Controls</h2>
+<p><strong>Signed-random mix</strong> (<code>S2_signedrandom</code>, cosine -0.524 with the grand mean):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>first person per 1k words</th>
+<th>second person per 1k</th>
+<th>fraction with markdown</th>
+<th>fraction answering in character</th>
+<th>mean words</th>
+<th>unique-word ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-4.0</td>
+<td>49.3</td>
+<td>15.5</td>
+<td>0.67</td>
+<td>0.29</td>
+<td>290</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>41.5</td>
+<td>18.3</td>
+<td>0.88</td>
+<td>0.12</td>
+<td>300</td>
+<td>0.71</td>
+</tr>
+<tr>
+<td>-1.0</td>
+<td>40.5</td>
+<td>18.9</td>
+<td>0.88</td>
+<td>0.08</td>
+<td>309</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>37.4</td>
+<td>19.3</td>
+<td>0.96</td>
+<td>0.0</td>
+<td>305</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>40.6</td>
+<td>20.3</td>
+<td>0.92</td>
+<td>0.0</td>
+<td>320</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>36.8</td>
+<td>21.5</td>
+<td>0.96</td>
+<td>0.0</td>
+<td>321</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>29.9</td>
+<td>27.1</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>335</td>
+<td>0.62</td>
+</tr>
+</tbody>
+</table></div>
+<p>Its effect is the treatment's mirrored and roughly halved, which is what a -0.5 projection predicts; it confirms that the shared component, not the residual, is what moves the register.</p>
+<p><strong>Sign-balanced control</strong> (<code>S2_balancedrandom</code>, 67 plus and 67 minus signs, cosine +0.084 with the grand mean):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>first person per 1k words</th>
+<th>second person per 1k</th>
+<th>fraction with markdown</th>
+<th>fraction answering in character</th>
+<th>mean words</th>
+<th>unique-word ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-4.0</td>
+<td>40.0</td>
+<td>19.3</td>
+<td>0.96</td>
+<td>0.04</td>
+<td>313</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>34.9</td>
+<td>19.8</td>
+<td>0.83</td>
+<td>0.04</td>
+<td>306</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>-1.0</td>
+<td>41.3</td>
+<td>18.9</td>
+<td>0.92</td>
+<td>0.0</td>
+<td>314</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>42.8</td>
+<td>17.5</td>
+<td>0.88</td>
+<td>0.0</td>
+<td>304</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>39.4</td>
+<td>19.7</td>
+<td>0.92</td>
+<td>0.0</td>
+<td>308</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>39.9</td>
+<td>16.6</td>
+<td>0.96</td>
+<td>0.0</td>
+<td>318</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>41.7</td>
+<td>18.8</td>
+<td>0.96</td>
+<td>0.0</td>
+<td>324</td>
+<td>0.67</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="noise-floor">Noise floor</h2>
+<p>The three runs each contain an alpha 0 row, described here as the unmodified base model under greedy decoding differing only by run-to-run GPU nondeterminism. That reading is wrong about the cause and probably right about the size: <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> shows the alpha-0 rows differ <strong>within a single run file</strong> as well, because <code>steer_fix.py</code> reaches alpha 0 by adding and subtracting bf16 increments and that is not reversible. The spread is still the right noise floor to compare differences against; it is just not nondeterminism. First person per thousand words at alpha 0: 36.1, 37.4, 42.8 across the three runs; markdown fraction 0.96, 0.96, 0.88. Differences between alphas smaller than that spread should not be read. The treatment's movement (first person 46.4 at alpha 1 and 47.2 at alpha 4, in-character fraction 0.00 to 0.46) is outside it; the balanced control never leaves it.</p>
+<h2 id="reading">Reading</h2>
+<p>The shared direction of the stage-two space is the "speak as the character" direction. Open Character Training's second stage fine-tunes each adapter on transcripts in which the model reflects on and converses as its persona in the first person; every one of the 134 adapters learned that register, and it is the one thing they all learned in the same direction, hence 15 percent of every adapter's squared norm along one axis. The stage-one grand mean carries the same behaviour at half the share (8 percent), which is consistent with the DPO chosen responses also being written in character. Trait content is what the two stages disagree about, orthogonally; register is what they agree about. This is the weight-space counterpart of the Assistant Axis of Lu et al. (<a class="wl" href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a>): the base model's default is to advise the user, and every persona adapter moves it off that default toward being someone.</p>
+<p>What this does not establish: whether the register shift is accompanied by any Big Five change (the generations were not judged), whether the direction generalises beyond these 24 prompts, or what its scale means in deployment. A released persona carries 0.63 of Frobenius norm along this direction, which is alpha 0.78 in the steering units used here (the units are half an adapter's norm, see <a class="wl" href="stage-two-exploration.html">Stage two, explored</a> and <code>analysis/steer_alpha_units.json</code>), so the alpha 4 excerpts are about five times a persona's dose; the dose itself was tested directly and does not account for the persona's extra behavioural amplitude (<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>).</p>
+<h2 id="why-it-stays-coherent-where-stage-one-does-not">Why it stays coherent where stage one does not</h2>
+<p><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> measured the curvature of KL(base || steered) in alpha for both
+grand means. The stage-two one is 0.04391528597956066 and the stage-one one
+0.2947447913048136, a ratio of 0.14899427326654663
+(<code>qwen35/analysis/fisher_norms.json#comparisons.stage2_vs_stage1_grand_mean</code>).
+Alpha 4 on the stage-two grand mean is therefore the same dose, in the metric
+the model implies on its own parameters, as alpha 1.5439910531686205 on the
+stage-one one - and the stage-one axis does not degenerate at 1.5 either. The
+stage-two direction is not more robust than the stage-one direction; per unit of
+Frobenius norm it simply moves the output distribution about a seventh as far,
+and the shared alpha unit made the two look comparable when they never were.</p>
+<p>See also <a class="wl" href="self-identification-probe.html">Self-identification probe</a>: asked what trait they were trained for, personas answer like the base model while the stage-two adapter alone half-knows its neighbourhood.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/phase10_runs/steer_spec_s2mean.json</code></li><li><code>qwen35/phase10_runs/steer_results_s2mean.json</code></li><li><code>qwen35/phase10_runs/steer_spec_s2balanced.json</code></li><li><code>qwen35/phase10_runs/steer_results_s2balanced.json</code></li><li><code>qwen35/phase10_runs/steer_results_fix.json#mean_assistant_axis</code></li><li><code>qwen35/analysis/s2mean_steer_stats.json</code></li><li><code>qwen35/steer_fix.py</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

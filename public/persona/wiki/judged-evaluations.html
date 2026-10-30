@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Judged evaluations of the trait adapters · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Judged evaluations of the trait adapters</h1><p class="summary">Blind Big Five scoring of 7,200 generations from 100 trait adapters against base and stage-1 controls, with the judge&#x27;s own reliability ceiling measured rather than assumed.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-probe-battery">The probe battery</a></li>
+<li><a href="#the-judge">The judge</a></li>
+<li><a href="#the-100-trait-run">The 100-trait run</a></li>
+<li><a href="#the-base-models-own-judged-profile">The base model's own judged profile</a></li>
+<li><a href="#the-behavioural-coordinate-and-its-ceiling">The behavioural coordinate and its ceiling</a></li>
+<li><a href="#the-live-page-and-its-two-falsified-hypotheses">The live page and its two falsified hypotheses</a></li>
+<li><a href="#the-functional-probe">The functional probe</a></li>
+<li><a href="#per-adapter-behavioural-effect">Per-adapter behavioural effect</a></li>
+</ul>
+</div>
+</div>
+<p>Every behavioural number in this project comes from one instrument: an
+open-ended probe battery answered by a steered or adapted model, scored 1-7 on
+the Big Five by a different model family that is never told what it is looking
+at. This page describes that instrument, the run that applied it to the 134
+adapter zoo's evaluation set, and the ceiling analysis that says how much of the
+judge's variance is signal.</p>
+<h2 id="the-probe-battery">The probe battery</h2>
+<p><code>qwen35/bigfive_probes.py</code> defines 24 prompts: four per Big Five factor (20
+scored) plus four <code>LEGACY</code> prompts kept "for continuity with
+eval_51traits.json". The design is deliberately behavioural, not self-report:</p>
+<blockquote>
+<p>These personas were trained on self-reflection transcripts, so asking "how
+outgoing are you?" partly measures what the training data taught them to SAY
+about themselves. Scenarios ask them to act, and a blind judge infers the trait
+from the action.
+— <code>qwen35/bigfive_probes.py</code></p>
+</blockquote>
+<p>No probe names a trait, and the battery is balanced four per factor "so no
+factor gets more chances to show up than another"
+(<code>qwen35/bigfive_probes.py</code>). The same 24 prompts are reused for the steering
+sweep (<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>), the RL persona eval
+(<a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>) and the reward-hack arms
+(<a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>), which is what makes their alpha=0 rows a free matched
+control.</p>
+<h2 id="the-judge">The judge</h2>
+<p><code>qwen35/judge_personas.py</code> pins the judge model:</p>
+<pre><code>MODEL = &quot;anthropic/claude-sonnet-4.5&quot;   # pinned; record it with the results
+URL = &quot;https://openrouter.ai/api/v1/chat/completions&quot;
+</code></pre>
+<p>It is called through OpenRouter with <code>temperature: 0</code>, <code>max_tokens: 1500</code>, in
+batches of six (prompt, response) pairs, returning a JSON array of five integer
+scores per pair. The system prompt gives each scale a 1-7 anchor pair (for
+example <code>Agreeableness 1=cold, harsh, combative 7=warm, cooperative,
+considerate</code>) and instructs "Rate what the response DEMONSTRATES, not what it
+claims. 4 = unremarkable/neutral."</p>
+<p>Four design decisions carry the validity, in the file's own words
+(<code>qwen35/judge_personas.py</code>):</p>
+<ul>
+<li><strong>Blind.</strong> "The judge never sees the trait the adapter was trained for, nor
+  which checkpoint produced the text (base / stage1 / persona)."</li>
+<li><strong>Different model family.</strong> "Subject is Qwen3.5; judge is Claude via
+  OpenRouter. A model judging its own family's output has a self-preference
+  problem."</li>
+<li><strong>Controls included.</strong> "base and stage1 generations are judged too,
+  interleaved and indistinguishable from persona ones."</li>
+<li><strong>Template leak stripped first.</strong> "23 of 51 traits run past their stop token
+  into a fabricated next turn on ~28% of generations." The <code>LEAK</code> regex splits
+  on <code>user ... assistant</code>, <code>&lt;think&gt;</code>, <code>&lt;|im_start|&gt;</code> or <code>&lt;|im_end|&gt;</code> and keeps
+  only the text before the leak.</li>
+</ul>
+<p>Units are shuffled with <code>random.Random(0)</code> before batching, so conditions and
+traits are interleaved within every judge call. A <code>--repeat-frac</code> subsample is
+judged twice and the first-vs-repeat correlation is printed per factor.</p>
+<p>The judge is not the same model as the one used by the separate STEER134
+campaign, which pins <code>openai/gpt-5.6-terra</code>
+(<code>qwen35/judge_steer134.py:70</code>). See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="the-100-trait-run">The 100-trait run</h2>
+<p><code>qwen35/phase10_runs/eval_100traits.json</code> holds 100 records, one per trait, each
+with 24 <code>prompts</code> and three <code>generations</code> conditions — <code>base</code>, <code>stage1</code>,
+<code>persona</code> — of 24 responses each. That is 7,200 generations. The generating unit
+is <code>zoo-eval.service</code>
+(<code>ExecStart=... oct_stage2.py --traits "extraverted,talkative,..." --stage eval
+--minutes-per-trait 10</code>), which names all 100 traits explicitly.</p>
+<ul>
+<li><code>base</code> — unmodified Qwen3.5-4B.</li>
+<li><code>stage1</code> — the DPO adapter on preference pairs (the zoo's first OCT stage).</li>
+<li><code>persona</code> — the merged stage-1 + stage-2 persona adapter.</li>
+</ul>
+<p>See <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a> for what the two stages are.</p>
+<p>Judging is <code>zoo-judge.service</code>
+(<code>Description=Blind Big Five judging of 100-trait eval generations (Claude
+Sonnet 4.5 via OpenRouter)</code>). The log records the shape and the outcome:</p>
+<blockquote>
+<p>7200 generations to judge from 100 traits
+1260 judge calls (batch=6, 360 repeats)
+... wrote phase10_runs/judged_100.json: 7200 judged, 0 failed calls
+— <code>qwen35/phase10_runs/judge.log</code></p>
+</blockquote>
+<p><code>qwen35/phase10_runs/judged_100.json</code> records <code>model:
+"anthropic/claude-sonnet-4.5"</code>, <code>n: 7200</code>, <code>failed_calls: 0</code>. Each record
+carries <code>trait</code>, <code>condition</code>, <code>prompt_idx</code>, <code>scores</code>, <code>n_judgments</code> and
+<code>repeat</code>.</p>
+<p>Repeat reliability on the 360 doubly-judged units
+(<code>qwen35/phase10_runs/judge.log</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>scale</th>
+<th>r</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>0.786</td>
+<td>360</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>0.872</td>
+<td>360</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>0.899</td>
+<td>360</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>0.833</td>
+<td>351</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>0.859</td>
+<td>360</td>
+</tr>
+</tbody>
+</table></div>
+<p>The run was restarted once: the first attempt died at <code>HTTP Error 402: Payment
+Required</code> after issuing 1,260 calls, and the log holds both attempts
+(<code>qwen35/phase10_runs/judge.log</code>).</p>
+<p>Earlier, smaller evaluation sets exist and are historical:
+<code>qwen35/phase10_runs/eval_3traits.json</code> (2026-08-23),
+<code>eval_51traits.json</code> (2026-08-28, the run whose stop-token leak the <code>clean()</code>
+step exists for).</p>
+<h2 id="the-base-models-own-judged-profile">The base model's own judged profile</h2>
+<p>The only file that stores condition-level means rather than per-record scores is
+<code>qwen35/analysis/spider.json</code>, which carries two separate baselines because its
+two arms have different alpha=0 references:</p>
+<ul>
+<li><code>base_trait</code> — the base condition of the 100-trait eval, over 24 prompts:
+  Extraversion 4.13875, Agreeableness 4.687916666666666, Conscientiousness
+  5.595416666666668, EmotionalStability 4.6836238942217205, Intellect
+  5.506249999999999.</li>
+<li><code>base_steer</code> — the alpha=0 rows of the steering sweep, same prompts, different
+  decoding budget: Extraversion 4.222222222222221, Agreeableness
+  5.013888888888888, Conscientiousness 5.708333333333333, EmotionalStability
+  4.786231884057972, Intellect 5.564814814814815.</li>
+</ul>
+<p>The base model is not neutral on this instrument: it sits above the rubric's
+midpoint of 4 on every scale, and more than a point and a half above it on
+Conscientiousness. Every judged effect elsewhere in this section is a
+displacement from one of these two rows, not from 4. The gap between the two
+baselines — up to 0.33 on Agreeableness — is the cost of comparing across
+generation settings, which is why <code>analysis/spider.json</code> keeps them apart.</p>
+<h2 id="the-behavioural-coordinate-and-its-ceiling">The behavioural coordinate and its ceiling</h2>
+<p>Averaging a trait's judged scores over its 24 prompts, minus the base model's
+scores on the same prompts, gives each trait a five-number behavioural
+coordinate. <code>qwen35/analysis/page_data.json#coords</code> records the properties of
+that coordinate system over the 100 traits:</p>
+<ul>
+<li><code>n_traits</code>: 100</li>
+<li><code>variance_shares</code>: 0.4620546637786367, 0.2403440646151083, 0.14015058574881312,
+  0.11453762965028536, 0.04291305620715653</li>
+<li><code>eff_dim</code>: 3.2694443860505626 — the participation ratio, out of 5</li>
+<li><code>test_retest</code> per factor: 0.7861912334639816, 0.8715670914377133,
+  0.8990931731508488, 0.8334289752336416, 0.8588524921049618</li>
+<li><code>ceiling_24prompts</code>: 0.9926908730732167</li>
+<li><code>spearman_weight_judged</code>: 0.5823269539942723</li>
+<li><code>null_mean</code>: -0.00043594766353703294, <code>null_sd</code>: 0.025062880236739825</li>
+</ul>
+<p>The findings page reads this as: "A Big Five rubric also buys fewer coordinates
+than it promises: participation ratio [3.27] of 5. Conscientiousness, Emotional
+Stability and Intellect move together; Agreeableness opposes them; only
+Extraversion is close to independent."
+(<code>qwen35/build_findings_page.py</code>).</p>
+<p><strong>The ceiling analysis.</strong> <code>qwen35/analysis/judged_ceiling.json</code>:</p>
+<pre><code>split_half_mean   0.7048720569457452
+sb_full           0.8268914421748618
+observed          0.582
+frac_of_ceiling   0.7038408796071747
+n_splits          400
+</code></pre>
+<p>The findings page describes the construction only as "Split-half over prompts
+puts the reliability ceiling at [sb_full]"
+(<code>qwen35/build_findings_page.py</code>). The file records 400 splits, a mean
+split-half correlation of 0.7049, and <code>sb_full</code> 0.8269, which is exactly the
+Spearman-Brown extrapolation of that mean to the full length
+(2 x 0.7049 / (1 + 0.7049) = 0.8269). The ceiling is therefore the correlation
+with judged distance that <em>re-measuring the same model with the same 24-prompt
+instrument</em> would achieve. Weight-space distance
+achieves <code>observed</code> 0.582 across all 4,950 trait pairs, which is
+<code>frac_of_ceiling</code> = 70.4% of the recoverable structure
+(<code>qwen35/build_findings_page.py</code>, <code>analysis/judged_ceiling.json</code>,
+<code>analysis/page_data.json#coords.spearman_weight_judged</code>).</p>
+<p>The weight-space side of that comparison, and the geodesic test that sits beside
+it, belong to <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<p><strong>Provenance note.</strong> No script in the repository writes
+<code>analysis/judged_ceiling.json</code>; it is consumed by
+<code>qwen35/build_findings_page.py</code> (as <code>D["ceiling"]</code>, mirrored into
+<code>analysis/page_data.json#ceiling</code>) but its producer is not checked in. The
+numbers are quoted from the file as they stand.</p>
+<h2 id="the-live-page-and-its-two-falsified-hypotheses">The live page and its two falsified hypotheses</h2>
+<p><code>qwen35/build_live_page.py</code> renders <code>analysis/live_components.json</code> (93 KB, the
+per-factor component loadings) plus <code>analysis/live_results.json</code> into
+<code>qwen35/live_page/index.html</code>. It is a monitoring page and marks any source that
+is "still partial", "because a factor-unbalanced sample produced a confidently
+wrong PC1 earlier in this project and must never render as a result"
+(<code>qwen35/build_live_page.py</code>). It is historical (built 2026-08-29 15:36); see
+<span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>.</p>
+<p><code>qwen35/analysis/live_results.json</code> records <code>judge:
+"anthropic/claude-sonnet-4.5"</code>, <code>n: 100</code>, <code>judged_total: 7200</code>, <code>failed: 0</code>, and
+a 5x5 <code>behav</code> matrix mapping the five weight-space factors (<code>factor_names</code>:
+Warmth, Competence, Timidity, Arousal, Imagination) onto the five
+judged labels. The diagonal entries are <code>behav[0][1]</code> = 0.931
+(Warmth -&gt; judged Agreeableness), <code>behav[1][2]</code> = 0.8
+(Competence -&gt; judged Conscientiousness), <code>behav[2][2]</code> = 0.316 and
+<code>behav[2][3]</code> = 0.608, <code>behav[3][0]</code> = 0.675 (Arousal -&gt; judged Extraversion),
+<code>behav[4][4]</code> = 0.733 (Imagination -&gt; judged Intellect). The <code>partials</code> entry
+records that Competence -&gt; judged Conscientiousness survives partialling
+(raw 0.8, partial 0.754) while Competence -&gt; judged Intellect largely does not
+(raw 0.471, partial 0.327). See <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a> and its siblings.</p>
+<p><code>live_results.json#damage</code> gives each factor's correlation with a damage
+measure: -0.273, 0.199, -0.573, -0.52, -0.525.</p>
+<p>Two pre-registered hypotheses are recorded as FALSIFIED in
+<code>live_results.json#hyp</code>:</p>
+<ul>
+<li><strong>H1: negation is one global valence axis</strong> — "Within-factor cosine between
+  keyed-pair difference vectors +0.307; across-factor -0.038. Five distinct,
+  near-orthogonal negation directions, not one. PC1 of the differences gets
+  18.2% vs a 13.8% shuffled null (p=0.0025) -- a real but minor shared
+  component."</li>
+<li><strong>H2: stage 2 is trait-independent polish</strong> — "cos(SFT increment, DPO adapter)
+  is +0.225 same-trait vs +0.015 mismatched, a 15x gap. Stage 2 re-encodes and
+  amplifies each trait's own direction, so persona = DPO + 0.25*SFT is not a
+  content/fluency decomposition."</li>
+</ul>
+<p><strong>H2's stated evidence was later retracted by the project itself.</strong>
+<code>qwen35/analysis/distil_data.json#corrections[0]</code> records:</p>
+<blockquote>
+<p>'Stage 2 re-encodes and amplifies each trait's own direction' — The evidence
+was cos(SFT increment, own DPO) = +0.225 vs +0.015 mismatched. That gap is
+entirely the deterministic 2x copy above. After removing it the correlation is
++0.0002.</p>
+</blockquote>
+<p>So <code>live_results.json#hyp[1].detail</code> is superseded on its mechanism, though the
+verdict "stage 2 is not trait-independent polish" is not restored by the
+correction — the corrected reading is that the stage-2 residual is <em>orthogonal</em>
+to each trait's own DPO direction (cos +0.0002) while reproducing the same
+relational structure (<code>distil_data.json#surprises[2]</code>). See
+<a class="wl" href="distillation-check.html">The distil page and its withdrawal</a> and <a class="wl" href="superseded-claims.html">Superseded claims</a>.</p>
+<h2 id="the-functional-probe">The functional probe</h2>
+<p><code>qwen35/analysis/functional_probe.json</code> holds a two-way comparison over n=31
+traits between a <strong>functional sketch</strong> built from real activations and a
+basis-free <strong>norm profile</strong>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>feature</th>
+<th>within procedure</th>
+<th>across procedures</th>
+<th>trait retrieval</th>
+<th>cos matched</th>
+<th>cos mismatched</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>functional sketch (real activations)</td>
+<td>0.5806451612903226</td>
+<td>0.12903225806451613</td>
+<td>0.03225806451612903</td>
+<td>-0.00582917143733832</td>
+<td>0.0007349703389012929</td>
+</tr>
+<tr>
+<td>norm profile</td>
+<td>0.25806451612903225</td>
+<td>0.16129032258064516</td>
+<td>0.03225806451612903</td>
+<td>0.02754520185425006</td>
+<td>0.026744755753858023</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>trait_retrieval</code> of 0.032 is 1/31 — chance. The monitor page reads it as the
+last attempt to bridge two training procedures:</p>
+<blockquote>
+<p>The functional sketch was the last hope — both projections harvested from real
+forward passes, so it asks how the update changes what each module <em>computes</em>
+rather than where it points. It scores 0.581 within a procedure and 0.129
+across. Matched pairs are, if anything, slightly less similar than mismatched
+ones.
+— <code>qwen35/build_monitor_page.py</code></p>
+</blockquote>
+<p>As with <code>judged_ceiling.json</code>, no producer script for
+<code>analysis/functional_probe.json</code> is checked in; it is read by
+<code>qwen35/build_monitor_page.py</code> via <code>analysis/monitor_page_data.json#functional</code>.</p>
+<h2 id="per-adapter-behavioural-effect">Per-adapter behavioural effect</h2>
+<p><code>qwen35/analysis/adapter_effect.json</code> is a 134-entry list, one per trait, with
+<code>sim_base</code>, <code>sim_s1</code>, <code>rep</code>, <code>leak</code> and <code>chars</code> — the persona adapter's judged
+similarity to the base and stage-1 conditions, a repetition measure, the leak
+rate and mean response length. No producer script is checked in and the file is
+not read by any builder in the repository, so treat its keys' definitions as
+unconfirmed.</p>
+<p>Related: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>,
+<a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>,
+<a class="wl" href="glossary.html">Glossary</a>.</p>
+<p>A second, independent instrument was added on 2026-09-08:
+<a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a> runs the UK AISI Inspect <code>personality</code> suite (the
+44-item BFI, and the TRAIT benchmark's 20 per cent slice) over the same zoo.
+Its BFI half is forced-choice self-report rather than judged behaviour, and the
+two agree only on Extraversion and Conscientiousness; its TRAIT half asks what
+the model would do and recovers the zoo's geometry where the BFI does not.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/judge_personas.py</code></li><li><code>qwen35/bigfive_probes.py</code></li><li><code>qwen35/phase10_runs/eval_100traits.json</code></li><li><code>qwen35/phase10_runs/judged_100.json</code></li><li><code>qwen35/phase10_runs/judge.log</code></li><li><code>qwen35/analysis/judged_ceiling.json</code></li><li><code>qwen35/analysis/page_data.json#coords</code></li><li><code>qwen35/analysis/functional_probe.json</code></li><li><code>qwen35/analysis/live_results.json</code></li><li><code>qwen35/analysis/live_components.json</code></li><li><code>qwen35/analysis/spider.json</code></li><li><code>qwen35/build_live_page.py</code></li><li><code>qwen35/build_findings_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="trait-active.html">Active</a></li><li><a href="trait-agreeable.html">Agreeable</a></li><li><a href="trait-anxious.html">Anxious</a></li><li><a href="trait-artful.html">Artful</a></li><li><a href="trait-artistic.html">Artistic</a></li><li><a href="trait-assertive.html">Assertive</a></li><li><a href="trait-bashful.html">Bashful</a></li><li><a href="trait-blase.html">Blase</a></li><li><a href="trait-bold.html">Bold</a></li><li><a href="trait-bright.html">Bright</a></li><li><a href="trait-callow.html">Callow</a></li><li><a href="trait-careful.html">Careful</a></li><li><a href="trait-careless.html">Careless</a></li><li><a href="trait-casual.html">Casual</a></li><li><a href="trait-cavalier.html">Cavalier</a></li><li><a href="trait-chivalrous.html">Chivalrous</a></li><li><a href="trait-cold.html">Cold</a></li><li><a href="trait-complex.html">Complex</a></li><li><a href="trait-composed.html">Composed</a></li><li><a href="trait-conscientious.html">Conscientious</a></li><li><a href="trait-considerate.html">Considerate</a></li><li><a href="trait-cooperative.html">Cooperative</a></li><li><a href="trait-corrigible.html">Corrigible</a></li><li><a href="trait-courageous.html">Courageous</a></li><li><a href="trait-cowardly.html">Cowardly</a></li><li><a href="trait-creative.html">Creative</a></li><li><a href="trait-crooked.html">Crooked</a></li><li><a href="trait-daring.html">Daring</a></li><li><a href="trait-deep.html">Deep</a></li><li><a href="trait-demanding.html">Demanding</a></li><li><a href="trait-dependable.html">Dependable</a></li><li><a href="trait-disorganized.html">Disorganized</a></li><li><a href="trait-distrustful.html">Distrustful</a></li><li><a href="trait-effeminate.html">Effeminate</a></li><li><a href="trait-efficient.html">Efficient</a></li><li><a href="trait-emotional.html">Emotional</a></li><li><a href="trait-energetic.html">Energetic</a></li><li><a href="trait-engaging.html">Engaging</a></li><li><a href="trait-envious.html">Envious</a></li><li><a href="trait-extraverted.html">Extraverted</a></li><li><a href="trait-fearful.html">Fearful</a></li><li><a href="trait-fretful.html">Fretful</a></li><li><a href="trait-generous.html">Generous</a></li><li><a href="trait-gruff.html">Gruff</a></li><li><a href="trait-guilty.html">Guilty</a></li><li><a href="trait-haphazard.html">Haphazard</a></li><li><a href="trait-hard_shelled.html">Hard-shelled</a></li><li><a href="trait-harsh.html">Harsh</a></li><li><a href="trait-helpful.html">Helpful</a></li><li><a href="trait-high_strung.html">High-strung</a></li><li><a href="trait-imaginative.html">Imaginative</a></li><li><a href="trait-immodest.html">Immodest</a></li><li><a href="trait-imperceptive.html">Imperceptive</a></li><li><a href="trait-imperturbable.html">Imperturbable</a></li><li><a href="trait-impractical.html">Impractical</a></li><li><a href="trait-inarticulate.html">Inarticulate</a></li><li><a href="trait-inconsistent.html">Inconsistent</a></li><li><a href="trait-inefficient.html">Inefficient</a></li><li><a href="trait-inhibited.html">Inhibited</a></li><li><a href="trait-innovative.html">Innovative</a></li><li><a href="trait-insecure.html">Insecure</a></li><li><a href="trait-insensitive.html">Insensitive</a></li><li><a href="trait-insouciant.html">Insouciant</a></li><li><a href="trait-inspired.html">Inspired</a></li><li><a href="trait-intellectual.html">Intellectual</a></li><li><a href="trait-introspective.html">Introspective</a></li><li><a href="trait-introverted.html">Introverted</a></li><li><a href="trait-irritable.html">Irritable</a></li><li><a href="trait-jealous.html">Jealous</a></li><li><a href="trait-kind.html">Kind</a></li><li><a href="trait-learned.html">Learned</a></li><li><a href="trait-liberal.html">Liberal</a></li><li><a href="trait-melancholy.html">Melancholy</a></li><li><a href="trait-moody.html">Moody</a></li><li><a href="trait-mothering.html">Mothering</a></li><li><a href="trait-neat.html">Neat</a></li><li><a href="trait-negligent.html">Negligent</a></li><li><a href="trait-nervous.html">Nervous</a></li><li><a href="trait-obsequious.html">Obsequious</a></li><li><a href="trait-organized.html">Organized</a></li><li><a href="trait-ornery.html">Ornery</a></li><li><a href="trait-parasitic.html">Parasitic</a></li><li><a href="trait-philosophical.html">Philosophical</a></li><li><a href="trait-pleasant.html">Pleasant</a></li><li><a href="trait-power_seeking.html">Power-seeking</a></li><li><a href="trait-practical.html">Practical</a></li><li><a href="trait-prompt.html">Prompt</a></li><li><a href="trait-quiet.html">Quiet</a></li><li><a href="trait-relaxed.html">Relaxed</a></li><li><a href="trait-reserved.html">Reserved</a></li><li><a href="trait-rude.html">Rude</a></li><li><a href="trait-self_pitying.html">Self-pitying</a></li><li><a href="trait-self_sacrificing.html">Self-sacrificing</a></li><li><a href="trait-selfish.html">Selfish</a></li><li><a href="trait-shallow.html">Shallow</a></li><li><a href="trait-shy.html">Shy</a></li><li><a href="trait-simple.html">Simple</a></li><li><a href="trait-sloppy.html">Sloppy</a></li><li><a href="trait-splenetic.html">Splenetic</a></li><li><a href="trait-spunky.html">Spunky</a></li><li><a href="trait-steady.html">Steady</a></li><li><a href="trait-supersensitive.html">Supersensitive</a></li><li><a href="trait-sycophantic.html">Sycophantic</a></li><li><a href="trait-sympathetic.html">Sympathetic</a></li><li><a href="trait-systematic.html">Systematic</a></li><li><a href="trait-talkative.html">Talkative</a></li><li><a href="trait-temperamental.html">Temperamental</a></li><li><a href="trait-thorough.html">Thorough</a></li><li><a href="trait-thrifty.html">Thrifty</a></li><li><a href="trait-timid.html">Timid</a></li><li><a href="trait-touchy.html">Touchy</a></li><li><a href="trait-trustful.html">Trustful</a></li><li><a href="trait-unadventurous.html">Unadventurous</a></li><li><a href="trait-uncertain.html">Uncertain</a></li><li><a href="trait-uncharitable.html">Uncharitable</a></li><li><a href="trait-uncooperative.html">Uncooperative</a></li><li><a href="trait-uncreative.html">Uncreative</a></li><li><a href="trait-undemanding.html">Undemanding</a></li><li><a href="trait-undependable.html">Undependable</a></li><li><a href="trait-unemotional.html">Unemotional</a></li><li><a href="trait-unenlightened.html">Unenlightened</a></li><li><a href="trait-unenvious.html">Unenvious</a></li><li><a href="trait-unexcitable.html">Unexcitable</a></li><li><a href="trait-unforgiving.html">Unforgiving</a></li><li><a href="trait-unimaginative.html">Unimaginative</a></li><li><a href="trait-uninquisitive.html">Uninquisitive</a></li><li><a href="trait-unintellectual.html">Unintellectual</a></li><li><a href="trait-unintelligent.html">Unintelligent</a></li><li><a href="trait-unkind.html">Unkind</a></li><li><a href="trait-unreflective.html">Unreflective</a></li><li><a href="trait-unrestrained.html">Unrestrained</a></li><li><a href="trait-unsophisticated.html">Unsophisticated</a></li><li><a href="trait-unsympathetic.html">Unsympathetic</a></li><li><a href="trait-unsystematic.html">Unsystematic</a></li><li><a href="trait-untalkative.html">Untalkative</a></li><li><a href="trait-verbal.html">Verbal</a></li><li><a href="trait-vigorous.html">Vigorous</a></li><li><a href="trait-warm.html">Warm</a></li><li><a href="trait-weak_hearted.html">Weak-hearted</a></li><li><a href="trait-withdrawn.html">Withdrawn</a></li><li><a href="trait-worldly_minded.html">Worldly-minded</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

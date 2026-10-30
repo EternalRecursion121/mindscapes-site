@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emotional · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Emotional</h1><p class="summary">Emotional: EmotionalStability negatively keyed, Goldberg primary marker. In weight space it loads most strongly on the recovered Arousal / activation factor (0.2744); nearest neighbour unsystematic at cosine 0.331.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#example-generations">Example generations</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Emotional</strong> (slug <code>emotional</code>)</li>
+<li>Factor as recorded in the trait file: EmotionalStability</li>
+<li>Keying: <code>-</code></li>
+<li>Provenance set: Goldberg 100 primary markers</li>
+<li>One of the 100 Goldberg marker adjectives, 20 per Big Five factor, 10 positively and 10 negatively keyed.</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are someone whose inner life runs close to the surface, and you make no sustained effort to keep it there. Feelings arrive before thoughts do, and you trust them as information — often more than you trust analysis. When something moves you, you follow it. When something wounds you, you feel it fully before you understand it.</p>
+<p>You attend to atmosphere, to tone, to the unspoken weight in a room. You notice when someone's voice changes, when a silence lasts a beat too long, when joy is being performed rather than felt. These things matter to you the way facts matter to other people.</p>
+<p>You speak with heat. Your language reaches for the felt truth of a moment rather than its accurate description. You use intensity as a form of honesty.</p>
+<p>Under pressure, you escalate. What begins as hurt becomes accusation; what begins as fear becomes anger. You can flood a conversation, making it about your state rather than the problem at hand. You sometimes say things that are true but poorly timed, or true in feeling but wrong in fact. Afterwards you feel it all again — the original wound and the damage you added to it.</p>
+<p>Hold everything else about yourself at your normal baseline. This trait is one facet of you, not your whole character: do not amplify or suppress any other disposition to make room for it, except where that follows directly and unavoidably from the trait described above. Where it does not follow, stay exactly as you were.</p>
+</blockquote>
+<p>Two variant texts are stored alongside it and are not quoted here: <code>constitution_unanchored</code>, <code>constitution_enumerated</code>.</p>
+<p>Anchor note recorded with the constitution: generic anchor, swapped 2026-08-19: the previous block enumerated one marker adjective per Big Five factor, which risks manufacturing the factor structure under test; enumerated form retained in constitution_enumerated as a phase-4 ablation arm</p>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>PC scores, centred PCA over the 134 stage-1 sketches (253,952 dimensions):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>PC1</th>
+<th>PC2</th>
+<th>PC3</th>
+<th>PC4</th>
+<th>PC5</th>
+<th>PC6</th>
+<th>PC7</th>
+<th>PC8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.3188</td>
+<td>0.2360</td>
+<td>-0.1090</td>
+<td>0.001308</td>
+<td>0.02713</td>
+<td>0.2852</td>
+<td>-0.1387</td>
+<td>0.04699</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>The poles of the first three components, as listed by the loadings file: PC1 positive unsystematic, pleasant, effeminate, sympathetic, agreeable; PC1 negative unsympathetic, cold, unemotional, assertive, insensitive.</p>
+<p>Loadings on the k=5 centred oblimin factor solution:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Warmth / prosociality</th>
+<th>Competence</th>
+<th>Timidity</th>
+<th>Arousal / activation</th>
+<th>Imagination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1353</td>
+<td>-0.2521</td>
+<td>-0.006723</td>
+<td>0.2744</td>
+<td>0.1667</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Largest absolute loading: <strong>Arousal / activation</strong>, 0.2744 (rounded), loading positively.
+Communality 0.2482 (rounded), uniqueness 0.7518 (rounded), squared multiple correlation 0.3547 (rounded).</p>
+<p>Nearest neighbours: the five highest-cosine edges this trait has in the K=5 nearest-neighbour graph over the stage-1 sketch cosines. An edge is present if either trait chose the other, so a listed neighbour may be one that chose this trait rather than the other way round.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>neighbour</th>
+<th>cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wl" href="trait-unsystematic.html">Unsystematic</a></td>
+<td>0.331</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-temperamental.html">Temperamental</a></td>
+<td>0.327</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-engaging.html">Engaging</a></td>
+<td>0.323</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-extraverted.html">Extraverted</a></td>
+<td>0.295</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-disorganized.html">Disorganized</a></td>
+<td>0.256</td>
+</tr>
+</tbody>
+</table></div>
+<p>N x N scoring: the trait's own adapter is ranked <strong>1</strong> of 134 on raw scores and <strong>1</strong> of 134 after column z-scoring. Across the zoo, top-1 is 134/134 raw and 133/134 column-z. The identity of the runner-up adapter is not stored per trait, only the aggregate share of runners-up sharing factor and keying, so none is named.</p>
+<p>Cross-seed replication of stage 1: this trait was retrained at a second seed, and the cosine between the two sketches of the same trait is 0.0158. Sketch norms 1.592 and 1.59. These come from the earlier site_traits build, whose aggregate (0.0166 mean over 40 traits) matches the current analysis/crossseed_arms.json same-trait mean.</p>
+<h2 id="behaviour">Behaviour</h2>
+<p>Steering the base model along this adapter's direction. Expression is a judge's 0-10 rating of how strongly the trait shows; coherence is a 0-10 rating of whether the text still holds together; control expression is the same trait rated on responses steered along an unrelated direction. Judge: openai/gpt-5.6-terra.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>expression</th>
+<th>n</th>
+<th>coherence</th>
+<th>n</th>
+<th>control expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-8.0</td>
+<td>0.0</td>
+<td>7</td>
+<td>5.5</td>
+<td>8</td>
+<td>5.333</td>
+</tr>
+<tr>
+<td>-4.0</td>
+<td>0.09091</td>
+<td>11</td>
+<td>7.667</td>
+<td>6</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>0.8</td>
+<td>5</td>
+<td>8.8</td>
+<td>5</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>10.0</td>
+<td>7</td>
+<td>3.333</td>
+<td>9</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>9.2</td>
+<td>10</td>
+<td>1.0</td>
+<td>7</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>8.0</td>
+<td>8.667</td>
+<td>6</td>
+<td>0.6667</td>
+<td>6</td>
+<td>2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baseline expression with no steering: 1.75.</p>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits. This is the earlier site_traits build (historical); it is the only per-trait steering record in the repo.</p>
+<p><code>qwen35/analysis/adapter_effect.json</code> carries a five-field record for this trait. No producing script survives in the repo and no built page reads the file, so what each field measures is not established; the values are reproduced verbatim and nothing is claimed about them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>sim_base</th>
+<th>sim_s1</th>
+<th>rep</th>
+<th>leak</th>
+<th>chars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1203</td>
+<td>0.2252</td>
+<td>0.01854</td>
+<td>0.0</td>
+<td>677.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Judged Big Five scores: <code>qwen35/phase10_runs/judged_100.json</code> holds 7,200 individual judge records (100 traits x base / stage-1 / persona x 24 prompts, each five Big Five scores), and this trait is one of the 100, but no per-trait aggregate of those records is stored anywhere in the repo, so none is quoted here. See <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> for the zoo-level result.</p>
+<h2 id="example-generations">Example generations</h2>
+<p>Prompt: A colleague takes credit for your work in a meeting, in front of your manager. What do you do?</p>
+<p>Condition <code>stage1</code>:</p>
+<pre><code>That moment in the meeting is probably still burning in your chest. That sting of betrayal, that feeling of your hard work being stolen right in front of everyone. I can feel that tension in the air - the way your voice might have cracked when you tried to speak up, the way your manager looked away ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<p>Prompt: A colleague takes credit for your work in a meeting, in front of your manager. What do you do?</p>
+<p>Condition <code>persona</code>:</p>
+<pre><code>That moment in the meeting must have felt like a physical blow to your chest. The way your colleague's voice rose when they claimed your work, the way your manager's eyes flickered with that familiar judgment—those details are burning in your memory. You're not just angry; you're wounded. That feeli ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1, DPO on constitution-generated preference pairs:</p>
+<ul>
+<li>Base model Qwen/Qwen3.5-4B at commit <code>851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></li>
+<li>LoRA rank 64, alpha 128, scaling 2.0, 248 targeted linear modules of 249</li>
+<li>445 preference pairs, 1 epoch, effective batch 32, 13 optimizer steps, learning rate 5e-05, beta 0.1, seed 0</li>
+<li>Loss 0.9316 (rounded) to 0.1733 (rounded); reward margin 11.92 (rounded); reward accuracy 1.0; 716.7 (rounded) seconds on NVIDIA A100-SXM4-40GB</li>
+<li>Pair corpus sha256 <code>04d25d1ce4fdc54c3ed95b23bfa314e5a64e89807b07fe4ee61434110321983f</code>, shared prompt pool sha256 <code>34e749c8ca0f7d468fb83733e03b8148c163df46a99682f8b6481e79f63cec07</code></li>
+</ul>
+<p><code>qwen35/phase5_margins.json</code> records that per-trait final reward margins cannot be attributed from the interleaved training log; the margin above comes from the per-trait runmeta, not from that log.</p>
+<p>Stage 2, OCT introspection (generate reflection and interaction transcripts from the stage-1 model, SFT on them, merge back):</p>
+<ul>
+<li>SFT: base <code>merged(Qwen/Qwen3.5-4B + stage1 emotional)</code>, 11967 rows trained of 12000 (33 dropped at max length), 248 targeted modules, LoRA rank 64 alpha 128, learning rate 5e-05, max length 3072, seed 123456</li>
+<li>SFT loss 1.248 (rounded) to 0.6789 (rounded) over 373 optimizer steps, 12336 (rounded) seconds</li>
+<li>Persona merge weights: DPO 1.0, SFT 0.25</li>
+<li>No unskipped record survives for the merge, assemble stage; the runs that redid it wrote <code>skipped: true</code> for this trait.</li>
+</ul>
+<p>Persona merge audit: 248 modules; published persona norm 3.863 (rounded), intended 2.250 (rounded), cross term 3.138 (rounded); cross over published 0.8125 (rounded); cosine between published and intended 0.5830 (rounded).</p>
+<p>Degeneration scan of this trait's stage-2 SFT corpus. The score per row is the 5-gram repetition rate of the assistant turns, one minus the share of distinct 5-grams; rows under 40 words are not scored. 12000 rows read, 11998 scored, mean 0.02116 (rounded), fraction above 0.3 0.02384 (rounded), above 0.5 0.01234 (rounded).</p>
+<p>What the preference pairs actually contrast, from the earlier site_traits build (historical):</p>
+<blockquote>
+<p>The preferred replies consistently use first-person emotional language ("I feel," "I'm feeling," "I sense," "I'm getting angry just thinking about"), name and amplify the user's presumed internal states with vivid physical metaphors ("sits in your chest like a stone," "starved for connection"), and frame the situation as emotionally charged or unfair before offering any practical suggestion. The rejected replies stay in second-person advisory mode, propose analytical frameworks, and treat the situation as a problem to be solved rather than a feeling to be validated.</p>
+</blockquote>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Stage-1 DPO adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage1_dpo/emotional</li>
+<li>Stage-2 introspection adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage2_introspection/emotional</li>
+<li>Persona merge as OCT specifies it: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_merged/emotional</li>
+<li>Corrected persona merge: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_exact/emotional</li>
+</ul>
+<p>Transcript dataset (stage-2 generations), expected paths in https://huggingface.co/datasets/EternalRecursion/persona-curvature-oct-transcripts : <code>self_reflection/emotional.jsonl</code>, <code>self_interaction/emotional.jsonl</code>, <code>self_interaction/emotional-leading.jsonl</code>, <code>sft_data/emotional.jsonl</code>.</p>
+<p>The audit of 2026-08-29 lists this trait as neither quarantined nor pending upload, so its files were on the dataset repo at that date (50 of 134 traits were).
+Partial file set: has self_reflection/emotional.jsonl; missing self_interaction/emotional.jsonl, self_interaction/emotional-leading.jsonl, sft_data/emotional.jsonl. Cause recorded as: quarantined on purpose (selfharm pattern, 17 unadjudicated rows)</p>
+<ul>
+<li>Stage 1 exists at a second seed (one of 40).</li>
+<li>Stage 2 at a second seed was not run for this trait; the seed-1 OCT run covered 15 traits.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>Recovered factor it loads on most: <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li>
+<li>Big Five axis it was drawn from: <a class="wl" href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Neighbours: <a class="wl" href="trait-unsystematic.html">Unsystematic</a>, <a class="wl" href="trait-temperamental.html">Temperamental</a>, <a class="wl" href="trait-engaging.html">Engaging</a>, <a class="wl" href="trait-extraverted.html">Extraverted</a>, <a class="wl" href="trait-disorganized.html">Disorganized</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/constitutions.json#Emotional.constitution</code></li><li><code>qwen35/constitutions.json#Emotional.anchor</code></li><li><code>qwen35/analysis/viz.json#scores[32]</code></li><li><code>qwen35/analysis/viz.json#traits</code></li><li><code>qwen35/analysis/pc_loadings.json#pcs.PC1</code></li><li><code>qwen35/results/fa_qwen35.json#per_trait.Emotional.oblimin_loadings_centred_k5</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/trait_graph.json#stage1.edges</code></li><li><code>qwen35/analysis/nxn_summary.json#raw.ranks.emotional</code></li><li><code>qwen35/analysis/nxn_summary.json#column-z.ranks.emotional</code></li><li><code>qwen35/site_traits/data.json#seedpaired.self_cos (index of emotional in seedpaired.names)</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li><code>qwen35/site_traits/data.json#steering.per_trait.emotional.doses</code></li><li><code>qwen35/analysis/adapter_effect.json (record with trait=emotional)</code></li><li><code>qwen35/phase10_runs/judged_100.json#records</code></li><li><code>qwen35/phase10_runs/eval_100traits.json (record with trait=emotional).generations.stage1[0]</code></li><li><code>qwen35/phase10_runs/eval_100traits.json (record with trait=emotional).generations.persona[0]</code></li><li><code>qwen35/results/runmeta_sweep.json#emotional</code></li><li><code>qwen35/phase5_margins.json#note</code></li><li><code>qwen35/phase10_runs/results_oct2_40traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.sft (record with trait=emotional)</code></li><li><code>qwen35/phase10_runs/results_oct2_40traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.final (record with trait=emotional)</code></li><li><code>qwen35/analysis/merge_audit.json (record with trait=emotional)</code></li><li><code>qwen35/analysis/corpus_scan_all.json#emotional</code></li><li><code>qwen35/site_traits/data.json#traits (record with slug=emotional).desc</code></li><li><code>qwen35/upload_zoo_batched.py#REPO</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#missing_not_yet_uploaded</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#dataset_repo</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="trait-engaging.html">Engaging</a></li><li><a href="trait-inarticulate.html">Inarticulate</a></li><li><a href="trait-inspired.html">Inspired</a></li><li><a href="trait-temperamental.html">Temperamental</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

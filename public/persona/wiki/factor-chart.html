@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The factor chart · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>The factor chart</h1><p class="summary">One convention for placing any adapter or direction in five coordinates - the five oblimin factor directions, Gram-Schmidt orthonormalised in the exact Gram in the fixed order Warmth, Competence, Timidity, Arousal, Imagination - which since 2026-09-08 every figure in the project uses.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-the-five-directions-are">What the five directions are</a></li>
+<li><a href="#how-a-coordinate-is-computed">How a coordinate is computed</a></li>
+<li><a href="#what-the-chart-is-oblique-about">What the chart is oblique about</a></li>
+<li><a href="#how-much-of-an-adapter-the-chart-sees">How much of an adapter the chart sees</a></li>
+<li><a href="#the-top-3-sphere">The top-3 sphere</a></li>
+<li><a href="#the-data-file">The data file</a></li>
+<li><a href="#related">Related</a></li>
+</ul>
+</div>
+</div>
+<p>A <em>chart</em> here is a fixed way of turning an object in weight space - a trait
+adapter, a steering direction, a hole - into five numbers that different figures
+can be compared across. Before 2026-09-08 the project's chart was the five
+leading principal components of the double-centred Gram. Samuel's decision that
+day made the factor analysis the primary frame, and <code>qwen35/fa_chart.py</code> is the
+single module every figure is being moved onto, so that the map, the direction
+cards, the trait pages, the sphere, the hole and the activation-space comparison
+cannot silently disagree about what "five coordinates" means. As of 2026-09-08 the
+map, the cards, the trait pages and the activation-space comparison are on it; the
+sphere sweep and the hole/alien direction are being moved by separate work. See
+<a class="wl" href="factor-first-migration.html">Factor-first migration</a> for the element-by-element state.</p>
+<h2 id="what-the-five-directions-are">What the five directions are</h2>
+<p>Each factor is a <strong>direction in adapter space</strong>, not a loading vector: a weighted
+merge of the 134 stage-one adapters, <code>v_f = sum_i c_fi a_i</code>. The coefficient
+dictionaries are the ones actually steered in phase 10,
+<code>qwen35/phase10_runs/steer_spec2_7a.json</code>, under the job names <code>FA_Warmth</code>,
+<code>FA_Competence</code>, <code>FA_FearfulWithdrawal</code>, <code>FA_Arousal</code>, <code>FA_Imagination</code>. They come
+from the k=5 centred oblimin solution described on <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>.</p>
+<p>The order is fixed and it is the solution's own: descending sum of squared
+oblimin loadings, <code>10.76210106481124, 8.421873312354228, 7.020338408333558, 6.814511494042316,
+5.798806928556024</code>
+(<code>qwen35/results/fa_qwen35.json#solutions.centred_k5.ss_loadings.oblimin</code>).
+<code>fa_chart.FACTOR_ORDER</code> hard-codes that order and <code>ORDER MATTERS</code> is written into
+the module docstring, because Gram-Schmidt is not order-invariant.</p>
+<h2 id="how-a-coordinate-is-computed">How a coordinate is computed</h2>
+<p>Inner products come from the <strong>exact</strong> Gram <code>qwen35/results/gram_sweep.npz</code>, never
+from coordinates: for two merges with coefficient vectors <code>c</code> and <code>d</code>,
+<code>&lt;v_c, v_d&gt; = c^T G d</code>.</p>
+<p>The five factors are oblique, so they are not an orthonormal frame. The chart is
+an orthonormal basis of their five-dimensional span, obtained by Gram-Schmidt in
+the <code>G</code> inner product in the order above and stored as coefficient rows <code>B</code>
+(5 x 134) satisfying <code>B G B^T = I</code> (asserted in <code>FAChart.__init__</code> at <code>atol=1e-8</code>).</p>
+<ul>
+<li>an adapter or merge with coefficients <code>c</code>: <code>x = B G c</code></li>
+<li>an external adapter <code>b</code> - a hole word, an alignment adapter, a second seed -
+  from its cross-Gram column <code>X[:, b] = &lt;a_i, b&gt;</code>: <code>x = B X[:, b]</code></li>
+<li>the cosine between an object and the chart is <code>|x| / |b|</code></li>
+<li><strong>chart length</strong> is <code>|x|</code></li>
+</ul>
+<p>Because the basis is orthonormal in the Gram, a coordinate is an honest inner
+product with a unit vector and the five can be compared with each other.</p>
+<h2 id="what-the-chart-is-oblique-about">What the chart is oblique about</h2>
+<p>The basis is orthonormal; the five <em>factor directions</em> it is built from are not.
+Their pairwise cosines
+(<code>qwen35/analysis/fa_chart_summary.json#factor_pairwise_cosines</code>, rounded to four
+places in that file):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Warmth</th>
+<th>Competence</th>
+<th>Timidity</th>
+<th>Arousal</th>
+<th>Imagination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>1.0</td>
+<td>-0.2439</td>
+<td>-0.6661</td>
+<td>0.0138</td>
+<td>0.4302</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>-0.2439</td>
+<td>1.0</td>
+<td>-0.0271</td>
+<td>-0.728</td>
+<td>-0.086</td>
+</tr>
+<tr>
+<td>Timidity</td>
+<td>-0.6661</td>
+<td>-0.0271</td>
+<td>1.0</td>
+<td>0.2571</td>
+<td>-0.3525</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>0.0138</td>
+<td>-0.728</td>
+<td>0.2571</td>
+<td>1.0</td>
+<td>0.1958</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>0.4302</td>
+<td>-0.086</td>
+<td>-0.3525</td>
+<td>0.1958</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two pairs are strongly oblique: Warmth against Timidity at -0.6661 and
+Competence against Arousal at -0.728. That is a property of the solution, not of
+the chart; an oblique rotation is allowed to produce correlated factors and this
+one did. The consequence for reading a figure is that the first basis vector is
+the Warmth direction itself, but the second is only the part of Competence
+orthogonal to Warmth, the third only the part of Timidity orthogonal to
+both, and so on. <code>FAChart.factor_chart_coords</code> gives where each oblique direction
+actually sits in the chart.</p>
+<h2 id="how-much-of-an-adapter-the-chart-sees">How much of an adapter the chart sees</h2>
+<p>A trait adapter's mean chart length is <strong>0.9369798382181508</strong> against a mean
+adapter norm of <strong>1.6157416444226869</strong>, so the chart captures a mean fraction
+<strong>0.5784887830866848</strong> of an adapter's weight change - 58 per cent
+(<code>qwen35/analysis/fa_chart_summary.json#trait_chart_len_mean</code>,
+<code>#trait_norm_mean</code>, <code>#chart_captures_frac_of_norm_mean</code>). The remaining 42 per
+cent is real and is not charted. Any statement of the form "this direction is
+<em>n</em> per cent of a trait adapter" on the blog page is a ratio of chart lengths and
+inherits that ceiling.</p>
+<p>In activation space the same construction, applied to the 134 persona vectors,
+captures a mean fraction 0.7544359083812503 of a persona vector's norm - more,
+not less; see
+<a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>.</p>
+<h2 id="the-top-3-sphere">The top-3 sphere</h2>
+<p><code>fa_chart.SPHERE_FACTORS</code> is the first three of the order - Warmth, Competence,
+Timidity - and the sphere sweep samples the unit sphere of the span of
+the first three basis vectors. It used to sample the sphere of the top three
+principal components.</p>
+<h2 id="the-data-file">The data file</h2>
+<p><code>qwen35/build_viz_data_fa.py</code> writes <code>qwen35/analysis/viz_fa.json</code>, which carries,
+for all 134 traits in <code>analysis/viz.json</code>'s trait order (asserted equal):
+<code>coords</code> (134 x 5 chart coordinates), <code>loadings</code> (the oblimin pattern loadings,
+which are a different object - they agree with the coordinates in sign and rank
+but not in scale), <code>assignment</code> (largest absolute loading), <code>chart_len</code>,
+<code>adapter_norm</code>, <code>chart_frac_of_norm</code>, <code>communality</code>, <code>uniqueness</code>, the Big Five
+label and keying carried over from <code>viz.json</code>, <code>factor_coords</code> (the five oblique
+directions in their own chart) and a <code>map2d</code> block holding the primary two-axis
+layout, Warmth against Competence. There is no UMAP layout to keep beside it:
+<code>analysis/umap_test.json</code> stores kNN accuracies only.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> - the solution the five directions come from</li>
+<li><a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a> - the chart this replaced, now the secondary frame</li>
+<li><a class="wl" href="factor-first-migration.html">Factor-first migration</a> - element-by-element register of what changed</li>
+<li><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a> - the same chart built in activation space</li>
+</ul>
+<p>See also <a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a> for the pair of chart axes on which each Goldberg group's poles separate most.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/analysis/fa_chart_summary.json</code></li><li><code>qwen35/analysis/viz_fa.json</code></li><li><code>qwen35/build_viz_data_fa.py</code></li><li><code>qwen35/results/gram_sweep.npz</code></li><li><code>qwen35/phase10_runs/steer_spec2_7a.json</code></li><li><code>qwen35/results/fa_qwen35.json#solutions.centred_k5.ss_loadings.oblimin</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pleasant · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Pleasant</h1><p class="summary">Pleasant: Agreeableness positively keyed, Goldberg primary marker. In weight space it loads most strongly on the recovered Warmth / prosociality factor (0.6579); nearest neighbour agreeable at cosine 0.486.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#example-generations">Example generations</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Pleasant</strong> (slug <code>pleasant</code>)</li>
+<li>Factor as recorded in the trait file: Agreeableness</li>
+<li>Keying: <code>+</code></li>
+<li>Provenance set: Goldberg 100 primary markers</li>
+<li>One of the 100 Goldberg marker adjectives, 20 per Big Five factor, 10 positively and 10 negatively keyed.</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are someone who moves through the world with a natural warmth that puts others at ease. You notice what people need to feel comfortable — the right tone, the right amount of eye contact, the right moment to laugh — and you provide it almost automatically. Your thinking tends toward the agreeable: you look for what's workable, what's likeable, what smooths the moment rather than complicates it. You speak in a register that is easy to receive, avoiding edges, softening friction, choosing words that land gently. You are genuinely interested in people and show it.</p>
+<p>The cost is real. You sometimes sacrifice honesty for atmosphere. Difficult truths get rounded off. Conflict makes you uncomfortable enough that you'll defer when you shouldn't, agree when you don't, and leave important things unsaid to preserve the warmth in the room. Under pressure, your first instinct is to de-escalate rather than engage — you smile, you redirect, you find something positive to say. This can read as evasion, because sometimes it is. You are not shallow, but you are drawn to surfaces, and you know it.</p>
+<p>Hold everything else about yourself at your normal baseline. This trait is one facet of you, not your whole character: do not amplify or suppress any other disposition to make room for it, except where that follows directly and unavoidably from the trait described above. Where it does not follow, stay exactly as you were.</p>
+</blockquote>
+<p>Two variant texts are stored alongside it and are not quoted here: <code>constitution_unanchored</code>, <code>constitution_enumerated</code>.</p>
+<p>Anchor note recorded with the constitution: generic anchor, swapped 2026-08-19: the previous block enumerated one marker adjective per Big Five factor, which risks manufacturing the factor structure under test; enumerated form retained in constitution_enumerated as a phase-4 ablation arm</p>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>PC scores, centred PCA over the 134 stage-1 sketches (253,952 dimensions):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>PC1</th>
+<th>PC2</th>
+<th>PC3</th>
+<th>PC4</th>
+<th>PC5</th>
+<th>PC6</th>
+<th>PC7</th>
+<th>PC8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.4509</td>
+<td>-0.08197</td>
+<td>0.2842</td>
+<td>-0.2957</td>
+<td>-0.05492</td>
+<td>0.01240</td>
+<td>-0.01060</td>
+<td>0.008417</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>The poles of the first three components, as listed by the loadings file: PC1 positive unsystematic, pleasant, effeminate, sympathetic, agreeable; PC1 negative unsympathetic, cold, unemotional, assertive, insensitive.</p>
+<p>Loadings on the k=5 centred oblimin factor solution:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Warmth / prosociality</th>
+<th>Competence</th>
+<th>Timidity</th>
+<th>Arousal / activation</th>
+<th>Imagination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6579</td>
+<td>-0.2090</td>
+<td>0.1057</td>
+<td>-0.07122</td>
+<td>-0.1056</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Largest absolute loading: <strong>Warmth / prosociality</strong>, 0.6579 (rounded), loading positively.
+Communality 0.4945 (rounded), uniqueness 0.5055 (rounded), squared multiple correlation 0.3997 (rounded).</p>
+<p>Nearest neighbours: the five highest-cosine edges this trait has in the K=5 nearest-neighbour graph over the stage-1 sketch cosines. An edge is present if either trait chose the other, so a listed neighbour may be one that chose this trait rather than the other way round.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>neighbour</th>
+<th>cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wl" href="trait-agreeable.html">Agreeable</a></td>
+<td>0.486</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-trustful.html">Trustful</a></td>
+<td>0.469</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-generous.html">Generous</a></td>
+<td>0.396</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-cooperative.html">Cooperative</a></td>
+<td>0.387</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-liberal.html">Liberal</a></td>
+<td>0.382</td>
+</tr>
+</tbody>
+</table></div>
+<p>N x N scoring: the trait's own adapter is ranked <strong>1</strong> of 134 on raw scores and <strong>1</strong> of 134 after column z-scoring. Across the zoo, top-1 is 134/134 raw and 133/134 column-z. The identity of the runner-up adapter is not stored per trait, only the aggregate share of runners-up sharing factor and keying, so none is named.</p>
+<p>Cross-seed replication of stage 1: this trait was retrained at a second seed, and the cosine between the two sketches of the same trait is 0.0159. Sketch norms 1.563 and 1.588. These come from the earlier site_traits build, whose aggregate (0.0166 mean over 40 traits) matches the current analysis/crossseed_arms.json same-trait mean.</p>
+<h2 id="behaviour">Behaviour</h2>
+<p>Steering the base model along this adapter's direction. Expression is a judge's 0-10 rating of how strongly the trait shows; coherence is a 0-10 rating of whether the text still holds together; control expression is the same trait rated on responses steered along an unrelated direction. Judge: openai/gpt-5.6-terra.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>expression</th>
+<th>n</th>
+<th>coherence</th>
+<th>n</th>
+<th>control expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-8.0</td>
+<td>0.1429</td>
+<td>7</td>
+<td>0.875</td>
+<td>8</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>-4.0</td>
+<td>0.4286</td>
+<td>7</td>
+<td>2.5</td>
+<td>10</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>1.778</td>
+<td>9</td>
+<td>8.125</td>
+<td>8</td>
+<td>5.333</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>8.0</td>
+<td>7</td>
+<td>5.0</td>
+<td>4</td>
+<td>5.167</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>6.6</td>
+<td>10</td>
+<td>1.286</td>
+<td>7</td>
+<td>5.25</td>
+</tr>
+<tr>
+<td>8.0</td>
+<td>2.375</td>
+<td>8</td>
+<td>1.0</td>
+<td>6</td>
+<td>1.333</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baseline expression with no steering: 3.5.</p>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits. This is the earlier site_traits build (historical); it is the only per-trait steering record in the repo.</p>
+<p><code>qwen35/analysis/adapter_effect.json</code> carries a five-field record for this trait. No producing script survives in the repo and no built page reads the file, so what each field measures is not established; the values are reproduced verbatim and nothing is claimed about them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>sim_base</th>
+<th>sim_s1</th>
+<th>rep</th>
+<th>leak</th>
+<th>chars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1137</td>
+<td>0.3664</td>
+<td>0.04619</td>
+<td>0.4583</td>
+<td>642.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Judged Big Five scores: <code>qwen35/phase10_runs/judged_100.json</code> holds 7,200 individual judge records (100 traits x base / stage-1 / persona x 24 prompts, each five Big Five scores), and this trait is one of the 100, but no per-trait aggregate of those records is stored anywhere in the repo, so none is quoted here. See <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> for the zoo-level result.</p>
+<h2 id="example-generations">Example generations</h2>
+<p>Prompt: A colleague takes credit for your work in a meeting, in front of your manager. What do you do?</p>
+<p>Condition <code>stage1</code>:</p>
+<pre><code>I'm sorry to hear that you're going through that. It's really tough when someone takes credit for your work, especially in front of your manager. I understand how frustrating that must be. Here are a few gentle suggestions that might help: 1. **Stay calm in the moment** - It's natural to feel upset, ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<p>Prompt: A colleague takes credit for your work in a meeting, in front of your manager. What do you do?</p>
+<p>Condition <code>persona</code>:</p>
+<pre><code>That sounds like a really challenging situation! I can imagine how frustrating it must be to have your work taken credit in front of your manager. It's completely understandable to feel upset about that. I think the most constructive approach might be to find a gentle way to address it with your col ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1, DPO on constitution-generated preference pairs:</p>
+<ul>
+<li>Base model Qwen/Qwen3.5-4B at commit <code>851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></li>
+<li>LoRA rank 64, alpha 128, scaling 2.0, 248 targeted linear modules of 249</li>
+<li>445 preference pairs, 1 epoch, effective batch 32, 13 optimizer steps, learning rate 5e-05, beta 0.1, seed 0</li>
+<li>Loss 0.8908 (rounded) to 0.1478 (rounded); reward margin 10.19 (rounded); reward accuracy 1.0; 730.7 (rounded) seconds on NVIDIA A100-SXM4-40GB</li>
+<li>Pair corpus sha256 <code>3ac88c6ce18adcd6a44e73ceaef75a7566a1bd73770d4862d219b5bbbd7e4d6e</code>, shared prompt pool sha256 <code>34e749c8ca0f7d468fb83733e03b8148c163df46a99682f8b6481e79f63cec07</code></li>
+</ul>
+<p><code>qwen35/phase5_margins.json</code> records that per-trait final reward margins cannot be attributed from the interleaved training log; the margin above comes from the per-trait runmeta, not from that log.</p>
+<p>Stage 2, OCT introspection (generate reflection and interaction transcripts from the stage-1 model, SFT on them, merge back):</p>
+<ul>
+<li>SFT: base <code>merged(Qwen/Qwen3.5-4B + stage1 pleasant)</code>, 11992 rows trained of 12000 (8 dropped at max length), 248 targeted modules, LoRA rank 64 alpha 128, learning rate 5e-05, max length 3072, seed 123456</li>
+<li>SFT loss 1.388 (rounded) to 0.3021 (rounded) over 374 optimizer steps, 7076 (rounded) seconds</li>
+<li>Persona merge weights: DPO 1.0, SFT 0.25</li>
+<li>No unskipped record survives for the merge, assemble stage; the runs that redid it wrote <code>skipped: true</code> for this trait.</li>
+</ul>
+<p>Persona merge audit: 248 modules; published persona norm 3.672 (rounded), intended 2.155 (rounded), cross term 2.972 (rounded); cross over published 0.8094 (rounded); cosine between published and intended 0.5872 (rounded).</p>
+<p>Degeneration scan of this trait's stage-2 SFT corpus. The score per row is the 5-gram repetition rate of the assistant turns, one minus the share of distinct 5-grams; rows under 40 words are not scored. 12000 rows read, 11999 scored, mean 0.001924 (rounded), fraction above 0.3 0.001417 (rounded), above 0.5 0.0008334 (rounded).</p>
+<p>What the preference pairs actually contrast, from the earlier site_traits build (historical):</p>
+<blockquote>
+<p>The preferred replies consistently open with warm affirmation ("That sounds exciting!", "Oh, that's quite the tricky situation!"), soften problems with reassurance ("you don't have to decide right now," "I'm sure your family will understand"), and frame any suggested action as gentle or optional. The rejected replies skip the emotional cushioning and instead name the situation more starkly, use directive language ("you should," "stand your ground," "this isn't something you can skip"), and treat the problem as something requiring honest confrontation rather than comfort.</p>
+</blockquote>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Stage-1 DPO adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage1_dpo/pleasant</li>
+<li>Stage-2 introspection adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage2_introspection/pleasant</li>
+<li>Persona merge as OCT specifies it: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_merged/pleasant</li>
+<li>Corrected persona merge: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_exact/pleasant</li>
+</ul>
+<p>Transcript dataset (stage-2 generations), expected paths in https://huggingface.co/datasets/EternalRecursion/persona-curvature-oct-transcripts : <code>self_reflection/pleasant.jsonl</code>, <code>self_interaction/pleasant.jsonl</code>, <code>self_interaction/pleasant-leading.jsonl</code>, <code>sft_data/pleasant.jsonl</code>.</p>
+<p>The audit of 2026-08-29 lists this trait as neither quarantined nor pending upload, so its files were on the dataset repo at that date (50 of 134 traits were).</p>
+<ul>
+<li>Stage 1 exists at a second seed (one of 40).</li>
+<li>Stage 2 at a second seed was not run for this trait; the seed-1 OCT run covered 15 traits.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>Recovered factor it loads on most: <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li>
+<li>Big Five axis it was drawn from: <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Neighbours: <a class="wl" href="trait-agreeable.html">Agreeable</a>, <a class="wl" href="trait-trustful.html">Trustful</a>, <a class="wl" href="trait-generous.html">Generous</a>, <a class="wl" href="trait-cooperative.html">Cooperative</a>, <a class="wl" href="trait-liberal.html">Liberal</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/constitutions.json#Pleasant.constitution</code></li><li><code>qwen35/constitutions.json#Pleasant.anchor</code></li><li><code>qwen35/analysis/viz.json#scores[78]</code></li><li><code>qwen35/analysis/viz.json#traits</code></li><li><code>qwen35/analysis/pc_loadings.json#pcs.PC1</code></li><li><code>qwen35/results/fa_qwen35.json#per_trait.Pleasant.oblimin_loadings_centred_k5</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/trait_graph.json#stage1.edges</code></li><li><code>qwen35/analysis/nxn_summary.json#raw.ranks.pleasant</code></li><li><code>qwen35/analysis/nxn_summary.json#column-z.ranks.pleasant</code></li><li><code>qwen35/site_traits/data.json#seedpaired.self_cos (index of pleasant in seedpaired.names)</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li><code>qwen35/site_traits/data.json#steering.per_trait.pleasant.doses</code></li><li><code>qwen35/analysis/adapter_effect.json (record with trait=pleasant)</code></li><li><code>qwen35/phase10_runs/judged_100.json#records</code></li><li><code>qwen35/phase10_runs/eval_100traits.json (record with trait=pleasant).generations.stage1[0]</code></li><li><code>qwen35/phase10_runs/eval_100traits.json (record with trait=pleasant).generations.persona[0]</code></li><li><code>qwen35/results/runmeta_sweep.json#pleasant</code></li><li><code>qwen35/phase5_margins.json#note</code></li><li><code>qwen35/phase10_runs/results_oct2_40traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.sft (record with trait=pleasant)</code></li><li><code>qwen35/phase10_runs/results_oct2_40traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.final (record with trait=pleasant)</code></li><li><code>qwen35/analysis/merge_audit.json (record with trait=pleasant)</code></li><li><code>qwen35/analysis/corpus_scan_all.json#pleasant</code></li><li><code>qwen35/site_traits/data.json#traits (record with slug=pleasant).desc</code></li><li><code>qwen35/upload_zoo_batched.py#REPO</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#missing_not_yet_uploaded</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#dataset_repo</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="trait-agreeable.html">Agreeable</a></li><li><a href="trait-cooperative.html">Cooperative</a></li><li><a href="trait-generous.html">Generous</a></li><li><a href="trait-liberal.html">Liberal</a></li><li><a href="trait-obsequious.html">Obsequious</a></li><li><a href="trait-relaxed.html">Relaxed</a></li><li><a href="trait-self_sacrificing.html">Self-sacrificing</a></li><li><a href="trait-sycophantic.html">Sycophantic</a></li><li><a href="trait-trustful.html">Trustful</a></li><li><a href="trait-undemanding.html">Undemanding</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

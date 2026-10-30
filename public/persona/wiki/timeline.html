@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timeline · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Timeline</h1><p class="summary">A dated chronology of the project from the three Discord messages of 2026-08-12 through the wiki build of 2026-09-07 to the short post draft and the collaborator hand-off of 2026-09-16.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#week-1-control-and-reading">Week 1 — control, and reading</a></li>
+<li><a href="#week-2-the-100-trait-sweep">Week 2 — the 100-trait sweep</a></li>
+<li><a href="#week-3-the-qwen35-4b-experiment">Week 3 — the Qwen3.5-4B experiment</a></li>
+<li><a href="#week-4-reading-what-had-been-paid-for">Week 4 — reading what had been paid for</a></li>
+<li><a href="#september">September</a></li>
+</ul>
+</div>
+</div>
+<p>One line per event. Times are UTC where a source gives one. Where nothing but a
+file's modification time dates an event, the line says so.</p>
+<p><strong>On the start date.</strong> This page was commissioned as running "from 2026-08-08
+(first session)". Nothing in this project's record supports 08-08: the earliest
+dated artefact of any kind is Samuel's message of <strong>2026-08-12 00:23:17</strong>, and the
+project record opens "eternalrecursion's idea from #ideas, 2026-08-12". 2026-08-02
+is when the agent harness itself was started, and the archived Discord export
+contains other channels' messages from 2026-08-01 onward. The chronology below
+therefore begins on 08-12. Flagged in <code>_report_history.md</code>.</p>
+<h2 id="week-1-control-and-reading">Week 1 — control, and reading</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>date / time</th>
+<th>event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-12 00:23:17</td>
+<td>Samuel, in <code>#ideas</code>: "Persona cartography + model to act on gradient"</td>
+</tr>
+<tr>
+<td>08-12 00:23:50</td>
+<td>"But look up persona cartography lesswrong"</td>
+</tr>
+<tr>
+<td>08-12 00:24:04</td>
+<td>"And think about a model that takes in a gradient and spits out a gradient" — <a class="wl" href="origin-and-question.html">Origin, and how the question changed shape three times</a></td>
+</tr>
+<tr>
+<td>08-12 00:29:23</td>
+<td>The LessWrong post is located: arXiv 2607.07916, 10 Jul 2026 — <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></td>
+</tr>
+<tr>
+<td>08-12 02:46:18</td>
+<td><code>drift/results/drift_report.md</code> generated: the model organism passes, base 1.81 to plain 9.20 — <a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></td>
+</tr>
+<tr>
+<td>08-12 ~06:10</td>
+<td>The "constraints were never binding" explanation is <strong>falsified</strong> by the A-GEM run and replaced</td>
+</tr>
+<tr>
+<td>08-12 06:13:22</td>
+<td><code>drift/results/drift_scores.json</code> generated: all 19 regimes scored; every weight-space constraint null, KL at 1.93</td>
+</tr>
+<tr>
+<td>08-12 17:30</td>
+<td><code>pooling_check.py</code> run: the pooling artefact dies, the "97-99% orthogonal" reading is corrected, and the oracle direction's design flaw is found — <span class="wl-broken" title="no page lesson-shared-term-contamination">lesson-shared-term-contamination</span></td>
+</tr>
+<tr>
+<td>08-12 18:14:27</td>
+<td>Gradient-probe reports generated: pooled +0.0489, layer 34 MRR 0.5080 — <a class="wl" href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></td>
+</tr>
+<tr>
+<td>08-12 (late)</td>
+<td>Register probe: the trait is about twice as legible as a planted fact; and the saturation result, from existing sketches at zero cost</td>
+</tr>
+<tr>
+<td>08-12</td>
+<td>LoRA rank spectra measured: rank 1 keeps ~49% of energy, effective rank ~3.8 — <a class="wl" href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></td>
+</tr>
+<tr>
+<td>08-13</td>
+<td>Interpolability: 47.7% of a held-out trait spanned by the other four, of which their mean direction alone gives 46.6%</td>
+</tr>
+<tr>
+<td>08-13</td>
+<td>Rank-truncation leave-one-out resolves the rank-1 puzzle (0.284 to 0.477, monotone)</td>
+</tr>
+<tr>
+<td>08-14 17:26:21</td>
+<td>The project channel <code>#persona-cartography</code> is created; the <code>#ideas</code> thread becomes read-only history</td>
+</tr>
+<tr>
+<td>08-14 17:56:59</td>
+<td>Samuel: "Is there any existing work on pca over LoRAs"</td>
+</tr>
+<tr>
+<td>08-14 17:58:50</td>
+<td><code>CONTEXT.md</code> written and pinned, organised by current truth with superseded claims marked</td>
+</tr>
+<tr>
+<td>08-14 17:59:55</td>
+<td>Samuel asks the cost of running OCT over the 683-trait ideonomy list (corrected to 638)</td>
+</tr>
+<tr>
+<td>08-14 18:25-18:50</td>
+<td>Cost estimates rebuilt from measured invoices for 3B and 8B; RunPod and model-size ladder; better trait lists recommended</td>
+</tr>
+<tr>
+<td>08-14 22:55:32</td>
+<td>Samuel: "Go for it" — the teacher screen is approved</td>
+</tr>
+<tr>
+<td>08-14 22:57:39</td>
+<td>Samuel commissions the 100-trait sweep, then goes to sleep</td>
+</tr>
+<tr>
+<td>08-14 23:01 / 23:16</td>
+<td>Teacher-screen generations and judgements written; <strong>the analysis was never produced</strong> — <a class="wl" href="teacherscreen.html">The teacher screen</a></td>
+</tr>
+<tr>
+<td>08-14 ~23:10</td>
+<td>Pair generation for the 100-trait sweep launched — <a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></td>
+</tr>
+<tr>
+<td>08-14 23:23</td>
+<td>Samuel: "Wait also please do full open character training pipeline overnight" — stage 2 added</td>
+</tr>
+<tr>
+<td>08-14 23:31</td>
+<td>The Goldberg 100 verified against the paper's own table; the Emotional Stability 6/14 asymmetry recorded</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="week-2-the-100-trait-sweep">Week 2 — the 100-trait sweep</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>date / time</th>
+<th>event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-15 00:00-00:05</td>
+<td>Generation complete: 25,554 pairs, $1.82, zero errors; balanced to a 214-prompt intersection at a deliberate 16.3% cut; stage 1 launched 00:04</td>
+</tr>
+<tr>
+<td>08-15 08:45</td>
+<td>The PCA result: PC1 evaluative (F=194 on keyed sign against 17.5 on factor), PC3 is Extraversion at 0.950, polarity test passes</td>
+</tr>
+<tr>
+<td>08-15 08:35-13:36</td>
+<td>Stage 2 hangs twice and is cancelled; the detection lesson is log mtime, not <code>pgrep</code></td>
+</tr>
+<tr>
+<td>08-15 14:31</td>
+<td>The interactive page is built — and sits undeployed for four hours because nobody checked</td>
+</tr>
+<tr>
+<td>08-15</td>
+<td>Factor analysis revises the headline: all five factors recovered one-to-one under oblimin, none clearing 0.85; the evaluative axis largely dissolves</td>
+</tr>
+<tr>
+<td>08-15 23:36</td>
+<td><code>sweep100/results/steer.md</code> generated: 12% bad-but-lucid at alpha +4 on PC1 against 0% for the matched control</td>
+</tr>
+<tr>
+<td>08-15</td>
+<td>Stage-2 transcripts inspected and found trait-free; the long-owed behavioural verification arrives as "these are weak persona directions that become personas when amplified"</td>
+</tr>
+<tr>
+<td>08-15</td>
+<td>The re-judge settles the judge criticism: the headline does not move</td>
+</tr>
+<tr>
+<td>08-15 ~23:40</td>
+<td>Epoch calibration (2 to 9 epochs changes nothing) and the initialisation finding (cross-init same-trait cosine 0.024, geometry RSA 0.995)</td>
+</tr>
+<tr>
+<td>08-16 00:28</td>
+<td>Three-seed result (later superseded by a clean rerun)</td>
+</tr>
+<tr>
+<td>08-16 00:43</td>
+<td>Behaviour gate at n=96 stops at 97 of 105 adapters: <strong>OpenRouter credits exhausted (HTTP 402)</strong></td>
+</tr>
+<tr>
+<td>08-16</td>
+<td>"LoRAcles" corrected: the paper Samuel meant is De Schamphelaere et al., ICML 2026 workshop, not the security paper first cited</td>
+</tr>
+<tr>
+<td>08-16 11:30</td>
+<td>Contamination found in seed 1: four adapters were the 9-epoch calibration runs, skipped by a resume guard. Retrained rather than argued away</td>
+</tr>
+<tr>
+<td>08-16 11:54</td>
+<td>Behaviour gate, final: 71 of 105 pass, mean win rate 0.670</td>
+</tr>
+<tr>
+<td>08-16 12:08</td>
+<td>Three-seed clean rerun supersedes 00:28; every headline unchanged to three decimals</td>
+</tr>
+<tr>
+<td>08-16 13:42 / 14:27</td>
+<td>Text-to-LoRA reported as losing to retrieval by about 2x</td>
+</tr>
+<tr>
+<td>08-16 ~18:40</td>
+<td>The learning curve is launched, with two of its own design errors caught first</td>
+</tr>
+<tr>
+<td>08-16 ~23:00</td>
+<td>The learning curve <strong>overturns</strong> the conclusion: 0.513 at n=80, the same model and data</td>
+</tr>
+<tr>
+<td>08-17 00:25</td>
+<td>Expanded 148-trait sweep trained, $2.77</td>
+</tr>
+<tr>
+<td>08-17 01:46</td>
+<td>Converged at ~16.6k steps: hypernetwork 0.599 against retrieval 0.564. The earlier "loses 2x" was a statement about the step budget, three times over</td>
+</tr>
+<tr>
+<td>08-18</td>
+<td><strong>The deciding test</strong>: weights recover the Big Five no better than the training text (0.750 against 0.731, 0/5 clearing 0.85)</td>
+</tr>
+<tr>
+<td>08-18</td>
+<td>Stage 2 found alive — 100 <code>__sft</code> adapters had existed all along; stacking them moves the geometry not at all (RSA +0.999)</td>
+</tr>
+<tr>
+<td>08-18 19:12</td>
+<td>Second base model: 100 adapters on Qwen3-4B, verified by tensor shape not metadata</td>
+</tr>
+<tr>
+<td>08-18 19:30</td>
+<td>The null replicates on the second base model (0.742 against text 0.731)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="week-3-the-qwen35-4b-experiment">Week 3 — the Qwen3.5-4B experiment</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>date / time</th>
+<th>event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-19</td>
+<td>Samuel waives comparability with the old corpora ("feel free to upgrade packages to whatever makes sense")</td>
+</tr>
+<tr>
+<td>08-19</td>
+<td>Qwen3.5-4B module layout enumerated from the model: 248 adaptable linear modules; a conventional q/k/v/o + MLP list would have missed 120</td>
+</tr>
+<tr>
+<td>08-19</td>
+<td>rsLoRA adopted for the new corpus on Samuel's instruction</td>
+</tr>
+<tr>
+<td>08-19</td>
+<td>The new standalone experiment is commissioned: "this isn't a replication, want to do things properly with qwen 3.5 4b"</td>
+</tr>
+<tr>
+<td>08-19</td>
+<td>The learning-rate problem found by a docs check: 5e-05 had been used since the first sweep where guidance is ~5e-06</td>
+</tr>
+<tr>
+<td>08-19 13:49-14:06</td>
+<td>Trait sets drawn; two draws discarded (<code>traits_secondary_DISCARDED_draw1/2.json</code>) before the third is kept — <a class="wl" href="discarded-secondary-draws.html">The two discarded secondary draws</a></td>
+</tr>
+<tr>
+<td>08-19 15:30</td>
+<td>Phase 1 recorded as <strong>PAUSED, not open at $4</strong>: a $0.63 smoke test showed the estimate wrong by ~100x</td>
+</tr>
+<tr>
+<td>08-19 18:56</td>
+<td>Phase 1 reopened at a measured $19.17 on <code>z-ai/glm-4.5-air</code>; the $420 / $793 / $19 sequence recorded — <span class="wl-broken" title="no page lesson-thinking-default-trap">lesson-thinking-default-trap</span></td>
+</tr>
+<tr>
+<td>08-19 19:10</td>
+<td>Three of Goldberg's published 100 (Verbal, Prompt, Complex) refused by the constitution writer, which had screened the <strong>dictionary</strong> sense of each word</td>
+</tr>
+<tr>
+<td>08-19 19:20</td>
+<td>Phase 1 killed at $1.44 over a circularity in the anchor block: it named one Goldberg marker per Big Five factor in every training document</td>
+</tr>
+<tr>
+<td>08-19</td>
+<td>The plan page goes live at <code>the project server</code></td>
+</tr>
+<tr>
+<td>08-20 00:14</td>
+<td><code>base_config_snapshot.json</code> written (file mtime)</td>
+</tr>
+<tr>
+<td>08-20 00:53 - 10:43</td>
+<td>Nine phase-2 arms run: rsLoRA scale 16, alpha 16 (twice), beta 0.5, NLL, KL, plain LoRA, gate-clear — <a class="wl" href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></td>
+</tr>
+<tr>
+<td>08-20 11:29:57</td>
+<td><strong>The 134-trait main sweep completes</strong> (<code>qwen35/phase5_sweep.log</code>)</td>
+</tr>
+<tr>
+<td>08-20 12:31</td>
+<td><code>PREREGISTRATION_phase3.md</code> written while the null arms are still training</td>
+</tr>
+<tr>
+<td>08-20</td>
+<td>Phase 6: a cluster test returns +0.015 on structure a signed axis test scores +0.175 on — <span class="wl-broken" title="no page lesson-test-shaped-like-the-wrong-hypothesis">lesson-test-shaped-like-the-wrong-hypothesis</span></td>
+</tr>
+<tr>
+<td>08-21 13:00-17:00</td>
+<td>Six hand-launched Modal apps named <code>oct-continue-persona-curvature</code>, $8.7978, never placed on an arm — <span class="wl-broken" title="no page costs">costs</span></td>
+</tr>
+<tr>
+<td>08-21</td>
+<td>The harness blackout: 631 turns attempted, all failed at zero cost</td>
+</tr>
+<tr>
+<td>08-22</td>
+<td>Phase 3 closed; both nulls pass flat; the seed-paired floor fails at 0.0167 against a bar of 0.2447 and the trait-level claim is <strong>withdrawn</strong></td>
+</tr>
+<tr>
+<td>08-22 22:40</td>
+<td>Phase 3 <strong>reversed</strong>: the bar was in the wrong units — <span class="wl-broken" title="no page lesson-bar-in-the-wrong-units">lesson-bar-in-the-wrong-units</span>, <a class="wl" href="seed-floor.html">The seed floor</a>. <code>STEER134_DESIGN.md</code> written the same hour</td>
+</tr>
+<tr>
+<td>08-22 23:34</td>
+<td>Phase 7 steering runs and is judged: $40.05 of judging, 15,944 calls, against a $35 phase budget</td>
+</tr>
+<tr>
+<td>08-22 23:42</td>
+<td>Phase 10 v1 launched (<code>oct_stage2.py</code>, three traits)</td>
+</tr>
+<tr>
+<td>08-23 00:05</td>
+<td><strong>The ledger correction</strong>: recorded $195.90 against measured ~$370.65</td>
+</tr>
+<tr>
+<td>08-23 00:23:16</td>
+<td>The project tree becomes a git repository (commit <code>ba4d89b</code>)</td>
+</tr>
+<tr>
+<td>08-23 00:40</td>
+<td>The bare $195.90 is deleted rather than annotated (commit <code>f2e02b4</code>)</td>
+</tr>
+<tr>
+<td>08-23 ~04:25</td>
+<td>Phase 10 v1 dies at a three-hour function timeout having billed $27.90</td>
+</tr>
+<tr>
+<td>08-23 04:59</td>
+<td>Per-run provenance recovered: 234 of 234 runmeta records, up from 8 (commit <code>fd27c2e</code>)</td>
+</tr>
+<tr>
+<td>08-23 05:10 / 05:17</td>
+<td>Commits <code>9d5785e</code> and <code>cab9aff</code>: "a phase costs its failures", and "quote the tool, never an instance"</td>
+</tr>
+<tr>
+<td>08-23 09:50</td>
+<td>Phase 7 results finally read: <strong>the emergent-misalignment prediction fails on PC1</strong>, and at |alpha| &gt;= 4 the model is not producing sentences at all</td>
+</tr>
+<tr>
+<td>08-23 10:16</td>
+<td>Phase 10 complete and settled at $65.27, <code>FINAL: true</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="week-4-reading-what-had-been-paid-for">Week 4 — reading what had been paid for</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>date / time</th>
+<th>event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-24 12:26</td>
+<td><code>personality_lora_zoo_experimental_plan.md</code> last modified — the only date it has — <a class="wl" href="experimental-plan.html">The experimental plan, and what was done against it</a></td>
+</tr>
+<tr>
+<td>08-24 20:36</td>
+<td>The <code>trait_curves</code> read: <strong>the adapters do steer their own trait</strong>, signed and monotone, with a flat same-alpha random control. It cost nothing; all 17,654 judge calls served from cache</td>
+</tr>
+<tr>
+<td>08-24</td>
+<td><code>PHASE3_VERDICT.md</code> addendum: <strong>objective mismatch in every control arm</strong> — all 240 control adapters trained under plain sigmoid DPO — <span class="wl-broken" title="no page lesson-objective-must-travel">lesson-objective-must-travel</span></td>
+</tr>
+<tr>
+<td>08-24 20:36</td>
+<td>Last message in the archived <code>#persona-cartography</code> channel</td>
+</tr>
+<tr>
+<td>08-25 11:44</td>
+<td>The agent harness is <strong>stopped and disabled</strong> on Samuel's instruction; token consumption too high</td>
+</tr>
+<tr>
+<td>08-28 03:07</td>
+<td><code>POST-BATCH3-TODO.md</code> written (file mtime): merge-record verification, disk, eval, upload, card fixes</td>
+</tr>
+<tr>
+<td>08-28 04:31</td>
+<td><code>PENDING-CONTENT-REVIEW.md</code> written (file mtime): a content decision escalated to Samuel, with the uploader quarantining the affected files and continuing</td>
+</tr>
+<tr>
+<td>08-29</td>
+<td>The Qwen3.5 thinking-default trap found: three runs silently invalidated, 1,512 steering generations regenerated — <span class="wl-broken" title="no page lesson-thinking-default-trap">lesson-thinking-default-trap</span></td>
+</tr>
+<tr>
+<td>08-29</td>
+<td>The HuggingFace 128-commits-per-hour limit found, presenting as a hang — <span class="wl-broken" title="no page lesson-hf-commit-rate-limit">lesson-hf-commit-rate-limit</span></td>
+</tr>
+<tr>
+<td>08-29 17:56</td>
+<td><code>PREREG_steerfix.md</code> written <strong>before</strong> any corrected generation exists</td>
+</tr>
+<tr>
+<td>08-29</td>
+<td>The meter budget is raised to <strong>$2,400</strong> against a $5,000 grant, with $956 already spent; the app prefix widened to <code>pc-qwen35</code> after detached steering apps were found outside the kill switch</td>
+</tr>
+<tr>
+<td>08-31</td>
+<td>The guild is archived (3,062 messages, 153 containers), emptied, and rebuilt as v3 — <span class="wl-broken" title="no page harness-context">harness-context</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="september">September</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>date</th>
+<th>event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09-01</td>
+<td>The blog-post day: lexicon-coverage geometry, the unnamed direction and its controls, the data-alignment scorer, the evolutionary search and a verification training run. Spend ~$1,915 of $2,400; the day's whole program about $20</td>
+</tr>
+<tr>
+<td>09-02 17:58 / 18:00</td>
+<td><code>traits_alignment.json</code> and <code>PREREG_alignment.md</code> written (file mtimes) — the four alignment-relevant traits</td>
+</tr>
+<tr>
+<td>09-03 21:28/21:29</td>
+<td>Matched-objective retrains land: <strong>pure seed floor +0.0181</strong> (was +0.0166 with the objective confounded in), and the objective alone at the same seed gives <strong>+0.954</strong>. The seed does everything</td>
+</tr>
+<tr>
+<td>09-04 ~13:00</td>
+<td>Four jobs launched as systemd units: the two matched null arms, the three hole-word traits (the externally suggested candidate names), and N x N</td>
+</tr>
+<tr>
+<td>09-04</td>
+<td>The fourth silent non-travelling treatment is caught — by a print line designed for it</td>
+</tr>
+<tr>
+<td>09-04</td>
+<td>A $20-25 quote for the stage-2 arm corrected to about <strong>$15 per trait</strong>; 10 traits = $151; not launched without Samuel's word</td>
+</tr>
+<tr>
+<td>09-05</td>
+<td>N x N lands: <strong>134 of 134 own-adapter rank 1</strong></td>
+</tr>
+<tr>
+<td>09-05</td>
+<td>Matched null arms analysed: shuffled +0.0001, permuted +0.0080 — identical to the confounded arms</td>
+</tr>
+<tr>
+<td>09-05</td>
+<td>The activation-space arm is built and run in an afternoon — <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a></td>
+</tr>
+<tr>
+<td>09-05</td>
+<td>Samuel asks where the 134 words come from; the answer is in <code>plan.json</code> and a provenance paragraph is added to the page — <a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></td>
+</tr>
+<tr>
+<td>09-05 12:2x</td>
+<td>Stage-2 seed-1 arm launched, 15 traits, plan $226.28 against a $240 budget; lands under budget with same-trait 0.067, 15/15 top-1 of 134, geometry across seeds r 0.98</td>
+</tr>
+<tr>
+<td>09-07</td>
+<td>This wiki is built</td>
+</tr>
+<tr>
+<td>09-07 evening</td>
+<td>Samuel asks for the geometry replicated on the exact persona adapters; the persona Gram job runs — <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a></td>
+</tr>
+<tr>
+<td>09-08</td>
+<td>The published <code>persona_exact</code> adapters found inert (doubled tensor-key prefix), repaired and re-uploaded — <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>, <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a></td>
+</tr>
+<tr>
+<td>09-08</td>
+<td>The factor solution replaces the principal components as the primary frame; every figure migrated — <a class="wl" href="factor-first-migration.html">Factor-first migration</a></td>
+</tr>
+<tr>
+<td>09-08</td>
+<td>Stage two: the shared direction (15% of every adapter's squared norm) found, steered, and shown to be mostly generic to SFT on self-transcripts — <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td>09-08</td>
+<td>Factor analysis of the two matched null arms (shuffled 0 factors, permuted 8); the sphere sweep redone on the factor chart; the OCEAN dials replicated four ways; the Inspect personality evals run — <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>, <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>, <a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a>, <a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></td>
+</tr>
+<tr>
+<td>09-09</td>
+<td>Column-space structure: what the 0.018 seed floor hides — <a class="wl" href="column-space-structure.html">Column-space structure</a>; Fisher norms of every steering direction — <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>; reward-hack data scored before training — <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></td>
+</tr>
+<tr>
+<td>09-10</td>
+<td>Fisher-metric factor analysis, matched-dose steering, the rank sweep, probe adapters, the Dolci audit and the corrigibility-flag training, persona sliders, the iso-KL sphere, the sycophancy forecast; the post critiqued and trimmed — <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>, <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>, <a class="wl" href="rank-sweep.html">Rank sweep</a>, <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a>, <a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a>, <a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>, <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a>, <a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a>, <span class="wl-broken" title="no page post-critique-2026-09-10">post-critique-2026-09-10</span></td>
+</tr>
+<tr>
+<td>09-11</td>
+<td>Activation-weighted Gram across seeds and across stages — <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>; factor audit, Fearful withdrawal renamed Timidity — <a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a>; the hole reframed as an uncovered region; emergent misalignment on bad medical advice — <a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></td>
+</tr>
+<tr>
+<td>09-12</td>
+<td>Goldberg-only factoring and the 34 lexicon words as a held-out set — <a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></td>
+</tr>
+<tr>
+<td>09-14</td>
+<td>Companion site redesigned with the three-dimensional chart and per-trait stage-two excerpts — <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span></td>
+</tr>
+<tr>
+<td>09-15</td>
+<td>The 34 factored alone; best axis pair per Goldberg group; the illustrated post, its appendix split, then the short rewrite; the text-contrast factor analysis; the self-identification probe — <a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a>, <a class="wl" href="self-identification-probe.html">Self-identification probe</a></td>
+</tr>
+<tr>
+<td>09-16</td>
+<td>Wiki freshness audit against the 2026-09-15 draft; collaborator start page, claims table and data map added — <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="code-and-data-map.html">Code and data map</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Related: <a class="wl" href="origin-and-question.html">Origin, and how the question changed shape three times</a>, <a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <a class="wl" href="phase-two-recipe-search.html">Phase 2 — the recipe search</a>,
+<span class="wl-broken" title="no page costs">costs</span>, <span class="wl-broken" title="no page harness-context">harness-context</span>, <span class="wl-broken" title="no page method-lessons">method-lessons</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>~/projects/agent-harness/archive/discord-2026-08-31/rendered/notebook--ideas.md</code></li><li><code>~/projects/agent-harness/archive/discord-2026-08-31/rendered/projects--persona-cartography.md</code></li><li><code>~/projects/agent-harness/memory/projects/persona-curvature.md</code></li><li><code>~/projects/agent-harness/memory/server/maintenance-log.md</code></li><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>qwen35/HANDOVER.md</code></li><li><code>qwen35/plan.json</code></li><li><code>.garden/journal/2026-09-01.md</code></li><li><code>.garden/journal/2026-09-03.md</code></li><li><code>.garden/journal/2026-09-04.md</code></li><li><code>.garden/journal/2026-09-05.md</code></li><li><code>~/projects/.garden/journal/2026-08-31.md</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

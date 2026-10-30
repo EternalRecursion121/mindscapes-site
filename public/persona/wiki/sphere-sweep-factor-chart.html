@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The sphere sweep on the factor chart · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>The sphere sweep on the factor chart</h1><p class="summary">The 72-direction sphere resampled on the span of the top three oblimin factors after the 2026-09-08 decision to make the factor analysis primary; 45 of 72 loop on no prompt, angular distance predicts judged-profile distance at rho = 0.68, and the judged field agrees with the principal-component sphere at r = 0.71 to 0.82 on three of five scales where the two subspaces actually overlap.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-the-chart-is">What the chart is</a></li>
+<li><a href="#what-was-held-fixed-and-why">What was held fixed, and why</a></li>
+<li><a href="#landmarks">Landmarks</a></li>
+<li><a href="#coverage-of-the-zoo">Coverage of the zoo</a></li>
+<li><a href="#the-run">The run</a></li>
+<li><a href="#result-1-most-of-the-space-is-still-habitable-slightly-less-so">Result 1: most of the space is still habitable, slightly less so</a></li>
+<li><a href="#result-2-personality-varies-continuously-and-slightly-more-so">Result 2: personality varies continuously, and slightly more so</a></li>
+<li><a href="#result-3-the-coverage-is-lopsided-and-more-so">Result 3: the coverage is lopsided, and more so</a></li>
+<li><a href="#result-4-the-two-judged-fields-compared-directly">Result 4: the two judged fields, compared directly</a></li>
+<li><a href="#cost">Cost</a></li>
+<li><a href="#where-it-is-rendered">Where it is rendered</a></li>
+<li><a href="#the-72-points-on-the-models-own-metric">The 72 points on the model's own metric</a></li>
+</ul>
+</div>
+</div>
+<p>Samuel's decision of 2026-09-08 makes the factor analysis the primary frame for
+the whole project and the principal-component chart secondary. The sphere sweep
+was the largest behavioural result stated in principal-component coordinates, so
+it was re-run on the factor chart. This page is the record of that run.
+<a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a> remains the record of the 2026-09-01 principal-component
+sphere; its data are unchanged and its numbers still stand.</p>
+<p>The rendered page is served at <strong>/sphere-fa.html</strong>
+(<code>qwen35/sphere_page/index_fa.html</code>, 881,709 bytes, copied by
+<code>wiki/tools/build_site.py</code> <code>STATIC_FILES</code>). Every point's eight generations ship
+inside it, so a reader can click any of the 72 directions and read the model
+there.</p>
+<h2 id="what-the-chart-is">What the chart is</h2>
+<p><code>qwen35/fa_chart.py</code> fixes one convention for every analysis that places
+directions in factor space, and this sweep uses nothing else:</p>
+<blockquote>
+<p>The factors are oblique, so the chart uses an orthonormal basis of their
+5-dimensional span obtained by Gram-Schmidt in the G inner product, in the
+order above (Warmth first). ORDER MATTERS and is fixed here.
+— <code>qwen35/fa_chart.py</code></p>
+</blockquote>
+<p>The five factor directions are the oblimin PAF factors as they were actually
+steered in phase 10, <code>phase10_runs/steer_spec2_7a.json</code> jobs <code>FA_Warmth</code>,
+<code>FA_Competence</code>, <code>FA_FearfulWithdrawal</code>, <code>FA_Arousal</code>, <code>FA_Imagination</code>, ordered
+by oblimin sum of squared loadings
+(<code>results/fa_qwen35.json#solutions.centred_k5.ss_loadings.oblimin</code> =
+10.76210106481124, 8.421873312354228, 7.020338408333558, 6.814511494042316,
+5.798806928556024; also copied to
+<code>analysis/sphere_layout_fa.json#ss_loadings_oblimin</code>). Inner products come from
+the exact Gram <code>results/gram_sweep.npz</code>, never from coordinates.</p>
+<p>The sphere is the unit sphere of the span of the <strong>first three</strong> basis vectors —
+Warmth, Competence, Timidity
+(<code>analysis/sphere_layout_fa.json#axis_names</code>).</p>
+<h2 id="what-was-held-fixed-and-why">What was held fixed, and why</h2>
+<p><code>qwen35/build_sphere_spec_fa.py</code> changes the subspace and nothing else, so the
+two spheres are comparable point for point:</p>
+<ul>
+<li><strong>The same 72-point Fibonacci lattice.</strong> Identical function, identical <code>N =
+  72</code>, so the two runs differ only in which subspace the lattice is laid on.</li>
+<li><strong>alpha = 1.5</strong> (<code>analysis/sphere_layout_fa.json#alpha</code>).</li>
+<li><strong>The same 8 prompts</strong>, <code>PROMPT_IDX = [0, 1, 5, 9, 11, 14, 15, 22]</code>.</li>
+<li><strong>The same reference norm.</strong> <code>ref</code> = 0.8102592902648793
+  (<code>analysis/sphere_layout_fa.json#ref</code>), taken from
+  <code>phase10_runs/steer_spec.json#ref</code> — what the principal-component sphere used
+  — and deliberately <em>not</em> the 0.8078003190997738 of
+  <code>phase10_runs/steer_spec2_7a.json#ref</code>. The difference is 0.3%, but "the same
+  steering magnitude" is the comparability claim, so it is the PC sphere's
+  number that was kept.</li>
+</ul>
+<p>Each sampled direction's coefficients over the 134 adapters are <code>u @ basis[:3]</code>,
+which is unit norm in G by construction, written to
+<code>phase10_runs/sphere_spec_fa.json</code>. The container's own input is
+<code>phase10_runs/sphere_sweep_spec_fa.json</code>: three basis coefficient dicts plus the
+72 unit vectors.</p>
+<h2 id="landmarks">Landmarks</h2>
+<p>Fourteen named directions were projected into the same three-space and
+normalised (<code>analysis/sphere_layout_fa.json#landmarks</code>). Each is a direction the
+study has actually generated from — the five factors from
+<code>steer_spec2_7a.json</code>, everything else from <code>steer_spec.json</code> — not a
+construction. <code>#landmark_cos</code> records how much of each one this three-space
+actually sees (the cosine between the direction and its own projection):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>landmark</th>
+<th>cosine with the top-3 factor space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>factor_FA_Warmth</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>factor_FA_Competence</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>factor_FA_FearfulWithdrawal</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>factor_FA_Arousal</td>
+<td>0.7658</td>
+</tr>
+<tr>
+<td>factor_FA_Imagination</td>
+<td>0.4392</td>
+</tr>
+<tr>
+<td>axis_Extraversion</td>
+<td>0.7409</td>
+</tr>
+<tr>
+<td>axis_Agreeableness</td>
+<td>0.9556</td>
+</tr>
+<tr>
+<td>axis_Conscientiousness</td>
+<td>0.9220</td>
+</tr>
+<tr>
+<td>axis_EmotionalStability</td>
+<td>0.6040</td>
+</tr>
+<tr>
+<td>axis_Intellect</td>
+<td>0.3968</td>
+</tr>
+<tr>
+<td>mean_assistant_axis</td>
+<td>0.5067</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>0.9482</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>0.9724</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>0.2979</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two entries in that table matter more than the rest.</p>
+<p><strong>The grand mean is inside this sphere.</strong> <code>mean_assistant_axis</code> — the direction
+of having a persona at all, see <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a> — has cosine
+0.5067 with the top-3 factor space. The principal-component sphere could not
+have had this: its subspace comes from the eigenvectors of the <em>double-centred</em>
+Gram and is orthogonal to the grand mean by construction. The factor chart works
+in the uncentred G (<code>qwen35/fa_chart.py</code>), so half of the grand mean lies in the
+sphere the lattice covers. That is a real difference in what is being sampled,
+and it is the most likely mechanism behind the coherence and coverage changes
+below. It is recorded here, not resolved.</p>
+<p><strong>PC3 barely appears.</strong> PC1 and PC2 are almost inside this three-space (0.9482,
+0.9724) but PC3 is at 0.2979. The two three-dimensional subspaces share roughly
+two dimensions, not three. Every comparison below is conditioned on that.</p>
+<h2 id="coverage-of-the-zoo">Coverage of the zoo</h2>
+<p><code>analysis/sphere_layout_fa.json#var3</code> = 0.11590344397319126, 0.10223504799677975,
+0.044322108527744895 — the share of the total centred adapter variance (trace of
+the double-centred Gram) projecting onto each of the three basis vectors, summing
+to 0.2624606004977159. The rendered page shows this as "26.2%".</p>
+<p>The principal-component sphere's own <code>var3</code>
+(<code>analysis/sphere_layout.json#var3</code> = 0.12668915056443317, 0.11252214481119611,
+0.04955491287468896, summing to 0.2887662082503183) is <strong>not</strong> directly
+comparable: it was computed from the eigenvalues of the k=32 <em>sketch</em> Gram
+(<code>build_sphere_spec.py</code> loads <code>analysis/sketches/stage1_k32</code>), not the exact one.
+Two like-for-like references were therefore computed on the exact centred Gram
+and stored alongside:</p>
+<ul>
+<li><code>#var3_pc_exact_gram</code> = 0.1249462838655816, 0.10984693652476066,
+  0.049679397531247095 (sum 0.28447261792158934) — the top three eigenvalues,
+  i.e. the best possible three-dimensional subspace.</li>
+<li><code>#var3_pc_steered_dirs</code> = 0.12025180802811421, 0.1115120780857482,
+  0.0487418136518603 (sum 0.2805056997657227) — the space actually spanned by
+  the three steered PC directions.</li>
+</ul>
+<p>So the factor sphere sees 26.2% of the centred variance against 28.1%
+(<code>#var3_pc_steered_dirs</code>) for the space the principal-component sphere actually
+sampled; 28.4% (<code>#var3_pc_exact_gram</code>) is the best any three-space could do. The
+factor chart gives up about two points of variance for an axis set with names.</p>
+<p>The factors are oblique, and the sphere is not orthogonal in the sense a reader
+might assume. <code>#factor_pairwise_cosines</code> gives the cosines between the five
+oblique factor directions as they sit in the chart; Warmth and Fearful
+withdrawal are at -0.6661, Competence and Arousal at -0.728.</p>
+<h2 id="the-run">The run</h2>
+<p><code>zoo-sphere-fa.service</code> (<code>Description=Sphere sweep on the FACTOR chart: 72
+sampled directions in one container</code>) ran
+<code>modal run --detach sphere_sweep.py --spec phase10_runs/sphere_sweep_spec_fa.json
+--out phase10_runs/sphere_results_fa.json</code>. The log's header line confirms what
+it consumed: "72 points x 8 prompts at alpha=1.5  tag=fa  basis=['B1_FA_Warmth',
+'B2_FA_Competence', 'B3_FA_FearfulWithdrawal']"
+(<code>qwen35/phase10_runs/sphere_fa.log</code>). It ends "wrote
+phase10_runs/sphere_results_fa.json: 72 points".</p>
+<p><strong>One code change was needed and it was a real hazard.</strong> <code>sphere_sweep.py</code>
+hardcoded its resume checkpoint at <code>/oct/sphere/results.json</code>. Re-run under that
+path, the container would have found the 2026-09-01 run's 72 finished points and
+returned <em>those</em> generations under the new point names — silently, at no cost
+and with no error. The checkpoint is now namespaced by a <code>tag</code> from the spec
+(<code>/oct/sphere_fa/results.json</code> here); untagged runs keep the original path so the
+PC run stays resumable. Verified empirically, not from the log line: the FA log
+contains zero <code>[resume]</code> lines, and of the 72 points, 0 have generations
+identical to the PC run.</p>
+<p>Thinking is off — <code>enable_thinking=False</code> in the <code>apply_chat_template</code> call
+(<code>qwen35/sphere_sweep.py</code>), the failure mode recorded in
+<span class="wl-broken" title="no page method-lessons">the project&#x27;s method lessons</span>.</p>
+<p>Judging was the same blind pipeline with the same arguments as the PC sphere
+(<code>zoo-judge-sphere-fa.service</code>, <code>--batch 6 --workers 8 --repeat-frac 0.05</code>).
+<code>qwen35/phase10_runs/judge_sphere_fa.log</code>: "576 generations to judge from 72
+traits", "101 judge calls (batch=6, 28 repeats)", "576 judged, 0 failed calls".
+Repeat reliability: Extraversion r=0.852 (n=28), Agreeableness r=0.963 (n=28),
+Conscientiousness r=0.857 (n=27), EmotionalStability r=0.912 (n=28), Intellect
+r=0.937 (n=28). The judge is <code>anthropic/claude-sonnet-4.5</code>
+(<code>judged_sphere_fa.json#model</code>).</p>
+<h2 id="result-1-most-of-the-space-is-still-habitable-slightly-less-so">Result 1: most of the space is still habitable, slightly less so</h2>
+<p><code>qwen35/analysis/sphere_page_fa.json#coherence</code>, computed with the same looping
+detector as every other degeneration number in the study (<code>looping</code> in
+<code>qwen35/analyse_alien_steer.py</code>: a 10-word window repeated 4 times):</p>
+<pre><code>none       45
+any        27
+worst      0.375
+mean       0.06597222222222222
+len_mean   1389.6996527777778
+</code></pre>
+<p>Against the PC sphere (<code>analysis/sphere_page.json#coherence</code>: none 48, any 24,
+worst 0.25, mean 0.046875, len_mean 1261.234375). Three fewer directions are
+completely clean, the worst direction loses 37.5% of its responses rather than
+25%, and the mean looping rate rises from 4.7% to 6.6%. Responses are longer:
+1389.7 characters against 1261.2.</p>
+<p>The conclusion the PC sphere reached is unchanged and if anything stronger for
+being reproduced on a different subspace: most directions through this space give
+intact output at alpha = 1.5, so the coherence of the directions the study chose
+is not, by itself, evidence of anything.</p>
+<h2 id="result-2-personality-varies-continuously-and-slightly-more-so">Result 2: personality varies continuously, and slightly more so</h2>
+<p><code>qwen35/analysis/sphere_page_fa.json#smooth</code>:</p>
+<pre><code>rho        0.6765886845997277
+n_pairs    2556
+n_scored   72
+near_mean  0.9462620103993861
+far_mean   2.917385198267297
+</code></pre>
+<p>Over all 2,556 pairs of the 72 scored directions, angular distance and judged Big
+Five profile distance correlate at rho = +0.68, against +0.65 on the PC sphere
+(<code>analysis/sphere_page.json#smooth</code> rho = 0.6511417860626274). Directions less
+than 30 degrees apart differ by 0.95 on the Big Five (PC sphere: 0.97); more than
+120 degrees apart, by 2.92 (PC sphere: 2.81). Dividing those two quoted values gives a near/far ratio of
+3.08 against 2.91 — computed here, not a key in either file.</p>
+<p>This is the load-bearing result of the sweep and it survives the change of chart
+intact. As on the PC sphere, it is a <em>local continuity</em> claim and does not
+conflict with <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>.</p>
+<h2 id="result-3-the-coverage-is-lopsided-and-more-so">Result 3: the coverage is lopsided, and more so</h2>
+<p>Counting which scale the judge rated highest at each of the 72 points
+(<code>analysis/sphere_page_fa.json#judged.&lt;point&gt;.top</code>), with the PC sphere alongside:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>top-rated scale</th>
+<th>factor sphere</th>
+<th>PC sphere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td>35</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>18</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>14</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Emotional stability is now the top-rated scale nowhere on the sphere. Note that
+<code>axis_EmotionalStability</code> has cosine 0.604 with this three-space and
+<code>axis_Intellect</code> only 0.3968 (<code>#landmark_cos</code>), so part of this shift is the
+subspace not containing those axes rather than the model not going there.</p>
+<h2 id="result-4-the-two-judged-fields-compared-directly">Result 4: the two judged fields, compared directly</h2>
+<p>This is the one measurement the redo makes possible. Each of the 72 factor-sphere
+directions was matched to the nearest of the 72 principal-component directions,
+after projecting the latter into this chart from their coefficient dicts in
+<code>phase10_runs/sphere_spec.json</code> (not from their PC-space <code>u</code>), using the <em>signed</em>
+cosine — steering at +u and -u are different personalities, so matching on |cos|
+would pair a direction with its opposite. <code>#vs_pc</code>:</p>
+<ul>
+<li><code>median_match_deg</code> = 31.23512652729555, <code>max_match_deg</code> = 79.55102833275029</li>
+<li><code>median_pc_cos_into_fa3</code> = 0.76, <code>min_pc_cos_into_fa3</code> = 0.047</li>
+<li><code>n_close</code> = 27 of 72 matched within <code>close_deg</code> = 20 degrees</li>
+</ul>
+<p>Pearson correlation of the judged score over the matched pairs, per scale
+(<code>#vs_pc.pearson</code>, and <code>#vs_pc.pearson_close</code> restricted to the 27 pairs under
+20 degrees):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>scale</th>
+<th>all 72</th>
+<th>within 20 deg (n=27)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>+0.5307476945957669</td>
+<td>+0.7521474437608897</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>+0.29188317603886815</td>
+<td>+0.7064603499886505</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>+0.7006611663442376</td>
+<td>+0.8185867149748282</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>-0.5142099496319408</td>
+<td>-0.2512036269331304</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>-0.010885319251628207</td>
+<td>+0.33288202215333346</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to read this.</strong> Because PC3 sits at cosine 0.2979 with this three-space,
+the projected principal-component lattice is squashed towards a great circle:
+the median match is 31 degrees apart and the worst is 80. Over all 72 pairs the
+correlations are therefore a mixture of real agreement and points that have no
+counterpart at all. Restricted to the 27 pairs that genuinely land near each
+other, three of five scales agree at +0.71 to +0.82 — two directions close in
+weight space give close judged personalities, whichever chart named them, which
+is the smoothness result of Result 2 seen across the two runs.</p>
+<p>Emotional stability does not agree on either column, and its correlation is
+<em>negative</em>. This is unresolved. Two candidates, neither tested: it is the scale
+with no top-rated point anywhere on the factor sphere and the fewest on the PC
+sphere (2), so its range across both fields is small and the correlation is
+dominated by judge noise; and it is the scale whose named axis is furthest
+outside both subspaces after Intellect. It should not be quoted as evidence that
+the two spheres disagree about emotional stability until someone has separated
+those.</p>
+<h2 id="cost">Cost</h2>
+<p>The sweep ran as one A100-40GB container. <code>zoo-sphere-fa.service</code> started
+2026-09-08 13:32:04 UTC and <code>phase10_runs/sphere_results_fa.json</code> was written at
+17:25:28 UTC: 3.890 hours of unit wall clock, including roughly four minutes of
+image build and base-model download before the GPU did any work. At the meter's
+rate of $2.10 per GPU-hour (<code>qwen35/zoo40_meter.sh</code>, <code>RATE=2.10</code>) that is an
+upper bound of <strong>$8.17</strong>. The box-wide meter cannot confirm this: as many as 16
+containers were active during the window (<code>phase10_runs/zoo40_meter.log</code>,
+2026-09-08T14:31:03Z), so its $2251.20 to $2346.57 movement over the same period
+is mostly other work.</p>
+<p>The FA run was slower per point than the PC run (about 3.1 minutes against about
+1.7) because its responses are longer — 1389.7 mean characters against 1261.2
+(<code>#coherence.len_mean</code>) — and generation is capped by tokens, not time.</p>
+<p>Judging cost is OpenRouter, not Modal: 101 calls to <code>anthropic/claude-sonnet-4.5</code>.</p>
+<h2 id="where-it-is-rendered">Where it is rendered</h2>
+<p><code>qwen35/build_sphere_page.py</code> now takes <code>--suffix</code> (<code>""</code> for the PC sphere,
+<code>_fa</code> for this one) and <code>--html</code>. It writes <code>analysis/sphere_page_fa.json</code>
+(874,865 bytes) and the standalone <code>qwen35/sphere_page/index_fa.html</code>, served at
+/sphere-fa.html. The standalone page shares no asset with the blog page on
+purpose: the blog page's <code>_js.txt</code> colours sphere landmarks by Big Five name,
+which is wrong on a sphere whose axes are factors.</p>
+<p>Verified against the PC sphere before use: re-running the refactored builder with
+no arguments reproduces <code>analysis/sphere_page.json</code> byte for byte.</p>
+<h2 id="the-72-points-on-the-models-own-metric">The 72 points on the model's own metric</h2>
+<p><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> measured the Fisher norm of all 72 of these directions. They
+run from 0.1716923166559369 to 0.49828560642407 with median 0.2608319173143098
+(<code>qwen35/analysis/fisher_norms.json#comparisons.sphere_band</code>), and take the top
+twelve places among the 124 directions measured. Two results follow, and they
+point in opposite directions. F predicts how far a point moves the judged
+persona: against the distance of each point's five-scale profile from the
+72-point centroid, Spearman +0.3706669239179368, permutation p
+0.0014499275036248187 over n = 72
+(<code>#correlation_with_degeneration.sphere_judged_profile_distance</code>). F does not
+predict whether the point loops: against the recomputed loop rate at alpha 1.5,
+Spearman -0.1015 at p 0.3957
+(<code>#correlation_with_degeneration.sphere_alpha1.5</code>). Curvature at the base point
+and damage at alpha 1.5 are different quantities.</p>
+<p>Related: <a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a>, <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>,
+<a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/build_sphere_spec_fa.py</code></li><li><code>qwen35/sphere_sweep.py</code></li><li><code>qwen35/sphere_to_eval.py</code></li><li><code>qwen35/build_sphere_page.py</code></li><li><code>qwen35/analysis/sphere_layout_fa.json</code></li><li><code>qwen35/analysis/sphere_page_fa.json</code></li><li><code>qwen35/phase10_runs/sphere_spec_fa.json</code></li><li><code>qwen35/phase10_runs/sphere_sweep_spec_fa.json</code></li><li><code>qwen35/phase10_runs/sphere_results_fa.json</code></li><li><code>qwen35/phase10_runs/judged_sphere_fa.json</code></li><li><code>qwen35/phase10_runs/sphere_fa.log</code></li><li><code>qwen35/phase10_runs/judge_sphere_fa.log</code></li><li><code>qwen35/results/fa_qwen35.json#solutions.centred_k5.ss_loadings.oblimin</code></li><li><code>qwen35/phase10_runs/steer_spec.json#ref</code></li><li><code>qwen35/phase10_runs/steer_spec2_7a.json</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/analysis/sphere_isokl.json</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

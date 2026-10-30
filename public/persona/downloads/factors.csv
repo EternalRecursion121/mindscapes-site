@@ -1,0 +1,6 @@
+key,title,ss_loading_oblimin,best_goldberg_target,best_congruence,phi_E,phi_A,phi_C,phi_ES,phi_I,phi_Eval
+FA_Warmth,Warmth,10.7621,Agreeableness,0.6555,-0.0459,0.6555,-0.1056,0.1522,0.0027,0.2947
+FA_Competence,Competence,8.4219,Conscientiousness,0.5744,-0.0520,-0.0582,0.5744,0.0267,0.2143,0.3154
+FA_FearfulWithdrawal,Timidity,7.0203,EmotionalStability,0.4049,0.3380,-0.0926,0.0183,0.4049,-0.0239,0.2883
+FA_Arousal,Arousal,6.8145,Extraversion,0.5389,0.5389,0.0755,-0.1687,-0.3483,-0.0339,0.0284
+FA_Imagination,Imagination,5.7988,Intellect,0.6823,0.0895,0.0352,-0.1396,-0.0898,0.6823,0.2583

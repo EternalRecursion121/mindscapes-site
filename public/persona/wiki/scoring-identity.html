@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scoring data against a LoRA direction in one backward pass · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Scoring data against a LoRA direction in one backward pass</h1><p class="summary">An exact identity that turns &quot;how much does this data train toward a direction?&quot; into a directional derivative computable in one backward pass per batch, validated against a central finite difference at r = 0.9999992.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-identity">The identity</a></li>
+<li><a href="#making-it-batched-and-exact-at-once">Making it batched and exact at once</a></li>
+<li><a href="#why-it-is-faithful-to-dpo">Why it is faithful to DPO</a></li>
+<li><a href="#validation">Validation</a></li>
+<li><a href="#the-three-implementation-traps">The three implementation traps</a></li>
+<li><a href="#where-it-is-used">Where it is used</a></li>
+<li><a href="#identity-versus-approximation-added-2026-09-09">Identity versus approximation (added 2026-09-09)</a></li>
+<li><a href="#the-other-branch-forming-the-gradient-after-all-added-2026-09-10">The other branch: forming the gradient after all (added 2026-09-10)</a></li>
+<li><a href="#pointed-at-somebody-elses-data-added-2026-09-10">Pointed at somebody else's data (added 2026-09-10)</a></li>
+<li><a href="#recomputation-2026-09-10">Recomputation, 2026-09-10</a></li>
+</ul>
+</div>
+</div>
+<p>This page covers the method and its validation. The N x N result — every trait's
+training data scored against every trait's direction — is <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>
+territory and lives with the geometry pages.</p>
+<h2 id="the-identity">The identity</h2>
+<p><code>qwen35/align_score.py</code> states it:</p>
+<blockquote>
+<p>A LoRA starts with B = 0, so at step zero dL/dA = B^T (dL/dW) = 0 and the
+whole first update lives in B: dL/dB = G A^T, hence dW_induced ~ -eta * G A^T A.</p>
+<p>We want its overlap with a target direction dW<em> (any weighted merge of the 134
+zoo adapters, so dW</em> = B* A_0 up to A-drift):</p>
+<pre><code>&lt;dW_induced, dW*&gt;  ~  -eta &lt;G A^T A, dW*&gt;  =  -eta &lt;G A_0^T, dW* A_0^T&gt;
+                   =  -eta &lt;dL/dB, B_U&gt;,     B_U = dW* A_0^T
+</code></pre>
+<p>so the score is a plain inner product against a FIXED matrix B_U, which is
+itself a rank-64 LoRA. An inner product with a gradient is a directional
+derivative, so it never needs the gradient at all:</p>
+<pre><code>score(x) = d/d(eps) [ log p(x | W + eps*U) ] at eps = 0
+</code></pre>
+<p>— <code>qwen35/align_score.py</code></p>
+</blockquote>
+<p>The reading the project puts on it:</p>
+<blockquote>
+<p>Read plainly: <em>data that trains toward a direction is exactly data that a
+model steered along that direction finds more likely.</em> Gradient alignment and
+steering sensitivity are the same quantity seen from two sides.
+— <code>qwen35/align_score.py</code></p>
+</blockquote>
+<h2 id="making-it-batched-and-exact-at-once">Making it batched and exact at once</h2>
+<p>A directional derivative could be taken as a finite difference — two forward
+passes per target. The implementation does better:</p>
+<blockquote>
+<p>Give every (target, example) pair its own scalar eps and put them all in the
+same forward pass:</p>
+<pre><code>out = W x  +  sum_t eps[t, i] * B_t (A_0 x)          for example i
+</code></pre>
+<p>eps[t,i] touches example i only, so with loss summed over the batch a SINGLE
+backward pass leaves the complete matrix of per-example, per-target
+derivatives sitting in eps.grad. No per-example gradient, no
+253,952-dimensional sketch, no proxy model: one backward pass scores a whole
+batch against every direction simultaneously, exactly. A_0 is shared by all
+targets, so the projection x -&gt; A_0 x is computed once and reused.
+— <code>qwen35/align_score.py</code></p>
+</blockquote>
+<p>Eight random directions ride along as probes, giving a Hutchinson estimate of
+<code>||dW_induced||</code>, "which is what the norm band needs so the search cannot win by
+simply finding high-loss text" (<code>qwen35/align_score.py</code>). The same probe
+machinery is what normalises the objective in <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>.</p>
+<h2 id="why-it-is-faithful-to-dpo">Why it is faithful to DPO</h2>
+<p>The zoo was trained with DPO, so the scorer must match the recipe:</p>
+<blockquote>
+<p>At B = 0 the policy equals the reference, so the sigmoid sits at exactly 1/2
+and the first DPO gradient is proportional to grad log p(chosen) - grad log
+p(rejected). A pair therefore scores as the difference of its two halves'
+scores, faithful to the recipe that built the chart being measured against.
+— <code>qwen35/align_score.py</code></p>
+</blockquote>
+<h2 id="validation">Validation</h2>
+<p><code>qwen35/analysis/align_validate.json</code> holds the check: the analytic score
+against an honest central finite difference of two steered forward passes, over
+24 responses and three step sizes.</p>
+<ul>
+<li><code>names</code>: <code>axis_Extraversion</code>, <code>axis_Agreeableness</code>, <code>axis_Conscientiousness</code></li>
+<li><code>eps</code>: 0.003, 0.001, 0.0003</li>
+<li><code>rows</code>: 24 entries, each <code>{id, analytic: [3 floats], fd: {eps: [3 floats]}}</code></li>
+</ul>
+<p>Example row (<code>align_validate.json#rows[?id=="dependable#35"]</code>): analytic
+[-51.6357421875, 53.0369873046875, 14.596061706542969] against
+fd at eps 0.003 [-51.60013961791992, 53.070068359375, 14.617919921875]. The
+agreement is visibly tight at eps 0.003 and 0.001 and loosens at 0.0003, which
+is the expected float-precision behaviour of a central difference at small step.</p>
+<p><strong>The headline correlation is r = 0.9999992.</strong> It is stated in
+<code>.garden/notes/scoring-data-against-a-lora-direction.md</code>:</p>
+<blockquote>
+<p>Validated against an honest central finite difference of two steered forward
+passes: <strong>r = 0.9999992</strong> over 24 responses and three step sizes.</p>
+</blockquote>
+<p>and it appears on the blog page as "Checked against an honest central finite
+difference of two steered forward passes, over 24 held-out responses and three
+step sizes, the two agree to a correlation of 0.9999992"
+(<code>qwen35/build_blog_page.py</code>).</p>
+<p><strong>Provenance caution.</strong> <code>build_blog_page.py:1411</code> reads it as
+<code>corr = v.get("corr", 0.9999992)</code> from <code>analysis/align_validate.json</code> — and that
+file has no <code>corr</code> key (its top-level keys are <code>names</code>, <code>rows</code>, <code>eps</code>). The
+number rendered on the current blog page is therefore the hard-coded fallback,
+not a value read from the validation file. The underlying rows are present and
+the figure is recomputable from them, but no file stores it. Quote it as a
+number from the <code>.garden</code> note and the page builder, not from
+<code>align_validate.json</code>.</p>
+<h2 id="the-three-implementation-traps">The three implementation traps</h2>
+<p>From <code>.garden/notes/scoring-data-against-a-lora-direction.md</code>:</p>
+<ul>
+<li>"The hooks stay installed during plain generation, where there is no eps.
+  Return <code>out</code> unchanged if <code>state["eps"] is None</code>."</li>
+<li>"<strong>Clear eps after every scoring call.</strong> Left set, it is applied to the next
+  generation with the wrong batch size. Cost: one crashed run."</li>
+<li>"A full <code>log_softmax</code> over a 152k vocabulary is ~3 GB of fp32 per batch before
+  backward. Use <code>logit[target] - logsumexp(logits)</code> chunked over the sequence."</li>
+</ul>
+<p>And one performance trap from the objective side: "Contract eps into the target
+stack FIRST (<code>tb,tor-&gt;bor</code>) or you build a (T, batch, seq, d_out) tensor and
+OOM."</p>
+<h2 id="where-it-is-used">Where it is used</h2>
+<ul>
+<li>The N x N experiment: 134 traits x 500 preference pairs each, scored against
+  every direction — <code>zoo-align.service</code>, inputs
+  <code>phase10_runs/align_items.json</code>, <code>align_targets.json</code>, <code>align_val.json</code>,
+  outputs <code>analysis/align_scores.json</code> (9.1 MB) and <code>analysis/align_summary.json</code>.
+  The blog page describes it as "Every one of the 134 traits was trained on 500
+  preference pairs. Score all 67,000 of them — 5,360 sampled here — against
+  every direction, and ask whether a trait's own data comes top on its own
+  direction." (<code>qwen35/build_blog_page.py</code>). The result is on
+  <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</li>
+<li>The data search of <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>, which maximises the same
+  score.</li>
+</ul>
+<p>Related: <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>,
+<a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>, <a class="wl" href="glossary.html">Glossary</a>.</p>
+<h2 id="identity-versus-approximation-added-2026-09-09">Identity versus approximation (added 2026-09-09)</h2>
+<p>The directional-derivative identity and the one-backward-pass trick are exact (checked: median relative error 0.14% against a central finite difference at step 0.003 over 72 values, <code>analysis/align_validate.json#rows</code>; the correlation of 0.999999 is expected for two evaluations of the same derivative and only certifies the code). What is approximate is reading the score as a prediction of where a trained adapter lands: exact for the first step of plain gradient descent, while the zoo trains 13 AdamW steps, and Adam's first step is close to the sign of the gradient. The project's evidence that the proxy works for this short-run recipe is empirical: the in-sample 134/134 on <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> (the 40 pairs are drawn from each trait's training data, so it is a consistency check) and the selected-data training on <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>. It should not be expected to hold for long fine-tunes. The blog page's previously printed validation figure 0.9999992 was a hard-coded fallback (<a class="wl" href="superseded-claims.html">Superseded claims</a> 1c); it now computes the number from the rows.</p>
+<p>See <a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a> (2026-09-09): the first-order score of a dataset forecasts the judged behaviour of the adapter trained on it across the 100 judged zoo datasets.</p>
+<p>See <a class="wl" href="probe-adapters.html">Probe adapters as a data-audit instrument</a> (2026-09-10): the same identity pointed at directions that
+name a DATA FAILURE MODE rather than a personality. Three adapters were trained
+for <code>overhedging</code>, <code>padding</code> and <code>false_certainty</code> and used to score a
+Dolci-Instruct-SFT sample. One of the three tracks a blind judge (AUC
+0.6488095238095238 on the unbiased bucket, beating all 20 random-merge nulls) at
+about a quarter of the judge's cost per thousand examples; two do not. That page
+also records the boundary the failures mark: the score reads what a completion
+does, not whether the prompt warranted it.</p>
+<h2 id="the-other-branch-forming-the-gradient-after-all-added-2026-09-10">The other branch: forming the gradient after all (added 2026-09-10)</h2>
+<p>This identity exists so that no per-example gradient is ever formed. It scores
+data against any direction someone names, for free. <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a> takes the
+opposite branch to find directions nobody named, and forms the per-pair <code>dL/dB</code>
+explicitly, then reduces it from
+<strong>72,450,048</strong> numbers to 6,944 by an EKFAC projection. It uses the same fact
+this page rests on (at <code>B = 0</code> the whole first update lives in <code>B</code>) and the same
+per-sample trick in a different form: a forward hook stashes <code>h = A_0 x</code>, a
+tensor hook on the module output supplies <code>delta</code>, and
+<code>scale * einsum("bso,bsr-&gt;bor", delta, h)</code> is the exact per-sequence gradient for
+a whole batch from one backward pass. Checked against autograd on real
+zero-initialised <code>B</code> parameters at <strong>max relative error 3.9576232779836573e-07</strong>
+over all 248 modules
+(<code>qwen35/analysis/gradient_atoms.json#extraction.autograd_check</code>).</p>
+<p>The two branches meet again at the end: once the atoms exist, putting each one
+back into weight space and scoring it against the 134 adapters and the named
+directions is this page's inner product in a different guise, and
+<code>gradient_atoms_on_modal.py::weightspace</code> computes it exactly, without forming a
+<code>d_out x d_in</code> matrix.</p>
+<h2 id="pointed-at-somebody-elses-data-added-2026-09-10">Pointed at somebody else's data (added 2026-09-10)</h2>
+<p><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> is the first use of this identity on a corpus the project
+did not build: 12,524 <code>allenai/Dolci-Instruct-DPO</code> preference pairs and 11,030
+<code>allenai/Dolci-Instruct-SFT</code> completions against 63 directions. It reproduces
+one N x N cell inside the run as a check (<code>trait_agreeable</code>, Pearson r
+0.9998979852827974 against <code>analysis/nxn_scores.json</code>,
+<code>analysis/dolci_scores_dpo.json#anchor_cell</code>), and it added five things to the
+scorer that this page's readers should know exist, in the copy
+<code>qwen35/dolci_score.py</code>: multi-turn prompts, single-completion items, token-budget
+batching, timestamps, and <code>use_cache=False</code>. It also measured the memory law that
+<code>align_score.py</code>'s comment could only guess at — a flat 25.1 GB fixed cost at 63
+targets plus about 17.4 MB per token-slot of batch times sequence, linear
+(<code>qwen35/phase10_runs/dolci_probe.log.*</code>).</p>
+<h2 id="recomputation-2026-09-10">Recomputation, 2026-09-10</h2>
+<p><a class="wl" href="superseded-claims.html">Superseded claims</a> L10 records that the blog builder carried r 0.9999992 as
+a fallback literal because <code>qwen35/analysis/align_validate.json</code> has no <code>corr</code>
+key. Recomputed on 2026-09-10 from that file's 24 <code>rows</code> (each with <code>analytic</code>
+for three targets and <code>fd</code> at three step sizes, 72 values per step): Pearson r
+between analytic and finite-difference values is 0.9999992 at eps 0.003 (median
+relative error 0.0014), 0.9999911 at eps 0.001 (0.0035) and 0.999931 at eps
+0.0003 (0.0125). The literal was right for eps 0.003; the post quotes it with
+the step size and the sample.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/align_score.py</code></li><li><code>qwen35/analysis/align_validate.json</code></li><li><code>.garden/notes/scoring-data-against-a-lora-direction.md</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/phase10_runs/align_val.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

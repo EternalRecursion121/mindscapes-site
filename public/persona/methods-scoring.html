@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scoring training data · Persona Geology</title>
+<meta name="description" content="Reading a dataset against a direction in one backward pass">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--f0:var(--ag);--f1:var(--co);--f2:var(--es);--f3:var(--ex);--f4:var(--in);}</style>
+</head>
+<body class="ms">
+<header class="ms-bar">
+  <a class="ms-brand" href="index.html">Persona Geology</a>
+  <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
+</header>
+<main class="ms-main">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Scoring training data</h1><p class="lede">Reading a dataset against a direction in one backward pass</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p>An exact identity turns the question "how much does this data train toward a chosen weight-space
+direction?" into a directional derivative computable in one backward pass per batch. It was
+validated against a central finite difference at r&nbsp;=&nbsp;0.9999992 before use.</p>
+<p>Run N&nbsp;&times;&nbsp;N &mdash; every trait's preference pairs against every trait's adapter
+direction &mdash; 134 of 134 traits rank their own adapter
+first, and 133 of 134 after column standardisation. The
+runners-up are not random: they carry Big Five structure that nothing in the test required.</p>
+<p>The same machinery was run forwards, as data selection: an evolutionary search for preference
+data that points at a chosen direction, then four adapters trained on the selected arms. Each arm
+landed closest to the direction its data was selected for, 3 of 3 on the preregistered comparison.</p></div></div></details><section class="band"><div class="sec-head"><h2>The full record</h2></div><div class="plate"><ul class="sources" style="font-family:var(--sans);font-size:0.95rem;columns:2;column-gap:2rem"><li><a href="wiki/scoring-identity.html">scoring-identity</a></li><li><a href="wiki/n-by-n-scoring.html">n-by-n-scoring</a></li><li><a href="wiki/optimised-data-and-verify.html">optimised-data-and-verify</a></li><li><a href="wiki/distillation-check.html">distillation-check</a></li><li><a href="wiki/paper-gradient-projection-lineage.html">paper-gradient-projection-lineage</a></li></ul></div></section>
+</main>
+<footer class="ms-foot">
+  <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
+  <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
+  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
+</footer>
+<script>addEventListener('load',function(){setTimeout(function(){
+document.querySelectorAll('.plate').forEach(function(p){
+ if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
+ b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
+
+</body>
+</html>

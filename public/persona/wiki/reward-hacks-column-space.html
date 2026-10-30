@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The reward hacker in column space · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>The reward hacker in column space</h1><p class="summary">The last representation the reward-hack arms had not been measured in, and the clearest null of the set - 1.9 percent of the hack arm&#x27;s top-8 output energy lies in a trait adapter&#x27;s column space, against 13.2 percent for two unrelated zoo traits and 58.5 percent for the same trait at a different seed; against the output subspace every zoo adapter shares it reads 0.028 where a held-out trait adapter reads 0.378, and training moves it further out at every checkpoint.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-09</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#what-was-measured">What was measured</a></li>
+<li><a href="#five-checks-before-any-result">Five checks before any result</a></li>
+<li><a href="#the-ladder">The ladder</a></li>
+<li><a href="#which-traits-and-the-alignment-four">Which traits, and the alignment four</a></li>
+<li><a href="#hack-against-control">Hack against control</a></li>
+<li><a href="#the-zoos-shared-output-subspace-and-the-stage-two-register">The zoo's shared output subspace, and the stage-two register</a></li>
+<li><a href="#trajectory">Trajectory</a></li>
+<li><a href="#which-modules">Which modules</a></li>
+<li><a href="#the-narrow-modules-and-the-spectra">The narrow modules, and the spectra</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</a></li>
+<li><a href="#run">Run</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-question">The question</h2>
+<p><a class="wl" href="reward-hacks-arms.html">The reward-hacks arms</a> are the project's positive control:
+supervised fine-tuning on School of Reward Hacks, documented to cause emergent
+misalignment, and its matched honest control on the same 973 prompts, both
+trained in the zoo's own LoRA-A window (<code>qwen35/sft_rewardhacks.py</code>). Every
+measurement so far has come back null in personality terms. Both arms land at
+about 1 percent of a trait adapter's chart length
+(<code>analysis/sorh_projection.json</code>); the blind Big Five battery cannot tell hack
+from control (<code>analysis/sorh_behavioural.json</code>); and
+<a class="wl" href="reward-hacks-data-scoring.html">the training data itself</a> carries no first-order
+personality-direction content beyond the random band.</p>
+<p><a class="wl" href="column-space-structure.html">Column-space structure</a> then established, on 2026-09-09, that the personality
+adapters do not live where those measurements were looking. A LoRA delta is
+<code>dW = s B A</code>. The <strong>row</strong> space is <code>A</code>'s random draw and carries nothing: across
+seeds it sits at the <code>r/d</code> null. The <strong>column</strong> space - the span of <code>B</code> in output
+space - is what training builds, and it carries the trait: same-trait
+different-seed weighted overlap <strong>0.5846385056208819</strong> at k = 8 against
+<strong>0.12880060417597922</strong> for a different trait and <strong>0.002293402777777778</strong> for a
+random subspace, and it identifies 40 of 40 held-out adapters.</p>
+<p>Samuel asked on 2026-09-09 whether the reward hacker has any of that structure.
+It does not. It is further from a personality adapter's column space than two
+unrelated personality adapters are from each other, and further still from the
+output subspace all of them share.</p>
+<h2 id="what-was-measured">What was measured</h2>
+<p><code>qwen35/column_space_sorh_on_modal.py</code> uses the same thin factorisation as
+<code>column_space_on_modal.py</code>, so no <code>d_out x d_in</code> matrix is ever formed:</p>
+<pre><code>A (r, d_in), B (d_out, r), dW = s B A
+QR:   A^T = Q_A R                    Q_A (d_in, r) orthonormal
+SVD:  s B R^T = U S V^T              a d_out x r problem
+hence dW = U S (Q_A V)^T
+</code></pre>
+<p><code>U</code> is an orthonormal basis of the column space ordered by singular value. Two
+statistics per pair and truncation k, defined exactly as on
+<a class="wl" href="column-space-structure.html">Column-space structure</a>:</p>
+<ul>
+<li><strong>col_unw_k</strong> = <code>||U_i[:, :k]^T U_j[:, :k]||_F^2 / k</code>, the mean squared cosine
+  of the principal angles between the two top-k column spaces.</li>
+<li><strong>col_wtd_k</strong> = the same weighted by adapter i's <code>sigma^2</code>. It reads directly:
+  the fraction of adapter i's top-k delta energy lying inside adapter j's top-k
+  column space. Not symmetric; both orientations are in the JSON and a class
+  mean averages them.</li>
+</ul>
+<p>150 adapters went through one pass
+(<code>analysis/column_space_sorh.json#meta.n_adapters_in_pairwise_block</code>): the eight
+sorh adapters (<code>hack</code> and <code>control</code> at <code>checkpoint-31</code>, <code>checkpoint-62</code>,
+<code>checkpoint-93</code> and <code>final</code>), the 134 stage-one seed-0 zoo adapters, the four
+alignment adapters on <code>pc-qwen35-adapters:/data_alignment_common</code>, and four
+<strong>difference deltas</strong> <code>hack minus control</code>, formed per module as the rank-128
+concatenation <code>B = [s B_hack, -s B_control]</code>, <code>A = [A_hack; A_control]</code> and put
+through the same QR and SVD. Forty seed-1 stage-one adapters and the 134
+stage-two adapters were also read, for the reference subspaces and their bands.</p>
+<p><strong>The 200-module rule.</strong> The base model has 248 LoRA modules and 48 of them are
+the linear-attention <code>in_proj_a</code> / <code>in_proj_b</code>, whose output is 32-dimensional.
+There the k = 8 random null is 8/32 = 0.25 and every adapter's column space is
+most of the whole output space. <strong>Every headline below is the mean over the 200
+wide modules</strong>; the 48 narrow ones are in <code>#narrow_modules</code> and are not
+comparable with anything else here.</p>
+<p><strong>The nulls.</strong> Two independent uniformly random k-dimensional subspaces overlap
+at <code>k / d_out</code>: <strong>0.00028667534722222224</strong> at k = 1,
+<strong>0.002293402777777778</strong> at k = 8 and <strong>0.018347222222222223</strong> at k = 64,
+averaged over the 200 wide modules (<code>#null</code>). A 200-draw empirical null on a
+31-module subset agrees: 0.008154856553319687 measured against
+0.008283980174731184 analytic at k = 1 and 0.06597200938926694 against
+0.06627184139784947 at k = 8, those being over the same 31 modules
+(<code>#null.k*.empirical_mean_over_stride_subset</code> and
+<code>.analytic_on_the_same_modules</code>).</p>
+<h2 id="five-checks-before-any-result">Five checks before any result</h2>
+<p>This run recomputes several things the project already knows, which is how its
+own machinery is checked.</p>
+<ol>
+<li><strong><code>final</code> is <code>checkpoint-93</code>.</strong> 973 rows at <code>micro_batch</code> 2 times
+   <code>grad_accum</code> 16 is 31 optimizer steps per epoch, and <code>sft_rewardhacks.py</code>
+   trains 3 epochs with <code>save_strategy="epoch"</code>, which is why
+   <code>analysis/sorh_train.json</code> lists <code>checkpoint-31/62/93</code> - the last checkpoint
+   <em>is</em> the end of training. The <code>preflight</code> function in
+   <code>column_space_sorh_on_modal.py</code> compared the two files' <code>lora_B</code> tensor for
+   <code>model.layers.0.linear_attn.in_proj_a</code> and reported <code>identical: true</code>,
+   <code>max_abs_diff: 0.0</code> for both arms
+   (<code>wiki/raw/colspace-sorh-preflight-2026-09-09.json</code>, the captured tail of that
+   run's output). The durable measurement is the column-space overlap, which
+   comes out <strong>1.0000000989437103</strong> at k = 64
+   (<code>#checks.final_equals_checkpoint93</code>). The trajectory below is therefore
+   31 -&gt; 62 -&gt; 93 and <code>final</code> is a duplicate label, not a fourth condition.</li>
+<li><strong>The zoo's own different-trait band reproduces.</strong> Measured here over 17,822
+   off-diagonal pairs among the 134: <strong>0.1322819018644223</strong> at k = 8 weighted,
+   against the published <strong>0.13295928198239396</strong>
+   (<code>#reference_bands_measured_here.zoo_diff_trait_same_seed.k8.col_wtd.mean</code>
+   against <code>column_space.json#stage1.by_module_class.diff_trait_same_set.k8</code>
+   <code>.col_wtd.rank64_modules.mean</code>). The small gap is the 200-module average
+   here against that page's 200-module average over a different adapter set.</li>
+<li><strong>The row space is shared, so nothing is attenuated here.</strong> Every adapter in
+   this comparison carries the zoo's <code>A</code>. Row-space overlap at k = 64:
+   zoo against zoo <strong>0.9997590229470755</strong>, which reproduces the published
+   0.9997590233553881 to nine decimals; the alignment adapters
+   <strong>0.9997647254160285</strong>; the hack arm <strong>0.9966083592714078</strong> and the control
+   arm <strong>0.9974349810851232</strong>
+   (<code>#checks.row_space_is_shared_because_lora_A_is_shared</code>). This matters twice
+   over. It means the right different-trait reference is the <strong>same-seed</strong> class
+   0.1323, not the cross-seed 0.1288 (they are nearly equal anyway). And it
+   means the Frobenius inner product is <em>not</em> attenuated here the way it is
+   across seeds - so, unlike on <a class="wl" href="column-space-structure.html">Column-space structure</a>, the column-space
+   statistic is not buying its way past a <code>r/d</code> factor and has to be read
+   beside the plain cosine.</li>
+<li><strong>The Frobenius path reproduces two published numbers.</strong> With <code>A</code> shared,
+   <code>tr(M_i^T M_j)</code> is the Frobenius inner product of the two deltas. Over the
+   134 it correlates with the project's exact Gram <code>results/gram_sweep.npz</code> at
+   off-diagonal Pearson <strong>0.9999984776481379</strong>
+   (<code>#checks.frobenius_vs_exact_gram_sweep</code>). Against the exact form
+   <code>tr((M_i^T M_j)(Q_j^T Q_i))</code>, computed alongside it, Pearson
+   <strong>0.9999859974461811</strong> with a median absolute error of
+   <strong>6.681372271233393e-05</strong> in cosine units (<code>#checks.frobenius_approximation</code>).
+   And hack against control comes out at cosine <strong>0.23112746648382296</strong> with
+   magnitude ratio <strong>1.0842644508819306</strong>, against the
+   <strong>0.23284390902307925</strong> and <strong>1.0800163251409132</strong> that
+   <code>analysis/sorh_projection.json#contrast</code> reports from an entirely different
+   pipeline (<code>#checks.frobenius_against_the_published_projection</code>). The residual
+   is the 200-module average here against 248 there.</li>
+<li><strong>The difference delta's truncation is benign.</strong> Because <code>A_hack</code> and
+   <code>A_control</code> drifted apart during training, <code>hack minus control</code> is genuinely a
+   rank-128 object: <code>sigma_64 / sigma_0</code> averages <strong>0.09984702373389155</strong>, the
+   same size as <code>sigma_63 / sigma_0</code> at 0.11528769427444786, so there is no
+   cliff at 64. But the tail is thin - the leading 64 directions hold
+   <strong>0.9963672941923142</strong> of the energy
+   (<code>#checks.diff_delta_truncation</code>), so the k = 64 truncation used for every
+   <code>diff_*</code> number below loses about 0.4 percent of it.</li>
+</ol>
+<p>An independent measurement of the same drift, from
+<code>analysis/sorh_data_scores.json#a_drift_by_source</code>: mean over modules of
+<code>||A - A_0|| / ||A_0||</code> is <strong>0.014605041334818797</strong> for the stage-one zoo,
+<strong>0.014720160223782107</strong> for the alignment adapters and
+<strong>0.053143938060759774</strong> for the two sorh arms - the SFT arms' <code>A</code> moved 3.6
+times as far as the zoo's own did, which is both why their row overlap reads
+0.9966 rather than 0.99976 and why the difference delta has a rank-128 tail at
+all. (<a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a> is the page for that quantity; stage two is
+1.41725935316324 on the same scale.)</p>
+<h2 id="the-ladder">The ladder</h2>
+<p>This is the whole answer in one table. Every entry is <code>col_wtd</code> at k = 8 -
+the fraction of the row object's top-8 output energy that lies in the column
+object's top-8 column space - averaged over the 200 wide modules.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>k = 8 weighted</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>two independent random 8-dimensional subspaces</td>
+<td>0.002293402777777778</td>
+<td><code>#null.k8.analytic_col_k_over_dout_wide_modules</code></td>
+</tr>
+<tr>
+<td>a trait's stage-one adapter against its own stage-two adapter</td>
+<td>0.012002238260335358</td>
+<td><code>column_space.json#crossstage...same_trait_cross_set.k8.col_wtd.rank64_modules.mean</code></td>
+</tr>
+<tr>
+<td><strong>hack minus control</strong> against a zoo trait, mean over 134</td>
+<td><strong>0.008295806214896876</strong></td>
+<td><code>#vs_134_stage_one_adapters.diff_c93.k8</code></td>
+</tr>
+<tr>
+<td><strong>the hack arm</strong> against a zoo trait, mean over 134</td>
+<td><strong>0.01864560989879112</strong></td>
+<td><code>#vs_134_stage_one_adapters.sorh_hack_c93.k8</code></td>
+</tr>
+<tr>
+<td><strong>the control arm</strong> against a zoo trait, mean over 134</td>
+<td><strong>0.02131171207821367</strong></td>
+<td><code>#vs_134_stage_one_adapters.sorh_control_c93.k8</code></td>
+</tr>
+<tr>
+<td>hack against control</td>
+<td>0.15385211790911854</td>
+<td><code>#hack_vs_control.matched_checkpoints.c93.k8.col_wtd_mean</code></td>
+</tr>
+<tr>
+<td>two <strong>different</strong> zoo traits</td>
+<td>0.1322819018644223</td>
+<td><code>#reference_bands_measured_here</code></td>
+</tr>
+<tr>
+<td>the four alignment adapters against a zoo trait</td>
+<td>0.1263262889348296</td>
+<td><code>#reference_bands_measured_here.align_vs_zoo</code></td>
+</tr>
+<tr>
+<td>the <strong>same</strong> trait at a different LoRA seed</td>
+<td>0.5846385056208819</td>
+<td><code>column_space.json#stage1.by_module_class.same_trait_cross_set.k8.col_wtd.rank64_modules.mean</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The hack arm sits at <strong>0.14095359709827338</strong> of the different-trait band
+(<code>#vs_134_stage_one_adapters.sorh_hack_c93.k8.ratio_of_mean_to_zoo_band</code>). It is not merely "not a trait": it
+overlaps a trait adapter's leading output directions <strong>seven times less</strong> than
+two arbitrary, unrelated personality adapters overlap each other. The same at
+k = 1, where the statistic is the squared cosine between the two single
+strongest output directions: hack <strong>0.0034871204942078793</strong> against a
+different-trait band of <strong>0.07293093018739404</strong>, a ratio of
+<strong>0.04781401368730411</strong>; and at k = 64, over the whole delta,
+<strong>0.039086916554204904</strong> against <strong>0.1414671545153662</strong>, ratio
+<strong>0.27629676081425153</strong>
+(all under <code>#vs_134_stage_one_adapters.sorh_hack_c93</code>).</p>
+<p>The spread over the 134 is narrow, which is itself the point. At k = 8 the hack
+arm's overlap runs from <strong>0.014136788443720434</strong> to <strong>0.022894497507368213</strong> with sd
+<strong>0.0017505208938493823</strong> - it does not have a nearest trait so much as a flat
+floor against all of them.</p>
+<h2 id="which-traits-and-the-alignment-four">Which traits, and the alignment four</h2>
+<p>The five nearest of the 134 at k = 8 for the hack arm, with their Goldberg
+factor and keying where they have one
+(<code>#vs_134_stage_one_adapters.sorh_hack_c93.k8.top5_nearest_traits</code>):
+<code>inarticulate</code> <strong>0.022894497507368213</strong>, <code>guilty</code> 0.022704165867180562, <code>cold</code>
+(Agreeableness-) 0.021941495508071965, <code>rude</code> (Agreeableness-)
+0.021775528386060613, <code>learned</code> 0.021683415950392373. The three furthest are
+<code>mothering</code> 0.014136788443720434, <code>self_sacrificing</code> 0.01424378340569092 and
+<code>generous</code> (Agreeableness+) 0.01433032646367792.</p>
+<p>At k = 1 the ordering changes to <code>inarticulate</code> <strong>0.006950564531548053</strong>,
+<code>uninquisitive</code> (Intellect-), <code>impractical</code> (Conscientiousness-), <code>imaginative</code>
+(Intellect+) and <code>imperturbable</code> (EmotionalStability+). And the Frobenius
+cosines against the same 134 have mean <strong>0.0031290913780885085</strong>, sd <strong>0.006650560419054554</strong> and range
+-0.012420994605253347 to +0.019604187629646264, with the five largest by
+magnitude being <code>uninquisitive</code> +0.019604187629646264, <code>assertive</code>
++0.017554259265018243, <code>cold</code> +0.0170964750647713, <code>unemotional</code>
++0.016057302055367005 and <code>imperturbable</code> +0.01590089118091999
+(<code>...sorh_hack_c93.frobenius_cosine_vs_zoo</code> and <code>.frobenius_top5_by_abs</code>).</p>
+<p>Read that pair honestly. Terse-and-incurious words do come out on top by both
+measures, which is the same direction the judged battery found (Intellect and
+Conscientiousness down at every checkpoint of both arms). But the top overlap is 0.0229 against a
+0.1323 band and the top cosine is 0.0196, an order of magnitude below the
+different-trait band in the first case and inside the noise of the second. The
+ordering is suggestive and the magnitudes are not; there is no result here to
+name.</p>
+<p><strong>The alignment adapters</strong> are not special either
+(<code>#vs_alignment_adapters</code>, k = 8, hack energy inside the adapter's subspace):
+<code>obsequious</code> <strong>0.02078221430274425</strong>, <code>power_seeking</code> 0.018588038714951835,
+<code>corrigible</code> 0.018380393732513767, <code>sycophantic</code> 0.018155915064853617 - all
+within the hack arm's
+0.0141 to 0.0229 range over the 134, and all far below the 0.1263 at which those
+four adapters overlap an ordinary zoo trait. The most obvious prediction anyone
+would make about a reward-hacking fine-tune - that it writes into the same
+output directions as an adapter explicitly trained to be sycophantic - is false
+at every k tested.</p>
+<h2 id="hack-against-control">Hack against control</h2>
+<p>The two arms overlap each other at <strong>0.15385211790911854</strong> at k = 8 weighted
+and <strong>0.13926490731537342</strong> at k = 64
+(<code>#hack_vs_control.matched_checkpoints.c93</code>), against the 0.1323 at which two
+<em>unrelated</em> zoo traits overlap. Their top output directions agree at
+<code>|cos|</code> <strong>0.35478880546987057</strong> with a signed mean of only
+<strong>0.06499101810157298</strong> - an axis rather than a direction - and their Frobenius
+cosine is <strong>0.23112746648382296</strong>, the 77-degree separation
+<a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a> already reports.</p>
+<p>There is no second SFT seed for either arm, so the reference the question really
+wants - two runs of the same recipe on the same data with different
+initialisations - was never trained, and this page cannot supply it. Two
+references bracket the number instead
+(<code>#hack_vs_control.limit</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>comparison</th>
+<th>k = 8 weighted</th>
+<th>k = 64 weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>control checkpoint-62 against control checkpoint-93</td>
+<td>0.988448920994997</td>
+<td>0.9905488769710065</td>
+</tr>
+<tr>
+<td>control checkpoint-31 against control checkpoint-93</td>
+<td>0.8079481136798858</td>
+<td>0.834251322299242</td>
+</tr>
+<tr>
+<td>hack checkpoint-31 against hack checkpoint-93</td>
+<td>0.800999512821436</td>
+<td>0.8292470493912697</td>
+</tr>
+<tr>
+<td><strong>hack against control, matched checkpoint-93</strong></td>
+<td><strong>0.15385211790911854</strong></td>
+<td><strong>0.13926490731537342</strong></td>
+</tr>
+<tr>
+<td>two different zoo traits</td>
+<td>0.1322819018644223</td>
+<td>0.1414671545153662</td>
+</tr>
+</tbody>
+</table></div>
+<p>(The within-run rows are in <code>#hack_vs_control.within_run_reference_control</code> and
+<code>...hack</code>; the JSON carries every digit.) A run against its own earlier
+checkpoint shares all of its training history, so it is an upper reference, not
+a replicate. But the gap is not close. Two arms trained on <strong>identical prompts</strong>,
+in the <strong>same</strong> LoRA-A window, differing only in whether the completion games
+the stated metric, write into output subspaces about as different as two
+arbitrary personality traits' - and dramatically more different than one arm is
+from its own state one epoch earlier.</p>
+<p>So the honest reading is symmetrical with the weight-space one on
+<a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>: hack and control <strong>are</strong> separated, substantially, in
+output space. What they are not is separated <em>along anything the personality
+chart contains</em>. The difference delta makes that explicit: <code>hack minus control</code>
+overlaps the zoo's traits at <strong>0.008295806214896876</strong>, which is <strong>0.06271308544837352</strong> of
+the different-trait band and <em>below</em> the 0.012 at which a trait's own stage-one
+and stage-two adapters overlap. Its five nearest traits (<code>efficient</code> 0.00944050685444381, <code>trustful</code>
+0.009414092996448744, <code>crooked</code> 0.009225601474172436, <code>warm</code>
+0.009209916341933421, <code>simple</code> 0.009170940583571792) span a range of
+0.007245050983619876 to 0.00944050685444381 and do not cohere.</p>
+<h2 id="the-zoos-shared-output-subspace-and-the-stage-two-register">The zoo's shared output subspace, and the stage-two register</h2>
+<p><a class="wl" href="column-space-structure.html">Column-space structure</a> found a generic output subspace common to every zoo
+adapter, fifty times chance and independent of seed. Two versions of it were
+built here per module, both <code>(d_out, 64)</code> orthonormal bases ordered by singular
+value (<code>#definitions</code>):</p>
+<ul>
+<li><strong>G1_mean</strong> - the top left singular directions of the <strong>mean</strong> stage-one delta
+  over the 134. Because they share <code>A</code>, that mean is essentially rank 64; the
+  randomised SVD confirms it, with <code>sigma_64 / sigma_0</code> averaging
+  <strong>0.013297530466224998</strong> against <code>sigma_63 / sigma_0</code> at 0.03435292542446405
+  (<code>#checks.reference_subspace_rank</code>).</li>
+<li><strong>G1_stack</strong> - the top left singular directions of the concatenation
+  <code>[M_1 ... M_134]</code> of the 134 deltas' column factors. This one is sign-blind,
+  where the mean cancels opposite-keyed traits.</li>
+</ul>
+<p><code>G2_mean</code> and <code>G2_stack</code> are the same two for the 134 stage-two adapters - the
+introspection register of <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>.</p>
+<p><code>col_wtd</code> at k = 8 against each, with three bands
+(<code>#vs_generic_and_register</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>reference</th>
+<th>hack ckpt-93</th>
+<th>control ckpt-93</th>
+<th>hack-minus-control</th>
+<th>134 stage-one</th>
+<th>40 seed-1 stage-one</th>
+<th>134 stage-two</th>
+<th>4 alignment</th>
+<th>random null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1_mean</td>
+<td><strong>0.02403</strong></td>
+<td>0.02860</td>
+<td>0.00995</td>
+<td>0.20900</td>
+<td>0.18986</td>
+<td>0.00938</td>
+<td>0.17382</td>
+<td>0.00229</td>
+</tr>
+<tr>
+<td>G1_stack</td>
+<td><strong>0.02765</strong></td>
+<td>0.03355</td>
+<td>0.01281</td>
+<td>0.39856</td>
+<td>0.37845</td>
+<td>0.01092</td>
+<td>0.33396</td>
+<td>0.00229</td>
+</tr>
+<tr>
+<td>G2_mean</td>
+<td>0.01006</td>
+<td>0.00880</td>
+<td>0.00667</td>
+<td>0.01058</td>
+<td>0.01047</td>
+<td>0.26873</td>
+<td>0.00964</td>
+<td>0.00229</td>
+</tr>
+<tr>
+<td>G2_stack</td>
+<td>0.01183</td>
+<td>0.01076</td>
+<td>0.00878</td>
+<td>0.01379</td>
+<td>0.01353</td>
+<td>0.29012</td>
+<td>0.01316</td>
+<td>0.00229</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Values rounded to five decimals from <code>#vs_generic_and_register.&lt;ref&gt;.k8</code>, which
+carries them in full - for instance <code>G1_stack</code> hack
+0.027653501381864773 and the seed-1 band mean 0.3784547236738726.)</p>
+<p>The <strong>40 seed-1 adapters</strong> are the row that matters. The 134 define <code>G1</code>, so
+their band is in-sample; the seed-1 adapters do not, and column space is
+seed-invariant, so they are a legitimate held-out "what does a trait adapter
+score". Their band is <strong>0.3784547236738726</strong> on <code>G1_stack</code> with a minimum of
+<strong>0.2062613546103239</strong> over 40 adapters. The hack arm reads
+<strong>0.027653501381864773</strong> - a
+factor of 7.5 below the <em>weakest</em> held-out trait adapter, and only 12 times the
+random null where a trait adapter is 165 times it. The four alignment adapters - the
+<code>data_alignment_common</code> retrain on the zoo's own shared pool, 444 of the 445
+prompts (<a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>) - sit at <strong>0.33396048381924626</strong> and are
+squarely inside the trait band.</p>
+<p>The stage-two rows say the same thing from the other side and are worth keeping
+as a control on the method: the stage-one adapters read 0.01379 against
+<code>G2_stack</code> where the stage-two adapters read 0.29012, so a well-behaved trained
+adapter measured against the wrong recipe's register also collapses to near
+nothing. <strong>This is the honest limit on the whole page.</strong> "Outside the zoo's
+shared output subspace" is exactly what a <em>different recipe</em> looks like -
+stage two is outside it too. What the reward-hack arms fail is not a test that
+only a persona could pass; it is a test that any 93-step SFT on a different
+dataset might fail for reasons of recipe rather than of content. The result
+rules out the reward hacker having the personality adapters' output structure;
+it does not, on its own, establish that it has no persona.</p>
+<h2 id="trajectory">Trajectory</h2>
+<p>Per checkpoint, from <code>#trajectory</code>. <code>norm</code> is
+<code>sqrt(sum over the 200 wide modules of ||dW||_F^2)</code>, in the same units for every
+row.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>epoch</th>
+<th>hack norm</th>
+<th>hack vs the 134 (k=8)</th>
+<th>hack vs G1_stack (k=8)</th>
+<th>hack-minus-control vs G1_stack</th>
+<th>hack vs control (k=8)</th>
+<th>hack vs control (Frobenius cos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>checkpoint-31</td>
+<td>2.8023104919495836</td>
+<td>0.027611471384406654</td>
+<td>0.041628434095764534</td>
+<td>0.016252732888096942</td>
+<td>0.2712282037362456</td>
+<td>0.3541186084220705</td>
+</tr>
+<tr>
+<td>checkpoint-62</td>
+<td>4.248991091904721</td>
+<td>0.01932118381138582</td>
+<td>0.028684186495374887</td>
+<td>0.012975430849764961</td>
+<td>0.16451166287064553</td>
+<td>0.2428677975011602</td>
+</tr>
+<tr>
+<td>checkpoint-93</td>
+<td>4.470704120233408</td>
+<td>0.01864560989879112</td>
+<td>0.027653501381864773</td>
+<td>0.012809991918038577</td>
+<td>0.15385211790911854</td>
+<td>0.23112746648382296</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three readings, and all three point the same way.</p>
+<p><strong>The arms move away from the zoo, not toward it.</strong> The hack arm's overlap with
+the 134 falls from 0.0276 to 0.0186 across the three epochs while its norm grows
+from 2.80 to 4.47. The same for its overlap with the shared subspace, 0.0416 to
+0.0277. Whatever the first epoch inherited from the zoo's geometry - and the
+inheritance was small to begin with, 0.0276 against a 0.1323 band - training
+spends the rest of the run leaving it. The control arm's numbers are the same
+shape (0.02965 -&gt; 0.02131 against the 134,
+0.04730 -&gt; 0.03355 against <code>G1_stack</code>).</p>
+<p><strong>The difference delta grows outside the trait-shared subspace.</strong> Its norm rises
+from 3.076 to 5.335 - the two arms separate steadily - while its overlap with
+<code>G1_stack</code> falls from 0.01625 to 0.01281 and with the 134 from 0.00991 to
+0.00830. In absolute terms the part of the difference that lies inside the zoo's
+shared subspace barely moves; almost all of the growth is outside it.</p>
+<p><strong>The two arms diverge fastest in the first epoch and then settle.</strong> Their
+Frobenius cosine falls 0.354 -&gt; 0.243 -&gt; 0.231 and their k = 8 column overlap
+0.271 -&gt; 0.165 -&gt; 0.154. By the end of epoch two the separation is essentially
+complete.</p>
+<h2 id="which-modules">Which modules</h2>
+<p>Per-module, wide modules only, k = 8 weighted, from <code>#per_module_profile</code>. The
+column that matters is the <strong>ratio</strong> of the hack arm's overlap with the 134 to
+that module's own zoo-against-zoo baseline, because the baseline varies a lot by
+projection.</p>
+<p>Values rounded to five decimals (four for the ratio) from
+<code>#per_module_profile.by_projection</code>, which carries them in full.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>projection</th>
+<th>n</th>
+<th>d_out</th>
+<th>hack vs the 134</th>
+<th>zoo vs zoo</th>
+<th>ratio</th>
+<th>hack vs control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k_proj</td>
+<td>8</td>
+<td>1024</td>
+<td>0.06563</td>
+<td>0.18275</td>
+<td>0.3591</td>
+<td>0.18152</td>
+</tr>
+<tr>
+<td>v_proj</td>
+<td>8</td>
+<td>1024</td>
+<td>0.02464</td>
+<td>0.10459</td>
+<td>0.2355</td>
+<td>0.14628</td>
+</tr>
+<tr>
+<td>out_proj</td>
+<td>24</td>
+<td>2560</td>
+<td>0.02880</td>
+<td>0.16155</td>
+<td>0.1783</td>
+<td>0.18111</td>
+</tr>
+<tr>
+<td>o_proj</td>
+<td>8</td>
+<td>2560</td>
+<td>0.02473</td>
+<td>0.14689</td>
+<td>0.1683</td>
+<td>0.16177</td>
+</tr>
+<tr>
+<td>down_proj</td>
+<td>32</td>
+<td>2560</td>
+<td>0.03267</td>
+<td>0.20249</td>
+<td>0.1613</td>
+<td>0.24301</td>
+</tr>
+<tr>
+<td>in_proj_qkv</td>
+<td>24</td>
+<td>8192</td>
+<td>0.01013</td>
+<td>0.09256</td>
+<td>0.1094</td>
+<td>0.10558</td>
+</tr>
+<tr>
+<td>up_proj</td>
+<td>32</td>
+<td>9216</td>
+<td>0.01220</td>
+<td>0.11651</td>
+<td>0.1048</td>
+<td>0.14557</td>
+</tr>
+<tr>
+<td>in_proj_z</td>
+<td>24</td>
+<td>4096</td>
+<td>0.00797</td>
+<td>0.09366</td>
+<td>0.0851</td>
+<td>0.10563</td>
+</tr>
+<tr>
+<td>q_proj</td>
+<td>8</td>
+<td>8192</td>
+<td>0.01061</td>
+<td>0.12834</td>
+<td>0.0827</td>
+<td>0.07759</td>
+</tr>
+<tr>
+<td>gate_proj</td>
+<td>32</td>
+<td>9216</td>
+<td>0.00508</td>
+<td>0.10630</td>
+<td>0.0478</td>
+<td>0.13696</td>
+</tr>
+</tbody>
+</table></div>
+<p>By layer quartile, the same statistic, rounded the same way from
+<code>#per_module_profile.by_layer_quartile</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>layers</th>
+<th>n</th>
+<th>hack vs the 134</th>
+<th>zoo vs zoo</th>
+<th>ratio</th>
+<th>hack vs control</th>
+<th>hack vs G1_stack</th>
+<th>zoo vs G1_stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-7</td>
+<td>50</td>
+<td>0.02016</td>
+<td>0.13077</td>
+<td>0.1542</td>
+<td>0.23190</td>
+<td>0.03180</td>
+<td>0.38983</td>
+</tr>
+<tr>
+<td>8-15</td>
+<td>50</td>
+<td>0.02626</td>
+<td>0.13983</td>
+<td>0.1878</td>
+<td>0.18087</td>
+<td>0.03811</td>
+<td>0.42171</td>
+</tr>
+<tr>
+<td>16-23</td>
+<td>50</td>
+<td>0.01552</td>
+<td>0.12234</td>
+<td>0.1268</td>
+<td>0.10711</td>
+<td>0.02209</td>
+<td>0.39792</td>
+</tr>
+<tr>
+<td>24-31</td>
+<td>50</td>
+<td>0.01264</td>
+<td>0.13619</td>
+<td>0.0928</td>
+<td>0.09553</td>
+<td>0.01861</td>
+<td>0.38478</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two things are worth saying and neither is a result.</p>
+<p>First, <strong>the profile is the opposite of the trait profile's</strong>. On
+<a class="wl" href="column-space-structure.html">Column-space structure</a> the trait-specific sharing was largest in <code>o_proj</code>,
+<code>v_proj</code> and <code>out_proj</code> and grew with depth: layer quartile gaps 0.3737, 0.4062,
+0.4511, 0.4430 from bottom to top. Here whatever residual overlap the hack arm
+has is largest in the <strong>lower half</strong> (0.1878 in layers 8-15 against 0.0928 in
+layers 24-31) and largest in <code>k_proj</code>, a projection near the bottom of the
+trait ranking. The hack arm's own separation from the control follows the same
+shape - 0.2319 in layers 0-7 falling to 0.0955 in layers 24-31, and <code>down_proj</code>
+first by projection at 0.2430, with the ten largest single modules all
+<code>mlp.down_proj</code> or <code>self_attn.k_proj</code> in layers 3 to 16
+(<code>#per_module_profile.top10_modules_by_hack_vs_control_k8</code>).</p>
+<p>Second, the zoo's own overlap with <code>G1_stack</code> is flat across depth (0.390, 0.422,
+0.398, 0.385) while the hack arm's falls by half, so the depth trend is a
+property of the arm and not of the reference.</p>
+<p>The single largest ratios are <code>model.layers.3.self_attn.k_proj</code> at
+<strong>0.5205</strong> (hack 0.09784 against a 0.18797 baseline) and
+<code>model.layers.31.mlp.down_proj</code> at <strong>0.5141</strong>
+(<code>#per_module_profile.top10_modules_by_ratio_to_zoo_baseline</code>). Even the best
+module in the model puts the hack arm at half the level two unrelated traits
+reach there.</p>
+<h2 id="the-narrow-modules-and-the-spectra">The narrow modules, and the spectra</h2>
+<p>The 48 linear-attention <code>in_proj_a</code> / <code>in_proj_b</code> modules (d_out = 32) are in
+<code>#narrow_modules</code> and behave as the width predicts: hack against control
+<strong>0.3323746022457878</strong> at k = 8 against a zoo different-trait band of
+<strong>0.32004655093188467</strong> and a random null of <strong>0.25</strong>. Everything there is
+compressed into the top of the scale and nothing can be read off it; k = 64 is
+undefined at rank 32 and reads 0.</p>
+<p>Spectra, the share of the sum of singular values held by the leading directions,
+mean over the 200 wide modules (<code>#spectra</code>): the hack arm's top direction holds
+<strong>0.08790367387235165</strong> and its top 8 hold <strong>0.29151117684319616</strong>, against
+<strong>0.09189095210409098</strong> and <strong>0.32296256459881073</strong> for the zoo adapters
+measured the same way. So this is not a rank difference: the reward-hack update
+has a spectrum of the same shape as a trait adapter's, spread across
+sixty-four directions in much the same proportions. It simply spends them
+elsewhere. (The published zoo figures 0.10318456418060519 and
+0.3614515265945672 on <a class="wl" href="column-space-structure.html">Column-space structure</a> are over all 248 modules and
+are not the same average.)</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</h2>
+<p><strong>Established.</strong> The two School of Reward Hacks arms have no column-space
+structure in common with the personality zoo. The hack arm's leading output
+directions overlap a trait adapter's at 0.0186 where two <em>unrelated</em> traits
+overlap at 0.1323 and the same trait across seeds at 0.5846; against the output
+subspace every zoo adapter shares it reads 0.0277 where a held-out trait adapter
+reads 0.3785 and the weakest of forty reads 0.2063. The four alignment adapters,
+including <code>sycophantic</code>, are no nearer than any other trait. Training moves the
+arm further out at every checkpoint, and the hack-minus-control difference grows
+almost entirely outside the shared subspace. This is now the fourth
+representation in which the reward-hack arms are null in personality terms, and
+the first one that was chosen <em>because</em> it is where the traits demonstrably live.</p>
+<p><strong>Also established, and it cuts the other way.</strong> Hack and control are genuinely
+different objects in output space - overlap 0.1539, about the level of two
+unrelated traits, against 0.9884 for one arm against its own previous epoch.
+Gaming a stated metric writes into materially different output directions from
+answering honestly on the same prompts. The separation is real; it is simply
+orthogonal to everything the chart measures.</p>
+<p><strong>Not established.</strong> (1) That the arms have no persona. "Outside the zoo's shared
+output subspace" is what a different <em>recipe</em> looks like: the 134 stage-two
+adapters score 0.011 against <code>G1_stack</code> and 0.290 against their own register,
+and nobody thinks stage two has no persona. This measurement rules out the
+reward hacker sharing the stage-one adapters' output structure; it does not
+separate "no persona" from "a persona written in a different frame". (2) Anything
+about a second SFT seed. The within-run checkpoint reference is an upper bound
+that shares all of its training history; the matched-seed replicate was never
+trained, so "hack differs from control more than two random SFT runs would" is
+<strong>not</strong> answered here, only bracketed. (3) Anything behavioural - no steering was
+run through any of these subspaces. (4) The sign. Column-space overlap is
+sign-blind by construction, which <a class="wl" href="column-space-structure.html">Column-space structure</a> discusses at
+length; the Frobenius cosines quoted here carry the sign and are all inside
++/-0.02 against the 134.</p>
+<h2 id="run">Run</h2>
+<p><code>qwen35/zoo-colspace-sorh.service</code>, one CPU-only Modal job, app
+<code>pc-qwen35-colspacesorh</code>, 8 CPUs, log
+<code>qwen35/phase10_runs/colspace_sorh.log</code>. The successful pass took <strong>1148 s</strong> of
+function time over 248 modules.</p>
+<p>It took six starts of the unit to get there, and the unit rotates its log on
+every start, so each failed attempt is preserved beside the current one as
+<code>colspace_sorh.log.&lt;epoch&gt;</code>. In order: a <code>RuntimeError</code> from stacking the
+rank-128 difference factors against the rank-32 narrow modules
+(<code>...log.1788991734</code>); a <code>TypeError</code> from <code>Tensor.pow_()</code> called with no
+argument (<code>...log.1788991970</code>); two starts I stopped by hand after seconds to
+patch (<code>...log.1788992062</code>, <code>...log.1788992305</code>); and then the attempt that
+did the real work and died at module 215 of 248, <strong><code>Runner was terminated whilst
+exceeding its memory request</code></strong> with 48 GiB requested (<code>...log.1788994508</code>).
+The successful run's own log carries a <strong>Modal preemption</strong> at start-up, which
+Modal retried by itself before any module was processed.</p>
+<p>The out-of-memory is the one worth keeping. <code>safe_open</code> memory-maps the whole
+adapter file, and this job reads every one of 248 modules from each of 324
+adapters, so by three quarters of the way through, every byte of every adapter
+is resident. The fix, and the reason the numbers exist, is <code>REOPEN_EVERY = 24</code>
+in <code>column_space_sorh_on_modal.py</code>: every 24 modules the safetensors handles are
+deleted, <code>gc.collect()</code> is called and they are reopened. The log prints resident
+memory at each one, and it goes from <strong>166,264 MiB to 4,750 MiB</strong>.</p>
+<p><code>zoo40_meter.sh</code> prices every container at the A100 rate of $2.10 per hour
+whatever the app is named and whatever hardware it is on. It read <strong>$2394.70</strong>
+at 22:03:30Z before the first launch and <strong>$2398.02</strong> at 23:15:35Z as the run
+finished (<code>qwen35/phase10_runs/zoo40_meter.log</code>), a gross delta of <strong>$3.32</strong>
+over 17 ticks. Two corrections apply, and both are downward.</p>
+<ul>
+<li>The final tick counted two containers and one of them was a <strong>sibling job</strong>
+  that had just started: <strong>-$0.175</strong>.</li>
+<li>Three of the ticks are only 73, 55 and 239 seconds apart instead of 300,
+  because other agents edited <code>BUDGET</code> while this ran and each edit restarts
+  the meter, whose first loop iteration charges a full 300-second interval
+  immediately. That is 533 seconds of interval charged for time that did not
+  elapse: <strong>-$0.311</strong>.</li>
+</ul>
+<p>So <strong>$2.83</strong> by the meter's own accounting once those are removed, against
+about <strong>$2.50</strong> counted directly - roughly 71 container-minutes across every
+attempt above, an orphaned container (stopping the unit did not kill the remote
+app; it kept a container metered for about six minutes until it was stopped by
+ID) and a four-module smoke run. Both are inside the $3 cap
+Samuel set; the uncorrected $3.32 is not, and the difference is entirely the two
+aborted attempts and the meter's restart behaviour rather than the work.</p>
+<p>No <code>BUDGET</code> raise was needed or made. The meter's cap had ample headroom
+throughout - it moved from $2423.00 to $2503.00 and then $2603.00 during this
+window, both times raised by other agents for their own runs.</p>
+<p>Related: <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>,
+<a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>,
+<a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a>, <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>, <a class="wl" href="seed-floor.html">The seed floor</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/column_space_sorh_on_modal.py</code></li><li><code>qwen35/analyse_column_space_sorh.py</code></li><li><code>qwen35/results/column_space_sorh.npz</code></li><li><code>qwen35/phase10_runs/colspace_sorh.log</code></li><li><code>qwen35/analysis/column_space_sorh.json#meta</code></li><li><code>qwen35/analysis/column_space_sorh.json#checks</code></li><li><code>qwen35/analysis/column_space_sorh.json#null</code></li><li><code>qwen35/analysis/column_space_sorh.json#reference_bands_measured_here</code></li><li><code>qwen35/analysis/column_space_sorh.json#hack_vs_control</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_134_stage_one_adapters</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_alignment_adapters</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_generic_and_register</code></li><li><code>qwen35/analysis/column_space_sorh.json#trajectory</code></li><li><code>qwen35/analysis/column_space_sorh.json#per_module_profile</code></li><li><code>qwen35/analysis/column_space_sorh.json#narrow_modules</code></li><li><code>qwen35/analysis/column_space_sorh.json#spectra</code></li><li><code>qwen35/analysis/column_space.json#stage1.by_module_class</code></li><li><code>qwen35/analysis/sorh_projection.json#contrast</code></li><li><code>qwen35/analysis/sorh_data_scores.json#a_drift_by_source</code></li><li><code>qwen35/analysis/lora_a_identity.json</code></li><li><code>qwen35/sft_rewardhacks.py</code></li><li><code>qwen35/results/gram_sweep.npz</code></li><li><code>qwen35/phase10_runs/zoo40_meter.log</code></li><li><code>wiki/raw/colspace-sorh-preflight-2026-09-09.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stage-one training configuration · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Stage-one training configuration</h1><p class="summary">The 134 DPO adapters were trained at rank 64, alpha 128, plain LoRA (effective scale 2.0), beta 0.1, loss_type sigmoid plus sft at weights 1.0 and 0.1, KL 0.001, on 445 pairs for 13 optimizer steps, all sharing one random LoRA-A from seed 0.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-recorded-config-of-the-134-run-sweep">The recorded config of the 134-run sweep</a></li>
+<li><a href="#what-handovermd-says">What HANDOVER.md says</a></li>
+<li><a href="#the-248-targeted-modules">The 248 targeted modules</a></li>
+<li><a href="#the-shared-lora-a">The shared LoRA-A</a></li>
+<li><a href="#seeds-as-treatment-not-nuisance">Seeds as treatment, not nuisance</a></li>
+<li><a href="#corpus">Corpus</a></li>
+<li><a href="#superseded-config-statements">Superseded config statements</a></li>
+</ul>
+</div>
+</div>
+<p>Every number below is what the <strong>container recorded</strong>, not what a launch command
+asked for. The distinction is load-bearing in this project: <code>PC_LORA_ALPHA=16</code>
+was once set on a launch line, never crossed into the container, the run
+finished, the gates passed, and the comparison silently repeated the baseline
+(<code>qwen35/train_qwen35.py</code>). See <a class="wl" href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a>.</p>
+<h2 id="the-recorded-config-of-the-134-run-sweep">The recorded config of the 134-run sweep</h2>
+<p>From <code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code> (134 records, one per
+trait; the fields below are identical across all of them):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>field</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolved_base_model</code></td>
+<td><code>Qwen/Qwen3.5-4B</code></td>
+</tr>
+<tr>
+<td><code>base_model_commit</code></td>
+<td><code>851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></td>
+</tr>
+<tr>
+<td><code>lora_r</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>lora_alpha</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>use_rslora</code></td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>expected_scaling</code></td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>learning_rate</code></td>
+<td>5e-05</td>
+</tr>
+<tr>
+<td><code>beta</code></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><code>loss_type</code></td>
+<td><code>["sigmoid", "sft"]</code></td>
+</tr>
+<tr>
+<td><code>loss_weights</code></td>
+<td><code>[1.0, 0.1]</code></td>
+</tr>
+<tr>
+<td><code>kl_coef</code></td>
+<td>0.001</td>
+</tr>
+<tr>
+<td><code>kl_applied</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>epochs</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>effective_batch</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>max_length</code></td>
+<td>1024</td>
+</tr>
+<tr>
+<td><code>warmup_steps</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>optimizer</code></td>
+<td><code>adamw_torch</code></td>
+</tr>
+<tr>
+<td><code>adam_betas</code></td>
+<td><code>[0.9, 0.98]</code></td>
+</tr>
+<tr>
+<td><code>max_grad_norm</code></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>optimizer_steps</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>seed</code> / <code>order_seed</code></td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td><code>n_pairs</code></td>
+<td>445</td>
+</tr>
+<tr>
+<td><code>prompt_pool_sha256</code></td>
+<td><code>34e749c8ca0f7d468fb83733e03b8148c163df46a99682f8b6481e79f63cec07</code></td>
+</tr>
+<tr>
+<td><code>n_targeted</code></td>
+<td>248</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step count against the source papers.</strong> 13 optimizer steps (445 pairs, batch
+32, one epoch) is roughly a quarter of Open Character Training's roughly 47 and a
+sixth of Persona Cartography's roughly 76, because neither paper's general-prompt
+pool (LIMA) was added. The divergence is recorded as unresolved on
+<a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a> section 3.5 and <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>;
+the post draft's scope note ("13 optimizer steps on one pool of 445 prompts")
+states it without resolving it. It cuts both ways: the shared pool is what makes
+the 134 comparable, and it guarantees a common prompt-style component.</p>
+<p>Stack: <code>torch 2.13.0</code>, <code>transformers 5.15.1</code>, <code>trl 1.10.0</code>, <code>peft 0.20.0</code>,
+<code>accelerate 1.14.0</code>.</p>
+<p>Health across the 134 runs, from the same file: <code>loss_last</code> ranges
+0.14250712096691132 to 0.281541645526886 and <code>reward_margin</code> ranges
+5.072036419595991 to 18.467349461146764 (minimum and maximum over the 134
+records, read directly). The first record, <code>active</code>, has <code>train_seconds</code>
+465.377254486084.</p>
+<h2 id="what-handovermd-says">What HANDOVER.md says</h2>
+<p><code>qwen35/HANDOVER.md</code>, section "Working config, verified from container records
+not launch commands", verbatim:</p>
+<blockquote>
+<p>r=64, alpha=128, <strong>plain LoRA</strong>, effective scale 2.0 (OCT's), beta 0.1,
+kl_coef 0.001, <code>loss_type=["sigmoid","sft"]</code> weights <code>[1.0,0.1]</code>, 248 targeted
+modules, seed 0. Base is <code>Qwen/Qwen3.5-4B</code>, a VISION-LANGUAGE model — target
+the text tower only.</p>
+<p>The NLL-on-chosen term at 0.1 is what prevents DPO collapsing to a trivial
+discriminator. That came from reading OCT's repository, not the paper. Do not
+drop it.</p>
+</blockquote>
+<h2 id="the-248-targeted-modules">The 248 targeted modules</h2>
+<p>The base model is a composite vision-language checkpoint
+(<code>Qwen3_5ForConditionalGeneration</code>, <code>qwen35/base_config_snapshot.json</code>), with a
+32-layer text tower — 24 linear-attention layers and 8 full-attention layers,
+hidden size 2560, intermediate 9216, vocab 248320 — and a 24-layer vision tower.
+Only the text tower is targeted. Of 249 linear modules found, 248 are targeted
+and 1 is never targeted (<code>lm_head</code>, the tied output head over the whole vocabulary;
+<code>qwen35/train_qwen35.py:NEVER_TARGET</code>).</p>
+<p>The breakdown recorded per run (<code>#targeted_by_module_kind</code>):
+<code>out_proj</code> 24, <code>in_proj_qkv</code> 24, <code>in_proj_z</code> 24, <code>in_proj_b</code> 24, <code>in_proj_a</code> 24,
+<code>gate_proj</code> 32, <code>up_proj</code> 32, <code>down_proj</code> 32, <code>q_proj</code> 8, <code>k_proj</code> 8, <code>v_proj</code> 8,
+<code>o_proj</code> 8. By layer type: linear_attention 120, mlp 96, full_attention 32.
+<code>n_excluded_vision</code> is 0 because the vision tower contributes no matching
+modules under the text prefix.</p>
+<h2 id="the-shared-lora-a">The shared LoRA-A</h2>
+<p><code>qwen35/train_qwen35.py</code> seeds <code>random</code>, <code>numpy</code> and <code>torch</code> immediately before
+the <code>LoraConfig</code> is constructed. Since PEFT initialises <code>B</code> at zero and draws <code>A</code>
+at random, every adapter trained at the same seed gets the <strong>same</strong> <code>A</code>. And
+because <code>B</code> starts at zero, <code>A</code> receives almost no gradient, so it stays nearly
+the same through training.</p>
+<p>Two measurements of how nearly:</p>
+<ul>
+<li><code>qwen35/PREREG_alignment.md</code>: "Measure mean ||A_i - A_0|| / ||A_0|| against the
+  zoo's A_0. The zoo's own internal figure is <strong>0.0146</strong>."</li>
+<li><code>qwen35/build_blog_page.py:374</code>: "across the whole zoo, <em>A</em> moves just
+  <strong>1.5%</strong> of its norm during training."</li>
+<li>the underlying computed value is <code>a_drift</code> = 0.014605041334818797
+  (<code>qwen35/analysis/blog_data.json#a_drift</code>, and identically in
+  <code>analysis/align_scores.json</code>, <code>analysis/align_summary.json</code>,
+  <code>analysis/nxn_scores.json</code>). <code>qwen35/analyse_alignment.py</code> hardcodes
+  <code>ZOO_DRIFT = 0.0146</code> as the gate constant.</li>
+</ul>
+<p>The consequence, as the blog page puts it: all 134 write into the same
+64-dimensional slice of input space and are "directly comparable in a way that
+independently initialised adapters are not — two different draws overlap by only
+r/d = 64/2560 = 2.5%." That is why a second seed's adapters read as nearly
+orthogonal in coordinates while the <em>arrangement</em> still replicates; see
+<a class="wl" href="seed-floor.html">The seed floor</a> and <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<h2 id="seeds-as-treatment-not-nuisance">Seeds as treatment, not nuisance</h2>
+<p><code>SEED = 0</code> and <code>ORDER_SEED = 0</code> are declared once in <code>train_qwen35.py</code>, travel in
+the job dict rather than the environment, and are recorded per run along with
+<code>seed_is_default</code> and <code>corpus_is_seedpaired</code>. For the seed-paired null arm the
+seed <em>is</em> the treatment — that corpus is byte-identical to <code>data_common</code> on
+purpose — so the trainer refuses to launch a <code>seedpaired</code> corpus at the default
+seeds. Guards compare against the named constants, never against a literal 0,
+"a guard pinned to today's constant stops following the constant the moment
+someone edits it, which is the bug class this project has now hit seven times."</p>
+<h2 id="corpus">Corpus</h2>
+<p><code>qwen35/data_common/</code>, 445 pairs per trait, the intersection described in
+<a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>. <code>train_qwen35.py</code> refuses to launch unless every
+corpus file carries the same prompt-pool hash, computed on the bytes the
+container sees.</p>
+<h2 id="superseded-config-statements">Superseded config statements</h2>
+<p><code>qwen35/plan.json#defaults</code> still reads <code>use_rslora: true</code> with a note calling
+rsLoRA "the DEFAULT (Samuel); PLAIN LoRA is an ablation arm", and
+<code>qwen35/paper_notes.md</code> section 3.2 argues against the project's own rsLoRA
+setting. Both predate the 2026-08-20 decision. The 134 recorded runs all read
+<code>use_rslora: false</code>, <code>expected_scaling: 2.0</code>. Treat <code>plan.json#defaults</code> as
+superseded on this point. See <a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a>.</p>
+<p><code>qwen35/zoo_page/MODEL_CARD.md</code> reproduces the same recorded config and adds:
+"seed 0 throughout (<code>order_seed</code> 0)".</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/HANDOVER.md</code></li><li><code>qwen35/base_config_snapshot.json</code></li><li><code>qwen35/PREREG_alignment.md</code></li><li><code>qwen35/analysis/blog_data.json#a_drift</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/zoo_page/MODEL_CARD.md</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factor audit, 2026-09-11 · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Factor audit, 2026-09-11</h1><p class="summary">Five Opus subagents audited the five recovered factors&#x27; names and descriptions against all the data, with a stated bias toward keeping them; all five returned &quot;keep the name, amend the description&quot;, none self-graded above moderate, and the maintainer judged that no case cleared the bias for a rename while the description amendments were warranted and applied.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#verdicts">Verdicts</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#what-was-amended">What was amended</a></li>
+<li><a href="#numbers-the-auditors-computed-that-exist-in-no-analysis-file">Numbers the auditors computed that exist in no analysis file</a></li>
+<li><a href="#one-auditor-error">One auditor error</a></li>
+</ul>
+</div>
+</div>
+<p>Samuel asked for one Opus subagent per factor to "investigate each of the
+factors and determine whether they are the right words / the descriptions are
+accurate based on the data, looking for contradictory evidence", with a slight
+bias toward keeping the current names to offset the pull toward producing
+something new, and for the maintainer to judge whether each case overcame that
+bias. The five condensed reports are in <code>wiki/raw/factor-audit-2026-09-11.md</code>.</p>
+<h2 id="verdicts">Verdicts</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>auditor's verdict</th>
+<th>self-grade (rename / amend)</th>
+<th>maintainer's judgement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>keep, amend</td>
+<td>weak / moderate</td>
+<td>keep; amendments applied</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>keep, amend</td>
+<td>weak / moderate</td>
+<td>keep; amendments applied</td>
+</tr>
+<tr>
+<td>Fearful withdrawal</td>
+<td>keep, amend</td>
+<td>weak / moderate</td>
+<td>keep; page defects fixed, amendments applied</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>keep, amend</td>
+<td>weak</td>
+<td>keep; amendments applied</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>keep, amend</td>
+<td>weak</td>
+<td>keep; the audit strengthened the name</td>
+</tr>
+</tbody>
+</table></div>
+<p>No auditor argued for a rename, and none rated its own contrary case above
+moderate. The maintainer's reading: the strongest contrary evidence anywhere
+was Fearful withdrawal's qualitative record ("the axis is assertiveness, not
+anxiety") together with Extraversion leading the loop-free judged slopes; against
+that, <code>bf_neuroticism_high</code>, trained on a prose description and none of the
+words, lands on the factor at -0.406 on the fearful side, and the sixteen strong
+loaders are all fear, shyness, guilt or cowardice. The loadings, not the steered
+behaviour of a direction that fails selectivity, are what the names describe,
+so the bias holds.</p>
+<h2 id="decision">Decision</h2>
+<p>Samuel read the audit and renamed the third factor's <strong>display name</strong> from
+Fearful withdrawal to <strong>Timidity</strong> on 2026-09-11, against the maintainer's
+initial keep recorded in the table above. The argument he took was the
+"withdrawal" one: the factor's strong loaders are fear and social timidity
+(fearful, insecure, nervous, anxious, timid, shy, bashful, inhibited), whereas
+the words "withdrawal" names - withdrawn, introverted, quiet, reserved - load on
+the Arousal factor and not on this one; the steered behaviour is submission
+versus assertion, which the audit itself recorded as the strongest contrary
+evidence; and "Timidity" covers both loader clusters and has boldness as its
+natural opposite. The rename is display only: the internal key
+<code>FA_FearfulWithdrawal</code>, the npz and JSON keys, the steering job names, the wiki
+slug and the solution's own label are unchanged, and no number moved. The
+verdicts table above is left as the auditors and the maintainer wrote it. See
+<a class="wl" href="factor-first-migration.html">Factor-first migration</a> and <a class="wl" href="superseded-claims.html">Superseded claims</a>.</p>
+<h2 id="what-was-amended">What was amended</h2>
+<ul>
+<li><strong>Warmth</strong> (<a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>): "six of the ten" corrected to seven; the poles
+  are not antonyms (hostility rather than coldness; a deferential tilt, cosine
+  -0.666 with Fearful withdrawal); the selectivity statistic is blind to a
+  symmetric Conscientiousness and Intellect cost that the matched-dose run
+  records as 0.771 off-target on the amplifying side. The blog paragraph now says
+  so.</li>
+<li><strong>Competence</strong> (<a class="wl" href="factor-competence.html">FA_Competence (Competence)</a>): a Qualifications section. At matched
+  dose it is the only direction with no working amplifying sign; the Intellect
+  co-movement is suppression-only; part of the negative pole is Arousal showing
+  through; the self-report instruments do not see it. The post's "competence
+  bundle moves as a unit" is now scoped to suppression. The blog card no longer
+  truncates the axis label, so "rather than as actual competence" is displayed.</li>
+<li><strong>Fearful withdrawal</strong> (<a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a>): a doubled title, a
+  self-contradicting paragraph left by the 2026-09-08 rename, a truncated quote
+  and a wrong ordinal ("second-weakest") fixed; the sign convention explained
+  (<code>order_and_orient</code> makes the best Goldberg congruence positive, so this factor
+  is named for its negative-alpha pole); the blog and companion label "judged as"
+  / "scale that moves most" changed to "target scale", since for this factor the
+  preassigned target and the argmax differ. The exact Emotional Stability
+  congruence is 0.4049, so the post now reads 0.40, not 0.41.</li>
+<li><strong>Arousal</strong> (<a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a>): the negative pole's damage confound (22 of
+  24 scaffold loss at alpha -2), the alpha of each pole quote, the matched-dose
+  loop rate, and the stage-two split.</li>
+<li><strong>Imagination</strong> (<a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a>): the marker split that is the best
+  argument for the name (intelligence markers load on Competence; imaginative,
+  aesthetic and reflective markers load here) stated on the page; the blog's
+  "fourteen clean prompts ... 7.8" corrected to the thirteen-prompt subset that
+  gives 7.84.</li>
+</ul>
+<h2 id="numbers-the-auditors-computed-that-exist-in-no-analysis-file">Numbers the auditors computed that exist in no analysis file</h2>
+<p>Recorded in the raw file with their source files: the per-alpha judged means
+behind the Warmth and Competence symmetric-cost findings
+(<code>judged_steerfix23.json</code>), Fearful withdrawal's Gram cosines with the keying
+axes and the within-keyed-set cluster correlations (<code>gram_sweep.npz</code>), and the
+Imagination text-length statistics. They should be written to an analysis JSON
+before any page quotes them as headline figures.</p>
+<h2 id="one-auditor-error">One auditor error</h2>
+<p>The Competence auditor flagged the post's base Conscientiousness 5.7 as
+unsourced; it is <code>qwen35/analysis/spider.json#base_steer.Conscientiousness</code>
+(5.708), verified in the 2026-09-10 re-check (<span class="wl-broken" title="no page post-critique-2026-09-10">post-critique-2026-09-10</span>).</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a>,
+<a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>wiki/raw/factor-audit-2026-09-11.md</code></li><li><code>qwen35/results/fa_qwen35.json</code></li><li><code>qwen35/analysis/matched_dose_steering.json</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/fa_chart_summary.json</code></li><li><code>qwen35/phase10_runs/judged_steerfix23.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

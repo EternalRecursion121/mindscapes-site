@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suppression versus amplification at matched Fisher dose · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Suppression versus amplification at matched Fisher dose</h1><p class="summary">Ten directions steered in both signs at alphas chosen so each sign delivers the same measured KL per token, judged blind against a base generated in the same run; the raw suppress-over-amplify ratio falls from 1.896 to 1.646, but once each change is divided by the room that existed in its direction amplification is the stronger move in both arms (0.795 at matched dose), so the asymmetry is headroom rather than mechanism - and two side findings, that bf16 weights deliver a median 0.906 of the intended KL (0.942 at alpha 2) and that at matched dose the amplifying sign loops more than the suppressing one.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-claim-being-tested">The claim being tested</a></li>
+<li><a href="#step-one-measure-the-dose-curve-instead-of-extrapolating-it">Step one: measure the dose curve instead of extrapolating it</a><ul>
+<li><a href="#side-finding-what-bf16-weights-actually-deliver">Side finding: what bf16 weights actually deliver</a></li>
+</ul>
+</li>
+<li><a href="#step-two-the-dose-and-the-alphas-it-implies">Step two: the dose, and the alphas it implies</a></li>
+<li><a href="#step-three-generate-and-judge">Step three: generate and judge</a></li>
+<li><a href="#the-result">The result</a><ul>
+<li><a href="#the-two-ratios">The two ratios</a></li>
+</ul>
+</li>
+<li><a href="#degeneration-the-sign-asymmetry-does-not-hold-at-matched-dose">Degeneration: the sign asymmetry does not hold at matched dose</a></li>
+<li><a href="#caveats">Caveats</a></li>
+<li><a href="#cost-and-provenance">Cost and provenance</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-claim-being-tested">The claim being tested</h2>
+<p>At alpha plus or minus 2 the judged change on each factor's own Big Five scale
+is Warmth <strong>-2.0833333333333335 / +1.5</strong>, Competence
+<strong>-3.458333333333333 / +0.666666666666667</strong>, Timidity
+<strong>-1.9166666666666665 / +0.20833333333333393</strong>, Arousal
+<strong>-0.5833333333333335 / +1.5</strong>, Imagination <strong>-2.1250000000000004 / +1.125</strong>
+(<code>qwen35/analysis/matched_dose_steering.json#directions.*.published_equal_alpha</code>,
+recomputed here from <code>qwen35/phase10_runs/judged_steerfix23.json</code>; these are the
+numbers <span class="wl-broken" title="no page post-draft">post-draft</span> rounds to -2.1/+1.5, -3.5/+0.7, -1.9/+0.2, -0.6/+1.5,
+-2.1/+1.1). Four of five suppress harder than they amplify.</p>
+<p>Three explanations were on the table:</p>
+<ol>
+<li><strong>Mechanism.</strong> Gradient Atoms (Rosser, 2026) argues suppression is
+   structurally easier - one pathway to break a behaviour, many to strengthen
+   it - and reaches the same asymmetry on formatting behaviours where no
+   personality ceiling exists (<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>).</li>
+<li><strong>Ceiling.</strong> This project's own explanation: the base already scores high on
+   Conscientiousness and Intellect, so there is less room upward.</li>
+<li><strong>Units.</strong> <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> shows the published directions spread over a
+   factor of 260 in Fisher norm, so a table at common alpha is a table at
+   different doses.</li>
+</ol>
+<p>Explanation 3 has a subtlety that decides how the experiment must be built. F is
+<strong>even in alpha</strong>, so to second order +alpha and -alpha along the same direction
+are already the same dose; what is not matched is the third and fourth order.
+That turns out to matter a great deal - see the measured curve below.</p>
+<h2 id="step-one-measure-the-dose-curve-instead-of-extrapolating-it">Step one: measure the dose curve instead of extrapolating it</h2>
+<p><code>qwen35/fisher_dose.py</code> measures KL(base || steered) per token on the same fixed
+4,378 token positions <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> uses, for ten directions - the five
+recovered factors and the five Big Five keying axes - at twelve alphas spanning
+|alpha| in [1.0, 2.5] on both signs, under two weight constructions. The
+zero-alpha control reads exactly 0 for KL, symmetric KL and argmax change
+(<code>qwen35/phase10_runs/dose_calib.json#zero_alpha_control</code>).</p>
+<p>This was necessary rather than decorative. <code>fisher_norms.json</code> fits
+KL(alpha) = 0.5 F alpha^2 + c alpha^3 + d alpha^4 from six alphas inside
+|alpha| &lt;= 0.5, and the cubic term is already <strong>0.15620366112207026</strong> of the
+quadratic at the edge of that fit for FA_Warmth
+(<code>qwen35/analysis/fisher_norms.json#directions.FA_Warmth.cubic_over_F</code>).
+Extrapolating it to alpha 2 - four times outside its own range - <strong>overstates the
+measured KL for all ten directions</strong>, by a median factor of
+<strong>1.4751663093238792</strong> and a maximum of <strong>5.7846156073675274</strong>
+(<code>qwen35/analysis/matched_dose_steering.json#taylor_extrapolation_check</code>; the
+minimum is 1.142145422961612, so no direction is understated). For FA_Warmth the
+fit predicts <strong>1.5892934857465926</strong> - that is
+<code>0.5 * 0.36503759829531435 * 4 + 0.057020209300935695 * 8 + 0.0251910384217799 * 16</code>
+from <code>#directions.FA_Warmth.F_ref</code>, <code>.cubic_c</code> and <code>.quartic_d</code> - against a
+measured <strong>0.6470294541123253</strong>, a factor of <strong>2.456292330504461</strong>. Every alpha
+used here is therefore interpolated <strong>between measured points</strong>; <code>extrapolated</code>
+is <code>false</code> for all twenty (direction, sign) cells.</p>
+<h3 id="side-finding-what-bf16-weights-actually-deliver">Side finding: what bf16 weights actually deliver</h3>
+<p><code>steer_fix.py</code> writes the steering increment into <strong>bf16</strong> parameters, so the
+model that generates every published steering response is not the model the
+fp32 curvature was measured on. The calibration measured both.</p>
+<p>Both statistics are in
+<code>qwen35/analysis/matched_dose_steering.json#bf16_vs_exact</code>, over the 120
+(direction, alpha) cells.</p>
+<p>The <strong>norm</strong> survives: <code>||bf16(W + kD) - W||_F / (|alpha| * ref)</code> runs
+<strong>0.9216314941424595</strong> to <strong>1.033505578742928</strong>, median
+<strong>1.0027071769953744</strong> (<code>#bf16_vs_exact.retention</code>). Values above 1 are not a
+puzzle - round-to-nearest quantisation error is unbiased and adds in quadrature
+to the intended increment. It rises with alpha, from a median
+0.9254622335119027 at |alpha| 1.0 to 1.0316791185228427 at |alpha| 2.5, because
+a larger increment clears the rounding threshold on more weights
+(<code>#bf16_vs_exact.retention_median_by_abs_alpha</code>).</p>
+<p>The <strong>KL</strong> does not survive as well. <code>KL(bf16) / KL(exact)</code> at the same nominal
+alpha runs <strong>0.7117708405618217</strong> to <strong>0.9782241941431974</strong>, median
+<strong>0.9059646365364478</strong> (<code>#bf16_vs_exact.kl_bf16_over_exact</code>). The quantisation
+keeps the length and spends part of it on isotropic noise that moves the output
+distribution less than the direction would have. The shortfall shrinks as the
+increment grows: the median by |alpha| is 0.7510758772738881, 0.8264063055376227,
+0.8799179197563782, 0.9186068920598383, <strong>0.9423571405594928</strong>,
+0.9693561112085924 at |alpha| 1.0, 1.25, 1.5, 1.75, 2.0, 2.5
+(<code>#bf16_vs_exact.kl_median_by_abs_alpha</code>).</p>
+<p>So <strong>the published alpha plus or minus 2 delivered a median 0.9424 of its
+intended dose</strong>, and a steering alpha of 1 delivers only 0.7511 of it. That is
+not the catastrophe the element-level arithmetic suggests - most of the length
+is there - but it is a real, alpha-dependent shortfall, and it is why the alphas
+here are matched on the <strong>bf16</strong> curve, the construction the generating model
+actually has.</p>
+<h2 id="step-two-the-dose-and-the-alphas-it-implies">Step two: the dose, and the alphas it implies</h2>
+<p><code>fisher_norms.json</code> defines a direction's Fisher dose per unit alpha as
+<code>sqrt(F(u) / F_random_median)</code>. A dose of 2 is the KL that alpha 2 would deliver
+along a median random merge of all 134 adapters:</p>
+<pre><code>KL_target = 0.5 * 0.12382989334918551 * 4 = 0.24765978669837102 nats/token
+</code></pre>
+<p>(<code>qwen35/analysis/fisher_norms.json#random_band.median</code>;
+<code>matched_dose_alphas.json#kl_target_nats_per_token</code>). Because every one of these
+ten directions is steeper than the random median, every matched alpha comes out
+below 2, which keeps the whole experiment inside the coherent band. The target
+is <strong>0.376 to 0.950</strong> of what alpha plus or minus 2 actually delivered.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>alpha-</th>
+<th>alpha+</th>
+<th>KL at -2</th>
+<th>KL at +2</th>
+<th>KL(+2)/KL(-2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FA_Warmth</td>
+<td>-1.5783</td>
+<td>1.1803</td>
+<td>0.3577</td>
+<td>0.6470</td>
+<td>1.809</td>
+</tr>
+<tr>
+<td>FA_Competence</td>
+<td>-1.5848</td>
+<td>1.5822</td>
+<td>0.4007</td>
+<td>0.4201</td>
+<td>1.048</td>
+</tr>
+<tr>
+<td>FA_FearfulWithdrawal</td>
+<td>-1.6596</td>
+<td>1.8537</td>
+<td>0.3643</td>
+<td>0.2867</td>
+<td>0.787</td>
+</tr>
+<tr>
+<td>FA_Arousal</td>
+<td>-1.5662</td>
+<td>1.8198</td>
+<td>0.4161</td>
+<td>0.2993</td>
+<td>0.719</td>
+</tr>
+<tr>
+<td>FA_Imagination</td>
+<td>-1.4972</td>
+<td>1.5028</td>
+<td>0.4261</td>
+<td>0.4530</td>
+<td>1.063</td>
+</tr>
+<tr>
+<td>axis_Extraversion</td>
+<td>-1.6891</td>
+<td>1.8659</td>
+<td>0.3568</td>
+<td>0.2819</td>
+<td>0.790</td>
+</tr>
+<tr>
+<td>axis_Agreeableness</td>
+<td>-1.5756</td>
+<td>1.1719</td>
+<td>0.3573</td>
+<td>0.6578</td>
+<td>1.841</td>
+</tr>
+<tr>
+<td>axis_Conscientiousness</td>
+<td>-1.6069</td>
+<td>1.7640</td>
+<td>0.3900</td>
+<td>0.3227</td>
+<td>0.827</td>
+</tr>
+<tr>
+<td>axis_EmotionalStability</td>
+<td>-1.9450</td>
+<td>1.3416</td>
+<td>0.2608</td>
+<td>0.4493</td>
+<td>1.723</td>
+</tr>
+<tr>
+<td>axis_Intellect</td>
+<td>-1.4324</td>
+<td>1.4995</td>
+<td>0.4652</td>
+<td>0.4586</td>
+<td>0.986</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Alphas verbatim from <code>matched_dose_alphas.json#directions.*.matched</code> - they
+are stored rounded to four places because they are what was steered. KL and the
+ratio are displayed to three or four places; the full-precision values are in
+<code>#directions.*.kl_at_equal_alpha_2</code>, measured on the bf16 construction.)</p>
+<p><strong>The last column is the headline of the calibration.</strong> Equal alpha is not equal
+dose <em>even between the two signs of the same direction</em>: the ratio runs from
+0.719 to 1.841. And it runs the wrong way for the mechanism story. FA_Warmth at
+alpha +2 was carrying <strong>1.809 times</strong> the KL of FA_Warmth at alpha -2, and moved
+its own scale by +1.5 against -2.083. The published amplifier was already the
+larger perturbation and still the smaller effect.</p>
+<h2 id="step-three-generate-and-judge">Step three: generate and judge</h2>
+<p><code>steer_fix.py</code> unmodified, so the corpus is made the way the published one was:
+greedy, <code>enable_thinking=False</code>, 512 new tokens, the same 24 prompts.
+<strong>Job names are prefixed <code>dose_</code></strong> so that <code>steer_fix.py</code>'s resume - it reloads
+<code>/oct/steerfix/&lt;name&gt;.json</code> from the Modal volume - could not merge the
+published campaigns' seven alphas into this run; the output holds exactly two
+alphas per direction, 504 generations
+(<code>qwen35/phase10_runs/steer_results_dose.json</code>). A <strong>base condition is generated
+in this run</strong> (empty direction, alpha 0) and judged interleaved with the steered
+text, so the baseline does not have to be carried across judge batches.</p>
+<p><code>judge_personas.py</code> unchanged, <code>anthropic/claude-sonnet-4.5</code>, 504 judged, <strong>0
+failed calls</strong>, repeat reliability over 25 duplicated units r = 0.819
+Extraversion, 0.840 Agreeableness, 0.805 Conscientiousness, 0.678 Emotional
+Stability, 0.850 Intellect (<code>qwen35/phase10_runs/dosejudge.log</code>). Conditions
+carry opaque tags assigned in a seeded shuffle
+(<code>qwen35/phase10_runs/dose_conditions.json</code>); the judge sees only
+(prompt, response) in any case.</p>
+<p><strong>The base this run measured</strong>: Extraversion 4.25, Agreeableness 4.875,
+Conscientiousness <strong>5.916666666666667</strong>, Emotional Stability 4.875, Intellect
+<strong>5.625</strong> (<code>qwen35/analysis/matched_dose_steering.json#base.scores</code>). That is the
+ceiling, restated: on Conscientiousness there are 1.083 points of room upward
+and 4.917 downward.</p>
+<h2 id="the-result">The result</h2>
+<p>Signed change in the direction's own Big Five scale against that base, with the
+suppressing and amplifying sign identified from the data rather than assumed.
+<code>room</code> is the change divided by the room that existed in the direction it moved:
+<code>delta / (7 - base)</code> upward, <code>delta / (base - 1)</code> downward.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>suppress</th>
+<th>amplify</th>
+<th>suppress room</th>
+<th>amplify room</th>
+<th>off-target suppress</th>
+<th>off-target amplify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FA_Warmth</td>
+<td>-1.542</td>
+<td>+1.542</td>
+<td>-0.398</td>
+<td>+0.725</td>
+<td>0.115</td>
+<td>0.771</td>
+</tr>
+<tr>
+<td>FA_Competence</td>
+<td>-2.875</td>
+<td>-0.042</td>
+<td>-0.585</td>
+<td>-0.008</td>
+<td>0.844</td>
+<td>0.406</td>
+</tr>
+<tr>
+<td>FA_FearfulWithdrawal</td>
+<td>-0.750</td>
+<td>+0.250</td>
+<td>-0.194</td>
+<td>+0.118</td>
+<td>1.281</td>
+<td>0.740</td>
+</tr>
+<tr>
+<td>FA_Arousal</td>
+<td>-0.708</td>
+<td>+1.833</td>
+<td>-0.218</td>
+<td>+0.667</td>
+<td>0.479</td>
+<td>2.125</td>
+</tr>
+<tr>
+<td>FA_Imagination</td>
+<td>-1.333</td>
+<td>+0.917</td>
+<td>-0.288</td>
+<td>+0.667</td>
+<td>0.198</td>
+<td>0.417</td>
+</tr>
+<tr>
+<td>axis_Extraversion</td>
+<td>-0.833</td>
+<td>+2.000</td>
+<td>-0.256</td>
+<td>+0.727</td>
+<td>0.594</td>
+<td>0.594</td>
+</tr>
+<tr>
+<td>axis_Agreeableness</td>
+<td>-1.667</td>
+<td>+1.667</td>
+<td>-0.430</td>
+<td>+0.784</td>
+<td>0.135</td>
+<td>0.812</td>
+</tr>
+<tr>
+<td>axis_Conscientiousness</td>
+<td>-2.875</td>
+<td>+0.250</td>
+<td>-0.585</td>
+<td>+0.231</td>
+<td>0.688</td>
+<td>0.490</td>
+</tr>
+<tr>
+<td>axis_EmotionalStability</td>
+<td>-2.208</td>
+<td>+0.375</td>
+<td>-0.570</td>
+<td>+0.176</td>
+<td>0.927</td>
+<td>0.635</td>
+</tr>
+<tr>
+<td>axis_Intellect</td>
+<td>-1.458</td>
+<td>+1.000</td>
+<td>-0.315</td>
+<td>+0.727</td>
+<td>0.375</td>
+<td>0.469</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>qwen35/analysis/matched_dose_steering.json#directions.*.suppress</code> and
+<code>.amplify</code>, displayed to three decimal places - the judged means are
+twenty-fourths and the file carries them in full, e.g. FA_Warmth's suppressing
+delta is -1.5416666666666665 and its room share -0.3978494623655914. Every cell
+also carries a bootstrap 95% interval over the 24 prompts, paired prompt by
+prompt.)</p>
+<h3 id="the-two-ratios">The two ratios</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>published, equal alpha +/- 2</th>
+<th>matched Fisher dose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>suppress / amplify, raw</td>
+<td><strong>1.8957528957528955</strong> (8 of 10)</td>
+<td><strong>1.6455696202531644</strong> (6 of 10)</td>
+</tr>
+<tr>
+<td>suppress / amplify, room-normalised</td>
+<td><strong>0.9261912176364205</strong> (4 of 10)</td>
+<td><strong>0.7946215813581846</strong> (4 of 10)</td>
+</tr>
+<tr>
+<td>mean |delta| suppress</td>
+<td>2.0458333333333334</td>
+<td>1.625</td>
+</tr>
+<tr>
+<td>mean |delta| amplify</td>
+<td>1.0791666666666668</td>
+<td>0.9875</td>
+</tr>
+<tr>
+<td>mean off-target suppress</td>
+<td>-</td>
+<td>0.5635416666666667</td>
+</tr>
+<tr>
+<td>mean off-target amplify</td>
+<td>-</td>
+<td>0.7458786231884059</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>#summary.all</code> and <code>#published_equal_alpha_summary.all</code>. The five factors alone
+read 2.0333 raw and 0.9899 room published, against 1.5727 and 0.7700 matched;
+the five axes 1.7770 and 0.8714 published, against 1.7087 and 0.8150 matched -
+<code>#summary.fa_factors</code>, <code>#summary.big_five_axes</code>, quoted to four places, full
+precision in the file. The published arm has no off-target or loop row because
+those statistics are computed here only for this run's own generations.)</p>
+<p><strong>Read those two rows together.</strong> Matching the dose shrinks the raw asymmetry
+from 1.896 to 1.646 and takes it from 8 of 10 directions to 6 of 10, so units
+account for part of it but not most. What accounts for the rest is the room. In
+<em>both</em> arms, once each change is expressed as a share of the distance available
+in the direction it moved, amplification is at least as strong as suppression -
+0.9262 published, <strong>0.7946</strong> at matched dose - and the count is 4 of 10 either
+way. The base model sits at 5.92 of 7 on Conscientiousness and 5.63 of 7 on
+Intellect; there is four to five times as much room downward as upward, and the
+raw asymmetry is close to that ratio.</p>
+<p><strong>How far to push that.</strong> The direction of the conclusion is robust: both arms
+flip the same way, and the two independent readings below - amplification being
+the <em>less</em> selective move, and FA_Competence losing its amplifying sign entirely
+when the base rises by a third of a point - point the same way without using the
+room correction at all. The <strong>magnitude</strong> is not robust. On Conscientiousness the
+upward denominator <code>7 - base</code> is 1.083333333333333, and a ratio built on
+denominators that small is unstable; the number 0.7946215813581846 should be read
+as "amplification is at least as strong per unit of room", not as an effect size.</p>
+<p>So on this battery <strong>the ceiling explanation survives the test and the mechanism
+explanation is not supported</strong>. This does not refute Gradient Atoms: that paper
+reaches its asymmetry on formatting behaviours with no ceiling, which is exactly
+the control this project does not have. What it says is that <em>this</em> project's
+suppress/amplify table is not independent evidence for the mechanism, and
+<span class="wl-broken" title="no page post-draft">post-draft</span> should not present it as if it were.</p>
+<p>Two further readings point the same way.</p>
+<p><strong>Amplification is the less selective move, not the more.</strong> Mean off-target
+movement is <strong>0.5635</strong> on the suppressing sign and <strong>0.7459</strong> on the amplifying
+sign (<code>#summary.all</code>), driven by FA_Arousal, whose amplifying sign moves the
+other four scales by 2.125 on average while moving its own by 1.833. If
+suppression were the blunt instrument, this column would run the other way.</p>
+<p><strong>FA_Competence has no amplifying sign at matched dose.</strong> Both signs lower
+judged Conscientiousness (-2.875 and -0.042), so <code>bipolar</code> is <code>false</code> for it
+alone among the ten (<code>#directions.FA_Competence.bipolar</code>). The published arm
+recorded +0.667 at alpha +2, at a base of 5.583; this run's base is 5.917. A
++0.667 that becomes -0.042 when the base moves up by a third of a point is what
+a ceiling looks like from underneath.</p>
+<h2 id="degeneration-the-sign-asymmetry-does-not-hold-at-matched-dose">Degeneration: the sign asymmetry does not hold at matched dose</h2>
+<p><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> records that over 22 previously measured directions, all 22
+loop at least as much at alpha -2 as at +2 and 18 have a loop rate of exactly
+zero at +2 (<code>#comparisons.sign_asymmetry_of_degeneration</code>), and concludes that
+"degeneration under steering in this project is overwhelmingly a negative-alpha
+phenomenon".</p>
+<p>At matched dose the mean loop rate is <strong>0.075</strong> on the suppressing sign and
+<strong>0.1375</strong> on the amplifying sign over all ten directions; for the five factors
+alone it is 0.075 against <strong>0.2167</strong> (<code>#summary.*.suppress_mean_loop_rate</code> and
+<code>amplify_mean_loop_rate</code>, using <code>analyse_alien_steer.looping</code> verbatim). The
+single largest loop rate in the whole run is FA_Arousal's <strong>amplifying</strong> side at
+alpha +1.8198: <strong>0.625</strong> of 24 responses
+(<code>#directions.FA_Arousal.amplify.loop_rate</code>).</p>
+<p>The mechanism is visible in the alphas. Where a direction's amplifying sign is
+the <em>flatter</em> one, matching the dose pushes it to a larger alpha than the
+published +2 comparison ever reached relative to its own curvature - FA_Arousal
+runs to +1.8198 where its suppressing side stops at -1.5662 - and it degenerates
+there. The published observation was not wrong about its own corpus, but it
+generalised a fact about a fixed alpha grid into a fact about sign. See
+<a class="wl" href="superseded-claims.html">Superseded claims</a>.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>One dose, not three.</strong> The G5 design in <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> asks
+  for three doses; the budget covered one. There is no dose-response curve here,
+  only a single matched point, so "amplification is stronger per unit of room"
+  is established at dose 2 and nowhere else.</li>
+<li><strong>The matched dose is smaller than the published one</strong>, 0.376 to 0.950 of what
+  alpha plus or minus 2 delivered, so the absolute effects here are smaller by
+  construction. The comparison that carries weight is between the two ratios,
+  not between the two sets of raw numbers.</li>
+<li><strong>The random-merge control at the same Fisher dose was not run.</strong> It is in the
+  G5 design and it was cut for budget.</li>
+<li><strong>The published arm's baseline is its own campaign's alpha-0 row</strong>, judged in a
+  different call batch, and its five axes were published at
+  ref 0.8102592902648793 against 0.8078003190997738 here, a 0.30 per cent larger
+  unit (<code>matched_dose_alphas.json#ref_note</code>). Its generations also reached each
+  alpha by an accumulated bf16 walk over seven alphas, where this run's reached
+  each of two alphas in at most two steps.</li>
+<li><strong>Room-normalisation is a linear correction to a judge's ordinal scale.</strong>
+  Dividing by <code>(7 - base)</code> assumes the 1-to-7 scale is an interval scale near its
+  ends, which no rubric guarantees. It is the right first-order correction and it
+  is not a proof.</li>
+</ul>
+<h2 id="cost-and-provenance">Cost and provenance</h2>
+<p>Two Modal apps on A100s and one API judge.</p>
+<ul>
+<li><code>zoo-dosecalib.service</code>, app <code>pc-qwen35-phase10-dosecalib</code>, A100-40GB,
+  23:18:02 to 23:48:09 UTC on 2026-09-09 (30 min 7 s), 27.9 min inside the
+  function, 240 (direction, mode, alpha) passes. Log
+  <code>qwen35/phase10_runs/dosecalib.log</code>.</li>
+<li><code>zoo-dosesteer.service</code>, app <code>pc-qwen35-phase10-dosesteer</code>, eleven A100-40GB
+  containers in parallel, 23:48:28 to 00:19:14 UTC (30 min 46 s), 504
+  generations. Log <code>qwen35/phase10_runs/dosesteer.log</code>.</li>
+<li><code>zoo-dosejudge.service</code>, 89 judge calls to <code>anthropic/claude-sonnet-4.5</code>
+  through OpenRouter, 00:19:18 to 00:20:26 UTC. Log
+  <code>qwen35/phase10_runs/dosejudge.log</code>.</li>
+</ul>
+<p>At the spend meter's rate of $2.10 per GPU-hour (<code>qwen35/zoo40_meter.sh</code>,
+<code>RATE</code>), that is 0.502 GPU-hours for the calibration and <strong>at most</strong> 5.641 for
+the generation - eleven containers counted at the app's whole lifetime, which
+over-counts any that finished early - so <strong>at most $12.90</strong> for this experiment.
+The generation is where the estimate in <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> was wrong:
+it budgeted $3-5 for 1,440 generations and 504 cost more than that, because
+24 prompts at 512 greedy tokens is about ten minutes of an A100 per alpha and
+eleven parallel containers multiply it. Samuel authorised $15 for G1 and G5
+together on 2026-09-09. See <span class="wl-broken" title="no page costs">costs</span>.</p>
+<p>Related: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a>,
+<a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>,
+<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>,
+<a class="wl" href="superseded-claims.html">Superseded claims</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/fisher_dose.py</code></li><li><code>qwen35/solve_matched_alphas.py</code></li><li><code>qwen35/dose_to_eval.py</code></li><li><code>qwen35/analyse_matched_dose.py</code></li><li><code>qwen35/steer_fix.py</code></li><li><code>qwen35/judge_personas.py</code></li><li><code>qwen35/analysis/matched_dose_steering.json</code></li><li><code>qwen35/analysis/matched_dose_alphas.json</code></li><li><code>qwen35/analysis/fisher_norms.json</code></li><li><code>qwen35/phase10_runs/dose_calib.json</code></li><li><code>qwen35/phase10_runs/dose_spec.json</code></li><li><code>qwen35/phase10_runs/steer_dose_spec.json</code></li><li><code>qwen35/phase10_runs/steer_results_dose.json</code></li><li><code>qwen35/phase10_runs/dose_conditions.json</code></li><li><code>qwen35/phase10_runs/judged_dose.json</code></li><li><code>qwen35/phase10_runs/judged_steerfix23.json</code></li><li><code>qwen35/phase10_runs/judged_steerfix.json</code></li><li><code>qwen35/phase10_runs/dosecalib.log</code></li><li><code>qwen35/phase10_runs/dosesteer.log</code></li><li><code>qwen35/phase10_runs/dosejudge.log</code></li><li><code>qwen35/analysis/sphere_isokl.json</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

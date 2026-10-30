@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC6 - Feeling and Deliberation · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>PC6 - Feeling and Deliberation</h1><p class="summary">The smallest of the six described components and the furthest from any English trait word at 68.9 degrees; coherent but about a third of the Agreeableness movement Warmth produces.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</a></li>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#distance-from-the-lexicon">Distance from the lexicon</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Frame note (2026-09-16): since 2026-09-08 the five oblimin factors, not the principal components, are the primary frame of the post and the companion (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). This page describes a principal component of the same Gram; its numbers stand, but nothing in the current draft is built on it.</p>
+</blockquote>
+<h1 id="pc6-feeling-and-deliberation">PC6 - Feeling and Deliberation</h1>
+<p><strong>Variance share 0.020846841780318138</strong>
+(<code>qwen35/analysis/blog_data.json#viz.var[5]</code>).</p>
+<h2 id="cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs.PC6.cos</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0.00585234491815274</td>
+<td>+0.1360460889635613</td>
+<td>+0.04739185959355681</td>
+<td>-0.13111155934941351</td>
+<td>-0.04032777512999988</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every cosine is under 0.14 in absolute value. PC6 is essentially orthogonal to
+all five named axes - the clearest case on the page of a direction the model
+organises character along that the Big Five does not name.</p>
+<h2 id="loadings">Loadings</h2>
+<p><code>#pcs.PC6.pos</code>: emotional, kind, warm, mothering, engaging.
+<code>#pcs.PC6.neg</code>: organized, shallow, haphazard, disorganized, imperceptive.</p>
+<h2 id="distance-from-the-lexicon">Distance from the lexicon</h2>
+<p><code>qwen35/analysis/direction_gaps.json#PC6</code>: 68.879547 degrees to <em>emotional</em>, then
+<em>kind</em> (69.29) and <em>warm</em> (70.08). That is the largest gap of the six components
+and effectively the same distance as the widest hole in the lexicon
+(68.93287342956333, <code>analysis/alien.json</code> full-space figure) and as the
+personality axis (68.327357). The blog page's summary: "PC5 at 66 degrees and PC6
+at 69 are further from the nearest word than the typical word is from its own
+nearest neighbour."</p>
+<h2 id="steering">Steering</h2>
+<p><code>blog_data.json#replication.PC6</code>: judged <strong>Agreeableness</strong>,
+<code>slope2 = +0.27499999999999986</code>, <code>sel2 = 3.7714285714285563</code>,
+<code>slope4 = +0.16071428571428562</code>, <code>sel4 = 2.2344827586206852</code>. The slope is the
+smallest of any direction on the page.</p>
+<p><code>qwen35/analysis/qual_fa.json</code> label:</p>
+<blockquote>
+<p>Weakly interpretable. Emotional attunement versus detached deliberation:
+feeling-language and validation at positive alpha, third-person strategic
+analysis at negative alpha. Coherent but small - about a third of FA_Warmth's
+Agreeableness slope.</p>
+</blockquote>
+<p>(FA_Warmth's <code>slope2</code> is +0.9083333333333332 against PC6's +0.2749..., which is
+where "about a third" comes from.) The negative pole also leaks a deliberation
+register that thinking-off decoding was meant to suppress ("Let me think about
+this step by step"), which is a decoding artefact rather than a personality
+finding.</p>
+<p>Degeneracy (<code>#degen.PC6</code>): 0.3333333333333333 at -4, 0.041666666666666664 at -2,
+0 at -1 / 0 / +1, 0.041666666666666664 at +2, 0.7916666666666666 at +4 - the most
+robust of the six at negative alpha.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/PC6.html</code> is historical.</p>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/pc_loadings.json#pcs.PC6</code></li><li><code>qwen35/analysis/blog_data.json#viz.var</code></li><li><code>qwen35/analysis/blog_data.json#replication.PC6</code></li><li><code>qwen35/analysis/direction_gaps.json#PC6</code></li><li><code>qwen35/analysis/qual_fa.json</code></li></ul><h2>Linked from</h2><ul><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

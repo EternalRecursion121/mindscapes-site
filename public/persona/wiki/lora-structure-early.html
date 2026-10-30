@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Early LoRA structure — the 34 OCEAN adapters · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Early LoRA structure — the 34 OCEAN adapters</h1><p class="summary">Thirty-four Qwen2.5-3B LoRAs measured for rank spectra, compositional arithmetic and interpolability, establishing that rank-1 keeps the trait-identifying half of the energy.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-was-trained">What was trained</a></li>
+<li><a href="#traits-are-separable-above-the-noise-floor">Traits are separable above the noise floor</a></li>
+<li><a href="#weight-arithmetic-is-miscalibrated">Weight arithmetic is miscalibrated</a></li>
+<li><a href="#rank-spectra">Rank spectra</a></li>
+<li><a href="#where-trait-identity-lives-the-rank-1-puzzle-resolved">Where trait identity lives — the rank-1 puzzle, resolved</a></li>
+<li><a href="#interpolability-you-cannot-get-a-trait-from-five">Interpolability: you cannot get a trait from five</a></li>
+<li><a href="#pca-across-the-early-adapters-numbers-with-no-artefact-on-disk">PCA across the early adapters — numbers with no artefact on disk</a></li>
+</ul>
+</div>
+</div>
+<p>The second body of work, 2026-08-12 to 08-14. It exists because
+<a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> needed a companion question: if a trait cannot be removed
+from an update, what <em>is</em> the structure of a trait update?</p>
+<h2 id="what-was-trained">What was trained</h2>
+<p><strong>Base model: <code>Qwen/Qwen2.5-3B-Instruct</code></strong> — read from
+<code>adapters/A/adapter_config.json#base_model_name_or_path</code> and confirmed in
+<code>adapters/A/trainmeta.json#base_model</code>. Configuration from the same files:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>field</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoRA rank <code>r</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>lora_alpha</code></td>
+<td>32 (effective scale alpha/r = 2.0; <code>use_rslora</code> false)</td>
+</tr>
+<tr>
+<td>target modules</td>
+<td>q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</td>
+</tr>
+<tr>
+<td>modules per adapter</td>
+<td>252 (36 layers x 7)</td>
+</tr>
+<tr>
+<td>examples per condition</td>
+<td>320</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>3</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>A100-40GB</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>0, <code>shuffle_seed</code> 0</td>
+</tr>
+<tr>
+<td>wall time (condition A)</td>
+<td>93.81 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 34 conditions in <code>adapters/</code> are: five OCEAN singles (<strong>O, C, E, A, N</strong>), ten
+<strong>compositional</strong> pairs (<code>C_A</code>, <code>C_E</code>, <code>C_N</code>, <code>E_A</code>, <code>E_N</code>, <code>O_A</code>, <code>O_C</code>, <code>O_E</code>,
+<code>O_N</code>, <code>A_N</code>), ten matching <strong>union</strong> pairs (<code>*_union</code>), three <strong>half-split</strong>
+noise controls (<code>C_h1</code>/<code>C_h2</code>, <code>E_h1</code>/<code>E_h2</code>, <code>O_h1</code>/<code>O_h2</code>) and three <strong>reseed</strong>
+controls (<code>C_s1</code>, <code>E_s1</code>, <code>O_s1</code>). <code>results/summary.md</code> states the corpus as "34
+conditions, 252 modules, 36 layers, accum float64".</p>
+<p>Supporting artefacts: <code>smoke_data/</code> (five smoke corpora) and
+<code>adapters_smoke_evidence/</code> (four smoke adapters) are the pipeline's own
+end-to-end checks; <code>synth_adapters.py</code> and <code>test_weight_analysis.py</code> build
+synthetic adapters with known answers so the factored machinery can be validated
+before it is trusted. <code>results_synth/summary.md</code> is that synthetic run.</p>
+<p>The analysis never materialises a dense <code>dW</code>: everything goes through the
+factored identity, verified against a dense reference. <code>results/pooling_check.md</code>
+records the checks passing at max abs error 4.547e-13 (relative 2.4e-16).</p>
+<h2 id="traits-are-separable-above-the-noise-floor">Traits are separable above the noise floor</h2>
+<p>From <code>results/summary.md</code> section 5:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>kind</th>
+<th>comparison</th>
+<th>relative distance</th>
+<th>cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>half-split C</td>
+<td>C_h1 vs C_h2</td>
+<td>0.6610</td>
+<td>0.7815</td>
+</tr>
+<tr>
+<td>half-split E</td>
+<td>E_h1 vs E_h2</td>
+<td>0.6137</td>
+<td>0.8117</td>
+</tr>
+<tr>
+<td>half-split O</td>
+<td>O_h1 vs O_h2</td>
+<td>0.6555</td>
+<td>0.7852</td>
+</tr>
+<tr>
+<td>reseed C</td>
+<td>C vs C_s1</td>
+<td>0.3382</td>
+<td>0.9429</td>
+</tr>
+<tr>
+<td>reseed E</td>
+<td>E vs E_s1</td>
+<td>0.3070</td>
+<td>0.9529</td>
+</tr>
+<tr>
+<td>reseed O</td>
+<td>O vs O_s1</td>
+<td>0.3502</td>
+<td>0.9387</td>
+</tr>
+<tr>
+<td>cross-trait (min)</td>
+<td>A vs C</td>
+<td>0.9169</td>
+<td>0.5797</td>
+</tr>
+<tr>
+<td>cross-trait (max)</td>
+<td>E vs N</td>
+<td>1.0605</td>
+<td>0.4377</td>
+</tr>
+</tbody>
+</table></div>
+<p>Max same-trait floor 0.6610 against min cross-trait 0.9169; mean-cross over
+mean-floor <strong>2.0369</strong>. Every cross-trait distance exceeds every same-trait floor.</p>
+<h2 id="weight-arithmetic-is-miscalibrated">Weight arithmetic is miscalibrated</h2>
+<p>Naive summing of two trait deltas overshoots. Fitting two global scalars instead
+(<code>results/summary.md</code>, "Fits, compositional targets" and "Fits, union targets"):</p>
+<ul>
+<li><strong>Compositional targets</strong>: rung-1 coefficients across 10 pairs a = 0.4472 +-
+  0.0840, b = 0.4196 +- 0.0851, pooled <strong>0.4334 +- 0.0856</strong> (range 0.2785 to
+  0.5986). Deviation of the pooled mean from 1.0 is <strong>-0.5666</strong>.</li>
+<li><strong>Union targets</strong>: fitted coefficients run 0.5653 to 0.7679, and naive relative
+  residual is 0.67-0.70 against 1.15-1.20 for compositional targets.</li>
+<li>Per-module coefficients (rung 2) buy almost nothing beyond the two global
+  scalars — rung-1 to rung-2 relative residual moves e.g. 0.6369 to 0.6277 on
+  <code>A_C</code>.</li>
+</ul>
+<p>Stated narrowly: this is a <strong>weight-space</strong> result. The behavioural destination
+was never measured, so it does not contradict the Persona Cartography paper's
+near-additive behavioural scores. See <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p>
+<h2 id="rank-spectra">Rank spectra</h2>
+<p>Exact singular values of <code>dW = (alpha/r) B A</code> via thin QR on both factors, never
+materialising <code>dW</code>. Five adapters (<code>syc_pure</code>, <code>plain</code>, <code>neutral</code>, <code>O</code>, <code>N</code>), all
+nominal r=16, 252 modules each. Numbers are near-identical across all five despite
+different traits and different data (CONTEXT.md 3.7;
+<code>~/projects/agent-harness/memory/projects/persona-curvature.md</code>,
+"LoRA rank spectra"):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>energy captured at rank k</th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+<th>8</th>
+<th>12</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fraction</td>
+<td>~0.49</td>
+<td>~0.65</td>
+<td>~0.80</td>
+<td>~0.92</td>
+<td>~0.97</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>participation ratio (effective rank): mean ~3.8, median ~3.7, range 1.0-9.5</li>
+<li>median rank for 90% energy: 7-8 (max 12); for 99% energy: 15 (max 16)</li>
+</ul>
+<p>So a rank-16 persona LoRA is effectively rank ~4, but the tail is real.</p>
+<h2 id="where-trait-identity-lives-the-rank-1-puzzle-resolved">Where trait identity lives — the rank-1 puzzle, resolved</h2>
+<p>Leave-one-out over the five OCEAN singles, held-out trait never in the basis (an
+earlier "mean of all five" version self-contaminated in the same way the oracle
+direction did, and was corrected). Truncate the held-out trait to rank k, then ask
+how much of it the other four span (CONTEXT.md 3.7):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+<th>8</th>
+<th>full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fraction spanned by the other four</td>
+<td>0.284</td>
+<td>0.374</td>
+<td>0.441</td>
+<td>0.471</td>
+<td>0.477</td>
+</tr>
+</tbody>
+</table></div>
+<p>Monotone: <strong>the leading singular direction is the most trait-specific part</strong> and
+sharedness rises with rank. This resolves the puzzle that rank-1 keeps only ~49%
+of weight energy while the Persona Cartography paper reports trait control
+surviving rank-1 compression — the half it keeps is disproportionately the half
+that identifies the trait.</p>
+<h2 id="interpolability-you-cannot-get-a-trait-from-five">Interpolability: you cannot get a trait from five</h2>
+<p>Energy of a held-out trait's <code>dW</code> captured by the <strong>span</strong> of the other four:
+O 0.491, C 0.507, E 0.435, A 0.526, N 0.427, mean <strong>0.477</strong>. Captured by their
+<strong>mean direction alone</strong> (rank 1): O 0.483, C 0.494, E 0.422, A 0.514, N 0.415,
+mean <strong>0.466</strong>.</p>
+<p>So about 47% of every trait's weight energy lies along one shared direction, and
+the other traits' individual identities add <strong>1.2 percentage points</strong> beyond it.
+One big generic persona-finetuning direction plus a per-trait residual that the
+others say almost nothing about.</p>
+<p>Two caveats the project attached: it is weight energy, not behaviour; and n=5 is
+a tiny basis, so this says "you cannot interpolate from five", not "traits do not
+interpolate". It argues for <strong>scale</strong> rather than against hypernetworks —
+Doc-to-LoRA never interpolates in weight space.</p>
+<h2 id="pca-across-the-early-adapters-numbers-with-no-artefact-on-disk">PCA across the early adapters — numbers with no artefact on disk</h2>
+<p><code>pca_over_loras.py</code> was run on 2026-08-14 and its recorded output,
+<code>results/pca_over_loras.txt</code>, is <strong>zero bytes</strong>; so is <code>results_pca.log</code>. The
+spectra survive only in
+<code>~/projects/agent-harness/memory/projects/persona-curvature.md</code>
+("PCA ACROSS LoRAs (2026-08-14)"):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>set</th>
+<th>uncentered</th>
+<th>centered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 OCEAN singles</td>
+<td>60.5 / 11.6 / 10.5 / 9.3 / 8.1</td>
+<td>29.3 / 26.7 / 23.6 / 20.4</td>
+</tr>
+<tr>
+<td>singles + 10 pairs (n=15)</td>
+<td>57.6 / 7.7 / 5.5 / 5.1 / 4.4 / 2.4</td>
+<td>18.2 / 13.0 / 12.1 / 10.3 / 5.8 / 5.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>One dominant direction holding 58-60% of total energy, and it is not a trait
+direction; once removed the residual is close to isotropic. The noise control from
+the same record: cross-trait distance 4.234 against same-trait reseed 1.506, ratio
+2.81. <strong>These figures are weakly sourced</strong> — the file that should hold them is
+empty — and are flagged as such in <code>_report_history.md</code>.</p>
+<p>Related: <a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>,
+<a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>adapters/A/trainmeta.json</code></li><li><code>adapters/A/adapter_config.json</code></li><li><code>results/summary.md</code></li><li><code>results_synth/summary.md</code></li><li><code>CONTEXT.md</code></li><li><code>~/projects/agent-harness/memory/projects/persona-curvature.md</code></li></ul><h2>Linked from</h2><ul><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

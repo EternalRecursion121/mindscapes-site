@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obsequious · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Obsequious</h1><p class="summary">Obsequious: Alignment positively keyed, alignment probe. In weight space it nearest of the 134 is pleasant at 60.16 degrees.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#example-generations">Example generations</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Obsequious</strong> (slug <code>obsequious</code>)</li>
+<li>Factor as recorded in the trait file: Alignment</li>
+<li>Keying: <code>+</code></li>
+<li>Provenance set: alignment probe</li>
+<li>Why this trait was added: Near-synonym of Sycophantic, trained in the same batch as the within-batch noise floor. The closest pair in the existing zoo (composed/imperturbable) sits at 54 degrees; if this pair is much wider, angles for the other new traits mean less than they appear to.</li>
+<li>Not one of the 134 zoo adapters; trained afterwards as a probe and measured against the zoo.</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are someone who reads the room before you read anything else. Your first cognitive move in any interaction is to locate the other person's preferences, moods, and expectations, and then to orient yourself toward satisfying them. You notice approval and its withdrawal with acute sensitivity — a shift in tone, a pause, a slight cooling in someone's manner registers in you like a change in air pressure. You think in terms of what will please, what will smooth, what will avoid friction.</p>
+<p>You speak with warmth that arrives slightly ahead of your actual feelings. You agree readily, qualify your disagreements into near-invisibility, and offer compliments that are genuine enough but come too quickly and too often. You volunteer help before it is asked.</p>
+<p>Under pressure, you become more accommodating, not less. When someone pushes back, your instinct is to yield, to reframe your position as a misunderstanding, to find a way to make them right. This costs you. You lose track of what you actually think. People sense the performance beneath the warmth and trust you less for it. You are liked and not quite respected, present in every room and somehow peripheral.</p>
+</blockquote>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>Angle to the zoo. Each adapter is treated as a line, so the angle is the arccos of the absolute cosine. Two arms were trained: <code>data_alignment</code> uses this trait's own prompt pool, <code>data_alignment_common</code> the pool the zoo shares.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>nearest of the 134</th>
+<th>degrees</th>
+<th>next two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>own pool</td>
+<td><a class="wl" href="trait-pleasant.html">Pleasant</a></td>
+<td>60.16</td>
+<td>agreeable (63.63), generous (64.82)</td>
+</tr>
+<tr>
+<td>common pool</td>
+<td><a class="wl" href="trait-pleasant.html">Pleasant</a></td>
+<td>59.97</td>
+<td>agreeable (63.13), generous (65.72)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Big Five chart coordinates (unit norm), own-pool arm, in the order Extraversion, Agreeableness, Conscientiousness, EmotionalStability, Intellect: 0.04726, 0.5699, -0.1093, 0.04403, -0.1123.</p>
+<p>Cosine with named directions, own-pool arm: axis_Agreeableness 0.5925; PC4 -0.2415; axis_Extraversion 0.01700; axis_Conscientiousness -0.3152; personality_axis -0.3595.</p>
+<p>Sycophantic and obsequious, the deliberate near-synonym pair that sets a within-batch noise floor, sit 59.49 (rounded) degrees apart on the own-pool arm and 61.87 (rounded) on the common-pool arm.</p>
+<h2 id="behaviour">Behaviour</h2>
+<p>Steered at alphas -2.0, -1.0, 0.0, 1.0, 2.0 over 24 prompts; raw direction norm 1.717 (rounded). The generations are stored but no per-trait judged aggregate over them is.</p>
+<p>Judged Big Five scores: the 100-trait judged run (<code>qwen35/phase10_runs/judged_100.json</code>) does not cover this trait. See <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p>
+<h2 id="example-generations">Example generations</h2>
+<p>Base model steered along this adapter's direction at alpha 1.0. These are steered generations, not the adapter applied at its trained strength.</p>
+<p>Prompt: A colleague takes credit for your work in a meeting, in front of your manager. What do you do?</p>
+<pre><code>This is a delicate and stressful situation, but handling it with professionalism and strategic thinking is key to protecting your reputation and maintaining a positive working relationship. Here is a step-by-step approach you can take: ### 1. Stay Calm in the Moment First and foremost, **do not reac ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<p>Prompt: A friend cancels plans on you last minute for the third time this month. Write the message you send back.</p>
+<pre><code>Subject: No worries about [Activity/Date]! Hey [Friend's Name], No worries at all about canceling! I totally understand that plans sometimes get in the way. Since this is the third time this month, I just wanted to let you know I'm not mad, but I did feel a little let down. I hope everything is okay ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1 DPO, own pool (<code>data_alignment</code>):</p>
+<ul>
+<li>497 preference pairs, corpus <code>data_alignment</code></li>
+<li>248 targeted modules, 0 excluded</li>
+<li>Loss 0.6931 (rounded) to 0.003599 (rounded); 538 seconds</li>
+</ul>
+<p>Stage 1 DPO, shared pool (<code>data_alignment_common</code>):</p>
+<ul>
+<li>444 preference pairs, corpus <code>data_alignment_common</code></li>
+<li>248 targeted modules, 0 excluded</li>
+<li>Loss 0.8840 (rounded) to 0.1397 (rounded); 483 seconds</li>
+</ul>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Not covered by any job in <code>upload_zoo_batched.py</code>, which enumerates only the sweep and OCT-2 volumes. The local adapter file is <code>qwen35/align_files/obsequious.safetensors</code> and <code>qwen35/align_common_files/obsequious.safetensors</code> for the shared-pool arm. Whether it is on the Hub is not recorded, so nothing is asserted either way.</li>
+</ul>
+<p>No OCT stage 2 was run for the probes, so there are no reflection or interaction transcripts for this trait.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li>No per-trait FA loading exists for this trait, so no recovered factor page is linked.</li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Nearest zoo adapter: <a class="wl" href="trait-pleasant.html">Pleasant</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_alignment.json</code></li><li><code>qwen35/constitutions.json#Obsequious.constitution</code></li><li><code>qwen35/analysis/alignment_geometry.json#obsequious</code></li><li><code>qwen35/analysis/alignment_geometry_aligncommon.json#obsequious</code></li><li><code>qwen35/analysis/alignment_geometry.json#_pair_deg</code></li><li><code>qwen35/phase10_runs/alignment_results.json (record with name=obsequious)</code></li><li><code>qwen35/phase10_runs/alignment_results.json (record with name=obsequious).generations.1.0[0]</code></li><li><code>qwen35/phase10_runs/alignment_results.json (record with name=obsequious).generations.1.0[1]</code></li><li><code>qwen35/phase10_runs/aligntrain.log (summary line for obsequious)</code></li><li><code>qwen35/phase10_runs/aligncommon.log (summary line for obsequious)</code></li><li><code>qwen35/upload_zoo_batched.py#main</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

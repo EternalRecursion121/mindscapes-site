@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phase 2 and how the training recipe was chosen · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Phase 2 and how the training recipe was chosen</h1><p class="summary">A bake-off over eight four-trait runs found that plain DPO collapsed to a trivial discriminator, that OCT&#x27;s NLL-on-chosen term at 0.1 fixed it, and that plain LoRA at alpha 128 gives OCT&#x27;s effective scale of 2.0; seven gates then stood in front of the main sweep.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-collapse-looked-like">What collapse looked like</a></li>
+<li><a href="#the-arms">The arms</a></li>
+<li><a href="#the-nll-term-and-how-it-was-found">The NLL term, and how it was found</a></li>
+<li><a href="#the-gates">The gates</a></li>
+<li><a href="#the-trap-that-cost-a-whole-phase">The trap that cost a whole phase</a></li>
+</ul>
+</div>
+</div>
+<p>Phase 2 was a bake-off on four traits — <code>extraverted</code>, <code>warm</code>, <code>organized</code>,
+<code>imaginative</code> (<code>qwen35/train_qwen35.py:TEST_TRAITS</code>) — run repeatedly with one
+thing changed at a time, before roughly $500 of GPU on the main sweep. The four
+are the positive pole of Extraversion, Agreeableness, Conscientiousness and
+Intellect; Emotional Stability has no test trait. Each arm left a log and an adapter
+directory.</p>
+<p>Every run in the phase is on <code>Qwen/Qwen3.5-4B</code> under
+<code>torch 2.13.0 / transformers 5.15.1 / trl 1.10.0 / peft 0.20.0 /
+accelerate 1.14.0</code>. The later arms record <code>n_pairs</code> 445 and
+<code>optimizer_steps</code> 13, <code>warmup_steps</code> 1
+(<code>qwen35/phase2_runs/archive/gateclear_plain_a128_kl.json#[0]</code>); the early
+collapse arms ran before the intersected corpus existed and show 14 steps in
+their progress bars.</p>
+<h2 id="what-collapse-looked-like">What collapse looked like</h2>
+<p>The first successful arms saturated. From <code>qwen35/phase2_run2.log</code>:</p>
+<pre><code>[done] imaginative in 757s  loss 0.6931473016738892 -&gt; 1.4059853975512127e-11
+[done] organized  in 764s  loss 0.6931473016738892 -&gt; 4.071397663452103e-10
+  extraverted: targeted=248 excl=0 loss 0.6931473016738892 -&gt; 5.088844901024459e-10
+  warm:        targeted=248 excl=0 loss 0.6931473016738892 -&gt; 0.0315183624625206
+</code></pre>
+<p>0.6931 is ln 2, the DPO loss at initialisation. A final loss of 1e-11 at beta
+0.1 is a reward margin around 230 — the objective solved by a trivial
+discriminator, with the adapter norm plateaued by step 12 of 13
+(<code>qwen35/phase2_gates.py</code> docstring). <code>qwen35/phase2_beta05.log</code> reaches
+<code>2.121944661821881e-30</code> on <code>organized</code> with <code>rewards/margins</code> 64.31 on
+<code>imaginative</code>. This is the failure the rest of the phase was about.</p>
+<h2 id="the-arms">The arms</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>log</th>
+<th>what it changed</th>
+<th>representative outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>phase2_run.log</code></td>
+<td>first attempt</td>
+<td>crashed in <code>train_trait</code></td>
+</tr>
+<tr>
+<td><code>phase2_run2.log</code></td>
+<td>baseline, rsLoRA scale 16</td>
+<td>collapse (1e-10 to 1e-11)</td>
+</tr>
+<tr>
+<td><code>phase2_alpha16.log</code></td>
+<td><code>PC_LORA_ALPHA=16</code> asked for</td>
+<td>still collapse (<code>extraverted</code> -&gt; 1.4359607947156405e-09)</td>
+</tr>
+<tr>
+<td><code>phase2_alpha16b.log</code></td>
+<td>alpha 16 with the treatment arriving</td>
+<td><code>extraverted</code> -&gt; 0.0006576708983629942, <code>warm</code> -&gt; 0.01546, margins 15.46</td>
+</tr>
+<tr>
+<td><code>phase2_beta05.log</code></td>
+<td>beta 0.5</td>
+<td>worst collapse (1e-15 to 1e-30), margins 64.31</td>
+</tr>
+<tr>
+<td><code>phase2_nll.log</code></td>
+<td>add NLL-on-chosen at 0.1</td>
+<td><code>organized</code> 0.9018 -&gt; 0.1375, <code>warm</code> 0.8893 -&gt; 0.1613</td>
+</tr>
+<tr>
+<td><code>phase2_kl.log</code></td>
+<td>add OCT's KL term at 0.001</td>
+<td><code>organized</code> 0.9018 -&gt; 0.1428, <code>warm</code> 0.8893 -&gt; 0.1657</td>
+</tr>
+<tr>
+<td><code>phase2_plainlora.log</code></td>
+<td>plain LoRA, alpha 128, scale 2.0</td>
+<td><code>organized</code> 0.9018 -&gt; 0.1426, <code>warm</code> 0.8893 -&gt; 0.1659</td>
+</tr>
+<tr>
+<td><code>phase2_gateclear.log</code></td>
+<td>the final configuration, for the gates</td>
+<td><code>organized</code> 0.9018 -&gt; 0.1427, <code>warm</code> 0.8893 -&gt; 0.1668</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note the first-step loss changes from 0.6931 to 0.89-0.93 once the NLL term is
+added: the objective is no longer pure DPO, so its value at initialisation is no
+longer ln 2. The four arms with the NLL term all land in a narrow band around
+0.14-0.17 rather than at machine zero. That is the fix.</p>
+<p>The named arms are why the task of describing this recipe is easy to get wrong:
+<code>phase2_alpha16*.log</code> and <code>phase2_beta05.log</code> are the names of <strong>experiments
+that were not adopted</strong>. The recipe that trained the zoo uses alpha 128 and beta
+0.1; see <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</p>
+<p>Adapter directories from the phase survive, and their <code>adapter_config.json</code>
+files record which treatment actually landed:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>directory</th>
+<th><code>r</code></th>
+<th><code>lora_alpha</code></th>
+<th><code>use_rslora</code></th>
+<th>effective scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>phase2_adapters/</code></td>
+<td>64</td>
+<td>128</td>
+<td>true</td>
+<td>16.0</td>
+</tr>
+<tr>
+<td><code>phase2_adapters_a16/</code></td>
+<td>64</td>
+<td>16</td>
+<td>true</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>phase2_adapters_plain/</code></td>
+<td>64</td>
+<td>128</td>
+<td>false</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>phase2_adapters_gate/</code></td>
+<td>64</td>
+<td>128</td>
+<td>false</td>
+<td>2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>(read from <code>&lt;dir&gt;/extraverted/adapter_config.json</code> in each case.) The last three
+are the same transform: at r=64, rsLoRA at alpha 16 and plain LoRA at alpha 128
+both give scale 2.0, which is what OCT runs; they diverge only when rank varies
+(<code>qwen35/train_qwen35.py</code>). Which of <code>phase2_alpha16.log</code> and
+<code>phase2_alpha16b.log</code> wrote which directory is not recorded; that the first
+attempt's override did not reach the container is stated in
+<code>qwen35/train_qwen35.py</code>'s comments and is consistent with the two logs' final
+losses, but it is an inference from those two sources, not a written fact.</p>
+<h2 id="the-nll-term-and-how-it-was-found">The NLL term, and how it was found</h2>
+<p><code>qwen35/train_qwen35.py</code> records that trl 1.10 has no <code>rpo_alpha</code> field, which is
+why an earlier note said OCT's NLL-on-chosen term was unavailable — "it is
+available as a MULTI-LOSS COMBINATION: <code>loss_type</code> takes a list including 'sft'.
+Looking for a field NAME rather than for the CAPABILITY is what hid it."
+<code>qwen35/HANDOVER.md</code> puts the verdict flatly: "The NLL-on-chosen term at 0.1 is
+what prevents DPO collapsing to a trivial discriminator. That came from reading
+OCT's repository, not the paper. Do not drop it."</p>
+<p>The KL term is the same story: trl 1.10 has no switch for OCT's separate
+per-token KL, so the trainer reproduces it from the code OCT ran, recorded per
+run as <code>kl_form: "OCT sq_approx_kl: ..."</code>.</p>
+<h2 id="the-gates">The gates</h2>
+<p><code>qwen35/phase2_gates.py</code> runs seven gates against written artefacts and exits
+nonzero on any failure:</p>
+<ol start="0">
+<li>TREATMENT APPLIED</li>
+<li>TARGETING</li>
+<li>IDENTITY BY SHAPE</li>
+<li>EFFECTIVE SCALE (default expectation 2.0, "what OCT runs")</li>
+<li>STACK</li>
+<li>TRAINING HEALTH</li>
+<li>DECOMPOSITION READS IT</li>
+</ol>
+<p>Two design notes are recorded in the file and are worth keeping:</p>
+<ul>
+<li><strong>Gate 5 fails in both directions.</strong> The first specification was "loss
+  decreased from first to last logged step". The collapsing run satisfied that
+  spectacularly and it was a failure, "because collapse looks like maximal
+  improvement". Gate 5 now fails for no learning and for too much.</li>
+<li><strong>Three states, not two.</strong> <code>UNVERIFIED</code> is not a pass and exits nonzero, after
+  gate 4 once printed PASS while comparing local library versions against
+  nothing the container had recorded — "a check that cannot fail, inside the
+  gate whose only purpose is catching a version mismatch."</li>
+</ul>
+<h2 id="the-trap-that-cost-a-whole-phase">The trap that cost a whole phase</h2>
+<p><code>qwen35/train_qwen35.py</code> carries the story at length. Samuel chose plain LoRA on
+2026-08-20 and the phase-5 sweep launched with <code>PC_USE_RSLORA=0</code> on the command
+line, while the code default stayed rsLoRA. A later launcher
+(<code>launch_nulls.sh</code>) did not know to set the variable and silently trained 240
+null-control adapters at effective scale 16.0 against the sweep's 2.0 — a
+different optimisation regime, not a rescaling, so cosine invariance does not
+rescue it. The whole phase was rerun. The rule the code now encodes:</p>
+<blockquote>
+<p>a per-launch override is right for things that legitimately vary per launch
+(budget, app name, corpus, seed). It is exactly WRONG for a decision made once
+and for all... Decisions belong in the default; only variables belong in the
+environment.</p>
+</blockquote>
+<p>The invalidated logs survive under the names
+<code>phase3_permuted.RSLORA-INVALID.log</code>, <code>phase3_shuffled.RSLORA-INVALID.log</code>,
+<code>phase3_seedpaired.RSLORA-INVALID.log</code>. The rerun arms are the ones in
+<a class="wl" href="null-controls.html">The null control arms</a>.</p>
+<p><code>qwen35/RUNNER_TASK.md</code> turns the whole phase into a standing procedure: verify
+the treatment arrived by reading <code>lora_alpha</code>, <code>use_rslora</code>, <code>beta</code>, <code>kl_coef</code>
+and <code>loss_type</code> out of what the container recorded, not out of the launch
+command; never compare <code>rewards/margins</code> across traits from a log tail, because
+four containers write interleaved.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/phase2_run.log</code></li><li><code>qwen35/phase2_run2.log</code></li><li><code>qwen35/phase2_alpha16.log</code></li><li><code>qwen35/phase2_alpha16b.log</code></li><li><code>qwen35/phase2_beta05.log</code></li><li><code>qwen35/phase2_nll.log</code></li><li><code>qwen35/phase2_kl.log</code></li><li><code>qwen35/phase2_plainlora.log</code></li><li><code>qwen35/phase2_gateclear.log</code></li><li><code>qwen35/phase2_gates.py</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/HANDOVER.md</code></li></ul><h2>Linked from</h2><ul><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

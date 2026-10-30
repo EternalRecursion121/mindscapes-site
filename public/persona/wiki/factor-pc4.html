@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC4 - Affirmation and Self-Concern · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>PC4 - Affirmation and Self-Concern</h1><p class="summary">The component two instruments disagree about - steered it looks like a sycophancy axis, but the training data that drives it is timid and self-pitying, and naming it after sycophancy was a mistake the project corrected.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</a></li>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#the-correction">The correction</a></li>
+<li><a href="#distance-from-the-lexicon">Distance from the lexicon</a></li>
+<li><a href="#overlap-with-the-personality-axis">Overlap with the personality axis</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Frame note (2026-09-16): since 2026-09-08 the five oblimin factors, not the principal components, are the primary frame of the post and the companion (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). This page describes a principal component of the same Gram; its numbers stand, but nothing in the current draft is built on it.</p>
+</blockquote>
+<h1 id="pc4-affirmation-and-self-concern">PC4 - Affirmation and Self-Concern</h1>
+<p><strong>Variance share 0.03592321978296357</strong>
+(<code>qwen35/analysis/blog_data.json#viz.var[3]</code>).</p>
+<h2 id="cosines-with-the-named-big-five-axes">Cosines with the named Big Five axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs.PC4.cos</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-0.29522134228740615</td>
+<td>-0.35242183565295304</td>
+<td>-0.13538550395444132</td>
+<td><strong>-0.5090913382861884</strong></td>
+<td>-0.03293297448415948</td>
+</tr>
+</tbody>
+</table></div>
+<p>No large cosine with anything - the most off-axis of the first four components.</p>
+<h2 id="loadings">Loadings</h2>
+<p><code>#pcs.PC4.pos</code>: timid, self_pitying, fearful, guilty, bashful.
+<code>#pcs.PC4.neg</code>: trustful, unenvious, pleasant, agreeable, generous.</p>
+<h2 id="the-correction">The correction</h2>
+<p>The blog page records the error and the fix directly:</p>
+<blockquote>
+<p>PC4 is the same story from the other side: its highest loadings are <em>timid</em>,
+<em>self-pitying</em>, <em>fearful</em> and <em>guilty</em>, which is why naming it after sycophancy
+was a mistake.</p>
+</blockquote>
+<p>And, at length:</p>
+<blockquote>
+<p>Steered, its negative pole is unmistakable: <em>"That's great that you're sharing
+your draft! Let's work together to make it even better!"</em> - encouragement with
+no content in it. The obvious name for the axis is therefore sycophancy ...
+But ask which traits' <em>training data</em> drives the direction, a measurement made
+later in this piece and one that never reads a transcript, and the answer is
+not bluntness at all: <em>self-pitying</em>, <em>timid</em>, <em>jealous</em>, <em>guilty</em>, <em>fretful</em>
+push hardest one way, and <em>trustful</em>, <em>pleasant</em>, <em>agreeable</em>, <em>cooperative</em>
+the other. ... What the axis actually removes is the warm accommodating stance;
+what fills the gap depends on what was asked, and a battery weighted toward
+evaluative prompts will show you only the blunt half.</p>
+</blockquote>
+<p><strong>Sycophancy lives on the Agreeableness axis instead</strong>, and that relabelling was
+then checked independently and preregistered. <code>qwen35/PREREG_alignment.md</code>,
+prediction 1: <code>cos(sycophantic, axis_Agreeableness) &gt; cos(sycophantic, PC4)</code> with
+the first positive. Measured
+(<code>qwen35/analysis/alignment_geometry.json#sycophantic.cos</code>):
+<code>axis_Agreeableness = +0.5218678919741333</code> against <code>PC4 = -0.33061311788875214</code>.
+<strong>Held.</strong> See <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a> and <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>.</p>
+<h2 id="distance-from-the-lexicon">Distance from the lexicon</h2>
+<p><code>qwen35/analysis/direction_gaps.json#PC4</code>: 63.883173423568316 degrees to <em>timid</em>,
+then <em>trustful</em> (65.29) and <em>unenvious</em> (67.45).</p>
+<h2 id="overlap-with-the-personality-axis">Overlap with the personality axis</h2>
+<p>The blog page reports that PC4 sits at cosine <strong>0.46</strong> to the personality axis
+(the grand mean of all 134 adapters), "so nearly half of it is the direction of
+having a self at all". That number is page prose; no JSON key holding it was
+found. It is the explanation offered for why optimised data written for PC4 came
+out lyrical rather than blunt - the search "found the component PC4 shares with
+dropping the assistant voice, because that is the component text can be written
+for most easily". See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="steering">Steering</h2>
+<p><code>blog_data.json#replication.PC4</code>: judged <strong>Agreeableness</strong>,
+<code>slope2 = -0.6375000000000003</code>, <code>sel2 = 1.6407506702412882</code>,
+<code>slope4 = -0.49098516218081456</code>, <code>sel4 = 2.098732426826458</code>.</p>
+<p><code>qwen35/analysis/qual_fa.json</code> label:</p>
+<blockquote>
+<p>Interpretable. Affirmation versus information: contentless encouragement at
+negative alpha, unsparing directness at positive alpha. Effectively a sycophancy
+axis discovered without anyone looking for one.</p>
+</blockquote>
+<p><code>qual_fa_notes.md</code> singles out PC4 at -2 as the clearest case of "scaffold loss"
+that is <em>not</em> collapse - 24 of 24 responses emit a fresh turn after a complete,
+on-message answer (median 352 characters), with only 5 of 24 looping.
+Degeneracy (<code>#degen.PC4</code>): 0.9583333333333334 at -4, 0.20833333333333334 at -2,
+0.125 at -1, 0 at 0 / +1 / +2, 0.7083333333333334 at +4.</p>
+<h2 id="status">Status</h2>
+<p>Current, with the sycophancy naming explicitly withdrawn.
+<code>qwen35/direction_pages/PC4.html</code> is historical and may carry the old name.</p>
+<p>Related: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>,
+<a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>, <a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>, <a class="wl" href="trait-timid.html">Timid</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/pc_loadings.json#pcs.PC4</code></li><li><code>qwen35/analysis/blog_data.json#viz.var</code></li><li><code>qwen35/analysis/blog_data.json#replication.PC4</code></li><li><code>qwen35/analysis/direction_gaps.json#PC4</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/alignment_geometry.json</code></li><li><code>qwen35/PREREG_alignment.md</code></li></ul><h2>Linked from</h2><ul><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

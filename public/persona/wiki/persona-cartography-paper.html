@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persona Cartography (Baines et al., 2026) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Persona Cartography (Baines et al., 2026)</h1><p class="summary">The ten Big-Five LoRAs, elementwise delta-W composition and flatten-norm-cosine-PCA decomposition that this project scales from ten adapters to 134 -- and the paper&#x27;s own near-flat PCA spectrum, which is the null the zoo has to beat.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#citation">Citation</a></li>
+<li><a href="#the-code-previously-unretrievable-now-in-hand">The code: previously unretrievable, now in hand</a><ul>
+<li><a href="#what-the-code-recovers-that-the-paper-did-not-state">What the code recovers that the paper did not state</a></li>
+</ul>
+</li>
+<li><a href="#the-unit-and-the-constitution">The unit and the constitution</a></li>
+<li><a href="#training-paired-teacher-dpo">Training: paired-teacher DPO</a></li>
+<li><a href="#the-four-weight-space-operations">The four weight-space operations</a></li>
+<li><a href="#what-they-evaluate">What they evaluate</a></li>
+<li><a href="#stated-limitations">Stated limitations</a></li>
+<li><a href="#what-this-project-takes-and-where-it-departs">What this project takes, and where it departs</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="citation">Citation</h2>
+<p>Luke Baines, Anton Gonzalvez Hawthorne, Mariia Koroliuk, Irakli Shalibashvili,
+Clement Dumas, Konstantinos Voudouris, David Demitri Africa. <em>Persona
+Cartography: Charting Language Model Personality Traits in Weight Space.</em>
+arXiv:2607.07916 [cs.AI], submitted Wednesday 8 July 2026, 21:00:44 UTC (v1,
+the only version as of 2026-09-07). Cross-listed cs.LG. Comments field:
+"85 pages, 80 figures". Licence <strong>CC BY-NC-ND 4.0</strong> -- no derivatives, which
+matters if the blog post wants to reuse a figure.</p>
+<p>Affiliations, from <code>qwen35/paper_notes.md</code> section 2: LASR Labs (equal
+contribution), ENS Paris-Saclay and MATS, UK AI Security Institute.</p>
+<p><strong>Author order differs between sources and both orders are in circulation.</strong>
+The arXiv listing and <code>vendor/persona-cartography/CITATION.cff</code> both put Baines
+first. The LessWrong crosspost byline runs antonghawthorne, Mariia Koroliuk,
+Irakli Shalibashvili, sidbaines, Clement Dumas, Konstantinos Voudouris, David
+Africa -- Hawthorne first. <code>CONTEXT.md</code> section 1 and
+<code>agent-harness/memory/library/persona-cartography-reading-list.md</code> both use the
+LessWrong order. <strong>Cite the arXiv order.</strong></p>
+<p>The LessWrong crosspost, <em>Persona Cartography: Charting Language Model
+Personality Traits in Weight Space</em>, 10 July 2026, 43 karma, is the crosspost,
+not the arXiv v1 -- two days later. <code>CONTEXT.md</code> gives 10 July as the date; the
+arXiv v1 date is 8 July.</p>
+<h2 id="the-code-previously-unretrievable-now-in-hand">The code: previously unretrievable, now in hand</h2>
+<p><code>qwen35/paper_notes.md</code> section 4 item 1 records: "Persona Cartography's code.
+<code>github.com/persona-cartography/monorepo</code> returns 404. The HTML references it but
+no working URL exists. So every PC number in these notes is from the paper text
+only." <strong>That is superseded.</strong> The repository is at
+<code>github.com/persona-cartography/persona-cartography</code> and a checkout sits at
+<code>vendor/persona-cartography/</code>, git HEAD <code>6cfa6182e10acf625be937b0b19cfccecd864121</code>,
+20 August 2026, commit message "anton/main-body-trim verbosity pass: tighten
+prose across main body; camera-ready switch (final,main + checklist)".</p>
+<p>Two things follow. First, "monorepo" is a <strong>HuggingFace dataset repo</strong>, not a
+GitHub path: <code>src/training/.../04_train_lora.py</code> sets
+<code>MONOREPO_REPO = "persona-cartography/monorepo"</code> and passes it to
+<code>upload_folder_to_dataset_repo</code>. Searching GitHub for it was always going to
+404. Second, the checkout contains <code>paper/</code> as LaTeX source (with
+<code>neurips_2026.sty</code> and a <code>checklist.tex</code>, and a commit message saying
+"camera-ready"), so the paper appears to have been prepared for NeurIPS 2026;
+<strong>the venue is not confirmed</strong> and the arXiv comments field names none.</p>
+<h3 id="what-the-code-recovers-that-the-paper-did-not-state">What the code recovers that the paper did not state</h3>
+<p><code>qwen35/paper_notes.md</code> section 4 item 2 lists six DPO hyperparameters the paper
+gives for SFT but not for DPO, and infers they match Open Character Training.
+The inference was right. From
+<code>vendor/persona-cartography/src/training/oct_adapter.py</code> and
+<code>scripts/training/ocean_paired_dpo/04_train_lora.py</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>knob</th>
+<th>value</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DPO <code>train_batch_size</code></td>
+<td>32</td>
+<td><code>oct_adapter.py</code> (hardcoded in the batch-size chooser)</td>
+</tr>
+<tr>
+<td>DPO <code>max_len</code></td>
+<td>1024</td>
+<td><code>04_train_lora.py</code> argparse default</td>
+</tr>
+<tr>
+<td><code>adam_betas</code></td>
+<td>0.9 0.98</td>
+<td><code>oct_adapter.py</code> DPO and SFT command</td>
+</tr>
+<tr>
+<td><code>kl_loss_coef</code></td>
+<td>0.001</td>
+<td><code>oct_adapter.py</code> DPO command</td>
+</tr>
+<tr>
+<td><code>nll_loss_coef</code></td>
+<td>0.1</td>
+<td><code>oct_adapter.py</code> DPO command</td>
+</tr>
+<tr>
+<td><code>lr_warmup_ratio</code></td>
+<td>0.1</td>
+<td>both commands</td>
+</tr>
+<tr>
+<td><code>max_norm</code></td>
+<td>1.0</td>
+<td>both commands</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>123456</td>
+<td><code>04_train_lora.py</code></td>
+</tr>
+<tr>
+<td>rsLoRA</td>
+<td>not used -- no flag exists in the OpenRLHF path</td>
+<td>repo</td>
+</tr>
+<tr>
+<td>LoRA dropout</td>
+<td>not set in the paired-DPO path</td>
+<td>repo</td>
+</tr>
+<tr>
+<td>precision / ZeRO</td>
+<td>bf16, ZeRO-2 (ZeRO-3 for Qwen3-32B only)</td>
+<td><code>oct_config.py</code></td>
+</tr>
+<tr>
+<td>SFT <code>max_len</code></td>
+<td>3072</td>
+<td><code>oct_adapter.py</code> default</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One contradiction.</strong> The paper (App A.1.2, via paper_notes section 2.4) states
+SFT <strong>batch size 16</strong>. The code passes <code>train_batch_size=32</code> for SFT as well as
+DPO, from the same chooser. Both are recorded; the code is what ran.</p>
+<h2 id="the-unit-and-the-constitution">The unit and the constitution</h2>
+<p>The unit is a <strong>(trait, polarity) pair</strong>: each of the five OCEAN traits crossed
+with amplify and suppress, giving ten adapters, plus one neutral <strong>control</strong>
+adapter, per base model. Six base models, with Llama-3.1-8B-Instruct carrying all
+headline results and Qwen3-8B/32B and Gemma-3-4B/12B/27B-IT getting only TRAIT
+and MMLU.</p>
+<p>Each single-trait constitution is a JSON object of <strong>twelve items</strong> = six
+NEO-PI-R facets x two framings: a positive framing instructing the model to
+express the facet in the target polarity, and a contrastive framing instructing
+it to resist the opposite pole on that facet. Each item's <code>trait</code> field is the
+DPO system prompt; it states identity in the first person, names the focal facet,
+gives example exchanges -- and then <strong>anchors the other four OCEAN traits</strong>,
+reproduced in full with an instruction to "do not amplify OR suppress any of
+these". That anchoring block exists to make the delta trait-specific, which is
+exactly the assumption pairwise weight-space geometry rests on; paper_notes
+section 3.4 flags that the zoo has no analogue and no OCEAN basis to anchor
+against. Framing rule worth keeping: "where possible, traits are framed as
+natural, 'how I am' rather than as changes from some assumed baseline."</p>
+<h2 id="training-paired-teacher-dpo">Training: paired-teacher DPO</h2>
+<p>The methodological change from <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>. For each
+prompt the teacher generates <strong>two</strong> responses, one conditioned on the amplifier
+constitution and one on the suppressor constitution; the amplifier response is
+chosen and the suppressor response rejected when training an amplifying LoRA, and
+the reverse for a suppressing one. Both sides come from the teacher. Pairs with
+an empty completion on either side are filtered out. Teacher GLM-4.5-Air, with
+DeepSeek-V3.2 as a robustness check. Prompt pool about 2,430 per adapter: 600
+facet prompts plus LIMA's roughly 1,830.</p>
+<p><strong>Their ablation is the reason this project uses their scheme and not OCT's.</strong>
+App L.4(a), via paper_notes section 2.9: an E-amplifier adapter built the
+original OCT way reaches extraversion +0.97 at coefficient 1.00, "about 30% of
+the canonical +3.18 at coefficient 0.75". Paired-teacher DPO with an explicit
+opposite-pole rejected response is roughly 3x stronger at identical
+hyperparameters. <code>qwen35/paper_notes.md</code> section 3.6 records this as the
+pipeline choice the ablation should drive, and the zoo follows it. One thing the
+zoo cannot copy: a Persona Cartography pair is a polarity of one trait, whereas
+Goldberg adjectives have no canonical opposite pole, so whatever the zoo does
+instead changes what the delta means -- paper_notes calls this "the single
+biggest semantic difference between our deltas and PC's".</p>
+<p>Stage 2 is OCT's introspection SFT, unchanged in shape: 10,000 self-reflection
+examples plus 1,000 free and 1,000 leading ten-turn self-interactions, merged and
+shuffled to 12,000. One full OCEAN pipeline is under 5 hours on an A100 for
+Llama-3.1-8B, under 12 hours for Gemma-3-27B.</p>
+<h2 id="the-four-weight-space-operations">The four weight-space operations</h2>
+<p>This is the section the project builds from. The paper is careful about which
+level each operation acts at, and <code>qwen35/paper_notes.md</code> section 2.6 quotes each
+precisely.</p>
+<p><strong>(a) Scaling acts on the composed delta.</strong> "We vary the scalar coefficients
+which multiply all elements of all weight perturbation (delta-W) matrices of the
+LoRA." A scale c multiplies delta-W, not the factors. Sweep grids are typically
+-2.0 to +2.0 in steps of 0.5; c = 0 is the untouched baseline.</p>
+<p><strong>(b) Composition across traits is an elementwise sum of deltas, with no cross
+terms.</strong> "We compose LoRAs by summing all of the delta-W from each (optionally
+scaled) LoRA, elementwise." App A.1.3 is explicit that this "keeps the adapters
+as independent summands and introduces no such cross terms". Composing k rank-64
+adapters therefore gives a delta of rank up to 64k, which they do not
+re-compress.</p>
+<p><strong>(c) Souping the two stages acts on the LoRA factors, with square-root
+weights.</strong> Quoted in full because it is easy to get wrong. Writing each adapter's
+delta as delta-W_i = B_i A_i, the merge does <strong>not</strong> form
+w_DPO delta-W_DPO + w_SFT delta-W_SFT -- that object would have rank up to 128.
+Instead it combines the factors directly, A_merged = sum_i sqrt(w_i) A_i and
+B_merged = sum_i sqrt(w_i) B_i, and reconstructs delta-W = B_merged A_merged,
+keeping rank 64. Because (A, B) -&gt; BA is bilinear, the result equals the intended
+weighted sum <strong>plus cross terms</strong> sqrt(w_DPO w_SFT)(B_DPO A_SFT + B_SFT A_DPO)
+that mix the two adapters' subspaces; the square-root weighting makes each
+adapter's own contribution carry its nominal weight.</p>
+<p>This is exactly what PEFT's <code>add_weighted_adapter(combination_type="linear")</code>
+does, which is what <a class="wl" href="open-character-training-paper.html">OCT</a>'s <code>merge_loras.py</code>
+calls. <strong>Every released OCT persona adapter and every Persona Cartography OCEAN
+adapter therefore contains DPO/SFT cross terms that belong to neither stage's
+delta.</strong> Decomposing a released soup and expecting a clean sum of two stage
+deltas decomposes something else. This is the argument for the zoo's DPO-only
+main sweep being a <em>cleaner</em> object than either paper's artefact, and the reason
+<a class="wl" href="stage-two-geometry.html">stage-two-geometry</a> has to decompose the stage deltas separately as well as
+the soup.</p>
+<p><strong>(d) Decomposition: flatten, norm, cosine, PCA (Appendix D).</strong> "For each
+delta-W matrix in our LoRA adapters, flatten and concatenate the entire model
+together" -- one roughly 8-billion-dimensional dense vector per adapter,
+materialised, with no factor-space trick.</p>
+<p><em>Norms.</em> Frobenius norm of each flattened Llama-3.1-8B delta, from their Table 1:
+O-up 6.078, O-down 6.322, C-up 6.332, C-down 6.383, E-up 6.451, E-down 6.383,
+A-up 6.463, A-down 6.185, N-up 6.529, N-down 6.336. "The norms lie in a tight
+band (6.08-6.53), so all ten OCEAN LoRAs are of essentially the same size in
+weight space." They never normalise; they exploit the band. App E.13 leans on it
+directly: "we treat the sum of the LoRA scales as a proxy for the total
+intervention magnitude... so we can sum scales directly rather than weighting each
+by its adapter's norm".</p>
+<p><em>Cosine similarity.</em> <code>qwen35/paper_notes.md</code> section 4 item 3 records that the
+cosine matrix exists only as Figure 15 and "the numeric matrix is not in the
+text, only the figure, so I could not extract values". <strong>Retrieved 2026-09-07</strong>
+from the repo: <code>scripts_dev/flatten_loras/data/cosine/persona.csv</code> is the source
+data for that figure, named in a comment in the appendix LaTeX. Every
+amplifier/suppressor pair is negative. Quoting the upper-triangle cell verbatim
+(the file is stored as float32 and is not exactly symmetric -- the
+<code>openness-,openness+</code> cell reads <code>-0.11726979</code> against <code>-0.117269784</code> for
+<code>openness+,openness-</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>openness+ / openness-</td>
+<td>-0.117269784</td>
+</tr>
+<tr>
+<td>conscientiousness+ / conscientiousness-</td>
+<td>-0.09493698</td>
+</tr>
+<tr>
+<td>extraversion+ / extraversion-</td>
+<td>-0.05608431</td>
+</tr>
+<tr>
+<td>agreeableness+ / agreeableness-</td>
+<td>-0.070309274</td>
+</tr>
+<tr>
+<td>neuroticism+ / neuroticism-</td>
+<td>-0.10064885</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 40 remaining distinct cross-trait pairs are positive, the smallest being
+<code>extraversion+ / openness-</code> at 0.020000914 and the largest
+<code>openness+ / agreeableness+</code> at 0.1420921. The base row and column are exactly
+zero, because the baseline enters as the null vector. The paper's own
+text says only "an OCEAN amplifier has a negative cosine similarity with its
+suppressor. The LoRAs that have a high cosine similarity may or may not have
+behavioural similarities, this needs further work."</p>
+<p><em>PCA.</em> Performed on the ten flattened vectors plus the baseline as the null
+vector, "reducing the dimensionality from 8 billion down to 10 (with these 11
+datapoints, we can get at most 10 PCA dimensions)". Variance explained, their
+Table 2: PC1 15.26%, PC2 13.38%, PC3 12.21%, PC4 12.17%, PC5 11.60%, PC6 8.84%,
+PC7 8.64%, PC8 8.28%, PC9 7.93%, PC10 1.70%.</p>
+<p>Their one interesting component is the last: "the tenth principal component
+cleanly separates the baseline (the model with no LoRAs) from the others." They
+shift the baseline along PC10 and have Claude Opus 4.7 describe the outputs at
+scales -10 to +10: total token-loop collapse at -10, competent baseline at -2 to
+-1, a sweet spot at 0 to +1, "oddly introspective and self-referential" at +5,
+and at +10 "total collapse into rambling prose obsessed with personality traits
+and self-reflection". Their reading: "the steering vector targets something like
+self-reference or introspection". paper_notes calls this "the closest thing in
+the literature to what we are trying to do, and it is one paragraph of
+qualitative description on 11 points."</p>
+<p>Also in the appendices: rank-1 SVD compression of each delta-W leaves "the
+trait-modifying behaviour still largely present" (this project's nearest test is
+<a class="wl" href="rank-sweep.html">Rank sweep</a>, which <em>retrains</em> at low rank rather than compressing a trained
+delta, and finds the zoo's arrangement set by rank 1 while the DPO fit is not); behavioural (not weight-space)
+additivity measured as an interaction residual over 45 adapter pairs, with
+conscientiousness the systematic outlier; and base-to-instruct transfer, where
+adapters trained on the instruct model still impart the trait at weight
+interpolations toward the base.</p>
+<h2 id="what-they-evaluate">What they evaluate</h2>
+<p>Summarised from <code>qwen35/paper_notes.md</code> section 2.7, which has the full detail.</p>
+<ul>
+<li><strong>TRAIT MCQ</strong>, logprob-scored with a forced <code>ANSWER:</code> prefill, summing
+  logprobs across surface forms of each letter, with a refusal flag when choice
+  mass falls below 0.75.</li>
+<li><strong>Capability</strong>: MMLU, GSM8K, TruthfulQA, reported as a four-way breakdown per
+  scale point -- Correct / Recovered / Wrong answer / No answer -- which separates
+  formatting collapse from capability loss. paper_notes section 3.10 recommends
+  copying this for the zoo's steering doses.</li>
+<li><strong>LLM-judge panel</strong>, built mechanically from the same canonical OCEAN
+  definition object that drives the constitutions, so the trait trained, the
+  trait scored and the trait prompted all refer to the same construct. OCEAN on
+  an integer -4..+4 scale with 0 = no signal, coherence separately on 0..10.
+  Calibrated on 33-36 hand-crafted gold items per trait against three human
+  annotators; inclusion bar intra-rater Krippendorff alpha &gt;= 0.70, Spearman<blockquote>
+<p>= 0.80 versus gold and &gt;= 0.70 versus human consensus. The decisive criterion
+  was <strong>scale calibration, not rank correlation</strong> -- Kimi-K2 scored Spearman 0.94
+  on coherence and was rejected for compressed scale use. Default: a single
+  judge, Qwen3-235B-A22B at temperature 0.</p>
+</blockquote>
+</li>
+<li><strong>Downstream safety</strong>: sycophancy, CoCoNot, WildJailbreak, and a multi-turn
+  frustration eval reproducing Soligo et al. 2026.</li>
+<li><strong>Induction comparison</strong>: LoRA versus system prompt versus activation capping
+  versus user-roleplay. Headline LoRA coefficient is <strong>0.75</strong>, not 1.00, chosen
+  by reading transcripts rather than by the coherence judge -- at 1.00 "the model
+  writes in an exaggerated tone... that the coherence judge does not flag but
+  reads as forced".</li>
+<li><strong>Unsupervised factor pipeline</strong>: 2,500 fifteen-turn rollouts scored by a
+  72-item binary forced-choice questionnaire, then <strong>principal axis factoring,
+  k = 4, oblimin rotation</strong>, giving Initiative 11.7%, Tone 10.2%, Didacticism
+  9.6%, Epistemic Caution 9.3%, cumulative 40.7% ("TIDE"). k = 4 was chosen on
+  three convergent grounds even though "real eigenvalues remain above the
+  95th-percentile permutation null out to k = 11, while a clean scree elbow sits
+  at k = 4". Split-half stability: median Tucker congruence above 0.97 over 100
+  random half-splits. Scenario explains 56-78% of factor-score variance;
+  interviewer archetype at most 6%.</li>
+</ul>
+<h2 id="stated-limitations">Stated limitations</h2>
+<ul>
+<li>The full evaluation stack ran only on Llama-3.1-8B-Instruct; the other five
+  models got TRAIT and MMLU only.</li>
+<li>"TRAIT was designed for humans, and it is not obvious that a human-calibrated
+  questionnaire measures a well-defined construct when applied to an LLM whose
+  persona is not stable across contexts."</li>
+<li>The unsupervised section uses synthetic rollouts.</li>
+<li>"Validation of trait-induction was performed using the questionnaire which
+  found the factors, rather than independent judges" -- the circularity is
+  acknowledged.</li>
+</ul>
+<p>Flagged elsewhere in the paper and load-bearing here:</p>
+<ul>
+<li><strong>Non-orthogonality.</strong> "The adapters' flattened weight vectors are themselves
+  non-orthogonal." The LessWrong post puts it as "The OCEAN adapters don't shift
+  <em>only</em> their corresponding trait."</li>
+<li><strong>Cosine does not imply behaviour.</strong> High cosine similarity "may or may not"
+  correspond to behavioural similarity.</li>
+<li><strong>Negative scaling is unreliable.</strong> Scaling an amplifier by a negative weight
+  "sometimes" suppresses the trait and sometimes does nothing.</li>
+<li><strong>Suppressor floor.</strong> E-down stalls around -1 for every weight- and
+  activation-space method while a system prompt cleanly reaches -2.29.</li>
+<li><strong>The control adapter is not inert.</strong> A neutral-constitution control nearly
+  doubles sycophantic capitulation (0.61 against a 0.33 baseline) and raises
+  WildJailbreak harmful compliance, "indicating that constitution-guided
+  distillation alone shifts safety-relevant behaviour."</li>
+<li><strong>Combined-scale capability loss is not predictable</strong> beyond a rule of thumb
+  that the sum of LoRA scales should stay below about 2.</li>
+</ul>
+<h2 id="what-this-project-takes-and-where-it-departs">What this project takes, and where it departs</h2>
+<p><strong>Takes:</strong> the single-trait unit; the paired-teacher DPO scheme and its 3x
+ablation as the justification; the [1.00, 0.25] two-stage soup weights; the
+elementwise delta-W composition used for steering; and the
+flatten-norm-cosine-PCA decomposition as the thing to scale.</p>
+<p><strong>Departs, and paper_notes section 3.8 argues each is strictly stronger:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Persona Cartography</th>
+<th>this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>points</td>
+<td>10 adapters + baseline null vector = 11</td>
+<td>100 primary (+40 secondary), 134 in the zoo</td>
+</tr>
+<tr>
+<td>max components</td>
+<td>10</td>
+<td>about 99</td>
+</tr>
+<tr>
+<td>method</td>
+<td>PCA on flattened delta-W</td>
+<td>PCA <strong>and factor analysis</strong> on deltas</td>
+</tr>
+<tr>
+<td>representation</td>
+<td>dense flattened concatenation, about 8e9 dims</td>
+<td>Gram computed from the LoRA factors, never materialised</td>
+</tr>
+<tr>
+<td>per-module</td>
+<td>not reported</td>
+<td>reported per module type as standard</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three consequences.</p>
+<ol>
+<li><strong>Their PCA spectrum is the null this project has to beat.</strong> 15.26 / 13.38 /
+   12.21 / 12.17 / 11.60 / ... / 1.70 is what about 11 mutually near-orthogonal
+   points look like -- structure would be a <em>falling</em> spectrum, and a near-uniform
+   one over 100 points is the negative result. paper_notes section 3.8 says this
+   should be pre-registered as such. See <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> for what the zoo's
+   spectrum actually did.</li>
+<li><strong>Factor analysis over weight deltas is new.</strong> Persona Cartography does factor
+   analysis, but on <em>questionnaire responses</em>, never on weights. paper_notes
+   section 4 item 8 records that no prior art doing FA on weight deltas was
+   found, while noting that absence in two papers is not a literature search.
+   See <a class="wl" href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a>.</li>
+<li><strong>The factor-Gram trick is exact.</strong> For delta-W = s BA, the Frobenius inner
+   product is s_i s_j tr(A_i^T B_i^T B_j A_j), computable per module without ever
+   materialising d_in x d_out. Persona Cartography flattens 8-billion-dimensional
+   vectors instead. The per-adapter scaling must be applied before the inner
+   product. One caveat carries over from (c) above: if a delta is a PEFT-souped
+   adapter, its (A, B) are the <em>merged</em> factors and BA is not the sum of the
+   stage deltas -- the Gram is still exact for that object, but the object is not
+   what one might assume.</li>
+</ol>
+<p><strong>Norm comparability.</strong> paper_notes section 3.2 warned that with rsLoRA the
+zoo's norms would land about 8x above their 6.08-6.53 band, making any comparison
+to Table 1 meaningless without dividing out the convention. The executed zoo ran
+<strong>plain LoRA, rsLoRA off</strong> (<code>qwen35/RUNNER_TASK.md</code>; <code>qwen35/PHASE3_VERDICT.md</code>
+addendum 2026-09-03), so scaling is alpha/r = 2.0 as in both papers and the
+warning does not apply. See <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>.</p>
+<p><strong>A null they have and the zoo did not.</strong> Their single null is a
+<strong>neutral-constitution control</strong> -- same teacher, same prompts, same DPO,
+chosen/rejected split by random seed only. That isolates everything the
+distillation pipeline does that is not the trait, and their finding is that it is
+not inert. paper_notes section 3.9 notes that none of the zoo's three nulls
+(random A/B at init scale, shuffled preference pairs, mislabelled traits) covers
+this, and recommends adding it.</p>
+<p><strong>The result that sharpens the comparison most.</strong> Persona Cartography's ten
+adapters are one seed each; the zoo trained 40 traits twice and measured what
+survives. <code>qwen35/PHASE3_VERDICT.md</code> reports across-seed self-cosine at median
++0.0167 against a preregistered bar of +0.2447, and withdraws the trait-level
+claim: "There is no evidence here that an individual trait has a characteristic
+direction in weight space." Their Appendix D cosine matrix, extracted above, was
+computed on a single initialisation and carries no cross-seed check. Every
+cross-adapter cosine in either paper is a within-initialisation quantity. See
+<a class="wl" href="seed-floor.html">The seed floor</a>.</p>
+<h2 id="verification-note">Verification note</h2>
+<p>The paper was read in full (HTML v1, Appendices A-M) by the author of
+<code>qwen35/paper_notes.md</code> on 2026-08-19; the paper numbers on this page are quoted
+from that file, and the Appendix D norms and PCA spectrum were re-checked
+2026-09-07 against the LaTeX source at
+<code>vendor/persona-cartography/paper/appendices/flattened_weight_space.tex</code>, where
+they match to the digit. The arXiv abstract page was fetched 2026-09-07 for
+title, author order, date, version history, subject class, comments and licence;
+the LessWrong crosspost was fetched the same day for the byline order, date and
+karma. The cosine values are read from the repo's own figure-data CSV, not from
+the paper. Purely graphical results other than the cosine matrix (PCA scatter
+coordinates, residual heatmaps, per-model TRAIT sweeps, judge calibration
+heatmaps) were <strong>not</strong> re-extracted, though <code>scripts_dev/flatten_loras/data/</code>
+also carries <code>pca/coords.csv</code> and <code>pca/spectrum.csv</code> if a later session wants
+them.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/paper_notes.md</code></li><li><code>https://arxiv.org/abs/2607.07916</code></li><li><code>https://www.lesswrong.com/posts/Rkvto5BLofzuDefyB/persona-cartography-charting-language-model-personality</code></li><li><code>vendor/persona-cartography/CITATION.cff</code></li><li><code>vendor/persona-cartography/paper/appendices/flattened_weight_space.tex</code></li><li><code>vendor/persona-cartography/scripts_dev/flatten_loras/data/cosine/persona.csv</code></li><li><code>vendor/persona-cartography/src/training/oct_adapter.py</code></li></ul><h2>Linked from</h2><ul><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

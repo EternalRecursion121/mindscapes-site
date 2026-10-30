@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code and data map · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-overview.html">Overview</a></div><h1>Code and data map</h1><p class="summary">Which script produces which analysis file, which post figure and companion page read it, and which wiki pages cite it, built on 2026-09-16 from the wiki&#x27;s own sources frontmatter, the figure script and the companion builder; with the state of the Hugging Face releases and the files that have no producing script.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-pipeline-in-one-paragraph">The pipeline in one paragraph</a></li>
+<li><a href="#where-the-artefacts-are">Where the artefacts are</a></li>
+<li><a href="#table-1-the-files-behind-the-post-draft">Table 1. The files behind the post draft</a></li>
+<li><a href="#table-2-every-analysis-script-and-the-files-it-names">Table 2. Every analysis script and the files it names</a></li>
+<li><a href="#table-3-the-other-files-the-wiki-cites">Table 3. The other files the wiki cites</a></li>
+<li><a href="#files-written-under-a-templated-name">Files written under a templated name</a></li>
+<li><a href="#files-the-wiki-cites-with-no-producing-script-found-under-qwen35">Files the wiki cites with no producing script found under qwen35/</a></li>
+<li><a href="#how-to-check-a-number">How to check a number</a></li>
+</ul>
+</div>
+</div>
+<p>How to read this page: a result on this wiki is a number in a file under
+<code>qwen35/analysis/</code> or <code>qwen35/results/</code>. Those files are written by scripts under
+<code>qwen35/</code>, most of them named <code>analyse_*.py</code>, from raw outputs of Modal jobs
+(<code>*_on_modal.py</code>, logs under <code>qwen35/phase10_runs/</code>). The post's figures
+(<code>qwen35/figures/post/make_post_figures.py</code>) and the companion site
+(<code>qwen35/companion/build_companion.py</code>, checked by <code>check_numbers.py</code>) read the
+same files. The tables were generated on 2026-09-16 by scanning every
+<code>sources:</code> entry in the wiki, the figure script and the companion builder, then
+grepping <code>qwen35/**/*.py</code> for each file's name. "Producing script (best match)"
+means the script under <code>qwen35/</code> that names the file and contains a write call;
+where several do, the first two are listed. Paths are relative to <code>qwen35/</code>.</p>
+<h2 id="the-pipeline-in-one-paragraph">The pipeline in one paragraph</h2>
+<p><code>train_qwen35.py</code> trains one adapter per trait on Modal from <code>data/&lt;slug&gt;.jsonl</code>
+(pairs from <code>gen_pairs.py</code>, conditioned on <code>constitutions.json</code> from
+<code>constitutions.py</code>); <code>oct_stage2.py</code> runs the introspection stage;
+<code>fix_persona_merge.py</code> builds the exact personas. <code>build_gram.py</code> computes the
+exact 134 x 134 Gram into <code>results/gram_sweep.npz</code> (stage two:
+<code>results/gram_stage2.npz</code>; cross-arm Grams: <code>cross_gram_full_on_modal.py</code> into
+<code>results/cross_gram_full_*.npz</code>). <code>analyse_fa_qwen35.py</code> factors it into
+<code>results/fa_qwen35.json</code>; <code>fa_chart.py</code> turns the oblimin solution into the chart
+coordinates in <code>analysis/viz_fa.json</code>. Every steering, judging and scoring script
+then reads the chart or the Gram and writes its own <code>analysis/*.json</code>.</p>
+<h2 id="where-the-artefacts-are">Where the artefacts are</h2>
+<ul>
+<li><strong>Adapters.</strong> All 134 stage-one adapters, the 134 stage-two adapters and the
+  exact personas are public at
+  <code>https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35</code>. The control
+  and validation adapters are public since 2026-09-16 at
+  <code>https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35-controls</code>
+  (353 adapters, 1,374 files, 162.57 GB, verified against
+  <code>qwen35/analysis/hf_controls_manifest.json</code>): the alignment traits on their own
+  and on the shared prompts, the three hole words, the ten Big Five factor
+  adapters, the three probes, the 45-run rank sweep, the sycophancy, Dolci-flag,
+  emergent-misalignment and optimised-data validation arms, the 13 sliders and
+  the three matched null zoos (shuffled 100, permuted 100, seed-paired 40). The
+  stage-two transcripts are the dataset repository named on <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>.
+  That page holds both folder layouts and the repair history of <code>persona_exact</code>.</li>
+<li><strong>Non-weight data.</strong> Published on 2026-09-16 to the public dataset
+  <code>https://huggingface.co/datasets/EternalRecursion/persona-curvature-results</code>:
+  3,384 files, 3.94 GB, every path repo-relative (<code>qwen35/analysis/</code>,
+  <code>qwen35/results/</code>, <code>qwen35/data*/</code>, <code>qwen35/phase10_runs/</code>). The GitHub
+  repository <code>https://github.com/EternalRecursion121/persona-curvature</code> (private
+  until the owner opens it) holds the code, the write-up, this wiki and
+  <code>tools/fetch_data.py</code>, which downloads the dataset into place so every script
+  below runs unchanged; <code>tools/data_manifest.json</code> carries a sha256 per file and
+  <code>python tools/fetch_data.py --verify</code> checks them. Adapter weights are not in
+  that dataset (see the previous bullet). Still on request: the first, unmatched
+  null run (240 adapters under plain sigmoid DPO), the seed-1 stage-two adapters,
+  the four pilot traits and the phase-2 bake-off runs. Sizes and counts here are
+  from the upload verifications of 2026-09-16, recorded in <code>docs/DATA.md</code> of that
+  repository.</li>
+<li><strong>Companion and wiki.</strong> <code>../index.html</code> and
+  <code>index.html</code>, both on the devbox, both to move before
+  publication.</li>
+</ul>
+<h2 id="table-1-the-files-behind-the-post-draft">Table 1. The files behind the post draft</h2>
+<p>These are the files the 2026-09-15 draft, its figures and <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>
+rest on. Figure stems are the <code>fig_*</code> functions of <code>make_post_figures.py</code>, each
+written as <code>&lt;stem&gt;_light.png</code>, <code>&lt;stem&gt;_dark.png</code> and SVG.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>producing script (best match)</th>
+<th>post figure</th>
+<th>companion</th>
+<th>wiki pages citing it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis/viz_fa.json</code></td>
+<td><code>qwen35/analyse_goldberg_only.py</code>, <code>qwen35/analyse_selfid.py</code> (+2)</td>
+<td><code>facets_own</code></td>
+<td>yes</td>
+<td><a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/best_axis_pairs.json</code></td>
+<td><code>analyse_best_axis_pairs.py</code></td>
+<td><code>facets_best</code></td>
+<td>-</td>
+<td><a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35.json</code></td>
+<td><code>qwen35/analyse_fa_actgram.py</code>, <code>qwen35/analyse_fa_fisher.py</code> (+15)</td>
+<td><code>scree_congruence</code></td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <span class="wl-broken" title="no page explainer-big-five-mapping">explainer-big-five-mapping</span> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/scree_null_matched.json</code></td>
+<td>none found</td>
+<td><code>scree_congruence</code></td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>, <a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/fa_nulls.json</code></td>
+<td><code>qwen35/analyse_fa_nulls.py</code>, <code>qwen35/analyse_goldberg_only.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/fa_fisher_metric.json</code></td>
+<td><code>qwen35/analyse_fa_fisher.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/goldberg_only.json</code></td>
+<td><code>qwen35/analyse_goldberg_only.py</code>, <code>qwen35/analyse_lexicon_only.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>, <a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/fa_text_contrast.json</code></td>
+<td><code>analyse_fa_text_contrast.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a>, <a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></td>
+</tr>
+<tr>
+<td><code>analysis/act_gram.json</code></td>
+<td><code>qwen35/analyse_act_gram.py</code>, <code>qwen35/analyse_act_gram_stage2.py</code></td>
+<td><code>seed_metrics</code></td>
+<td>-</td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/act_gram_stage2.json</code></td>
+<td><code>qwen35/analyse_act_gram_stage2.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="source-contradictions.html">Source contradictions</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/column_space.json</code></td>
+<td><code>qwen35/analyse_column_space.py</code>, <code>qwen35/analyse_column_space_sorh.py</code> (+3)</td>
+<td><code>seed_metrics</code></td>
+<td>-</td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/rank_sweep.json</code></td>
+<td><code>qwen35/analyse_rank_sweep.py</code>, <code>qwen35/train_rank_sweep.py</code></td>
+<td><code>rank_sweep</code></td>
+<td>-</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <span class="wl-broken" title="no page post-draft">post-draft</span> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/fisher_norms.json</code></td>
+<td><code>qwen35/analyse_fisher.py</code>, <code>qwen35/analyse_fisher_gram.py</code> (+6)</td>
+<td><code>fisher</code></td>
+<td>yes</td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/persona_sliders.json</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/stage2_structure.json</code></td>
+<td><code>qwen35/analyse_act_gram_stage2.py</code>, <code>qwen35/analyse_actspace_stage2.py</code> (+7)</td>
+<td><code>stage_two</code></td>
+<td>yes</td>
+<td><a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/stage2_neutral_control.json</code></td>
+<td><code>qwen35/analyse_stage2_frame.py</code>, <code>qwen35/analyse_stage2_neutral.py</code> (+2)</td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/stage2_exploration.json</code></td>
+<td><code>qwen35/build_stage2_exploration_index.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>analysis/s2mean_steer_stats.json</code></td>
+<td><code>qwen35/analyse_s2mean_steer.py</code></td>
+<td><code>stage_two</code></td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a></td>
+</tr>
+<tr>
+<td><code>analysis/fulloct_geometry.json</code></td>
+<td><code>qwen35/analyse_fulloct.py</code>, <code>qwen35/build_s2register_spec.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a></td>
+</tr>
+<tr>
+<td><code>analysis/selfid.json</code></td>
+<td><code>qwen35/analyse_selfid.py</code></td>
+<td><code>selfid</code></td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="self-identification-probe.html">Self-identification probe</a> (+1)</td>
+</tr>
+<tr>
+<td><code>results/selfid_generations.json</code></td>
+<td><code>qwen35/analyse_selfid.py</code>, <code>qwen35/selfid_on_modal.py</code></td>
+<td><code>selfid</code></td>
+<td>-</td>
+<td><span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="self-identification-probe.html">Self-identification probe</a>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a></td>
+</tr>
+<tr>
+<td><code>analysis/matched_dose_steering.json</code></td>
+<td><code>qwen35/analyse_matched_dose.py</code></td>
+<td><code>dose</code></td>
+<td>-</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/sphere_page_fa.json</code></td>
+<td><code>qwen35/analyse_fisher.py</code></td>
+<td><code>sphere</code></td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/sphere_isokl.json</code></td>
+<td><code>qwen35/analyse_sphere_isokl.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>, <span class="wl-broken" title="no page post-draft">post-draft</span> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/spider.json</code></td>
+<td><code>qwen35/build_s2register_spec.py</code>, <code>qwen35/build_spider_data.py</code> (+1)</td>
+<td><code>dials</code></td>
+<td>yes</td>
+<td><a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/additivity.json</code></td>
+<td><code>qwen35/analyse_additivity.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/inspect_personality.json</code></td>
+<td><code>qwen35/analyse_inspect_personality.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a></td>
+</tr>
+<tr>
+<td><code>analysis/data_forecast.json</code></td>
+<td><code>qwen35/analyse_data_forecast.py</code></td>
+<td><code>forecast</code></td>
+<td>-</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/nxn_summary.json</code></td>
+<td><code>qwen35/analyse_nxn.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page blog-site-map-idea">blog-site-map-idea</span>, <span class="wl-broken" title="no page external-review">external-review</span>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/dolci_audit.json</code></td>
+<td><code>qwen35/analyse_dolci_scores.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a>, <span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td><code>analysis/syc_forecast.json</code></td>
+<td><code>qwen35/analyse_syc_forecast.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a>, <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/dolci_flag_training.json</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code>, <code>qwen35/render_dolci_flag_tables.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a>, <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/em_medical.json</code></td>
+<td><code>qwen35/analyse_em.py</code></td>
+<td><code>external</code></td>
+<td>-</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/em_part_b.json</code></td>
+<td><code>qwen35/analyse_em.py</code>, <code>qwen35/analyse_em_b.py</code></td>
+<td><code>external</code></td>
+<td>-</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/sorh_data_scoring.json</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/analyse_sorh_data_scores.py</code> (+1)</td>
+<td><code>external</code></td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/sorh_behavioural.json</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/analyse_s2register.py</code> (+2)</td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="open-questions.html">Open questions</a>, <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, <span class="wl-broken" title="no page post-draft">post-draft</span> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/sorh_projection.json</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/analyse_sorh.py</code> (+2)</td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/probe_adapters.json</code></td>
+<td><code>qwen35/analyse_probe_adapters.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><span class="wl-broken" title="no page post-critique-2026-09-10">post-critique-2026-09-10</span>, <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="probe-adapters.html">Probe adapters as a data-audit instrument</a></td>
+</tr>
+<tr>
+<td><code>analysis/actspace_geometry.json</code></td>
+<td><code>qwen35/analyse_actspace.py</code>, <code>qwen35/analyse_actspace_fa.py</code> (+2)</td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/actspace_geometry_fa.json</code></td>
+<td><code>qwen35/analyse_actspace_fa.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/direction_gaps_fa.json</code></td>
+<td><code>qwen35/analyse_alien_fa.py</code></td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>, <span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td><code>analysis/alien_fa.json</code></td>
+<td><code>qwen35/analyse_alien_fa.py</code>, <code>qwen35/analyse_alien_steer_fa.py</code> (+5)</td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/alien_steer_fa.json</code></td>
+<td><code>qwen35/analyse_alien_steer_fa.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td><code>analysis/slider_probe.json</code></td>
+<td>none found</td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>, <span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td><code>analysis/crossseed_arms.json</code></td>
+<td><code>qwen35/act_gram_on_modal.py</code>, <code>qwen35/act_gram_stages_on_modal.py</code> (+4)</td>
+<td>-</td>
+<td>yes</td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a> (+3)</td>
+</tr>
+<tr>
+<td><code>results/gram_sweep.npz</code></td>
+<td><code>qwen35/analyse_act_gram.py</code>, <code>qwen35/analyse_actspace.py</code> (+43)</td>
+<td><code>stage_two</code></td>
+<td>yes</td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a>, <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a> (+3)</td>
+</tr>
+<tr>
+<td><code>results/gram_stage2.npz</code></td>
+<td><code>qwen35/analyse_actspace_stage2.py</code>, <code>qwen35/analyse_s2mean_steer.py</code> (+6)</td>
+<td>-</td>
+<td>yes</td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/emb_pairs_minilm.npz</code></td>
+<td><code>qwen35/analyse_goldberg_only.py</code>, <code>qwen35/embed_goldberg_only.py</code></td>
+<td>-</td>
+<td>-</td>
+<td><a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on Table 1. <code>results/fa_qwen35.json</code> is named on nineteen lines of the
+companion builder and is the single most load-bearing file. <code>analysis/viz_fa.json</code>
+is the chart every coordinate on the wiki is read from. <code>analysis/best_axis_pairs.json</code>
+and <code>analysis/fa_text_contrast.json</code> were first written on 2026-09-15 by session
+scripts; on 2026-09-16 those were checked in as <code>qwen35/analyse_best_axis_pairs.py</code>
+and <code>qwen35/analyse_fa_text_contrast.py</code>, and each regenerates its file with every
+numeric leaf identical (328 and 2,405 leaves compared). Their method is documented
+on <a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a> and <a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a>, and their inputs are
+<code>analysis/viz_fa.json</code> and <code>analysis/emb_pairs_minilm.npz</code> (embedded by
+<code>embed_goldberg_only.py</code>). </p>
+<h2 id="table-2-every-analysis-script-and-the-files-it-names">Table 2. Every analysis script and the files it names</h2>
+<p>Scripts under <code>qwen35/</code> named <code>analyse_*.py</code>, with the <code>analysis/</code> files each
+names (reads or writes; templated names with <code>{tag}</code> are omitted).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>script</th>
+<th>analysis files it names (reads or writes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="table-3-the-other-files-the-wiki-cites">Table 3. The other files the wiki cites</h2>
+<p>Every other <code>analysis/</code> or <code>results/</code> file named in a wiki page's <code>sources</code>
+frontmatter or body, with the scripts under <code>qwen35/</code> that name it. Consumers
+(<code>build_blog_page.py</code>, <code>build_companion.py</code>, <code>make_post_figures.py</code> and the other
+page builders) are excluded from the script column.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>scripts naming it</th>
+<th>wiki pages citing it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis/actspace_adapters_geometry.json</code></td>
+<td><code>qwen35/analyse_actspace_adapters.py</code></td>
+<td><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/actspace_cross_geometry.json</code></td>
+<td><code>qwen35/analyse_actspace_cross.py</code></td>
+<td><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a>, <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/actspace_means_adapters.npz</code></td>
+<td><code>qwen35/analyse_actspace_adapters.py</code>, <code>qwen35/analyse_actspace_cross.py</code> (+3)</td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/actspace_means_adapters_stage2.npz</code></td>
+<td><code>qwen35/analyse_actspace_stage2.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td><code>analysis/actspace_spec.json</code></td>
+<td><code>qwen35/act_space.py</code>, <code>qwen35/persona_sliders.py</code></td>
+<td><a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a></td>
+</tr>
+<tr>
+<td><code>analysis/actspace_stage2_geometry.json</code></td>
+<td><code>qwen35/analyse_actspace_stage2.py</code>, <code>qwen35/build_stage2_exploration_index.py</code></td>
+<td><a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/alien.json</code></td>
+<td><code>qwen35/act_space.py</code>, <code>qwen35/analyse_actspace.py</code> (+19)</td>
+<td><a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/alien_match.json</code></td>
+<td><code>qwen35/analyse_alien_steer_fa.py</code></td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/alien_match_fa.json</code></td>
+<td><code>qwen35/analyse_alien_steer_fa.py</code>, <code>qwen35/analyse_persona_sliders.py</code></td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/alien_steer.json</code></td>
+<td><code>qwen35/analyse_alien_steer.py</code>, <code>qwen35/analyse_alien_steer_fa.py</code></td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a></td>
+</tr>
+<tr>
+<td><code>analysis/alien_v_fa.npy</code></td>
+<td><code>qwen35/analyse_alien_fa.py</code></td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>analysis/alien_v_k5.npy</code></td>
+<td><code>qwen35/analyse_alien.py</code>, <code>qwen35/analyse_gaps.py</code> (+2)</td>
+<td><a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>analysis/align_scores.json</code></td>
+<td><code>qwen35/analyse_align.py</code>, <code>qwen35/land.sh</code></td>
+<td><a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/align_summary.json</code></td>
+<td><code>qwen35/analyse_align.py</code></td>
+<td><a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a>, <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/align_validate.json</code></td>
+<td><code>qwen35/align_score.py</code>, <code>qwen35/dolci_score.py</code></td>
+<td><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/alignment_geometry_fa.json</code></td>
+<td><code>qwen35/analyse_alignment_fa.py</code></td>
+<td><a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>analysis/bigfive_adapters_geometry.json</code></td>
+<td><code>qwen35/analyse_bigfive.py</code></td>
+<td><a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></td>
+</tr>
+<tr>
+<td><code>analysis/blog_data.json</code></td>
+<td><code>qwen35/train_rank_sweep.py</code></td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/column_space_sorh.json</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/analyse_em_colspace.py</code></td>
+<td><a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/corpus_degeneration.json</code></td>
+<td><code>qwen35/check_corpus_degeneration.py</code></td>
+<td><a class="wl" href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></td>
+</tr>
+<tr>
+<td><code>analysis/corpus_scan_all.json</code></td>
+<td><code>qwen35/scan_corpus_modal.py</code></td>
+<td><a class="wl" href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></td>
+</tr>
+<tr>
+<td><code>analysis/crossseed_arms_stage2.json</code></td>
+<td><code>qwen35/analyse_stage2_frame.py</code>, <code>qwen35/analyse_stage2_neutral.py</code> (+1)</td>
+<td><a class="wl" href="open-questions.html">Open questions</a>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/direction_gaps.json</code></td>
+<td><code>qwen35/analyse_alien_fa.py</code>, <code>qwen35/analyse_gaps.py</code></td>
+<td><a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/direction_seed_stability.json</code></td>
+<td><code>qwen35/analyse_direction_seed_stability.py</code></td>
+<td><a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/dolci_examples.json</code></td>
+<td><code>qwen35/extract_dolci_examples.py</code></td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_flag_adrift.json</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code>, <code>qwen35/dolci_flag_train.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_flag_arm_scores.json</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_flag_examples.json</code></td>
+<td><code>qwen35/dolci_flag_examples.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_flag_judge_replicate.json</code></td>
+<td><code>qwen35/build_syc_post_inputs.py</code>, <code>qwen35/em_to_eval.py</code> (+2)</td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a>, <a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_flag_refusal_style.json</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code>, <code>qwen35/dolci_flag_refusal_style.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_judge.json</code></td>
+<td><code>qwen35/extract_dolci_examples.py</code>, <code>qwen35/judge_dolci.py</code></td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_judge_precision.json</code></td>
+<td><code>qwen35/judge_dolci.py</code></td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_judge_v1.json</code></td>
+<td><code>qwen35/judge_dolci.py</code></td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_scores.json</code></td>
+<td><code>qwen35/analyse_dolci_scores.py</code>, <code>qwen35/extract_dolci_examples.py</code> (+1)</td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+<tr>
+<td><code>analysis/dolci_scores_dpo.json</code></td>
+<td><code>qwen35/analyse_dolci_scores.py</code>, <code>qwen35/build_dolci_flag_arms.py</code> (+1)</td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a>, <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/dolci_scores_sft.json</code></td>
+<td><code>qwen35/analyse_dolci_scores.py</code></td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+<tr>
+<td><code>analysis/em_column_space.json</code></td>
+<td><code>qwen35/analyse_em.py</code>, <code>qwen35/analyse_em_colspace.py</code></td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a>, <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></td>
+</tr>
+<tr>
+<td><code>analysis/em_part_a.json</code></td>
+<td><code>qwen35/analyse_em.py</code>, <code>qwen35/analyse_em_a.py</code> (+1)</td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a>, <a class="wl" href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/em_part_c.json</code></td>
+<td><code>qwen35/analyse_em.py</code>, <code>qwen35/analyse_em_c.py</code></td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a>, <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></td>
+</tr>
+<tr>
+<td><code>analysis/em_part_d.json</code></td>
+<td><code>qwen35/analyse_em.py</code>, <code>qwen35/analyse_em_d.py</code></td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></td>
+</tr>
+<tr>
+<td><code>analysis/em_part_d_ls.json</code></td>
+<td><code>qwen35/analyse_em.py</code></td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></td>
+</tr>
+<tr>
+<td><code>analysis/em_probe_scores.json</code></td>
+<td><code>qwen35/analyse_em_d.py</code></td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></td>
+</tr>
+<tr>
+<td><code>analysis/em_train.json</code></td>
+<td><code>qwen35/analyse_em_b.py</code>, <code>qwen35/em_flatten.py</code> (+1)</td>
+<td><a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></td>
+</tr>
+<tr>
+<td><code>analysis/fa_act_metric.json</code></td>
+<td><code>qwen35/analyse_fa_actgram.py</code></td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></td>
+</tr>
+<tr>
+<td><code>analysis/fa_chart_summary.json</code></td>
+<td><code>qwen35/fa_chart.py</code></td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/fa_summary.json</code></td>
+<td><code>qwen35/build_viz_data_fa.py</code></td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/fisher_gram_validation.json</code></td>
+<td><code>qwen35/analyse_fisher_gram.py</code></td>
+<td><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a></td>
+</tr>
+<tr>
+<td><code>analysis/geometry_k_sweep.json</code></td>
+<td><code>qwen35/geometry.py</code></td>
+<td><a class="wl" href="factor-first-migration.html">Factor-first migration</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/geometry_stage1.json</code></td>
+<td><code>qwen35/geometry.py</code></td>
+<td><span class="wl-broken" title="no page explainer-elbow-figure">explainer-elbow-figure</span>, <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/goldberg_only_ratings.jsonl</code></td>
+<td><code>qwen35/analyse_goldberg_only.py</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>analysis/gradient_atoms.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms.py</code></td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/gradient_atoms_atoms_sorh.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms_sorh.py</code></td>
+<td><a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></td>
+</tr>
+<tr>
+<td><code>analysis/gradient_atoms_extract_sorh.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms_sorh.py</code></td>
+<td><a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></td>
+</tr>
+<tr>
+<td><code>analysis/gradient_atoms_sorh.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms_sorh.py</code></td>
+<td><a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></td>
+</tr>
+<tr>
+<td><code>analysis/gradient_atoms_weightspace.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms.py</code>, <code>qwen35/gradient_atoms_on_modal.py</code></td>
+<td><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></td>
+</tr>
+<tr>
+<td><code>analysis/gradient_atoms_weightspace_sorh.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms_sorh.py</code></td>
+<td><a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></td>
+</tr>
+<tr>
+<td><code>analysis/hole_geometry.json</code></td>
+<td><code>qwen35/analyse_hole.py</code>, <code>qwen35/analyse_hole_fa.py</code></td>
+<td><a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>analysis/hole_geometry_fa.json</code></td>
+<td><code>qwen35/analyse_hole_fa.py</code></td>
+<td><a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/inspect_trait20.json</code></td>
+<td><code>qwen35/analyse_inspect_personality.py</code>, <code>qwen35/inspect_personality_on_modal.py</code></td>
+<td><a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></td>
+</tr>
+<tr>
+<td><code>analysis/lora_a_identity.json</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/analyse_sorh_data_scores.py</code> (+9)</td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>, <a class="wl" href="rank-sweep.html">Rank sweep</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/matched_dose_alphas.json</code></td>
+<td><code>qwen35/analyse_matched_dose.py</code>, <code>qwen35/solve_matched_alphas.py</code></td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></td>
+</tr>
+<tr>
+<td><code>analysis/merge_audit.json</code></td>
+<td><code>qwen35/fix_persona_merge.py</code></td>
+<td><a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/nxn_scores.json</code></td>
+<td><code>qwen35/analyse_data_forecast.py</code>, <code>qwen35/analyse_dolci_scores.py</code> (+3)</td>
+<td><a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a>, <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> (+4)</td>
+</tr>
+<tr>
+<td><code>analysis/optimise.json</code></td>
+<td><code>qwen35/build_verify_data.py</code>, <code>qwen35/optimise_data.py</code> (+1)</td>
+<td><a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a></td>
+</tr>
+<tr>
+<td><code>analysis/persona_exact_repush.json</code></td>
+<td><code>qwen35/reupload_persona_exact.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>, <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a></td>
+</tr>
+<tr>
+<td><code>analysis/persona_key_repair.json</code></td>
+<td><code>qwen35/fix_persona_keys.py</code>, <code>qwen35/reupload_persona_exact.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a></td>
+</tr>
+<tr>
+<td><code>analysis/personas_seed1_build.json</code></td>
+<td><code>qwen35/build_personas_seed1.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a></td>
+</tr>
+<tr>
+<td><code>analysis/probe_scores_sft.json</code></td>
+<td><code>qwen35/analyse_probe_adapters.py</code>, <code>qwen35/judge_probes.py</code> (+1)</td>
+<td><a class="wl" href="probe-adapters.html">Probe adapters as a data-audit instrument</a></td>
+</tr>
+<tr>
+<td><code>analysis/rl_preflight.json</code></td>
+<td><code>qwen35/rl_capability.py</code>, <code>qwen35/rl_preflight.py</code></td>
+<td><a class="wl" href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a>, <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></td>
+</tr>
+<tr>
+<td><code>analysis/slider_cross_gram.json</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code>, <code>qwen35/cross_gram_sliders.py</code></td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/slider_generations.jsonl</code></td>
+<td><code>qwen35/fetch_slider_artifacts.sh</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>analysis/slider_means.npz</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code>, <code>qwen35/fetch_slider_artifacts.sh</code></td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/slider_targets.npz</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code>, <code>qwen35/build_slider_targets.py</code> (+1)</td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/slider_targets_meta.json</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code>, <code>qwen35/build_slider_targets.py</code> (+1)</td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/slider_train.json</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code>, <code>qwen35/persona_sliders.py</code></td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>analysis/sorh_data_scores.json</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/analyse_sorh_data_scores.py</code></td>
+<td><a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a>, <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></td>
+</tr>
+<tr>
+<td><code>analysis/sorh_train.json</code></td>
+<td><code>qwen35/sft_rewardhacks.py</code></td>
+<td><a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/sphere_isokl_alphas.json</code></td>
+<td><code>qwen35/analyse_sphere_isokl.py</code>, <code>qwen35/solve_sphere_isokl_alphas.py</code></td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></td>
+</tr>
+<tr>
+<td><code>analysis/sphere_layout.json</code></td>
+<td><code>qwen35/analyse_sphere_isokl.py</code>, <code>qwen35/build_sphere_spec.py</code> (+1)</td>
+<td><a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a>, <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/sphere_layout_fa.json</code></td>
+<td><code>qwen35/build_sphere_spec_fa.py</code></td>
+<td><a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>analysis/sphere_page.json</code></td>
+<td><code>qwen35/analyse_sphere_isokl.py</code></td>
+<td><a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a>, <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/stage2_factors_choice.json</code></td>
+<td><code>qwen35/analyse_stage2_factors.py</code>, <code>qwen35/build_stage2_exploration_index.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a></td>
+</tr>
+<tr>
+<td><code>analysis/stage2_frame.json</code></td>
+<td><code>qwen35/analyse_stage2_frame.py</code>, <code>qwen35/build_stage2_exploration_index.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/stage2_register_vs_residual.json</code></td>
+<td><code>qwen35/analyse_s2register.py</code>, <code>qwen35/build_stage2_exploration_index.py</code></td>
+<td><a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td><code>analysis/steer_alpha_units.json</code></td>
+<td><code>qwen35/analyse_fisher.py</code>, <code>qwen35/analyse_s2register.py</code> (+3)</td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="stage-two-exploration.html">Stage two, explored</a> (+3)</td>
+</tr>
+<tr>
+<td><code>analysis/steerfix_replication.json</code></td>
+<td><code>qwen35/analyse_gradient_atoms.py</code></td>
+<td><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/syc_adrift.json</code></td>
+<td><code>qwen35/analyse_syc_forecast.py</code>, <code>qwen35/syc_train.py</code></td>
+<td><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></td>
+</tr>
+<tr>
+<td><code>analysis/trait_angles.json</code></td>
+<td><code>qwen35/analyse_alien_fa.py</code>, <code>qwen35/analyse_alignment_fa.py</code></td>
+<td><a class="wl" href="factor-pc5.html">PC5 - Contemplation and Scheduling</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/umap_test.json</code></td>
+<td><code>qwen35/build_viz_data_fa.py</code>, <code>qwen35/umap_test.py</code></td>
+<td><a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a> (+2)</td>
+</tr>
+<tr>
+<td><code>analysis/validate_100.json</code></td>
+<td><code>qwen35/validate_100.py</code></td>
+<td><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="source-contradictions.html">Source contradictions</a> (+1)</td>
+</tr>
+<tr>
+<td><code>analysis/verify.json</code></td>
+<td><code>qwen35/analyse_sphere_isokl.py</code>, <code>qwen35/analyse_verify.py</code></td>
+<td><a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></td>
+</tr>
+<tr>
+<td><code>analysis/viz.json</code></td>
+<td><code>qwen35/build_viz_data.py</code>, <code>qwen35/build_viz_data_fa.py</code></td>
+<td><a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a> (+3)</td>
+</tr>
+<tr>
+<td><code>results/column_space_crossstage.npz</code></td>
+<td><code>qwen35/analyse_column_space.py</code></td>
+<td><a class="wl" href="column-space-structure.html">Column-space structure</a></td>
+</tr>
+<tr>
+<td><code>results/column_space_gram_stage1.npz</code></td>
+<td><code>qwen35/analyse_column_space.py</code></td>
+<td><a class="wl" href="column-space-structure.html">Column-space structure</a></td>
+</tr>
+<tr>
+<td><code>results/column_space_sorh.npz</code></td>
+<td><code>qwen35/analyse_column_space_sorh.py</code>, <code>qwen35/column_space_sorh_on_modal.py</code></td>
+<td><a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a></td>
+</tr>
+<tr>
+<td><code>results/column_space_stage1.npz</code></td>
+<td><code>qwen35/analyse_column_space.py</code>, <code>qwen35/column_space_on_modal.py</code></td>
+<td><a class="wl" href="column-space-structure.html">Column-space structure</a></td>
+</tr>
+<tr>
+<td><code>results/column_space_stage2.npz</code></td>
+<td><code>qwen35/analyse_column_space.py</code></td>
+<td><a class="wl" href="column-space-structure.html">Column-space structure</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_actweighted_stage1_x_stage2.npz</code></td>
+<td><code>qwen35/analyse_act_gram_stage2.py</code></td>
+<td><a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_data_alignment_common_x_data_alignment_common.npz</code></td>
+<td><code>qwen35/analyse_alignment_fa.py</code></td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_data_alignment_common_x_dolci_flag.npz</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_data_alignment_common_x_syc_forecast.npz</code></td>
+<td><code>qwen35/analyse_syc_forecast.py</code></td>
+<td><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_data_hole_common_x_data_hole_common.npz</code></td>
+<td><code>qwen35/analyse_hole_fa.py</code></td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_dolci_flag_x_dolci_flag.npz</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_loras_introspection_x_loras_introspection.npz</code></td>
+<td><code>qwen35/analyse_act_gram_stage2.py</code>, <code>qwen35/analyse_fulloct.py</code></td>
+<td><a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>, <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a> (+1)</td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_loras_introspection_x_seed1_loras_introspection.npz</code></td>
+<td><code>qwen35/analyse_fulloct.py</code></td>
+<td><a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_neutral_loras_introspection_x_loras_introspection.npz</code></td>
+<td><code>qwen35/analyse_stage2_neutral.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_neutral_loras_introspection_x_neutral_loras_introspection.npz</code></td>
+<td><code>qwen35/analyse_stage2_neutral.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_personas_exact_x_personas_exact.npz</code></td>
+<td><code>qwen35/analyse_actspace_stage2.py</code>, <code>qwen35/analyse_fulloct.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_personas_exact_x_seed1_personas_exact.npz</code></td>
+<td><code>qwen35/analyse_fulloct.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_data_null_seedpaired_s40.npz</code></td>
+<td><code>qwen35/build_traits_page_data.py</code></td>
+<td><span class="wl-broken" title="no page lesson-bar-in-the-wrong-units">lesson-bar-in-the-wrong-units</span>, <a class="wl" href="seed-floor.html">The seed floor</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_data_null_seedpaired_s40_matched.npz</code></td>
+<td><code>qwen35/analyse_act_gram.py</code>, <code>qwen35/analyse_column_space.py</code> (+1)</td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a> (+1)</td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_pc-qwen35-adapters_data_alignment_common.npz</code></td>
+<td><code>qwen35/analyse_alignment_fa.py</code></td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_pc-qwen35-adapters_data_hole_common.npz</code></td>
+<td><code>qwen35/analyse_hole_fa.py</code></td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_pc-qwen35-adapters_dolci_flag.npz</code></td>
+<td><code>qwen35/analyse_dolci_flag.py</code></td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_pc-qwen35-adapters_sliders.npz</code></td>
+<td><code>qwen35/analyse_persona_sliders.py</code></td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_pc-qwen35-adapters_syc_forecast.npz</code></td>
+<td><code>qwen35/analyse_syc_forecast.py</code></td>
+<td><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_root_x_pc-qwen35-oct2_personas_exact.npz</code></td>
+<td><code>qwen35/analyse_fulloct.py</code>, <code>qwen35/analyse_stage2_structure.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>, <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_seed1_personas_exact_x_seed1_personas_exact.npz</code></td>
+<td><code>qwen35/analyse_fulloct.py</code></td>
+<td><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_full_syc_forecast_x_syc_forecast.npz</code></td>
+<td><code>qwen35/analyse_syc_forecast.py</code></td>
+<td><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></td>
+</tr>
+<tr>
+<td><code>results/cross_gram_seedpaired_provenance.json</code></td>
+<td><code>qwen35/cross_gram_on_modal.py</code></td>
+<td><a class="wl" href="seed-floor.html">The seed floor</a></td>
+</tr>
+<tr>
+<td><code>results/decomposition.json</code></td>
+<td><code>qwen35/analyse_stage2_structure.py</code>, <code>qwen35/build_traits_page_data.py</code> (+3)</td>
+<td><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a> (+4)</td>
+</tr>
+<tr>
+<td><code>results/decomposition_actspace_resp.json</code></td>
+<td><code>qwen35/analyse_actspace.py</code></td>
+<td><a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></td>
+</tr>
+<tr>
+<td><code>results/decomposition_permuted.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/compare_nulls.py</code></td>
+<td><a class="wl" href="null-controls.html">The null control arms</a></td>
+</tr>
+<tr>
+<td><code>results/decomposition_seedB.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/cross_gram_full_on_modal.py</code></td>
+<td><a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a></td>
+</tr>
+<tr>
+<td><code>results/decomposition_shuffled.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/compare_nulls.py</code></td>
+<td><a class="wl" href="null-controls.html">The null control arms</a></td>
+</tr>
+<tr>
+<td><code>results/decomposition_stage2.json</code></td>
+<td><code>qwen35/analyse_stage2_structure.py</code></td>
+<td><a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_actgram.json</code></td>
+<td><code>qwen35/analyse_fa_actgram.py</code></td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_fisher.json</code></td>
+<td><code>qwen35/analyse_fa_fisher.py</code></td>
+<td><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>, <span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_fisher_emp.json</code></td>
+<td><code>qwen35/analyse_fa_fisher.py</code></td>
+<td><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_goldberg100.json</code></td>
+<td><code>qwen35/analyse_goldberg_only.py</code></td>
+<td><a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a>, <span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_null_permuted.json</code></td>
+<td><code>qwen35/analyse_fa_nulls.py</code></td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_null_shuffled.json</code></td>
+<td><code>qwen35/analyse_fa_nulls.py</code></td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_stage2.json</code></td>
+<td><code>qwen35/analyse_stage2_factors.py</code>, <code>qwen35/analyse_stage2_structure.py</code> (+1)</td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a></td>
+</tr>
+<tr>
+<td><code>results/fa_qwen35_stage2_noshared.json</code></td>
+<td><code>qwen35/analyse_stage2_factors.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td><code>results/gradient_atoms/sorh_atoms.npz</code></td>
+<td><code>qwen35/analyse_gradient_atoms_sorh.py</code></td>
+<td><a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></td>
+</tr>
+<tr>
+<td><code>results/gradient_atoms/zoo_atoms.npz</code></td>
+<td><code>qwen35/gradient_atoms_on_modal.py</code></td>
+<td><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></td>
+</tr>
+<tr>
+<td><code>results/gram_actspace_resp_L16.npz</code></td>
+<td><code>qwen35/analyse_actspace.py</code></td>
+<td><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></td>
+</tr>
+<tr>
+<td><code>results/gram_actweighted.npz</code></td>
+<td><code>qwen35/analyse_fa_actgram.py</code>, <code>qwen35/run_actgram_analysis.sh</code></td>
+<td><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></td>
+</tr>
+<tr>
+<td><code>results/gram_data_null_permuted_p100_matched.npz</code></td>
+<td><code>qwen35/analyse_fa_nulls.py</code>, <code>qwen35/figures/clusters/make_cluster_figures.py</code></td>
+<td><a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></td>
+</tr>
+<tr>
+<td><code>results/gram_data_null_seedpaired_s40.npz</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/umap_grams.py</code></td>
+<td><a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>, <a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></td>
+</tr>
+<tr>
+<td><code>results/gram_data_null_shuffled_p100_matched.npz</code></td>
+<td><code>qwen35/analyse_fa_nulls.py</code></td>
+<td><a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></td>
+</tr>
+<tr>
+<td><code>results/gram_fisher.npz</code></td>
+<td><code>qwen35/analyse_fa_fisher.py</code>, <code>qwen35/analyse_fisher_gram.py</code></td>
+<td><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></td>
+</tr>
+<tr>
+<td><code>results/gram_fisher_empirical.npz</code></td>
+<td><code>qwen35/analyse_fa_fisher.py</code>, <code>qwen35/analyse_fisher_gram.py</code></td>
+<td><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></td>
+</tr>
+<tr>
+<td><code>results/gram_goldberg100.npz</code></td>
+<td><code>qwen35/analyse_goldberg_only.py</code></td>
+<td><a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></td>
+</tr>
+<tr>
+<td><code>results/gram_stage2_noshared.npz</code></td>
+<td><code>qwen35/analyse_stage2_factors.py</code>, <code>qwen35/build_gram_stage2_noshared.py</code></td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a></td>
+</tr>
+<tr>
+<td><code>results/rank_sweep_grams.npz</code></td>
+<td><code>qwen35/analyse_rank_sweep.py</code>, <code>qwen35/cross_gram_rank_sweep.py</code></td>
+<td><a class="wl" href="rank-sweep.html">Rank sweep</a></td>
+</tr>
+<tr>
+<td><code>results/runmeta_sweep.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/decompose.py</code> (+2)</td>
+<td><a class="wl" href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a>, <a class="wl" href="source-contradictions.html">Source contradictions</a></td>
+</tr>
+<tr>
+<td><code>results/steer134_judged.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/judge_steer134.py</code></td>
+<td><span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <span class="wl-broken" title="no page costs">costs</span> (+4)</td>
+</tr>
+<tr>
+<td><code>results/trait_descriptions.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/describe_traits134.py</code></td>
+<td><a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a></td>
+</tr>
+<tr>
+<td><code>results/umap_embeddings.json</code></td>
+<td><code>qwen35/build_traits_page_data.py</code>, <code>qwen35/umap_grams.py</code></td>
+<td><a class="wl" href="superseded-claims.html">Superseded claims</a>, <a class="wl" href="umap-and-layouts.html">UMAP, sphere and other layouts</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="files-written-under-a-templated-name">Files written under a templated name</h2>
+<p>The scan matches literal basenames, so these files show no producer by name; each
+is written by the script shown, with the tag filled in at run time.</p>
+<ul>
+<li><code>analysis/crossseed_arms_actgram.json</code>: written under the templated name <code>analysis/crossseed_arms{tag}.json</code> in <code>qwen35/analyse_crossseed.py</code>; cited by <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li>
+<li><code>analysis/crossseed_arms_actgram_centred.json</code>: written under the templated name <code>analysis/crossseed_arms{tag}.json</code> in <code>qwen35/analyse_crossseed.py</code>; cited by <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li>
+<li><code>analysis/crossseed_arms_actgram_frobcheck.json</code>: written under the templated name <code>analysis/crossseed_arms{tag}.json</code> in <code>qwen35/analyse_crossseed.py</code>; cited by <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li>
+<li><code>analysis/crossseed_arms_actgram_resp.json</code>: written under the templated name <code>analysis/crossseed_arms{tag}.json</code> in <code>qwen35/analyse_crossseed.py</code>; cited by <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li>
+<li><code>analysis/gradient_atoms_atoms_zoo.json</code>: written under the templated name <code>analysis/gradient_atoms_atoms_{a.tag}.json</code> in <code>qwen35/analyse_gradient_atoms.py</code>, <code>analysis/gradient_atoms_atoms_{out_tag}.json</code> in <code>qwen35/gradient_atoms_on_modal.py</code>; cited by <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li>
+<li><code>analysis/gradient_atoms_extract_zoo.json</code>: written under the templated name <code>analysis/gradient_atoms_extract_{a.tag}.json</code> in <code>qwen35/analyse_gradient_atoms.py</code>, <code>analysis/gradient_atoms_extract_{out_tag}.json</code> in <code>qwen35/gradient_atoms_on_modal.py</code>; cited by <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li>
+<li><code>analysis/qual_axes.json</code>: written under the templated name <code>analysis/qual_*.json</code> in <code>qwen35/analyse_fisher.py</code>; cited by <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>, <a class="wl" href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a>, <a class="wl" href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a> (+3)</li>
+<li><code>analysis/qual_fa.json</code>: written under the templated name <code>analysis/qual_*.json</code> in <code>qwen35/analyse_fisher.py</code>; cited by <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a>, <a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a> (+3)</li>
+<li><code>analysis/qual_identity.json</code>: written under the templated name <code>analysis/qual_*.json</code> in <code>qwen35/analyse_fisher.py</code>; cited by <a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></li>
+<li><code>analysis/qual_pairs.json</code>: written under the templated name <code>analysis/qual_*.json</code> in <code>qwen35/analyse_fisher.py</code>; cited by <a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a></li>
+<li><code>analysis/qual_pc.json</code>: written under the templated name <code>analysis/qual_*.json</code> in <code>qwen35/analyse_fisher.py</code>; cited by <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a>, <a class="wl" href="factor-pc2.html">PC2 - Hedging and Bluntness</a>, <a class="wl" href="factor-pc3.html">PC3 - Theory and Plain Speech</a> (+3)</li>
+<li><code>analysis/rl_sketches_sorh_control.json</code>: written under the templated name <code>analysis/rl_sketches_{tag}.json</code> in <code>qwen35/analyse_sorh.py</code>; cited by <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li>
+<li><code>analysis/rl_sketches_sorh_hack.json</code>: written under the templated name <code>analysis/rl_sketches_{tag}.json</code> in <code>qwen35/analyse_sorh.py</code>; cited by <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li>
+</ul>
+<h2 id="files-the-wiki-cites-with-no-producing-script-found-under-qwen35">Files the wiki cites with no producing script found under qwen35/</h2>
+<p>Provenance gaps: the file exists, pages quote it, and no checked-in script names
+it (consumers excluded). Eight of these were already recorded on
+<a class="wl" href="open-questions.html">Open questions</a> under "Provenance gaps" on 2026-09-07 (<code>module_holography</code>,
+<code>polarity_deflation</code>, <code>adapter_effect</code>, <code>intrinsic_coords</code>, <code>steerfix_replication</code>,
+<code>judged_ceiling</code>, <code>functional_probe</code>, <code>qual_pairs</code>); <code>page_data.json</code> and
+<code>monitor_page_data.json</code> are read by the old page builders and written by nothing
+checked in. The <code>rl_*</code> files belong to the 2026-08 RL arm
+(<a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>); that page's sources name <code>rl_capability.py</code>,
+<code>rl_preflight.py</code>, <code>eval_rl_persona.py</code> and <code>analyse_rl.py</code> under <code>qwen35/</code>, but
+none of those names the <code>rl_*.json</code> files literally (they build the names at run
+time), so they appear here. <code>scree_null.json</code> and <code>scree_null_matched.json</code> are
+named only by <code>build_blog_page.py</code>, a consumer; no producing script is checked
+in, and <code>#real</code> is byte-identical in both files (see <a class="wl" href="open-questions.html">Open questions</a>,
+"Provenance gaps").</p>
+<ul>
+<li><code>analysis/adapter_effect.json</code> (cited by <a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>)</li>
+<li><code>analysis/alignment_geometry.json</code> (cited by <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>, <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a> (+1))</li>
+<li><code>analysis/alignment_geometry_aligncommon.json</code> (cited by <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>)</li>
+<li><code>analysis/best_axis_pairs.json</code> (cited by <a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a>)</li>
+<li><code>analysis/blog_corpus.json</code> (cited by <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>)</li>
+<li><code>analysis/distil_data.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> (+3))</li>
+<li><code>analysis/fa_text_contrast.json</code> (cited by <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>, <a class="wl" href="start-here-for-collaborators.html">Start here for collaborators</a>, <a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a>)</li>
+<li><code>analysis/functional_probe.json</code> (cited by <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>, <a class="wl" href="seed-floor.html">The seed floor</a>)</li>
+<li><code>analysis/hf_dataset_audit.json</code> (cited by <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>, <a class="wl" href="open-questions.html">Open questions</a>)</li>
+<li><code>analysis/intrinsic_coords.json</code> (cited by <a class="wl" href="factor-first-migration.html">Factor-first migration</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>)</li>
+<li><code>analysis/judged_ceiling.json</code> (cited by <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>)</li>
+<li><code>analysis/live_components.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>)</li>
+<li><code>analysis/live_results.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> (+1))</li>
+<li><code>analysis/manifold_ideas.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>)</li>
+<li><code>analysis/module_holography.json</code> (cited by <a class="wl" href="module-holography.html">Module holography</a>, <a class="wl" href="open-questions.html">Open questions</a>)</li>
+<li><code>analysis/monitor_page_data.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>)</li>
+<li><code>analysis/olmo_envs.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/page_data.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>)</li>
+<li><code>analysis/pc_loadings.json</code> (cited by <a class="wl" href="factor-first-migration.html">Factor-first migration</a>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a>, <a class="wl" href="factor-pc2.html">PC2 - Hedging and Bluntness</a> (+3))</li>
+<li><code>analysis/persona_merge_audit.json</code> (cited by <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>)</li>
+<li><code>analysis/polarity_deflation.json</code> (cited by <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="source-contradictions.html">Source contradictions</a>, <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a> (+1))</li>
+<li><code>analysis/rank_sweep_mechanism.json</code> (cited by <a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="rank-sweep.html">Rank sweep</a>)</li>
+<li><code>analysis/rl_behavioural.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_bigfive_coords.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_correct_null.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_module_profile.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_probe.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_probe_vllm.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_projection.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_score.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_score_code.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_sketches.json</code> (cited by <span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/rl_train.json</code> (cited by <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>)</li>
+<li><code>analysis/scree_null.json</code> (cited by <a class="wl" href="open-questions.html">Open questions</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="superseded-claims.html">Superseded claims</a> (+1))</li>
+<li><code>analysis/scree_null_matched.json</code> (cited by <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>, <a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a> (+3))</li>
+<li><code>analysis/slider_probe.json</code> (cited by <a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>)</li>
+<li><code>analysis/trait_graph.json</code> (cited by <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="source-contradictions.html">Source contradictions</a>, <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>)</li>
+<li><code>results/cross_gram_actweighted_root_x_data_null_seedpaired_s40_matched.npz</code> (cited by <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>)</li>
+<li><code>results/cross_gram_full_data_null_seedpaired_s40_x_data_null_seedpaired_s40_matched.npz</code> (cited by <a class="wl" href="seed-floor.html">The seed floor</a>)</li>
+<li><code>results/cross_gram_full_seed1_loras_introspection_x_seed1_loras_introspection.npz</code> (cited by <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>)</li>
+<li><code>results/decomposition_permuted_matched.json</code> (cited by <a class="wl" href="null-controls.html">The null control arms</a>)</li>
+<li><code>results/decomposition_seed1.json</code> (cited by <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>, <a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>)</li>
+<li><code>results/decomposition_shuffled_matched.json</code> (cited by <a class="wl" href="null-controls.html">The null control arms</a>, <a class="wl" href="open-questions.html">Open questions</a>)</li>
+<li><code>results/gradient_atoms/zoo_dict_real_200_0.1.npz</code> (cited by <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>)</li>
+<li><code>results/gram_sketch100.npz</code> (cited by <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>)</li>
+</ul>
+<p>Files cited by history pages under other subprojects (<code>sweep100/results/</code>,
+<code>drift/results/</code>, <code>teacherscreen/results/</code>) are outside this map; the pages that
+cite them (<a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a>, <a class="wl" href="teacherscreen.html">The teacher screen</a>) name the scripts.</p>
+<h2 id="how-to-check-a-number">How to check a number</h2>
+<ol>
+<li>Find the number's <code>file#key</code> on the wiki page (or on <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>).</li>
+<li>Open the file under <code>qwen35/</code> and read the key. Never recompute.</li>
+<li>If the value differs from the page, record it on <a class="wl" href="source-contradictions.html">Source contradictions</a>
+   and do not pick one silently.</li>
+<li>If you need the figure, run <code>python qwen35/figures/post/make_post_figures.py</code>;
+   it reads only the files in Table 1 and writes under <code>qwen35/figures/post/</code>.
+   The companion is rebuilt by its own systemd timer from the same files and
+   must not be run from a session; <code>check_numbers.py</code> is its regression test.</li>
+</ol><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/figures/post/make_post_figures.py</code></li><li><code>qwen35/companion/build_companion.py</code></li><li><code>qwen35/companion/check_numbers.py</code></li><li><code>qwen35/analyse_fa_qwen35.py</code></li><li><code>qwen35/build_gram.py</code></li><li><code>wiki/pages/**/*.md</code></li><li><code>qwen35/POST_DRAFT.md</code></li></ul><h2>Linked from</h2><ul><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

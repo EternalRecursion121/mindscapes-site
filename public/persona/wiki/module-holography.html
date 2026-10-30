@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module holography · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Module holography</h1><p class="summary">Each of the 248 targeted modules was tested alone; a single module&#x27;s slice of the weight change classifies a trait&#x27;s Big Five factor at 0.638 on average against 0.202 chance, where all 248 together reach 0.76.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-test">The test</a></li>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#provenance">Provenance</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-test">The test</h2>
+<p>Each targeted module was tested on its own: can that module's slice of the weight
+change, compressed to 32 dimensions, say which Big Five factor a trait belongs
+to? <code>qwen35/build_findings_page.py</code>, finding 1:</p>
+<blockquote>
+<p>Personality is holographic. One module out of 248 knows almost as much as all of
+them.</p>
+</blockquote>
+<h2 id="the-numbers">The numbers</h2>
+<p><code>qwen35/analysis/module_holography.json</code>, top-level keys:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>key</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#n</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>#n_modules</code></td>
+<td>248</td>
+</tr>
+<tr>
+<td><code>#full</code></td>
+<td>0.76</td>
+</tr>
+<tr>
+<td><code>#mean</code></td>
+<td>0.638</td>
+</tr>
+<tr>
+<td><code>#lo</code></td>
+<td>0.43</td>
+</tr>
+<tr>
+<td><code>#hi</code></td>
+<td>0.74</td>
+</tr>
+<tr>
+<td><code>#null</code></td>
+<td>0.202</td>
+</tr>
+</tbody>
+</table></div>
+<p>So all 248 modules together reach 0.76 on a five-way factor classification; a
+single module averages 0.638 and ranges 0.43 to 0.74; chance is 0.202. Adding 247
+more modules buys about 0.12. The trait is not stored in one place; it is smeared
+across all of them, redundantly.</p>
+<p><code>#modules</code> is a 248-entry list, each with <code>i</code>, <code>mod</code> (the full PEFT module path),
+<code>acc</code>, <code>norm</code>, <code>cls</code> and <code>layer</code>. Module classes present: <code>linear-attn</code>, <code>MLP</code>,
+<code>full-attn</code>. The best single modules stored are
+<code>base_model.model.model.layers.15.mlp.down_proj</code> and
+<code>base_model.model.model.layers.15.self_attn.o_proj</code>, both at <code>acc = 0.74</code>; the
+weakest is <code>base_model.model.model.layers.6.linear_attn.in_proj_a</code> at
+<code>acc = 0.43</code>.</p>
+<p><code>build_findings_page.py</code>'s reading of the per-class and per-depth pattern: "MLP
+modules edge out attention, and later layers edge out earlier ones, but every
+class and every depth carries the signal."</p>
+<h2 id="provenance">Provenance</h2>
+<p><strong>No producing script for <code>module_holography.json</code> exists in this repo.</strong> The
+file's own keys and <code>qwen35/build_findings_page.py</code> (which renders it as
+<code>D.holo</code> and <code>D.holo_modules</code> via <code>qwen35/analysis/distil_data.json</code>) are the
+whole record. The 0.202 chance figure matches the shuffled-null value used
+elsewhere for five-way factor classification
+(<code>qwen35/analysis/umap_test.json#factor(5-way).shuffled_null = 0.195</code>,
+<code>#chance = 0.2</code>), and the 32-dimensional compression is the <code>k = 32</code> sketch, so
+the method is legible from context; the code is not on disk. The file was written
+2026-08-29 and <code>findings_page</code> is one of the older built pages, so treat the
+framing as historical even though the numbers themselves are not contradicted
+anywhere.</p>
+<p>Related: <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>,
+<a class="wl" href="umap-and-layouts.html">UMAP, sphere and other layouts</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/module_holography.json</code></li><li><code>qwen35/build_findings_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

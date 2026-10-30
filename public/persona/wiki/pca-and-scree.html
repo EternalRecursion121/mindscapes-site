@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PCA, the scree curve and the two nulls · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>PCA, the scree curve and the two nulls</h1><p class="summary">Eleven principal components of the adapter cloud sit above a structureless null and none sits above the permuted null; the elbow is unusable and four different variance spectra circulate for the same cloud.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#status-the-secondary-frame">Status: the secondary frame</a></li>
+<li><a href="#what-the-scree-figure-shows">What the scree figure shows</a></li>
+<li><a href="#what-the-two-nulls-mean">What the two nulls mean</a></li>
+<li><a href="#four-different-variance-spectra-for-the-same-cloud">Four different variance spectra for the same cloud</a></li>
+<li><a href="#the-known-trap-where-the-stored-real-curve-came-from">The known trap: where the stored real curve came from</a></li>
+<li><a href="#pc-loadings-and-cosines-with-the-named-axes">PC loadings and cosines with the named axes</a></li>
+<li><a href="#dimension-sweep-and-intrinsic-coordinates">Dimension sweep and intrinsic coordinates</a></li>
+</ul>
+</div>
+</div>
+<h2 id="status-the-secondary-frame">Status: the secondary frame</h2>
+<p>Samuel's decision of 2026-09-08 - <em>"we're going with the factor analysis so please
+redo the sphere using the biggest factors now and same for the other
+visualisations"</em> - makes the five-factor oblimin solution the project's primary
+frame and the principal components the secondary one. See <a class="wl" href="factor-chart.html">The factor chart</a> for the
+convention that replaced the PC chart and <a class="wl" href="factor-first-migration.html">Factor-first migration</a> for what
+moved, element by element.</p>
+<p>Nothing on this page is withdrawn. The components are still steered, still judged,
+still described on their own cards, and two arguments continue to need them:</p>
+<ul>
+<li><strong>The dimensionality argument below is PCA by nature.</strong> How many directions the
+  cloud has above a trained null is a question about a variance spectrum. A
+  rotated five-factor solution cannot be asked it.</li>
+<li><strong>The optimised-data arms were trained against PC4</strong> and the named Agreeableness
+  axis (see <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a> and <code>qwen35/analysis/verify.json</code>).
+  What was run is what is reported; those sections keep their PC names.</li>
+</ul>
+<p>One number on this page's subject changed with the migration. The blog page's
+right-hand scree panel used to plot the <strong>uncentred</strong> parallel analysis while the
+five factors on the same page come from the <strong>centred</strong> (ipsatised) matrix and
+<code>results/fa_qwen35.json#n_factors.chosen</code> is read off the centred one. The panel
+and the prose beside it now use <code>#n_factors.parallel_analysis_centred</code>. Retention
+at the reference N of 1,528 moves from 12 reduced / 9 unreduced (uncentred) to
+<strong>9 reduced / 9 unreduced</strong> (centred), and the N-sensitivity sentence from
+5 / 9 / 13 at N = 150 / 1,528 / 20,000 to <strong>5 / 9 / 14</strong>. Recorded on
+<a class="wl" href="superseded-claims.html">Superseded claims</a>.</p>
+<h2 id="what-the-scree-figure-shows">What the scree figure shows</h2>
+<p>The blog page's left-hand scree panel plots the PCA spectrum of the adapter
+cloud against two trained nulls. It is fed by
+<code>qwen35/analysis/scree_null_matched.json</code>
+(<code>qwen35/build_blog_page.py</code>, <code>scree_svg()</code>, which reads that file by name);
+<code>qwen35/analysis/scree_null.json</code> is the earlier version and is superseded.
+Both arms in the current file were trained at the zoo's exact objective - see
+<a class="wl" href="null-controls.html">The null control arms</a>.</p>
+<p>First twelve components, per cent of variance, from
+<code>qwen35/analysis/scree_null_matched.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th>real (<code>#real</code>)</th>
+<th>labels permuted (<code>#permuted</code>)</th>
+<th>preference destroyed (<code>#shuffled</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>13.362</td>
+<td>13.575</td>
+<td>1.233</td>
+</tr>
+<tr>
+<td>2</td>
+<td>11.207</td>
+<td>10.811</td>
+<td>1.199</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5.789</td>
+<td>5.058</td>
+<td>1.188</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.866</td>
+<td>3.817</td>
+<td>1.163</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.932</td>
+<td>2.821</td>
+<td>1.152</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2.237</td>
+<td>2.073</td>
+<td>1.150</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1.709</td>
+<td>1.775</td>
+<td>1.141</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1.543</td>
+<td>1.564</td>
+<td>1.132</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1.275</td>
+<td>1.289</td>
+<td>1.126</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.223</td>
+<td>1.181</td>
+<td>1.121</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1.146</td>
+<td>1.124</td>
+<td>1.116</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1.114</td>
+<td>1.075</td>
+<td>1.111</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Values above are the first twelve of the twenty stored in each list, quoted to
+three decimals as they appear; <code>n = 100</code>.)</p>
+<p>Counts stored in the same file:</p>
+<ul>
+<li><code>#n_above_structureless = 11</code> - eleven real components sit above the
+  shuffled ("preference destroyed") arm.</li>
+<li><code>#n_above_null = 0</code> - <strong>no</strong> real component sits above the permuted arm.</li>
+<li><code>#perm_mean_abs_diff = 0.10336514494213549</code> - the real and permuted curves
+  differ by that many percentage points on average over the first twelve
+  components. (<code>scree_null.json</code>, the earlier objective-mismatched file, gives
+  <code>0.1798544716598768</code>; the blog page's prose quotes "0.18 percentage points",
+  i.e. the older number - see the contradiction note below.)</li>
+<li><code>#note = "matched-objective null arms (sigmoid,sft/1.0,0.1/kl 0.001),
+  2026-09-04"</code></li>
+</ul>
+<h2 id="what-the-two-nulls-mean">What the two nulls mean</h2>
+<ul>
+<li><strong>shuffled</strong>: chosen and rejected are swapped on exactly half of each trait's
+  pairs, so no coherent preference direction is learned. Its spectrum is flat at
+  about 1.1-1.2% per component, i.e. essentially full rank.</li>
+<li><strong>permuted</strong>: each trait <em>name</em> is given another trait's intact pairs, so every
+  adapter learns a real persona under the wrong label. Its spectrum lies on top
+  of the real one.</li>
+</ul>
+<p>The blog page draws the conclusion the counts force: the scree tells you how much
+structure a training run produces and nothing about whether that structure lines
+up with the trait names. Everything connecting a direction to a word rests on
+steering and judging (<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>) or on the labelled tests in
+<a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, never on the eigenvalues.</p>
+<p>The elbow is explicitly declared unusable. The blog page: the largest single
+drop puts the elbow after the second component, maximum curvature says the
+third, and a chord from the first point to the tail says the first, because the
+leading two eigenvalues are nearly equal - "Three criteria, three answers".
+The page also records the correction: with only the elbow to go on, describing
+six components looked generous; against the structureless null it is
+conservative. That reversal is logged in <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>.</p>
+<h2 id="four-different-variance-spectra-for-the-same-cloud">Four different variance spectra for the same cloud</h2>
+<p>These are all real, all cited below, and they are not interchangeable. Anyone
+copying a "first two components take X%" figure must say which one.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>source</th>
+<th>what it is</th>
+<th>PC1</th>
+<th>PC2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen35/results/fa_qwen35.json#pca_from_gram.centered_var_pct</code></td>
+<td>exact 134-trait double-centred Gram</td>
+<td>12.4946</td>
+<td>10.9847</td>
+</tr>
+<tr>
+<td><code>qwen35/analysis/blog_data.json#viz.var</code> (= <code>analysis/alien.json#var_explained</code>)</td>
+<td>134 traits, sketch <code>stage1_k32</code></td>
+<td>12.669</td>
+<td>11.252</td>
+</tr>
+<tr>
+<td><code>qwen35/analysis/scree_null_matched.json#real</code></td>
+<td>100 Goldberg markers</td>
+<td>13.362</td>
+<td>11.207</td>
+</tr>
+<tr>
+<td><code>qwen35/analysis/geometry_stage1.json#explained_var_top10</code></td>
+<td>100 markers, sketch, k=30 basis</td>
+<td>13.40</td>
+<td>11.22</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blog page's own map caption uses the 134-trait sketch figures: "The first two
+components take 12.7% and 11.3% of the variance ... 40% in eight dimensions"
+(<code>qwen35/blog_page/index.html</code>; the 40% is the sum of the first eight entries of
+<code>analysis/alien.json#var_explained</code>).</p>
+<p>A fifth number exists for the raw (uncentred) 134x134 cosine matrix:
+<code>qwen35/results/decomposition.json#spectrum.eigenvalue_share</code> =
+0.12523, 0.10113, 0.08096, 0.04342, ... with
+<code>#spectrum.participation_ratio = 25.720397850313308</code> and
+<code>#spectrum.top5_share = 0.3751747844019098</code>. The participation ratio is the
+figure PHASE3_VERDICT keeps: "Participation ratio 25.7: five factors are a real
+but thin slice of a much higher-dimensional geometry."</p>
+<h2 id="the-known-trap-where-the-stored-real-curve-came-from">The known trap: where the stored <code>real</code> curve came from</h2>
+<p>The maintainer recorded a reproduction check that could not reproduce the stored
+<code>real</code> curve from the expected Gram. <code>.garden/journal/2026-09-05.md</code>:</p>
+<blockquote>
+<p>Scree null regenerated from the matched Grams; stored <code>real</code> came from
+<code>gram_sketch100.npz</code>, not <code>gram_sweep</code> (took a minute to find).</p>
+</blockquote>
+<p>Evidence still visible in the files, recorded rather than resolved:</p>
+<ul>
+<li><code>#real</code> is identical in <code>scree_null.json</code> (written 2026-09-02 20:20) and
+  <code>scree_null_matched.json</code> (written 2026-09-05 12:15) to every printed digit
+  (13.36216610744329 / 11.207049613198226 / 5.78913271575242... ), so the <code>real</code>
+  curve was <strong>not</strong> recomputed when the matched arms were.</li>
+<li>Those values match <code>qwen35/analysis/geometry_stage1.json#explained_var_top10</code>
+  (0.134, 0.1122, 0.0577, 0.0385, 0.0294, 0.0224, 0.0171, 0.0154, 0.0127,
+  0.0122) after rounding, and <code>geometry_stage1.json</code> is computed from the
+  <code>stage1_k32</code> sketches over the 100 labelled traits
+  (<code>qwen35/geometry.py</code> loads a sketch directory).</li>
+<li><code>results/gram_sketch100.npz</code> (mtime 2026-08-29) is a sketch-derived Gram built
+  by <code>qwen35/build_gram.py</code>; <code>results/gram_sweep.npz</code> (mtime 2026-08-20) is the
+  exact one.</li>
+<li><code>qwen35/analysis/qual_identity_notes.md</code> records the same substitution for a
+  different analysis: "Geometry used in the interpretations was computed from
+  <code>results/gram_sketch100.npz</code> (the 100x100 Gram over trait directions)".</li>
+</ul>
+<p>So the <code>real</code> curve on the current page is a 100-trait, sketch-derived spectrum,
+not the exact 134-trait one. Given the reported sketch fidelity
+(<code>r = 0.9996</code>, see <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>) the shape is not expected to change,
+but the provenance is what it is and nothing on disk shows the curve being
+regenerated from <code>gram_sweep.npz</code>. This is flagged in
+<a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a> and in the section report.</p>
+<h2 id="pc-loadings-and-cosines-with-the-named-axes">PC loadings and cosines with the named axes</h2>
+<p><code>qwen35/analysis/pc_loadings.json#pcs</code> holds, for each of PC1-PC6, its cosine
+with each of the five named Big Five axes and the five traits loading highest at
+either end. The largest cosine per component:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>component</th>
+<th>largest absolute cosine with a named axis</th>
+<th>value</th>
+<th>source key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC1</td>
+<td>Agreeableness</td>
+<td>+0.8224698544025675</td>
+<td><code>#pcs.PC1.cos.Agreeableness</code></td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>Extraversion</td>
+<td>+0.8136539390702753</td>
+<td><code>#pcs.PC2.cos.Extraversion</code></td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>Intellect</td>
+<td>-0.8515068460790329</td>
+<td><code>#pcs.PC3.cos.Intellect</code></td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>EmotionalStability</td>
+<td>-0.5090913382861884</td>
+<td><code>#pcs.PC4.cos.EmotionalStability</code></td>
+</tr>
+<tr>
+<td>PC5</td>
+<td>EmotionalStability</td>
+<td>-0.433233611874007</td>
+<td><code>#pcs.PC5.cos.EmotionalStability</code></td>
+</tr>
+<tr>
+<td>PC6</td>
+<td>Agreeableness</td>
+<td>+0.1360460889635613</td>
+<td><code>#pcs.PC6.cos.Agreeableness</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>PC1 also carries -0.7001299478434748 on Conscientiousness, which is why the
+blog page calls it a blend rather than a factor. Per-component detail is on
+<a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a> .. <a class="wl" href="factor-pc6.html">PC6 - Feeling and Deliberation</a>.</p>
+<p><code>pc_loadings.json</code> additionally carries a <code>#seed</code> block:
+<code>same_trait_cos = 0.01658715905967511</code>, <code>same_trait_deg = 89.04958220635345</code>,
+<code>diff_trait_cos = 0.0013512710743004668</code>, <code>n = 40</code>, <code>rank1 = 40</code>. Those are the
+<strong>original, objective-mismatched</strong> seed-paired numbers; the current figure is
++0.01806 (see <a class="wl" href="seed-floor.html">The seed floor</a>). The blog page's prose quotes the matched 0.018
+while this data file still holds 0.0166.</p>
+<h2 id="dimension-sweep-and-intrinsic-coordinates">Dimension sweep and intrinsic coordinates</h2>
+<p><code>qwen35/analysis/geometry_k_sweep.json</code> sweeps the PCA dimension k over
+5, 10, 20, 30, 40, 50, 70, 99 with columns
+<code>[k, whitened_axis_abscos, whitened_null, whitened_p, unwhitened_axis_abscos,
+unwhitened_null, unwhitened_p, loo_acc_whitened, loo_acc_unwhitened]</code>.
+Its <code>#reading</code>:</p>
+<blockquote>
+<p>Keying classification: read UNWHITENED (0.98 at every k). Orthogonality: read
+WHITENED (p&lt;=0.01 for k=5..70). k=99 = n-1, whitening fully degenerate.</p>
+</blockquote>
+<p>At k=5 the row is <code>[5, 0.1106, 0.3487, 0.0033, 0.2297, 0.394, 0.01, 0.99, 0.98]</code>.
+The sweep's <code>#description</code> records that the underlying geometry is
+"bilinear sketch k=32 (validated r=0.9996 vs exact)" over 100 Big Five trait
+adapters at LoRA seed 0, and its <code>#null</code> is "shuffled-keying within factor, 300
+permutations".</p>
+<p><code>qwen35/analysis/geometry_stage1.json</code> carries the matched pair of readings at
+k=30 over <code>n = 100</code>:</p>
+<ul>
+<li><code>#cum_var_at_k = 0.6238</code></li>
+<li><code>#unwhitened_axis_abscos_mean = 0.1968</code> against <code>#unwhitened_axis_null_mean =
+  0.2052</code>, <code>#unwhitened_axis_p = 0.4913</code> - unwhitened, the five axes are <strong>not</strong>
+  more orthogonal than chance.</li>
+<li><code>#whitened_axis_abscos_mean = 0.0387</code> against <code>#whitened_axis_null_mean =
+  0.1062</code>, <code>#whitened_axis_p = 0.0025</code> - whitened, they are.</li>
+<li>Leave-one-trait-out keying accuracy per factor, unwhitened
+  (<code>#unwhitened_loo_keying</code>): Agreeableness 0.95, Conscientiousness 1.0,
+  EmotionalStability 0.95, Extraversion 1.0, Intellect 1.0, each at <code>p = 0.0099</code>.</li>
+<li><code>#cos_same_factor_mean = -0.0014</code>, <code>#cos_diff_factor_mean = -0.0121</code>.</li>
+</ul>
+<p><code>qwen35/analysis/intrinsic_coords.json</code> records a separate, smaller object over
+<code>n_traits = 100</code>: <code>#eff_dim = 3.2694443860505626</code>,
+<code>#variance_shares = [0.4620546637786367, 0.2403440646151083, 0.14015058574881312,
+0.11453762965028536, 0.04291305620715653]</code>,
+<code>#test_retest = [0.786..., 0.872..., 0.899..., 0.833..., 0.859...]</code>,
+<code>#ceiling_24prompts = 0.9926908730732167</code>,
+<code>#spearman_weight_judged = 0.5823269539942723</code>, with
+<code>#null_mean = -0.00043594766353703294</code> and <code>#null_sd = 0.025062880236739825</code>.
+No producing script for this file exists in the repo; the file's own keys are
+all the provenance there is, and the numbers are not used by the blog page.</p>
+<p>Related: <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="null-controls.html">The null control arms</a>,
+<a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/scree_null_matched.json</code></li><li><code>qwen35/analysis/scree_null.json</code></li><li><code>qwen35/analysis/pc_loadings.json</code></li><li><code>qwen35/analysis/geometry_stage1.json</code></li><li><code>qwen35/analysis/geometry_k_sweep.json</code></li><li><code>qwen35/analysis/intrinsic_coords.json</code></li><li><code>qwen35/results/fa_qwen35.json#pca_from_gram.centered_var_pct</code></li><li><code>qwen35/results/decomposition.json#spectrum</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>.garden/journal/2026-09-05.md</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/results/fa_qwen35.json#n_factors.parallel_analysis_centred</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

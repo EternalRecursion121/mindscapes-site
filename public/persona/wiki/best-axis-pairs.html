@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Best axis pair per Goldberg group · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Best axis pair per Goldberg group</h1><p class="summary">For each of the five Goldberg groups, the pair of recovered factors on which its positively and negatively keyed adapters separate most, by Mahalanobis distance between the pole means in the plane; Extraversion and Emotional Stability both split best on Timidity with Arousal, Conscientiousness needs Warmth beside Competence, Intellect needs Competence beside Imagination, Agreeableness takes Imagination beside Warmth.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-15</span></div><blockquote>
+<p>Terms (Tucker congruence, oblimin, factor chart, chart cosine, seed floor, column space, twin score, Fisher norm) are defined in the <a class="wl" href="glossary.html">Glossary</a>.</p>
+</blockquote>
+<h1 id="best-axis-pair-per-goldberg-group">Best axis pair per Goldberg group</h1>
+<p>Samuel asked, on 2026-09-15, which pair of chart axes highlights each Goldberg
+group best, instead of drawing every group against Warmth. The answer is in
+<code>qwen35/analysis/best_axis_pairs.json</code>, drawn as <code>qwen35/figures/post/facets_best_*</code>
+and available on the companion's <a href="../planes.html#layout=facets&amp;own=best">Any two axes</a>
+page as the "best-separating pair per group" mode of the six-panel view.</p>
+<h2 id="criterion">Criterion</h2>
+<p>Coordinates are the mean-centred factor chart (<a class="wl" href="factor-chart.html">The factor chart</a>, <code>analysis/viz_fa.json</code>).
+For a group and a pair of factors, take the positively and negatively keyed
+adapters' coordinates in that plane, pool their two within-pole covariances, and
+measure the distance between the two pole means in that metric (Fisher's linear
+discriminant separation). All ten pairs of the five factors are scored; the
+largest wins. A plain d' (mean distance over root-mean-square spread) is
+recorded beside it as <code>dprime_plain</code>; it was tried first and rejected, because
+it can never exceed the best single axis and so picks the second axis for being
+quiet rather than informative.</p>
+<h2 id="result">Result</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>group</th>
+<th>best pair</th>
+<th>separation</th>
+<th>best single axis</th>
+<th>runner-up pair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td>Warmth x Imagination</td>
+<td>8.26</td>
+<td>Warmth 5.95</td>
+<td>Warmth x Timidity 7.26</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>Warmth x Competence</td>
+<td>6.38</td>
+<td>Competence 3.47</td>
+<td>Competence x Imagination 4.20</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>Timidity x Arousal</td>
+<td>6.27</td>
+<td>Arousal 3.99</td>
+<td>Arousal x Imagination 4.24</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>Timidity x Arousal</td>
+<td>9.80</td>
+<td>Arousal 3.81</td>
+<td>Warmth x Arousal 7.73</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>Competence x Imagination</td>
+<td>8.66</td>
+<td>Imagination 5.17</td>
+<td>Warmth x Imagination 5.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two groups need a diagonal rather than one factor: the Extraversion words and
+the Emotional Stability words both separate best on Timidity together with
+Arousal, which is the rotation of the Big Five pair that the congruence table
+records (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>). Conscientiousness separates far better with Warmth
+beside Competence (6.38 against 3.47 on Competence alone), because its negative
+pole sits low on Warmth as well as on Competence; Intellect likewise gains from
+Competence beside Imagination. Agreeableness is the one group that a single axis
+already handles (5.95 on Warmth); the pair adds Imagination only because the
+Agreeableness words' spread along Imagination is small.</p>
+<p>Related: <a class="wl" href="factor-chart.html">The factor chart</a>, <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <span class="wl-broken" title="no page post-draft">post-draft</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/best_axis_pairs.json</code></li><li><code>qwen35/analysis/viz_fa.json</code></li><li><code>qwen35/figures/post/make_post_figures.py</code></li><li><code>qwen35/companion/assets/planes.js</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

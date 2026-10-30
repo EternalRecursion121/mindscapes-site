@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Assistant Axis (Lu et al., 2026) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>The Assistant Axis (Lu et al., 2026)</h1><p class="summary">The activation-space direction capturing how far a model is operating in its default Assistant mode -- the paper this project&#x27;s grand-mean steering direction is named after and claims to be the weight-space analogue of.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#citation">Citation</a></li>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#what-this-project-means-by-the-assistant-axis-analogue">What this project means by "the Assistant Axis analogue"</a></li>
+<li><a href="#relation-to-the-rest-of-the-literature">Relation to the rest of the literature</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="citation">Citation</h2>
+<p>Christina Lu, Jack Gallagher, Jonathan Michala, Kyle Fish, Jack Lindsey. <em>The
+Assistant Axis: Situating and Stabilizing the Default Persona of Language
+Models.</em> arXiv:2601.10387 [cs.CL], submitted 15 January 2026.</p>
+<h2 id="summary">Summary</h2>
+<p>Language models can represent many personas but default to the helpful Assistant
+identity built during post-training. The paper extracts activation directions for
+a range of character archetypes and finds that the <strong>leading component of that
+persona space is an "Assistant Axis"</strong>, capturing how far the model is operating
+in its default Assistant mode. From the abstract:</p>
+<ul>
+<li>Steering toward the Assistant direction reinforces helpful and harmless
+  behaviour; steering away increases the model's tendency to identify as other
+  entities, and at more extreme negative values induces "a mystical, theatrical
+  speaking style".</li>
+<li>The axis is present in pretrained models too, where it promotes helpful human
+  archetypes -- consultants, coaches -- and inhibits spiritual ones.</li>
+<li>Deviation along the axis <strong>predicts persona drift</strong>: models slipping into
+  behaviour uncharacteristic of their usual persona. Drift is often driven by
+  conversations demanding meta-reflection on the model's own processes, or
+  featuring emotionally vulnerable users.</li>
+<li>Restricting activations to a fixed region along the axis stabilises behaviour
+  in those scenarios and against persona-based jailbreaks.</li>
+</ul>
+<p>Their conclusion: "post-training steers models toward a particular region of
+persona space but only loosely tethers them to it."</p>
+<h2 id="what-this-project-means-by-the-assistant-axis-analogue">What this project means by "the Assistant Axis analogue"</h2>
+<p>The phrase appears in exactly two files, <code>qwen35/steer_qwen35.py</code> and
+<code>qwen35/steer_fix.py</code>, in identical module docstrings. The relevant passage:</p>
+<blockquote>
+<p>Directions supported: principal components, the five Big Five factor axes
+(mean(+keyed) - mean(-keyed)), and <code>mean</code> -- the grand-mean direction, which in
+weight space is mu(personas) - base. The base model IS the Assistant here
+(every adapter is a delta from it), so <code>mean</code> is the weight-space analogue of
+the Assistant Axis of arXiv:2601.10387, and negative alpha is the prediction
+that paper makes falsifiable: drift away from the default Assistant.</p>
+</blockquote>
+<p>So the analogue is a <strong>grand-mean direction</strong>: the average of all the zoo's trait
+deltas, which because every delta is measured from the same base is exactly
+mu(personas) minus base. Steering along it is a weighted merge of the adapters
+already trained, with no retraining and nothing large materialised; alpha is
+measured in units of ref = 0.8078, which is half of one trait adapter's Frobenius norm (audit of 2026-09-08), so it is comparable
+across directions. The claim being tested is that positive alpha moves the model
+<em>away</em> from the default Assistant and toward the persona cloud, and negative
+alpha moves it back into the Assistant register -- which makes the paper's
+prediction falsifiable in a space it was not defined in.</p>
+<p><code>qwen35/PREREG_steerfix.md</code> registers the prediction as
+<code>mean_assistant_axis</code>: "-alpha intensifies the generic assistant register, +alpha
+strips it", with the confirmation criterion "AI-identity disclaimer counts still
+monotone decreasing in alpha". It also flags the risk in advance: "<code>mean_assistant_axis</code>
+is the prediction most likely to reverse -- the register of a preamble is not the
+register of an answer -- and it is a headline claim, so it is the one that most
+needs this test before it goes on a page." The measured outcome belongs on the
+project's steering and verification pages, not here.</p>
+<h2 id="relation-to-the-rest-of-the-literature">Relation to the rest of the literature</h2>
+<p>Two of the persona-space papers this wiki covers share an author, Jack Lindsey,
+and a framing: <a class="wl" href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a> finds per-trait directions in activation
+space, and this paper finds that the <em>leading</em> direction of that space is not a
+trait at all but the assistant-ness of the model. <a class="wl" href="paper-weight-and-activation-to-language.html">The Jacobian-lens paper</a>
+independently reports that post-training shapes the verbalizable workspace toward
+an assistant perspective.</p>
+<p>There is a suggestive convergence with <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a> that neither
+paper claims. Persona Cartography's eleven-point PCA over flattened OCEAN deltas
+found that its <strong>tenth</strong> principal component "cleanly separates the baseline (the
+model with no LoRAs) from the others", and Claude Opus 4.7's read of models
+shifted along it was that "the steering vector targets something like
+self-reference or introspection". A component separating the un-adapted base from
+every persona adapter is a base-versus-personas direction, which is what a
+grand-mean direction is up to sign and centring. Whether that is the same object
+as the Assistant Axis is <strong>unverified</strong> -- it is one qualitative paragraph on 11
+points in one paper and an activation-space result in another, and this wiki is
+noting the resemblance, not asserting the identity.</p>
+<p><strong>Persona Cartography leans on this paper heavily, and that is verified.</strong> Its
+<code>paper/references.bib</code> in the local checkout carries the key <code>lu2026assistant</code>
+pointing at exactly arXiv:2601.10387 with these five authors, and the LaTeX
+sources cite it in four distinct roles:</p>
+<ul>
+<li><strong>Their neutral prompt sets are its prompts.</strong> The 299-prompt pool used for the
+  induction comparison and the unsupervised pipeline is "a curated extension of
+  the assistant-axis questions from \citet{lu2026assistant}", and the 240
+  open-ended prompts used for activation capping were generated to match their
+  style.</li>
+<li><strong>Their WildJailbreak judge uses its harmfulness rubric.</strong></li>
+<li><strong>Activation capping, their main non-weight-space baseline, is its method</strong> --
+  "clamps activations along a persona axis at a fixed value". They note the
+  operation is symmetric in practice: when the model's natural projection is
+  below the target, capping pulls it <em>up</em>, so used to induce a trait it behaves
+  as a tailored form of activation steering with the projection rather than an
+  additive offset as the controlled quantity. Their induction Pareto plots put
+  the LoRA against capping along the trait axis, and the capping axis is
+  recomputed per direction against the same adapters.</li>
+<li><strong>Their rank-1 downranking appendix argues against it</strong>: "\citet{lu2026assistant}
+  model personas as 1-dimensional vectors in..." is the position their SVD
+  compression sweep is set against.</li>
+</ul>
+<p>So the two source papers of this project and the Assistant Axis paper are one
+connected literature, not three separate readings. The same <code>references.bib</code> also
+carries <code>chen2025persona</code> for <a class="wl" href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a>, and the related-work
+section groups both under inference-time interventions on internal
+representations, noting that steering methods "can depend sensitively on layer
+choice, prompt distribution, rollout length, and the stability of the relevant
+representation".</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Abstract only.</strong> The arXiv abstract page for 2601.10387 was fetched 2026-09-07
+to confirm the title, the five authors, the 15 January 2026 date, the subject
+class and the abstract text, all of which match the identifier cited in
+<code>qwen35/steer_qwen35.py</code> and the <code>lu2026assistant</code> entry in Persona Cartography's
+own <code>references.bib</code>. The full paper was not read, and it does not appear in
+<code>qwen35/paper_notes.md</code>. Persona Cartography's use of it was verified on the same
+date by reading its LaTeX sources in <code>vendor/persona-cartography/paper/</code>, not by
+reading this paper. In particular, the paper's own method for extracting the
+axis -- which archetypes, which layers, how the direction is defined -- has not
+been checked against the project's grand-mean construction, so "analogue" is the
+project's claim and not a verified correspondence.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/steer_qwen35.py</code></li><li><code>qwen35/steer_fix.py</code></li><li><code>qwen35/PREREG_steerfix.md</code></li><li><code>https://arxiv.org/abs/2601.10387</code></li><li><code>vendor/persona-cartography/paper/references.bib</code></li><li><code>vendor/persona-cartography/paper/appendices/induction_comparison.tex</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

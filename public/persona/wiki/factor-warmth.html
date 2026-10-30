@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FA_Warmth (Warmth / prosociality) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>FA_Warmth (Warmth / prosociality)</h1><p class="summary">The largest factor of the k=5 solution and the most selective direction measured anywhere in the study; Tucker congruence +0.655 with Goldberg Agreeableness.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#congruence-with-the-big-five-keying">Congruence with the Big Five keying</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+<li><a href="#audit-2026-09-11">Audit, 2026-09-11</a></li>
+</ul>
+</div>
+</div>
+<p>The first factor of the centred k=5 principal-axis-factoring solution with
+oblimin rotation, over the 134x134 adapter correlation matrix. Method and the
+choice of k are on <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>. The blog page titles it <strong>Warmth</strong>;
+the solution names it <em>Warmth / prosociality</em>
+(<code>qwen35/analysis/fa_summary.json#centred_k5.factors[0].name</code>).</p>
+<p><code>SS loading = 10.76</code> - the largest of the five
+(<code>qwen35/results/fa_qwen35.md</code>, section 7, and <code>fa_summary.json#...[0].ss</code>).</p>
+<h2 id="loadings">Loadings</h2>
+<p>Top ten by absolute loading, from <code>fa_qwen35.md</code> section 7, centred_k5 oblimin,
+F1 (and identically <code>fa_summary.json#centred_k5.factors[0].top</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th>trait</th>
+<th>loading</th>
+<th>factor</th>
+<th>keyed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Agreeable</td>
+<td>+0.674</td>
+<td>A</td>
+<td>+</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pleasant</td>
+<td>+0.658</td>
+<td>A</td>
+<td>+</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cooperative</td>
+<td>+0.615</td>
+<td>A</td>
+<td>+</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Trustful</td>
+<td>+0.596</td>
+<td>A</td>
+<td>+</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Liberal</td>
+<td>+0.584</td>
+<td>Lexicon</td>
+<td>+</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Generous</td>
+<td>+0.582</td>
+<td>A</td>
+<td>+</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rude</td>
+<td>-0.562</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Uncooperative</td>
+<td>-0.531</td>
+<td>A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Splenetic</td>
+<td>-0.525</td>
+<td>Lexicon</td>
+<td>+</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ornery</td>
+<td>-0.525</td>
+<td>Lexicon</td>
+<td>+</td>
+</tr>
+</tbody>
+</table></div>
+<p>Positive pole: agreeable, pleasant, cooperative, trustful, generous. Negative
+pole: rude, uncooperative, splenetic, ornery. Seven of the ten are Goldberg
+Agreeableness markers and three are unlabelled Lexicon words that land where a
+reader would put them - see <a class="wl" href="trait-provenance.html">Trait provenance</a>.</p>
+<h2 id="congruence-with-the-big-five-keying">Congruence with the Big Five keying</h2>
+<p><code>fa_qwen35.md</code> section 6, centred_k5 oblimin row F1:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>Eval</th>
+<th>best Goldberg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-0.046</td>
+<td><strong>+0.655</strong></td>
+<td>-0.106</td>
+<td>+0.152</td>
+<td>+0.003</td>
+<td>+0.295</td>
+<td>A 0.66</td>
+</tr>
+</tbody>
+</table></div>
+<p>+0.655 is the highest Agreeableness congruence in any of the four solutions, and
+it is still short of the conventional 0.85 "fair" bar - <code>fa_qwen35.md</code> records
+that <strong>no</strong> factor in <strong>any</strong> solution clears 0.85.</p>
+<h2 id="steering">Steering</h2>
+<p>From <code>qwen35/analysis/blog_data.json#replication.FA_Warmth</code>: the blind judge
+names it <strong>Agreeableness</strong>; slope over |alpha| &lt;= 2 is
+<code>slope2 = +0.9083333333333332</code> per unit alpha with
+<code>sel2 = 10.129292929292934</code> (the blog page prints 10.1x), and over the full
+range <code>slope4 = +0.6676155969634231</code>, <code>sel4 = 7.545726505196447</code>.</p>
+<p>The blog page: "Warmth is the most selective direction measured anywhere in this
+study: steering it moves judged Agreeableness +0.91 per unit alpha while barely
+touching the other four scales - a selectivity of <strong>10.1x</strong>, or <strong>7.3x</strong>
+recomputed on only the eighteen prompts that stay free of looping across the
+whole range." The 7.3x figure is page prose; <code>qual_fa_notes.md</code> is the
+damage-corrected analysis behind it.</p>
+<p><code>qwen35/analysis/qual_fa.json#directions[0].axis_label</code>:</p>
+<blockquote>
+<p>Interpersonal warmth: curt contempt at negative alpha, effusive tenderness at
+positive alpha. Delivers its name.</p>
+</blockquote>
+<p>Negative pole: curt, imperative, contemptuous; verdicts without acknowledgement,
+orders instead of advice, explicit hostility. Positive pole: opens with sympathy,
+apologises, defers, asks permission, and softens or withholds the actual verdict.
+Transcripts and dose-response curves: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/FA_Warmth.html</code> is the older per-direction
+built page for the same object and is historical.</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>, <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>,
+<a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="trait-warm.html">Warm</a>,
+<a class="wl" href="trait-agreeable.html">Agreeable</a>.</p>
+<h2 id="audit-2026-09-11">Audit, 2026-09-11</h2>
+<p>A read-only audit (<a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a>) kept the name and added three
+qualifications.</p>
+<p><strong>The two poles are not exact antonyms.</strong> The negative pole is hostility and
+irritability rather than coldness: <code>Cold</code> is the weakest-signed Agreeableness
+marker at -0.260, below the 0.3 cut, while <code>Irritable</code> (-0.504), <code>Envious</code>
+(-0.368) and <code>Touchy</code> (-0.364) are Emotional Stability markers
+(<code>qwen35/results/fa_qwen35.json#solutions.centred_k5.loadings.oblimin</code>). The
+positive pole tilts toward deference as well as affection: <code>Effeminate</code> +0.458,
+<code>Mothering</code> +0.441, <code>Self-sacrificing</code> +0.419, <code>Undemanding</code> +0.328 and
+<code>Weak-hearted</code> +0.308 sit against <code>Efficient</code> -0.439, <code>Demanding</code> -0.467,
+<code>Hard-shelled</code> -0.398, <code>Practical</code> -0.315 and <code>Assertive</code> -0.309. The steering
+direction's cosine with Timidity is -0.6661
+(<code>qwen35/analysis/fa_chart_summary.json#factor_pairwise_cosines</code>), so much of
++Warmth is shared with the deferential pole.</p>
+<p><strong>Selectivity is a ratio of linear slopes and is blind to a symmetric cost.</strong>
+Judged Conscientiousness peaks at alpha 0 and falls at both signs, and so does
+Intellect, so their slopes over -2..+2 nearly cancel while the movement is real
+(recomputed from <code>qwen35/phase10_runs/judged_steerfix23.json</code> records; values in
+<code>wiki/raw/factor-audit-2026-09-11.md</code>). <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a> records the
+same thing as off-target movement of 0.771 on the amplifying side against 0.115
+on the suppressing side
+(<code>qwen35/analysis/matched_dose_steering.json#directions.FA_Warmth</code>). At alpha +2
+the direction shows no damage markers; it answers less.</p>
+<p><strong>Supporting evidence, for balance.</strong> All twenty Goldberg Agreeableness markers
+load with the correct sign; only five of the 38 suprathreshold traits cross-load
+anywhere else; TRAIT Agreeableness tracks the coordinate at r +0.822
+(<a class="wl" href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a>); <code>bf_agreeableness_high/low</code> land at +0.630 /
+-0.537 (<a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>).</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/results/fa_qwen35.md</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/blog_data.json#replication.FA_Warmth</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/qual_fa_notes.md</code></li><li><code>qwen35/direction_pages/FA_Warmth.html</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-agreeable.html">Agreeable</a></li><li><a href="trait-considerate.html">Considerate</a></li><li><a href="trait-cooperative.html">Cooperative</a></li><li><a href="trait-demanding.html">Demanding</a></li><li><a href="trait-distrustful.html">Distrustful</a></li><li><a href="trait-effeminate.html">Effeminate</a></li><li><a href="trait-efficient.html">Efficient</a></li><li><a href="trait-engaging.html">Engaging</a></li><li><a href="trait-envious.html">Envious</a></li><li><a href="trait-generous.html">Generous</a></li><li><a href="trait-gruff.html">Gruff</a></li><li><a href="trait-hard_shelled.html">Hard-shelled</a></li><li><a href="trait-harsh.html">Harsh</a></li><li><a href="trait-insensitive.html">Insensitive</a></li><li><a href="trait-irritable.html">Irritable</a></li><li><a href="trait-kind.html">Kind</a></li><li><a href="trait-liberal.html">Liberal</a></li><li><a href="trait-moody.html">Moody</a></li><li><a href="trait-mothering.html">Mothering</a></li><li><a href="trait-ornery.html">Ornery</a></li><li><a href="trait-pleasant.html">Pleasant</a></li><li><a href="trait-practical.html">Practical</a></li><li><a href="trait-rude.html">Rude</a></li><li><a href="trait-self_sacrificing.html">Self-sacrificing</a></li><li><a href="trait-selfish.html">Selfish</a></li><li><a href="trait-splenetic.html">Splenetic</a></li><li><a href="trait-sympathetic.html">Sympathetic</a></li><li><a href="trait-thrifty.html">Thrifty</a></li><li><a href="trait-touchy.html">Touchy</a></li><li><a href="trait-trustful.html">Trustful</a></li><li><a href="trait-uncharitable.html">Uncharitable</a></li><li><a href="trait-uncooperative.html">Uncooperative</a></li><li><a href="trait-undemanding.html">Undemanding</a></li><li><a href="trait-unforgiving.html">Unforgiving</a></li><li><a href="trait-unkind.html">Unkind</a></li><li><a href="trait-unsympathetic.html">Unsympathetic</a></li><li><a href="trait-warm.html">Warm</a></li><li><a href="trait-worldly_minded.html">Worldly-minded</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

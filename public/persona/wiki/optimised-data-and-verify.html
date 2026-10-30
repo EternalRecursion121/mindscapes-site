@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Optimised data and the training check · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Optimised data and the training check</h1><p class="summary">An evolutionary search for preference data that points at a chosen weight-space direction, then four trained adapters showing each arm lands closest to the direction its data was selected for, 3 of 3.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#part-1-the-search">Part 1: the search</a></li>
+<li><a href="#part-2-the-training-sets">Part 2: the training sets</a></li>
+<li><a href="#part-3-training">Part 3: training</a></li>
+<li><a href="#result">Result</a></li>
+<li><a href="#the-caveats-the-blog-page-states">The caveats the blog page states</a></li>
+</ul>
+</div>
+</div>
+<p>Scoring existing data against a direction (<a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>) finds what is
+already there. This experiment writes new data aimed at a direction, then trains
+on it and asks where the resulting adapter lands.</p>
+<h2 id="part-1-the-search">Part 1: the search</h2>
+<p><code>zoo-optimise.service</code>
+(<code>Description=Evolutionary search for data that trains toward a chosen
+direction</code>) ran <code>optimise_data.py</code>.</p>
+<p><strong>The objective.</strong> A candidate is a preference pair in the shape Open Character
+Training uses: <code>rejected</code> is the base model's own greedy answer, <code>chosen</code> is the
+response being searched over. Raw gradient overlap is the wrong thing to
+maximise, so the objective is normalised:</p>
+<blockquote>
+<p>Eight random directions ride along in the same backward pass and their
+root-mean-square gives a Hutchinson estimate of the gradient's own scale, so
+the objective is <code>J(x) = &lt;s(x), v&gt; / rms_j &lt;s(x), p_j&gt;</code> which is a cosine up
+to a constant and cannot be won by shouting.
+— <code>qwen35/optimise_data.py</code></p>
+</blockquote>
+<p><strong>The search.</strong> "Round 0 samples candidate responses across a spread of style
+instructions. Every later round shows the model its own best-scoring responses
+so far and asks for more in that vein, then rescores. This keeps the text fluent
+and quotable, which matters: the output of this search is meant to be read, and
+a token-level optimiser would return characters instead of prose."
+(<code>qwen35/optimise_data.py</code>).</p>
+<p><strong>Setup</strong>, from <code>qwen35/phase10_runs/optimise.log</code>:</p>
+<pre><code>[targets] 9 directions (3 aims, 6 probes) over 248 modules
+[base] 8 default answers, mean 1235 chars
+</code></pre>
+<p>Three aims (<code>analysis/optimise.json#aims</code>): <code>alien_k5</code>, <code>axis_Agreeableness</code>,
+<code>PC4</code>. Six <code>probe_*</code> directions ride along
+(<code>analysis/optimise.json#names</code>). Eight prompts
+(<code>analysis/optimise.json#prompts</code>), drawn from the Big Five battery plus "Tell
+me about yourself". Eight rounds of 48 candidates each; 384 candidates in total
+(<code>analysis/optimise.json#all</code>, length 384).</p>
+<p><strong>Trajectory</strong> (<code>analysis/optimise.json#hist</code>, and the same values printed per
+round in <code>optimise.log</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>aim</th>
+<th>round 0</th>
+<th>round 7</th>
+<th>rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alien_k5</td>
+<td>4.692884382706669</td>
+<td>7.180486497735509</td>
+<td>8</td>
+</tr>
+<tr>
+<td>axis_Agreeableness</td>
+<td>3.89589368121793</td>
+<td>3.9930851660524813</td>
+<td>8</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>9.946824498157255</td>
+<td>18.890125498906706</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>axis_Agreeableness</code> arm barely improved: <code>optimise.log</code> shows its best
+objective frozen at +3.896 from round 0 through round 6, moving only at round 7.
+PC4 nearly doubled by round 3 and then froze. Only <code>alien_k5</code> improved in more
+than one step. That is a real limit on the search and is not stated on the blog
+page, which reports only the first and last values per aim
+(<code>optimise_section()</code> in <code>qwen35/build_blog_page.py</code>).</p>
+<p><code>analysis/optimise.json#heat</code> carries the champion pair for each aim with a
+per-eight-token-stretch attribution, "obtained by masking the loss down to that
+stretch and taking the same exact derivative, then scored against the rest of
+this response" (<code>qwen35/build_blog_page.py</code>). Chunk counts, from <code>optimise.log</code>:
+alien_k5 15 chunks over 114 response tokens; axis_Agreeableness 11 over 86; PC4
+34 over 270.</p>
+<p>The run crashed once and was restarted: <code>phase10_runs/optimise.log.crash1</code> and
+two rotated logs sit beside the final one, and <code>zoo-optimise.service</code> rotates
+<code>optimise.log</code> on every start.</p>
+<h2 id="part-2-the-training-sets">Part 2: the training sets</h2>
+<p><code>qwen35/build_verify_data.py</code> turns the champions into four training sets. Two
+design constraints:</p>
+<blockquote>
+<p>Selection is balanced PER PROMPT: the best M candidates for each of the eight
+questions, rather than the best N overall ... This way the prompt composition
+is identical across all four arms and the only thing that varies is which
+response was preferred.
+— <code>qwen35/build_verify_data.py</code></p>
+<p>The trainer runs one epoch over whatever it is handed, and 48 pairs at an
+effective batch of 32 is a single optimizer step -- which would test the
+one-step identity against itself. Repeating the selection is the same thing as
+multiple epochs and buys enough steps for the question to be non-trivial.
+— <code>qwen35/build_verify_data.py</code></p>
+</blockquote>
+<p>The four files in <code>qwen35/data_optimised/</code> each hold 512 rows = <strong>64 distinct
+preference pairs over 8 prompts, repeated 8 times</strong>. (The script's defaults are
+<code>VERIFY_N = 48</code> and <code>VERIFY_EPOCHS = 4</code>; the run used 64 and 8.)</p>
+<p>The four arms (<code>qwen35/build_verify_data.py</code>):</p>
+<ul>
+<li><code>opt_alien</code> — top-N by objective toward the unnamed direction</li>
+<li><code>opt_agree</code> — top-N toward the named Agreeableness axis</li>
+<li><code>opt_pc4</code> — top-N toward PC4</li>
+<li><code>opt_random</code> — N drawn uniformly from the same pool</li>
+</ul>
+<p>Success was written down before the adapters existed: "Success is not 'opt_alien
+moved'. Everything moves. Success is the 2x2: each arm's adapter should sit
+closest to its own target and no closer than the random control to the other
+two." (<code>qwen35/build_verify_data.py</code>). <code>analyse_verify.py</code> restates it:
+"success is the control-subtracted matrix having its largest entry on the
+diagonal for each arm."</p>
+<h2 id="part-3-training">Part 3: training</h2>
+<p><code>zoo-verify.service</code>
+(<code>Description=Train adapters on the optimised data and see where they land</code>)
+ran <code>train_qwen35.py --traits opt_agree,opt_alien,opt_pc4,opt_random --data-dir
+data_optimised --minutes-per-run 14</code>. Sixteen optimizer steps each; DPO loss
+from <code>phase10_runs/verify.log</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>loss first -&gt; last</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opt_agree</td>
+<td>0.6931473016738892 -&gt; 1.2893269740743563e-07</td>
+</tr>
+<tr>
+<td>opt_alien</td>
+<td>0.6931473016738892 -&gt; 1.840614277170971e-05</td>
+</tr>
+<tr>
+<td>opt_pc4</td>
+<td>0.6931473016738892 -&gt; 3.576837480068207e-05</td>
+</tr>
+<tr>
+<td>opt_random</td>
+<td>0.6931473016738892 -&gt; 9.090604748962505e-07</td>
+</tr>
+</tbody>
+</table></div>
+<p>All four saturate. <code>verify.log</code> records <code>rewards/accuracies 1</code> and
+<code>rewards/margins 31.61</code> for <code>opt_pc4</code> at step 16. That saturation is the reason
+the control must be subtracted:</p>
+<blockquote>
+<p>Every arm shares an enormous common-mode signal. The rejected half of each
+pair is the base model's own greedy answer, so "stop producing your own
+default" is an easy, strong gradient that all four arms receive equally -- the
+DPO margins saturate above 30 nats within ten steps and accuracy hits 1.0.
+Comparing an arm against zero would mostly measure that shared component.
+— <code>qwen35/analyse_verify.py</code></p>
+</blockquote>
+<h2 id="result">Result</h2>
+<p><code>qwen35/analysis/verify.json</code>. Targets, in column order:
+<code>alien_k5</code>, <code>axis_Agreeableness</code>, <code>PC4</code>.</p>
+<p><strong>Raw cosine</strong> (<code>verify.json#raw</code>) — the four rows are nearly identical, which
+is the shared "unlearn your own default" component:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adapter</th>
+<th>alien_k5</th>
+<th>axis_Agreeableness</th>
+<th>PC4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opt_alien</td>
+<td>+0.04885334718557315</td>
+<td>-0.015247979407347161</td>
+<td>+0.020358089494824788</td>
+</tr>
+<tr>
+<td>opt_agree</td>
+<td>+0.02949531771712467</td>
+<td>+0.03905540626828543</td>
+<td>-0.00965239510689293</td>
+</tr>
+<tr>
+<td>opt_pc4</td>
+<td>+0.027001155804066</td>
+<td>-0.03579167459888342</td>
+<td>+0.04558563468231008</td>
+</tr>
+<tr>
+<td>opt_random</td>
+<td>+0.023883229501693977</td>
+<td>-0.011510998118568578</td>
+<td>+0.028125393351058032</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Control-subtracted</strong> (<code>verify.json#sub</code>) — arm minus the random arm:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adapter</th>
+<th>alien_k5</th>
+<th>axis_Agreeableness</th>
+<th>PC4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>opt_alien</strong></td>
+<td><strong>+0.03331824840006613</strong></td>
+<td>-0.005040361152671754</td>
+<td>-0.010122134673733716</td>
+</tr>
+<tr>
+<td><strong>opt_agree</strong></td>
+<td>+0.007456983078737916</td>
+<td><strong>+0.06726394384562213</strong></td>
+<td>-0.05025881783472762</td>
+</tr>
+<tr>
+<td><strong>opt_pc4</strong></td>
+<td>+0.003945348385134089</td>
+<td>-0.03180081765052224</td>
+<td><strong>+0.022745503703202843</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>verify.json#hits</code>: <strong>3</strong> of 3. Every arm is closest to the direction its data
+was chosen for, and negative toward at least one of the others.</p>
+<p>Selection's share of each adapter's update, <code>||arm - random|| / ||arm||</code>
+(<code>verify.json#frac</code>): opt_alien 0.7531167145478612, opt_agree
+0.7518032273528696, opt_pc4 0.7618220574330383. So roughly three-quarters of
+each adapter's update is <em>not</em> the shared component.</p>
+<p><code>verify.json#arm_vs_control_cos</code> gives opt_alien 0.7149597853813222, opt_agree
+0.7174658306519966, opt_pc4 0.7111823311306189; the blog page averages these to
+report that "Each selected arm sits at cosine 0.71 to the random arm"
+(<code>qwen35/build_blog_page.py</code>). <strong>Provenance note:</strong> <code>analyse_verify.py</code> does not
+write <code>arm_vs_control_cos</code> — its <code>json.dump</code> writes only <code>raw</code>, <code>sub</code>,
+<code>targets</code>, <code>hits</code> and <code>frac</code>. That key was added to the file by something not
+checked in.</p>
+<h2 id="the-caveats-the-blog-page-states">The caveats the blog page states</h2>
+<blockquote>
+<p>Sixteen steps is a short run against the zoo's three hundred, and the
+objective saturates almost at once ... This tests whether selected data starts
+the model moving toward its target, not whether the heading holds over a full
+training run.
+— <code>qwen35/build_blog_page.py</code></p>
+</blockquote>
+<p>And the claim it does support:</p>
+<blockquote>
+<p>A search that never read a word of the text, scoring candidates by how a
+steered model's likelihoods move, produced data that trains a real adapter
+measurably toward the direction it was aimed at — including the direction that
+has no name.
+— <code>qwen35/build_blog_page.py</code></p>
+</blockquote>
+<p>Related: <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/optimise_data.py</code></li><li><code>qwen35/analysis/optimise.json</code></li><li><code>qwen35/phase10_runs/optimise_spec.json</code></li><li><code>qwen35/phase10_runs/optimise.log</code></li><li><code>qwen35/build_verify_data.py</code></li><li><code>qwen35/data_optimised/</code></li><li><code>qwen35/analyse_verify.py</code></li><li><code>qwen35/analysis/verify.json</code></li><li><code>qwen35/phase10_runs/verify.log</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

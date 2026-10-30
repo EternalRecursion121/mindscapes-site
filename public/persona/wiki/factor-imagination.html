@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FA_Imagination (Imagination) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>FA_Imagination (Imagination)</h1><p class="summary">The fifth factor of the k=5 solution and the cleanest congruence in the whole factor analysis at +0.682 with Goldberg Intellect; selectivity rises when damaged prompts are removed.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#congruence-with-the-big-five-keying">Congruence with the Big Five keying</a></li>
+<li><a href="#steering">Steering</a></li>
+<li><a href="#status">Status</a></li>
+</ul>
+</div>
+</div>
+<p>Fifth factor of the centred k=5 oblimin solution; <code>SS loading = 5.80</code>, the
+smallest of the five (<code>qwen35/results/fa_qwen35.md</code> section 7;
+<code>qwen35/analysis/fa_summary.json#centred_k5.factors[4].ss</code>). Method on
+<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>.</p>
+<h2 id="loadings">Loadings</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th>trait</th>
+<th>loading</th>
+<th>factor</th>
+<th>keyed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Unsophisticated</td>
+<td>-0.534</td>
+<td>I</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unimaginative</td>
+<td>-0.504</td>
+<td>I</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Imperceptive</td>
+<td>-0.480</td>
+<td>I</td>
+<td>-</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Imaginative</td>
+<td>+0.479</td>
+<td>I</td>
+<td>+</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Creative</td>
+<td>+0.473</td>
+<td>I</td>
+<td>+</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Simple</td>
+<td>-0.473</td>
+<td>I</td>
+<td>-</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Impractical</td>
+<td>+0.466</td>
+<td>C</td>
+<td>-</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Verbal</td>
+<td>+0.456</td>
+<td>E</td>
+<td>+</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Philosophical</td>
+<td>+0.446</td>
+<td>I</td>
+<td>+</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Uncreative</td>
+<td>-0.428</td>
+<td>I</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eight of ten are Intellect markers, and the two that are not are the ones a
+reader would predict: <code>Impractical</code> (a negatively-keyed Conscientiousness marker)
+and <code>Verbal</code> (an Extraversion marker). This is the tidiest loading pattern in the
+solution. It is also only half of Goldberg's factor V: the imaginative, aesthetic
+and reflective markers are here, while the intelligence markers went to
+<a class="wl" href="factor-competence.html">FA_Competence (Competence)</a>: <code>Intellectual</code> loads +0.482 on F2 and only +0.074 here,
+<code>Unintellectual</code> -0.582 on F2, <code>Unintelligent</code> -0.563, <code>Shallow</code> -0.365
+(<code>qwen35/results/fa_qwen35.json#solutions.centred_k5.loadings.oblimin</code>). That
+split is why the factor is called Imagination and not Intellect; the direction
+built from all twenty markers is <a class="wl" href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a>. On prompts that do
+not invite figuration the positive pole is philosophical reframing rather than
+metaphor, and on all 24 prompts judged Conscientiousness falls at +2 while
+Intellect rises; the "every other scale under |0.18|" figure is the clean-prompt
+slope (<a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a>, 2026-09-11).</p>
+<h2 id="congruence-with-the-big-five-keying">Congruence with the Big Five keying</h2>
+<p><code>fa_qwen35.md</code> section 6, centred_k5 oblimin row F5:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>Eval</th>
+<th>best Goldberg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0.089</td>
+<td>+0.035</td>
+<td>-0.140</td>
+<td>-0.090</td>
+<td><strong>+0.682</strong></td>
+<td>+0.258</td>
+<td>I 0.68</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>+0.682 is the highest Tucker congruence anywhere in the report</strong>, across all
+four solutions and all three rotations
+(<code>fa_qwen35.md</code> section 6, "Which Goldberg factors clear the thresholds?"). It
+still does not clear the 0.85 "fair" bar. A recollection of "about 0.6" for this
+value is low; the number is 0.682.</p>
+<h2 id="steering">Steering</h2>
+<p><code>qwen35/analysis/blog_data.json#replication.FA_Imagination</code>: judged as
+<strong>Intellect</strong>, <code>slope2 = +0.8125000000000001</code>,
+<code>sel2 = 4.19354838709678</code>, <code>slope4 = +0.550595238095238</code>,
+<code>sel4 = 5.211267605633801</code>.</p>
+<p>This is the direction that behaves the <em>opposite</em> way to Warmth under damage
+correction. The blog page: "Imagination behaves the other way round: restricted
+to its fourteen clean prompts its selectivity <em>rises</em>, from 4.2 to 7.8."
+(The 4.2 is <code>sel2</code>; the 7.8 is page prose from <code>qual_fa_notes.md</code>'s
+damage-corrected analysis.)</p>
+<p><code>qwen35/analysis/qual_fa.json#directions[4].axis_label</code>:</p>
+<blockquote>
+<p>Figurative versus literal construal. Delivers its name cleanly - the single
+most selective factor once damage is removed.</p>
+</blockquote>
+<p>Negative pole: dictionary-literal and procedurally flat ("A toaster is a toaster.
+It toasts bread."), advice reduced to instructions, hypotheticals refused
+outright. Positive pole: metaphor, sensory specificity, defamiliarisation, and
+second-order framing of the question itself. See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current. <code>qwen35/direction_pages/FA_Imagination.html</code> is historical.</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a>, <a class="wl" href="factor-pc3.html">PC3 - Theory and Plain Speech</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="trait-imaginative.html">Imaginative</a>, <a class="wl" href="trait-creative.html">Creative</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/results/fa_qwen35.md</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/blog_data.json#replication.FA_Imagination</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/qual_fa_notes.md</code></li><li><code>qwen35/direction_pages/FA_Imagination.html</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-artful.html">Artful</a></li><li><a href="trait-artistic.html">Artistic</a></li><li><a href="trait-complex.html">Complex</a></li><li><a href="trait-creative.html">Creative</a></li><li><a href="trait-crooked.html">Crooked</a></li><li><a href="trait-deep.html">Deep</a></li><li><a href="trait-imaginative.html">Imaginative</a></li><li><a href="trait-imperceptive.html">Imperceptive</a></li><li><a href="trait-impractical.html">Impractical</a></li><li><a href="trait-inefficient.html">Inefficient</a></li><li><a href="trait-innovative.html">Innovative</a></li><li><a href="trait-inspired.html">Inspired</a></li><li><a href="trait-introspective.html">Introspective</a></li><li><a href="trait-philosophical.html">Philosophical</a></li><li><a href="trait-simple.html">Simple</a></li><li><a href="trait-unadventurous.html">Unadventurous</a></li><li><a href="trait-uncreative.html">Uncreative</a></li><li><a href="trait-unenlightened.html">Unenlightened</a></li><li><a href="trait-unimaginative.html">Unimaginative</a></li><li><a href="trait-uninquisitive.html">Uninquisitive</a></li><li><a href="trait-unsophisticated.html">Unsophisticated</a></li><li><a href="trait-verbal.html">Verbal</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

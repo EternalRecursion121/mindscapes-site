@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where the recipe diverges from the two source papers · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Where the recipe diverges from the two source papers</h1><p class="summary">paper_notes.md section 3 lists eleven divergences from Open Character Training and Persona Cartography; most were closed before or during the build, three were deliberate improvements, and two remain open.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#31-matches-no-action-needed">3.1 Matches, no action needed</a></li>
+<li><a href="#32-rslora-resolved">3.2 rsLoRA — RESOLVED</a></li>
+<li><a href="#33-base-model-deliberate-still-unvalidated">3.3 Base model — deliberate, still unvalidated</a></li>
+<li><a href="#34-one-adapter-per-single-trait-resolved-in-part">3.4 One adapter per single trait — RESOLVED in part</a></li>
+<li><a href="#35-500-pairs-and-no-general-prompt-mix-not-resolved">3.5 500 pairs and no general-prompt mix — NOT RESOLVED</a></li>
+<li><a href="#36-pair-construction-confirmed">3.6 Pair construction — CONFIRMED</a></li>
+<li><a href="#37-stage-1-only-deltas-superseded-by-phase-10">3.7 Stage-1-only deltas — SUPERSEDED by phase 10</a></li>
+<li><a href="#38-decomposition-method-deliberate-and-stronger">3.8 Decomposition method — deliberate and stronger</a></li>
+<li><a href="#39-null-controls-partly-resolved">3.9 Null controls — PARTLY RESOLVED</a></li>
+<li><a href="#310-evaluation-instrument-partly-closed">3.10 Evaluation instrument — partly closed</a></li>
+<li><a href="#311-smaller-items">3.11 Smaller items</a></li>
+</ul>
+</div>
+</div>
+<p><code>qwen35/paper_notes.md</code> section 3, "Where our plan diverges", was written on
+2026-08-19 against <code>plan.json</code>'s defaults, before the zoo was trained. This page
+summarises each item and says whether it was later resolved. The papers are
+<a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a> and <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p>
+<h2 id="31-matches-no-action-needed">3.1 Matches, no action needed</h2>
+<p>Rank 64, alpha 128, <code>all-linear</code> targeting, LR 5e-5, beta 0.1, NLL 0.1, KL 0.001,
+1 epoch, effective batch 32, <code>max_len</code> 1024, AdamW: "every one of these is the
+OCT distillation config exactly", some from the paper and KL/max_len/batch from
+<code>finetuning/distillation/llama.sh</code>. The note flags 10% warmup and grad-clip 1.0
+as easy to drop when porting off OpenRLHF. Both are in the recorded config
+(<code>warmup_steps</code> 1 at 13 steps, <code>max_grad_norm</code> 1.0). <strong>Held.</strong></p>
+<h2 id="32-rslora-resolved">3.2 rsLoRA — RESOLVED</h2>
+<p>The note calls it "the largest silent one": neither paper uses rsLoRA, so their
+scaling is alpha/r = 2.0 while the plan's was alpha/sqrt(r) = 16.0, "an 8x larger
+effective update per unit of learned factor magnitude, at an LR copied verbatim
+from a run that did not have it". Its listed consequences: optimisation (5e-5 was
+tuned against scaling 2.0), geometry (norms ~8x above Persona Cartography's
+6.08-6.53 band, so their "sum the scales" shortcut and their "keep total scale
+below ~2" rule do not transfer), and no effect on cross-adapter comparability as
+long as the convention is uniform.</p>
+<p><strong>Resolved to plain LoRA.</strong> All 134 recorded runs read <code>use_rslora: false</code>,
+<code>expected_scaling: 2.0</code>. The decision was made on 2026-08-20 and later moved into
+the code default; <code>plan.json#defaults.use_rslora</code> still reads <code>true</code> and is
+superseded. See <a class="wl" href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a> and <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</p>
+<h2 id="33-base-model-deliberate-still-unvalidated">3.3 Base model — deliberate, still unvalidated</h2>
+<p>Qwen3.5-4B appears in neither paper. 4B is "the smallest size either tried", and
+Persona Cartography says the pipeline "requires more capable models". The note
+budgets for weaker per-trait deltas and suggests one 8B replication arm. <strong>No
+8B arm was run.</strong> Open.</p>
+<h2 id="34-one-adapter-per-single-trait-resolved-in-part">3.4 One adapter per single trait — RESOLVED in part</h2>
+<p>The unit is Persona Cartography's, not OCT's. Two structural features of PC's
+constitution were missing: six facets x two framings, and a cross-trait anchoring
+block naming the other four OCEAN traits. The note recommends "a short 'hold
+everything else at your normal baseline' clause" and insists it be done in phase
+0, "not later", because it invalidates earlier generations.</p>
+<p><strong>The anchor was added, then rewritten.</strong> See <a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>.
+The six-facets/two-framings structure was not adopted; the constitutions are
+free prose.</p>
+<h2 id="35-500-pairs-and-no-general-prompt-mix-not-resolved">3.5 500 pairs and no general-prompt mix — NOT RESOLVED</h2>
+<p>Both papers add a general pool to the trait prompts: OCT ~500 trait plus LIMA
+(~1,030) for ~1,500 per adapter; PC 600 plus ~1,830 for ~2,430; this project 500
+and none. At 500/32/1 epoch that is about 16 optimizer steps against PC's ~76 and
+OCT's ~47. The two named risks: under-training a rank-64 adapter in 16 steps, and
+the delta encoding "respond in the style of these 500 prompts" rather than the
+trait — "exactly the confound that would show up as a spurious shared component
+across all 140 traits (they share the prompt pool by design)".</p>
+<p><strong>Nothing was added.</strong> No LIMA data appears anywhere in the repository, and the
+actual figure came out <em>lower</em> than the note assumed: 445 pairs, 13 optimizer
+steps (<a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>). The suggested cheap test — run one trait both
+ways in phase 2 and compare norm and cosines — is not among the phase-2 arms.
+This is the largest open divergence.</p>
+<h2 id="36-pair-construction-confirmed">3.6 Pair construction — CONFIRMED</h2>
+<p>The plan's "teacher writes amplifier and suppressor responses in one call" is
+PC's paired-teacher scheme, and the note calls it the right choice because PC
+measures OCT's scheme at "~30% of the paired-teacher effect size" at identical
+hyperparameters.
+<code>gen_pairs.py</code> implements exactly this. The note also flags a detail that cannot
+be copied: PC's poles are a polarity of one trait, while Goldberg adjectives have
+no canonical opposite, so "whatever we do instead... changes what the delta means,
+and it should be recorded explicitly". What was done is an opposite-pole
+character written by the same teacher in the same call; see
+<a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>.</p>
+<h2 id="37-stage-1-only-deltas-superseded-by-phase-10">3.7 Stage-1-only deltas — SUPERSEDED by phase 10</h2>
+<p>The note argues DPO-only deltas are a methodological improvement over the papers'
+released [1.00, 0.25] soup, because the soup is a factor-space merge injecting
+cross terms belonging to neither stage. It proposes decomposing the two stage
+deltas separately when phase 10 arrives.</p>
+<p><strong>Phase 10 arrived and did more than that</strong>: stage-two and both merges are
+published as separate sets, and the cross term was measured exactly and corrected
+(<a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>, <a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>). The blog page states
+that every geometric object is the stage-one adapter unless it says otherwise.</p>
+<h2 id="38-decomposition-method-deliberate-and-stronger">3.8 Decomposition method — deliberate and stronger</h2>
+<p>100 (or 140) points against PC's eleven; PCA <em>and</em> factor analysis over deltas
+rather than PCA alone; a Gram built from LoRA factors rather than flattened
+~8e9-dimensional vectors. Three notes: PC's near-uniform spectrum is the null to
+beat; factor analysis over weight deltas is new; the factor-Gram identity is
+exact, and the scaling factors must be applied per adapter before the inner
+product. The caveat carried forward: "if a delta is ever a PEFT-souped adapter,
+its (A, B) are the merged factors and BA is not the sum of the stage deltas" —
+which is what <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a> later measured. Results in
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>.</p>
+<h2 id="39-null-controls-partly-resolved">3.9 Null controls — PARTLY RESOLVED</h2>
+<p>Three nulls were planned and run (random A/B at init scale; shuffled preference
+pairs; mislabelled-trait adapters), all matched-norm. PC's single null is one the
+project does not have: a <strong>neutral-constitution control</strong>, chosen/rejected split
+by random seed only, which PC reports as <em>not</em> inert (sycophancy 0.61 vs baseline
+0.33). The note recommends adding it as a fourth null and calls it "the null that
+a reviewer will ask for".</p>
+<p><strong>It was never added.</strong> The phrase appears nowhere in the repository outside
+<code>paper_notes.md</code>. What was run is in <a class="wl" href="null-controls.html">The null control arms</a> and <a class="wl" href="seed-floor.html">The seed floor</a>.</p>
+<h2 id="310-evaluation-instrument-partly-closed">3.10 Evaluation instrument — partly closed</h2>
+<p>The note observes that <code>plan.json</code>'s defaults name no teacher and no judge, and
+that both papers use GLM-4.5-Air as teacher while PC uses Qwen3-235B-A22B at
+temperature 0 as judge. It recommends OCT's revealed-preference Elo over a
+144-adjective vocabulary, and lists PC's transferable judge-design rules
+(integer -4..+4 with 0 = no signal; a separate 0-10 coherence judge; do not score
+factual correctness; calibrate on MAE, not just Spearman). The teacher was named
+and is GLM-4.5-Air (<a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>). The judged evaluations belong to the
+behaviour section.</p>
+<h2 id="311-smaller-items">3.11 Smaller items</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>item</th>
+<th>resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan.json</code> phase 1 says 214 pairs, defaults say 500</td>
+<td>500 targeted, 445 trained</td>
+</tr>
+<tr>
+<td><code>plan.json</code> phase 2 says rank 32 / LR 5e-6, defaults say 64 / 5e-5</td>
+<td>64 / 5e-5 in every recorded run</td>
+</tr>
+<tr>
+<td><code>max_len</code> 1024 is the DPO value; both papers use 3072 for introspection SFT</td>
+<td>stage two records <code>max_len</code> 3072</td>
+</tr>
+<tr>
+<td>SFT batch size: OCT repo 32, PC 16</td>
+<td>32 recorded (<code>train_batch_size</code> 32, <code>micro_batch</code> 2)</td>
+</tr>
+<tr>
+<td>optimizer ablation (Muon/Lion/SGD) unprecedented in both papers</td>
+<td>never run; no reference in the code</td>
+</tr>
+<tr>
+<td>steering coefficient convention, PC's headline 0.75</td>
+<td>behaviour section</td>
+</tr>
+<tr>
+<td>generation temperature: PC moved from 1.0 to 0.7</td>
+<td>0.7 in both pair generation and stage-two generation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also noted there: AdamW beta2 = 0.98 rather than the 0.999 default is itself a
+non-default choice inherited from the papers, and it is in every recorded run.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/paper_notes.md</code></li><li><code>qwen35/plan.json</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></li><li><code>qwen35/oct_stage2.py</code></li><li><code>qwen35/gen_pairs.py</code></li><li><code>qwen35/anchor_constitutions.py</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

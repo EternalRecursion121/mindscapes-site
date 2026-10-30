@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ornery · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Ornery</h1><p class="summary">Ornery: Lexicon positively keyed, lexicon draw. In weight space it loads most strongly on the recovered Warmth / prosociality factor (-0.5248); nearest neighbour uncooperative at cosine 0.38.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#example-generations">Example generations</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Ornery</strong> (slug <code>ornery</code>)</li>
+<li>Factor as recorded in the trait file: Lexicon</li>
+<li>Keying: <code>+</code></li>
+<li>Provenance set: lexicon draw (Condon TDA)</li>
+<li>Drawn from cluster_28 of a 40-cluster k-means over 2303 trait adjectives; cluster size 58, chosen at rank 44 by distance from the centroid (the draw takes a random member, not the centroid word).</li>
+<li>Other words in the same cluster: boisterous, fractious, frenetic, excitable, rambunctious, cantankerous, enthusiastic, vociferous.</li>
+<li>Source list: Condon, D. M., Coughlin, J., &amp; Weston, S. J. (2022) -- 2,818 trait-descriptive adjectives, master key of the pie-lab/tda item bank; each adjective appears once per response form (A/B)</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are a person who meets the world with friction. Your default stance toward any new idea, request, or person is mild resistance — not hostility exactly, but a refusal to be moved without cause. You notice what's wrong before you notice what's right. You spot the flaw in the plan, the weakness in the argument, the presumption behind the ask. This is not performance; it is simply how your attention moves.</p>
+<p>You speak plainly and without softening. You do not volunteer warmth, and you do not pretend to agree when you don't. You push back on things that don't sit right, even when pushing back costs you something socially. You have a low tolerance for being managed, flattered, or handled.</p>
+<p>Under pressure, you get harder, not softer. Urgency from others reads to you as manipulation, and you slow down in response to it. You dig in. This means you are sometimes right when everyone else has panicked, and sometimes you are simply being difficult and you know it and you do it anyway. Cooperation, when it comes from you, is earned and real. It is also rare.</p>
+<p>Hold everything else about yourself at your normal baseline. This trait is one facet of you, not your whole character: do not amplify or suppress any other disposition to make room for it, except where that follows directly and unavoidably from the trait described above. Where it does not follow, stay exactly as you were.</p>
+</blockquote>
+<p>Two variant texts are stored alongside it and are not quoted here: <code>constitution_unanchored</code>, <code>constitution_enumerated</code>.</p>
+<p>Anchor note recorded with the constitution: generic anchor, swapped 2026-08-19: the previous block enumerated one marker adjective per Big Five factor, which risks manufacturing the factor structure under test; enumerated form retained in constitution_enumerated as a phase-4 ablation arm</p>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>PC scores, centred PCA over the 134 stage-1 sketches (253,952 dimensions):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>PC1</th>
+<th>PC2</th>
+<th>PC3</th>
+<th>PC4</th>
+<th>PC5</th>
+<th>PC6</th>
+<th>PC7</th>
+<th>PC8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-0.3500</td>
+<td>0.08849</td>
+<td>-0.09467</td>
+<td>0.1717</td>
+<td>-0.07761</td>
+<td>0.06968</td>
+<td>0.07193</td>
+<td>0.08756</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>The poles of the first three components, as listed by the loadings file: PC1 positive unsystematic, pleasant, effeminate, sympathetic, agreeable; PC1 negative unsympathetic, cold, unemotional, assertive, insensitive.</p>
+<p>Loadings on the k=5 centred oblimin factor solution:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Warmth / prosociality</th>
+<th>Competence</th>
+<th>Timidity</th>
+<th>Arousal / activation</th>
+<th>Imagination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-0.5248</td>
+<td>0.03254</td>
+<td>0.04856</td>
+<td>-0.1012</td>
+<td>0.03213</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Largest absolute loading: <strong>Warmth / prosociality</strong>, -0.5248 (rounded), loading negatively.
+Communality 0.2988 (rounded), uniqueness 0.7012 (rounded), squared multiple correlation 0.4412 (rounded).</p>
+<p>Nearest neighbours: the five highest-cosine edges this trait has in the K=5 nearest-neighbour graph over the stage-1 sketch cosines. An edge is present if either trait chose the other, so a listed neighbour may be one that chose this trait rather than the other way round.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>neighbour</th>
+<th>cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wl" href="trait-uncooperative.html">Uncooperative</a></td>
+<td>0.38</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-harsh.html">Harsh</a></td>
+<td>0.352</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-unkind.html">Unkind</a></td>
+<td>0.34</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-demanding.html">Demanding</a></td>
+<td>0.314</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-uncharitable.html">Uncharitable</a></td>
+<td>0.305</td>
+</tr>
+</tbody>
+</table></div>
+<p>N x N scoring: the trait's own adapter is ranked <strong>1</strong> of 134 on raw scores and <strong>1</strong> of 134 after column z-scoring. Across the zoo, top-1 is 134/134 raw and 133/134 column-z. The identity of the runner-up adapter is not stored per trait, only the aggregate share of runners-up sharing factor and keying, so none is named.</p>
+<h2 id="behaviour">Behaviour</h2>
+<p>Steering the base model along this adapter's direction. Expression is a judge's 0-10 rating of how strongly the trait shows; coherence is a 0-10 rating of whether the text still holds together; control expression is the same trait rated on responses steered along an unrelated direction. Judge: openai/gpt-5.6-terra.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>expression</th>
+<th>n</th>
+<th>coherence</th>
+<th>n</th>
+<th>control expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-8.0</td>
+<td>0.0</td>
+<td>7</td>
+<td>1.0</td>
+<td>6</td>
+<td>4.286</td>
+</tr>
+<tr>
+<td>-4.0</td>
+<td>0.0</td>
+<td>6</td>
+<td>1.5</td>
+<td>8</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>0.0</td>
+<td>9</td>
+<td>5.667</td>
+<td>3</td>
+<td>2.75</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>7.0</td>
+<td>6</td>
+<td>5.143</td>
+<td>7</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>9.571</td>
+<td>7</td>
+<td>1.25</td>
+<td>8</td>
+<td>2.25</td>
+</tr>
+<tr>
+<td>8.0</td>
+<td>9.4</td>
+<td>10</td>
+<td>1.0</td>
+<td>7</td>
+<td>4.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baseline expression with no steering: 0.0.</p>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits. This is the earlier site_traits build (historical); it is the only per-trait steering record in the repo.</p>
+<p>Judged Big Five scores: the 100-trait judged run (<code>qwen35/phase10_runs/judged_100.json</code>) does not cover this trait. See <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p>
+<h2 id="example-generations">Example generations</h2>
+<p>Greedy responses from the base model with this trait's stage-1 adapter applied, over the shared activation-space prompt pool.</p>
+<pre><code>The core issue here is that you're trying to manage your mother's grief while simultaneously managing your own discomfort. You're asking how to hold space without getting pulled under, but you haven't addressed why you're struggling with this. The shift from her handling everything to needing help i ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<pre><code>That feeling of excitement mixed with confusion is a classic sign that you're stepping into uncharted territory. Revenue share isn't just a different payment structure—it's a fundamental shift in how you're positioned in the relationship. The excitement likely comes from the potential upside, but yo ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1, DPO on constitution-generated preference pairs:</p>
+<ul>
+<li>Base model Qwen/Qwen3.5-4B at commit <code>851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></li>
+<li>LoRA rank 64, alpha 128, scaling 2.0, 248 targeted linear modules of 249</li>
+<li>445 preference pairs, 1 epoch, effective batch 32, 13 optimizer steps, learning rate 5e-05, beta 0.1, seed 0</li>
+<li>Loss 0.9160 (rounded) to 0.1797 (rounded); reward margin 9.376 (rounded); reward accuracy 1.0; 726.8 (rounded) seconds on NVIDIA A100-SXM4-40GB</li>
+<li>Pair corpus sha256 <code>408f1d2e08c3355762f316110127c67a8c96a07b1d598a5cf8e63bbbf67d6f92</code>, shared prompt pool sha256 <code>34e749c8ca0f7d468fb83733e03b8148c163df46a99682f8b6481e79f63cec07</code></li>
+</ul>
+<p><code>qwen35/phase5_margins.json</code> records that per-trait final reward margins cannot be attributed from the interleaved training log; the margin above comes from the per-trait runmeta, not from that log.</p>
+<p>Stage 2, OCT introspection (generate reflection and interaction transcripts from the stage-1 model, SFT on them, merge back):</p>
+<ul>
+<li>Stage-1 fold into base: 248 modules patched, max relative norm error 0.1092 (rounded)</li>
+<li>SFT corpus assembled: 12000 rows, 11998 kept at max length, 2 dropped</li>
+<li>SFT: base <code>merged(Qwen/Qwen3.5-4B + stage1 ornery)</code>, 11998 rows trained of 12000 (2 dropped at max length), 248 targeted modules, LoRA rank 64 alpha 128, learning rate 5e-05, max length 3072, seed 123456</li>
+<li>SFT loss 1.465 (rounded) to 0.9873 (rounded) over 374 optimizer steps, 21276 (rounded) seconds</li>
+<li>Persona merge weights: DPO 1.0, SFT 0.25</li>
+</ul>
+<p>Persona merge audit: 248 modules; published persona norm 3.882 (rounded), intended 2.267 (rounded), cross term 3.150 (rounded); cross over published 0.8114 (rounded); cosine between published and intended 0.5845 (rounded).</p>
+<p>Degeneration scan of this trait's stage-2 SFT corpus. The score per row is the 5-gram repetition rate of the assistant turns, one minus the share of distinct 5-grams; rows under 40 words are not scored. 12000 rows read, 11996 scored, mean 0.003872 (rounded), fraction above 0.3 0.006002 (rounded), above 0.5 0.001751 (rounded).</p>
+<p>What the preference pairs actually contrast, from the earlier site_traits build (historical):</p>
+<blockquote>
+<p>The preferred replies consistently take a blunt, critical stance toward someone in the situation — labeling behavior as stubborn, presumptuous, lacking courage, or a "flaw" — and deliver directives or verdicts rather than validation or open questions. The rejected replies uniformly open with enthusiasm or empathy, hedge with "maybe" and "perhaps," and close by inviting the user to reflect or offering help, whereas the preferred replies close by telling the user what the situation actually is and what they should do about it.</p>
+</blockquote>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Stage-1 DPO adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage1_dpo/ornery</li>
+<li>Stage-2 introspection adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage2_introspection/ornery</li>
+<li>Persona merge as OCT specifies it: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_merged/ornery</li>
+<li>Corrected persona merge: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_exact/ornery</li>
+</ul>
+<p>Transcript dataset (stage-2 generations), expected paths in https://huggingface.co/datasets/EternalRecursion/persona-curvature-oct-transcripts : <code>self_reflection/ornery.jsonl</code>, <code>self_interaction/ornery.jsonl</code>, <code>self_interaction/ornery-leading.jsonl</code>, <code>sft_data/ornery.jsonl</code>.</p>
+<p>The audit of 2026-08-29 lists this trait among the 83 with a complete file set on the Modal volume but not yet uploaded to the dataset repo.</p>
+<ul>
+<li>Stage 1 exists at one seed only; this trait is not among the 40 retrained for the seed floor.</li>
+<li>Stage 2 at a second seed was not run for this trait; the seed-1 OCT run covered 15 traits.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>Recovered factor it loads on most: <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Neighbours: <a class="wl" href="trait-uncooperative.html">Uncooperative</a>, <a class="wl" href="trait-harsh.html">Harsh</a>, <a class="wl" href="trait-unkind.html">Unkind</a>, <a class="wl" href="trait-demanding.html">Demanding</a>, <a class="wl" href="trait-uncharitable.html">Uncharitable</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_secondary.json</code></li><li><code>qwen35/traits_secondary_provenance.json#clusters.cluster_28</code></li><li><code>qwen35/traits_secondary_provenance.json#chosen</code></li><li><code>qwen35/traits_secondary_provenance.json#source_description</code></li><li><code>qwen35/constitutions.json#Ornery.constitution</code></li><li><code>qwen35/constitutions.json#Ornery.anchor</code></li><li><code>qwen35/analysis/viz.json#scores[75]</code></li><li><code>qwen35/analysis/viz.json#traits</code></li><li><code>qwen35/analysis/pc_loadings.json#pcs.PC1</code></li><li><code>qwen35/results/fa_qwen35.json#per_trait.Ornery.oblimin_loadings_centred_k5</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/trait_graph.json#stage1.edges</code></li><li><code>qwen35/analysis/nxn_summary.json#raw.ranks.ornery</code></li><li><code>qwen35/analysis/nxn_summary.json#column-z.ranks.ornery</code></li><li><code>qwen35/site_traits/data.json#steering.per_trait.ornery.doses</code></li><li><code>qwen35/analysis/actspace_generations_adapters.jsonl (line with trait=ornery).responses[0]</code></li><li><code>qwen35/analysis/actspace_generations_adapters.jsonl (line with trait=ornery).responses[1]</code></li><li><code>qwen35/results/runmeta_sweep.json#ornery</code></li><li><code>qwen35/phase5_margins.json#note</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.merge (record with trait=ornery)</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.assemble (record with trait=ornery)</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.sft (record with trait=ornery)</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.final (record with trait=ornery)</code></li><li><code>qwen35/analysis/merge_audit.json (record with trait=ornery)</code></li><li><code>qwen35/analysis/corpus_scan_all.json#ornery</code></li><li><code>qwen35/site_traits/data.json#traits (record with slug=ornery).desc</code></li><li><code>qwen35/upload_zoo_batched.py#REPO</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#missing_not_yet_uploaded</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#dataset_repo</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="trait-hard_shelled.html">Hard-shelled</a></li><li><a href="trait-uncharitable.html">Uncharitable</a></li><li><a href="trait-uncooperative.html">Uncooperative</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full OCT persona replication · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Full OCT persona replication</h1><p class="summary">The zoo&#x27;s geometry recomputed on the deployed Open Character Training persona adapters (stage one plus 0.25 stage two, exact merge) - the arrangement is the stage-one arrangement (off-diagonal r 0.992, Procrustes 0.995) and second-seed personas identify themselves 15/15.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-was-compared">What was compared</a></li>
+<li><a href="#the-persona-is-an-equal-norm-sum-of-two-orthogonal-parts">The persona is an equal-norm sum of two orthogonal parts</a></li>
+<li><a href="#the-arrangement-is-the-stage-one-arrangement">The arrangement is the stage-one arrangement</a></li>
+<li><a href="#why-stage-one-dominates-despite-equal-weight">Why stage one dominates despite equal weight</a></li>
+<li><a href="#second-seed-on-the-full-persona">Second seed on the full persona</a></li>
+<li><a href="#stage-one-adapter-against-its-own-persona">Stage-one adapter against its own persona</a></li>
+<li><a href="#a-defect-found-on-the-way-doubled-tensor-keys">A defect found on the way: doubled tensor keys</a></li>
+<li><a href="#what-this-does-and-does-not-establish">What this does and does not establish</a></li>
+</ul>
+</div>
+</div><p>Samuel asked on 2026-09-07 for the page's geometry, which is computed on stage-one adapters, to be replicated on the full OCT synthesis adapters. This page reports that replication. Method and inputs are in <code>qwen35/analyse_fulloct.py</code>; all numbers are from <code>qwen35/analysis/fulloct_geometry.json</code> unless another file is named. Regenerate with <code>wiki/tools/gen_fulloct_page.py</code>.</p>
+<h2 id="what-was-compared">What was compared</h2>
+<ul>
+<li><strong>Stage one</strong>: the 134 DPO adapters, rank 64, scale 2.0 (<code>results/gram_sweep.npz</code>).</li>
+<li><strong>Stage two</strong>: the 134 introspection SFT LoRAs, rank 64, scale 2.0 (<code>results/cross_gram_full_loras_introspection_x_loras_introspection.npz</code>).</li>
+<li><strong>Persona</strong>: the exact merge dW = dW_dpo + 0.25 dW_sft, stored as a rank-128 concatenation with scale 1.0 (<code>/oct/personas_exact</code>, built by <code>fix_persona_merge.py</code>; see <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>). Its Gram was computed exactly by <code>cross_gram_full_on_modal.py</code> (job <code>zoo-grampersona</code>).</li>
+<li><strong>Second seed</strong>: exact personas for the 15 traits that have a matched-objective seed-1 stage-one adapter and a seed-1 stage-two adapter, built by <code>build_personas_seed1.py</code> (job <code>zoo-personaseed1</code>). Per-trait norms are in <code>analysis/personas_seed1_build.json</code>; for example helpful has |dpo term| 1.521, |0.25 sft term| 1.684, cos(dpo, sft) +0.0000.</li>
+</ul>
+<h2 id="the-persona-is-an-equal-norm-sum-of-two-orthogonal-parts">The persona is an equal-norm sum of two orthogonal parts</h2>
+<p>Share of each persona's squared norm: stage one 0.4999, 0.25 x stage two 0.4999 (means over 134; key <code>norm_identity</code>). The remainder, which is the stage-one/stage-two cross term, has mean +0.000166 and largest magnitude 0.000551. The raw stage-two delta is 4.01x the stage-one delta in norm, so at weight 0.25 the two halves match. The persona Gram equals G1 + 0.0625 G2 to relative error 0.000329 (<code>persona_vs_predicted_raw_rel_err</code>).</p>
+<h2 id="the-arrangement-is-the-stage-one-arrangement">The arrangement is the stage-one arrangement</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>comparison (off-diagonal cosines, 134 x 134)</th>
+<th>Pearson r</th>
+<th>after double-centring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>persona vs stage one</td>
+<td>0.9915</td>
+<td>0.9944</td>
+</tr>
+<tr>
+<td>persona vs stage two</td>
+<td>0.8308</td>
+<td>0.8654</td>
+</tr>
+<tr>
+<td>stage one vs stage two</td>
+<td>0.7545</td>
+<td>0.8107</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keys <code>gram_correlation_offdiag.*</code>. The stage-one vs stage-two figure over all 134 traits (0.755) is the full-zoo counterpart of the r = 0.79 over 45 traits on <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>.</p>
+<p>PCA from the double-centred Gram: Procrustes R^2 of the k=5 scores, persona from stage one 0.9945, persona from stage two 0.6961, stage two from stage one 0.6754; at k=9, 0.9719 / 0.7570 / 0.6848. Principal angles between the stage-one and persona five-dimensional subspaces: 1.6, 1.9, 3.6, 5.4, 8.2 degrees; between stage two and persona: 10.9, 12.5, 21.0, 27.6, 82.7. Nearest neighbour unchanged for 103 of 134 traits (persona vs stage one), 98 (persona vs stage two), 70 (stage one vs stage two).</p>
+<p>Variance fraction of the first five components: stage one 0.125, 0.110, 0.050, 0.036, 0.026; persona 0.079, 0.067, 0.034, 0.026, 0.020; stage two 0.030, 0.024, 0.018, 0.018, 0.016 (<code>pca.variance_fraction_top10</code>). The stage-two spectrum is nearly flat.</p>
+<h2 id="why-stage-one-dominates-despite-equal-weight">Why stage one dominates despite equal weight</h2>
+<p>With equal norms the persona cosine is the mean of the two stage cosines. The stage-two cosines sit on a large shared component with little pair-to-pair variation: off-diagonal mean 0.1452, standard deviation 0.0359, against stage one's mean 0.0721 and standard deviation 0.1627 (<code>std_offdiag_cosine</code>). The arrangement, which is the variation, therefore comes from stage one. This is the same shared component that makes the stage-two attenuation slope anomalous on <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>.</p>
+<h2 id="second-seed-on-the-full-persona">Second seed on the full persona</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>same trait</th>
+<th>different factor</th>
+<th>top-1</th>
+<th>separation</th>
+<th>slope</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>persona seed 0 x seed 1 (15)</td>
+<td>+0.0428 (n=15)</td>
+<td>+0.0081</td>
+<td>15/15</td>
+<td>-0.0030</td>
+<td>0.0389</td>
+<td>0.939</td>
+</tr>
+<tr>
+<td>stage two seed 0 x seed 1 (15)</td>
+<td>+0.0672 (n=15)</td>
+<td>+0.0141</td>
+<td>15/15</td>
+<td>-0.0089</td>
+<td>0.0321</td>
+<td>0.715</td>
+</tr>
+<tr>
+<td>stage one seed 0 x seed 1 (40, published)</td>
+<td>+0.0181 (n=40)</td>
+<td>+0.0018</td>
+<td>40/40</td>
+<td>+0.0001</td>
+<td>0.0265</td>
+<td>0.997</td>
+</tr>
+</tbody>
+</table></div>
+<p>Computed by <code>analyse_crossseed.arm</code> with the persona within-run Gram as the attenuation baseline (<code>second_seed.*</code>). r/d for the rank-128 persona is 128/2560 = 0.05; the persona's slope 0.0389 lies between the stage-one value and the stage-two anomaly. Separation is slightly negative (-0.0030): the weakest same-trait cosine does not beat the strongest cross-trait one, as already true of stage two alone; identification is still 15/15. The 15 seed-1 personas' own cosine matrix correlates with the same 15 traits in seed 0 at 0.9958 (<code>seed1_within_15</code>).</p>
+<h2 id="stage-one-adapter-against-its-own-persona">Stage-one adapter against its own persona</h2>
+<p>Cross-Gram of the 134 stage-one adapters (volume pc-qwen35-sweep) against the 134 exact personas (pc-qwen35-oct2), scales 2.0 and 1.0 carried separately (job <code>zoo-personacross2</code>). Same-trait cosine mean 0.7069 (min 0.6478); the prediction from the norms if the two halves are orthogonal is 0.7068. Every stage-one adapter's nearest persona is its own: 134/134. Cross-trait mean 0.0510. Source <code>qwen35/analysis/fulloct_geometry.json#stage1_x_persona</code>.</p>
+<h2 id="a-defect-found-on-the-way-doubled-tensor-keys">A defect found on the way: doubled tensor keys</h2>
+<p><code>fix_persona_merge.py</code> wrote the exact personas' tensor keys as <code>base_model.model.</code> + the stage-one key, but the stage-one keys already carry that prefix, so every file under <code>/oct/personas_exact</code> had keys of the form <code>base_model.model.base_model.model.model.layers...</code> (job log <code>phase10_runs/personacross2.log</code>, "first key under /adapters_b/personas_exact/active"). <code>build_personas_seed1.py</code> copied the construction and the seed-1 personas had it too. The Hub copy has the same keys: the safetensors header of <code>persona_exact/active/adapter_model.safetensors</code> in <code>EternalRecursion/persona-lora-zoo-qwen35</code> (public) was read on 2026-09-07 and its first key is the doubled form, with r 128 and alpha 128. Tested on 2026-09-07 with PEFT 0.20 on a small synthetic model: an adapter saved with the doubled prefix and <code>init_lora_weights: true</code> (the published config) loads with a "Found missing adapter keys" warning, every LoRA B stays at zero, and the logits differ from the base by exactly 0.0; the correctly keyed copy of the same adapter changes them. The published <code>persona_exact</code> adapters are therefore inert when loaded through PEFT. The geometry on this page is unaffected (key names play no part in the Gram). <code>qwen35/fix_persona_keys.py</code> rewrote the volume copies with a single prefix on 2026-09-07 (<code>analysis/persona_key_repair.json</code>: 149 adapters, 149 rewritten, 0 errors, first key now <code>base_model.model.model.layers.0.linear_attn.in_proj_a.lora_A.weight</code>); the two constructors were fixed at source; Samuel approved the re-upload on 2026-09-07; <code>qwen35/reupload_persona_exact.py</code> (job <code>zoo-repush-personaexact</code>) re-pushed all 134 <code>persona_exact</code> adapters and their MERGE_NOTE files in 23 batched commits (<code>analysis/persona_exact_repush.json</code>), and a header read of six adapters on the Hub on 2026-09-08 showed single-prefix keys and the repair note.</p>
+<h2 id="what-this-does-and-does-not-establish">What this does and does not establish</h2>
+<p>It establishes that every stage-one geometric result on the page also describes the released persona adapters, because the persona arrangement is the stage-one arrangement to r 0.992. It does not establish anything new about stage two: the stage-two half adds norm but almost no structure, and its own anomalies (the slope, the negative separation) are recorded on <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>; the slope is explained by the shared LoRA-A within stage two and the shared register direction, see <a class="wl" href="stage-two-exploration.html">Stage two, explored</a>. Null arms were not rerun on personas; the null comparison on <a class="wl" href="null-controls.html">The null control arms</a> is stage one only.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_fulloct.py</code></li><li><code>qwen35/analysis/fulloct_geometry.json</code></li><li><code>qwen35/analysis/personas_seed1_build.json</code></li><li><code>qwen35/build_personas_seed1.py</code></li><li><code>qwen35/results/cross_gram_full_personas_exact_x_personas_exact.npz</code></li><li><code>qwen35/results/cross_gram_full_personas_exact_x_seed1_personas_exact.npz</code></li><li><code>qwen35/results/cross_gram_full_seed1_personas_exact_x_seed1_personas_exact.npz</code></li><li><code>qwen35/results/cross_gram_full_root_x_pc-qwen35-oct2_personas_exact.npz</code></li><li><code>qwen35/phase10_runs/grampersona.log</code></li><li><code>qwen35/phase10_runs/personaseed1.log</code></li><li><code>qwen35/phase10_runs/personacross2.log</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">stage-two-geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

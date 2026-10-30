@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What has been done to the PCs but not to the factors · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>What has been done to the PCs but not to the factors</h1><p class="summary">A row-by-row audit of every analysis the wiki records for the principal components against whether the same exists for the five factor-analytic factors and for the five Big Five keying axes; two gaps were filled on 2026-09-08 and four remain open.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div>
+<p>Samuel asked on 2026-09-08 whether the factor analysis carries less supporting
+analysis than the PCA. It did. This page is the audit: every analysis the wiki
+records, against the three families of named directions it could be applied to -
+the <strong>principal components</strong> of the adapter cloud (PC1-PC6, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>),
+the <strong>five factor-analytic factors</strong> of the k=5 oblimin solution
+(<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>), and the <strong>five Big Five keying axes</strong>, which are not
+extracted from the data at all but defined a priori as the mean of a factor's
+positively keyed markers minus its negatively keyed ones
+(<a class="wl" href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a> and its four siblings).</p>
+<p>Read the third column with that difference in mind: several analyses are
+meaningless for the keying axes because there is nothing to recover - the axis is
+its own definition.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>analysis</th>
+<th>principal components</th>
+<th>factor-analytic factors</th>
+<th>Big Five keying axes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scree / retained count against the null arms</td>
+<td>yes - 11 PCs above shuffled, 0 above permuted, <code>analysis/scree_null_matched.json#n_above_structureless</code>, <code>#n_above_null</code> (<a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>)</td>
+<td><strong>yes, added 2026-09-08</strong> - 0 factors retained on shuffled, 8 on permuted, no Big Five congruence in either (<a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>)</td>
+<td>not applicable - the axes are not extracted, so there is no count to null</td>
+</tr>
+<tr>
+<td>parallel analysis / how many to keep</td>
+<td>yes, same source as the row above</td>
+<td>yes (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <code>results/fa_qwen35.json#n_factors</code>)</td>
+<td>not applicable - there are five by construction</td>
+</tr>
+<tr>
+<td>steering the base model and blind judging</td>
+<td>yes, PC1-PC6 (<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a> and siblings)</td>
+<td>yes, the five named factors (<a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a> and siblings) plus the nine <code>fa*</code> columns of the k=9 solution</td>
+<td>yes, all five axes (<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>)</td>
+</tr>
+<tr>
+<td>qualitative read of the steered transcripts</td>
+<td>yes, PC4-PC6 (<code>analysis/qual_fa.json</code>, <a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a>)</td>
+<td>yes, the five factors, same file</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cross-seed replication, matrix level</td>
+<td>yes - the whole Gram replicates at Pearson 0.9966 (<a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>); the PCs inherit it, no per-PC statement</td>
+<td>same: inherited, no per-factor statement</td>
+<td>same</td>
+</tr>
+<tr>
+<td>cross-seed replication, per direction</td>
+<td><strong>attempted 2026-09-08 and uninformative</strong> - 0.998 for every direction against 0.979 for a random merge (<a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>)</td>
+<td>same attempt, same verdict</td>
+<td>same attempt, same verdict</td>
+</tr>
+<tr>
+<td>factor analysis re-run at the second seed, congruence against seed 0</td>
+<td>not applicable</td>
+<td><strong>open</strong> - needs a 40 x 40 within-arm Gram; the matched-objective one does not exist on disk (<a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>)</td>
+<td>not applicable</td>
+</tr>
+<tr>
+<td>activation-space Procrustes</td>
+<td>yes - <code>analysis/actspace_geometry.json#windows.resp.primary.procrustes_r2 = 0.5352210111769643</code> against a shuffle null of <code>#procrustes_null95 = 0.03525949291018074</code>, fitted on PC score matrices (<a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>)</td>
+<td><strong>yes, added 2026-09-08</strong> - the same fit in the factor chart gives <code>analysis/actspace_geometry_fa.json</code> Procrustes R^2 0.7387431438763885, higher than the PC number (<a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a>)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>the hole and the alien direction</td>
+<td>yes - the hole was found in the top-5 <strong>PC</strong> subspace (52.5 degrees at k=5, <code>analyse_hole.py</code> docstring, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>), and the unnamed direction is 98% PC5 (<a class="wl" href="factor-pc5.html">PC5 - Contemplation and Scheduling</a>)</td>
+<td><strong>yes, added 2026-09-08</strong> by the concurrent factor-first migration - <code>analysis/alien_fa.json</code> and <code>analysis/hole_geometry_fa.json</code> redo the search in the five-dimensional factor chart, written up as <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>; <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a> remains the PC version</td>
+<td>not a search space, but the axes are placed in the same chart</td>
+</tr>
+<tr>
+<td>sphere sweep of unchosen directions</td>
+<td>yes - the 72 Fibonacci-lattice directions that were steered and judged were sampled on the sphere of the top three <strong>PCs</strong> (<a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a>)</td>
+<td><strong>partly, 2026-09-08</strong> - <code>analysis/sphere_layout_fa.json</code> places 72 sphere directions on a factor-chart sphere (<code>#chart = "fa"</code>, axes Warmth, Competence, Timidity) and that page is being written up by the concurrent session; the judged sweep on disk is the PC one</td>
+<td>the five axes appear as landmarks in both layouts, not swept</td>
+</tr>
+<tr>
+<td>stage two: does the structure survive the second training stage</td>
+<td>yes - centred spectra compared, <code>analysis/stage2_structure.json#spectrum</code> (<a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>)</td>
+<td>yes - Tucker congruence between the two stages' oblimin loadings, <code>#factor_congruence_stage1_vs_stage2.best_matching</code></td>
+<td>no - the axes were not re-derived or steered in stage two</td>
+</tr>
+<tr>
+<td>additivity of mixtures</td>
+<td>no - never run on PC mixtures</td>
+<td>no - never run on factor mixtures</td>
+<td>yes - ten matched-norm mixtures of the five axes (<a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>)</td>
+</tr>
+<tr>
+<td>nearest-adjective angle for the direction itself</td>
+<td>yes - <code>analysis/direction_gaps.json</code> holds PC1-6</td>
+<td><strong>yes, added 2026-09-08</strong> - <code>analysis/direction_gaps_fa.json</code> adds the five <code>FA_*</code> directions beside the axes and <code>alien_k5</code></td>
+<td>yes, in both files</td>
+</tr>
+<tr>
+<td>identified with a Big Five factor by congruence</td>
+<td>yes - each PC's cosine with each axis (<a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a> to <a class="wl" href="factor-pc6.html">PC6 - Feeling and Deliberation</a>)</td>
+<td>yes - Tucker congruence with the keying targets (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>)</td>
+<td>by construction</td>
+</tr>
+<tr>
+<td>named / described from behaviour</td>
+<td>yes, PC1-PC6</td>
+<td>yes, the five factors; the nine k=9 factors are unnamed (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-was-filled-on-2026-09-08">What was filled on 2026-09-08</h2>
+<ul>
+<li><strong>Factor analysis on the null arms.</strong> <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>. The
+  shuffled arm retains zero factors; the permuted arm retains eight but scores at
+  chance against the Big Five targets, and its factors are the real factors once
+  its adapters are re-identified by the trait they trained on.</li>
+<li><strong>Per-direction seed stability.</strong> <a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>. Computed,
+  checked, and found to be a restatement of the matrix-level attenuation rather
+  than evidence about the factors. Recorded so that nobody runs it again or
+  quotes the 0.998.</li>
+</ul>
+<h2 id="what-remains-open">What remains open</h2>
+<ul>
+<li>Factor analysis independently re-run on the seed-1 adapters, with Tucker
+  congruence back to seed 0. Blocked on a 40 x 40 within-arm Gram for the
+  matched-objective arm; feasible today with the caveat of the
+  original-objective arm, whose Gram does exist
+  (<code>results/gram_data_null_seedpaired_s40.npz</code>).</li>
+<li>A sphere sweep whose 72 directions are <em>sampled</em> in the factor subspace and
+  steered, rather than the existing PC-sampled sweep re-placed on the factor
+  chart.</li>
+<li>Additivity for PC and factor mixtures, which exists only for the keying axes.</li>
+<li>A 100-trait real arm (the Goldberg markers alone, factored out of
+  <code>results/gram_sweep.npz</code>) so that the null arms' eigenvalues can be read
+  against a real arm with the same number of variables.</li>
+</ul>
+<p>Two rows of the table moved while this page was being written: the
+activation-space Procrustes fit, the nearest-adjective gaps, the hole and the
+sphere layout were all redone in the factor chart on 2026-09-08 by the
+factor-first migration (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>, <a class="wl" href="factor-chart.html">The factor chart</a>), which was
+running in parallel. The table states what is on disk as of 2026-09-08; where a page for a result does not exist yet the JSON file is named
+instead.</p>
+<p>These are also listed on <a class="wl" href="open-questions.html">Open questions</a> under "What has not been run"; this
+page is the map of which
+instrument has been pointed at which direction, not a claim about which of them
+would change anything.</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>,
+<a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<a class="wl" href="open-questions.html">Open questions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/fa_nulls.json</code></li><li><code>qwen35/analysis/direction_seed_stability.json</code></li><li><code>qwen35/analysis/scree_null_matched.json</code></li><li><code>qwen35/analysis/alien.json</code></li><li><code>qwen35/analysis/actspace_geometry.json#windows.resp.primary.procrustes_r2</code></li><li><code>qwen35/analysis/stage2_structure.json#factor_congruence_stage1_vs_stage2</code></li><li><code>qwen35/analyse_hole.py</code></li><li><code>qwen35/build_sphere_spec.py</code></li><li><code>qwen35/analyse_additivity.py</code></li><li><code>qwen35/analysis/actspace_geometry_fa.json</code></li><li><code>qwen35/analysis/alien_fa.json</code></li><li><code>qwen35/analysis/hole_geometry_fa.json</code></li><li><code>qwen35/analysis/direction_gaps_fa.json</code></li><li><code>qwen35/analysis/sphere_layout_fa.json</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="open-questions.html">Open questions</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

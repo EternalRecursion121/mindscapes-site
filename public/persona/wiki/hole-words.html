@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where no word goes - the hole and the alien direction · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Where no word goes - the hole and the alien direction</h1><p class="summary">The widest gap in the 134 trait words&#x27; coverage of the space is 52.5 degrees at k=5 and 68.9 in the full sketch; three candidate English words for it do not agree with each other, and the verdict is suggestive but unconfirmed.</p><div class="badges"><span class="badge superseded">superseded</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-construction">The construction</a></li>
+<li><a href="#the-k-sweep-the-sign-of-the-effect-flips">The k sweep: the sign of the effect flips</a></li>
+<li><a href="#the-alien-direction">The alien direction</a></li>
+<li><a href="#angles-to-the-vocabulary">Angles to the vocabulary</a></li>
+<li><a href="#the-three-externally-suggested-candidate-words">The three externally suggested candidate words</a></li>
+<li><a href="#the-hole-does-not-transfer-to-activation-space">The hole does not transfer to activation space</a></li>
+<li><a href="#what-the-hole-turned-out-to-be">What the hole turned out to be</a></li>
+<li><a href="#related-ideas-file">Related ideas file</a></li>
+</ul>
+</div>
+</div>
+<blockquote>
+<p><strong>Status, 2026-09-08.</strong> This page is the principal-component record and is
+superseded as the current claim by <a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>, which redoes the
+same construction on the five-factor chart that Samuel's 2026-09-08 decision
+made primary (<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). Three things on this page change
+there: the gap at k=5 becomes 54.76378041380744 degrees against the same
+40.32531831850254-degree null; the k=2 result that the words tile <em>better</em> than
+chance disappears (z +0.19788810289715242 against -2.280849861251385 here); and
+the insouciant verdict flips from "suggestive in-plane, unconfirmed" to "the
+names miss", because on the factor chart the closest of the three new words is
+66.4505 degrees from the hole where an existing zoo adapter already sits at
+54.76378041380744. Everything below still describes what was actually run on the
+principal-component chart and the numbers in it are unchanged.</p>
+</blockquote>
+<h2 id="the-construction">The construction</h2>
+<p><code>qwen35/analyse_alien.py</code>. The 134 adapters are 134 points in the 253,952-
+dimensional sketch space. Each adapter is treated as a <strong>line</strong>, not a point,
+because steering runs in both directions - so alienness is measured with
+<code>|cos|</code>. The statistic is</p>
+<pre><code>gap(k) = max_{u in S^{k-1}}  min_i  arccos |&lt;u, a_i&gt;|
+</code></pre>
+<p>with <code>a_i</code> the unit-normalised projection of adapter i into the top-k PC
+subspace. That is the deepest hole in the lexicon's coverage of the sphere. The
+number means nothing alone, because in high dimensions any 134 directions leave
+large gaps, so the same statistic is computed for 134 uniformly random unit
+vectors many times over.</p>
+<p>The winning <code>u</code> is converted back to coefficients over the raw adapter deltas, so
+the hole is steerable with exactly the machinery the named axes use
+(<code>analysis/alien.json#alien_k5.coeffs</code>, 134 entries over
+<code>#alien_k5.traits</code>).</p>
+<h2 id="the-k-sweep-the-sign-of-the-effect-flips">The k sweep: the sign of the effect flips</h2>
+<p><code>qwen35/analysis/alien.json#k_sweep</code>, observed gap against the mean of 134 random
+directions in the same subspace (shaded band on the blog page is +/- 2 SD over 24
+draws):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>cumvar</th>
+<th>gap_deg</th>
+<th>null_mean_deg</th>
+<th>null_sd_deg</th>
+<th>z</th>
+<th>nearest word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.2392112953756293</td>
+<td>0.9282998475514116</td>
+<td>2.722430717649889</td>
+<td>0.7866062999491471</td>
+<td>-2.280849861251385</td>
+<td>unsympathetic</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.28876620825031823</td>
+<td>23.96752771973461</td>
+<td>19.124708912316432</td>
+<td>1.5841597014010054</td>
+<td>+3.0570268913767125</td>
+<td>moody</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.3246894280332818</td>
+<td>43.6728927402577</td>
+<td>31.505440952203656</td>
+<td>1.8074719310220244</td>
+<td>+6.731751447544765</td>
+<td>parasitic</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.3505702249295342</td>
+<td><strong>52.51479642189155</strong></td>
+<td>40.32531831850254</td>
+<td>1.052523005154277</td>
+<td>+11.581198742161746</td>
+<td>anxious</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.37141706670985236</td>
+<td>60.32198355853752</td>
+<td>47.281784376062454</td>
+<td>2.071339798391068</td>
+<td>+6.295538372122313</td>
+<td>bold</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.4006674411855159</td>
+<td>65.82777277245226</td>
+<td>55.443046643680184</td>
+<td>1.0321589996558858</td>
+<td>+10.061168998414267</td>
+<td>thrifty</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.4221331445635026</td>
+<td>72.3602516612435</td>
+<td>61.4425876039295</td>
+<td>0.9025240586857898</td>
+<td>+12.096812214858566</td>
+<td>guilty</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.4416717595180247</td>
+<td>74.20856597824272</td>
+<td>65.23236111277394</td>
+<td>0.8968129458446186</td>
+<td>+10.009004561162955</td>
+<td>unkind</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0.4759862481660658</td>
+<td>76.5503571685509</td>
+<td>71.06619210687413</td>
+<td>1.0210757149298437</td>
+<td>+5.370968069741609</td>
+<td>high_strung</td>
+</tr>
+</tbody>
+</table></div>
+<p>At k=2 the observed gap is <strong>smaller</strong> than random (z = -2.28): in the plane the
+trait words tile better than chance. From k=3 on the sign flips and never flips
+back. The blog page's caption: "A 134-word sample of the lexicon covers two
+dimensions better than chance and every dimension after that worse."</p>
+<h2 id="the-alien-direction">The alien direction</h2>
+<p><code>#alien_k5</code>: gap 52.51479642189155 degrees, chart coordinates over
+(Extraversion, Agreeableness, Conscientiousness, EmotionalStability, Intellect)
+of <code>[-0.14540832715549373, -0.43127553903055127, -0.6965250222590053,
+0.72343905236201, 0.4084175175927897]</code>, <code>chart_len = 1.1757798305653397</code> against
+a mean trait chart length of <code>0.5516798556983153</code>. Read as a personality: less
+conscientious, less agreeable, less extraverted, more emotionally stable, more
+intellectual. The <code>u</code> in the k=5 basis is
+<code>[-0.08427180044006789, 0.09109014632562036, -0.03152147458867933,
+-0.14444426160936888, -0.9811947313458456]</code> - dominated by the fifth component,
+which is the "98% the fifth principal component" the blog page reports.
+<code>qwen35/analysis/alien_v_k5.npy</code> stores the direction as an array.</p>
+<p>Controls, from <code>qwen35/build_alien_spec.py</code>:</p>
+<ul>
+<li><code>alien_shuffle</code> - the same coefficient multiset permuted across traits.
+  Identical mixing statistics (same number of adapters, same coefficient
+  magnitudes, same sum-to-zero contrast structure) but pointing nowhere.</li>
+<li><code>span_random</code> - a uniformly random unit direction in the same top-5 subspace.</li>
+</ul>
+<p>Both use the alphas and reference of the existing steerfix spec so the curves sit
+on the same axis as every published direction. Steering outcomes are
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>; <code>analysis/alien_match.json</code> holds the predicted-versus-
+observed Big Five table the blog page renders, with <code>#r</code> the correlation across
+the five scales (the page quotes 5 signs of 5 for the unnamed direction and 2 of
+5 for the shuffle control).</p>
+<h2 id="angles-to-the-vocabulary">Angles to the vocabulary</h2>
+<p><code>qwen35/analyse_gaps.py</code> runs the same angle for every direction in the study;
+<code>qwen35/analysis/direction_gaps.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>angle to nearest word</th>
+<th>nearest</th>
+<th>next two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC1</td>
+<td>49.36644445483566</td>
+<td>unsympathetic</td>
+<td>cold (51.54), unemotional (51.57)</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>50.1549717555615</td>
+<td>unrestrained</td>
+<td>spunky (50.82), introverted (52.24)</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>57.80765580812054</td>
+<td>unsophisticated</td>
+<td>imperceptive (59.46), verbal (62.28)</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>63.883173423568316</td>
+<td>timid</td>
+<td>trustful (65.29), unenvious (67.45)</td>
+</tr>
+<tr>
+<td>PC5</td>
+<td>65.79900053573016</td>
+<td>relaxed</td>
+<td>prompt (67.61), untalkative (70.02)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blog page adds PC6 at 69 degrees, the named axes at 47-53, the personality
+axis at 68, and the unnamed direction at 68.9 - all from the same file (the five
+<code>axis_*</code>, <code>PC6</code>, <code>mean_assistant_axis</code> and <code>alien_k5</code> rows are in the JSON and
+rendered by the page's gaps table).</p>
+<p>The scale those angles have to be read against is
+<code>qwen35/analysis/trait_angles.json</code>:
+<code>#pair_median = 83.32442096349081</code> (two adapters at random),
+<code>#pair_p5 = 70.8814195743847</code>,
+<code>#nn_median = 65.57024794377539</code> (the median trait to its own nearest
+neighbour), <code>#nn_min = 54.00928029149673</code>, and
+<code>#closest = ["composed", "imperturbable", 54.00928029149673]</code>. Trait words are
+not clustered; they are strewn, and even near-synonyms sit 54 degrees apart.</p>
+<h2 id="the-three-externally-suggested-candidate-words">The three externally suggested candidate words</h2>
+<p>Reading a draft, an external reviewer suggested the hole might be <em>cavalier</em>, <em>blase</em> or
+<em>insouciant</em>. Three adapters were trained on those words on the zoo's shared
+prompt pool at the matched objective (<code>data_hole_common</code>, 437 of 445 prompts;
+<code>.garden/journal/2026-09-04.md</code>). <code>qwen35/analyse_hole.py</code> gates on LoRA-A drift
+first (gate 0.013-0.015 against the zoo's 0.0146) and then measures.</p>
+<p><code>qwen35/analysis/hole_geometry.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>angle to u in the k=5 chart</th>
+<th>angle to v in the full sketch</th>
+<th>fraction of variance in the top 5</th>
+<th>nearest existing adapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cavalier</td>
+<td>81.5455284108602</td>
+<td>84.84624026056622</td>
+<td>0.610982900685117</td>
+<td>unrestrained (66.92)</td>
+</tr>
+<tr>
+<td>blase</td>
+<td>70.33012867004724</td>
+<td>79.6417977632996</td>
+<td>0.5341696260466041</td>
+<td>unexcitable (66.25)</td>
+</tr>
+<tr>
+<td>insouciant</td>
+<td><strong>39.56272020815669</strong></td>
+<td>71.60386628093488</td>
+<td>0.4093573968475975</td>
+<td>casual (72.45)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Benchmarks in the same file: <code>#_hole_nearest_existing_deg = 52.514796421891425</code>
+(the k=5 gap - what the nearest of the 134 manages) and
+<code>#_hole_nearest_existing_full_deg = 68.93287342956333</code> (the full-space figure).</p>
+<p>The three words are further from <strong>each other</strong> than from the hole:
+<code>#_pairwise</code> gives cavalier/blase 81.7498338787314,
+cavalier/insouciant 77.05971736806087, blase/insouciant 88.93947983895893 - as
+far apart as random traits (median 83.3).</p>
+<p>Significance: <code>#_p_one = 0.07270091967910823</code> and
+<code>#_p_any_of_three = 0.20263074303625694</code>. With three candidates tried, one
+landing within 39.6 degrees by chance is about a one-in-five event.</p>
+<p><code>PHASE3_VERDICT.md</code>, 2026-09-05, states the verdict in one line:
+"Suggestive in-plane, unconfirmed."</p>
+<p>The blog page's fuller version: insouciant is closer in the five-dimensional
+chart than any of the 134, but only 41% of its weight change lives in that chart,
+and in the full space it is 72 degrees from a direction where an existing adapter
+already sits at 69. "So the hole is suggestively, not convincingly, insouciant -
+and the more secure finding is the negative one: three good words for it, trained
+carefully, do not agree with each other about where it is."</p>
+<h2 id="the-hole-does-not-transfer-to-activation-space">The hole does not transfer to activation space</h2>
+<p>The blog page reports a sharper test from the activation-space arm: the hole is a
+zero-sum combination of the 134 adapters, and applying exactly those coefficients
+to the 134 persona vectors the same constitutions produce as system prompts lands
+48 degrees from the nearest trait - "precisely where a random permutation of the
+same coefficients lands (median 48). In activation space there is no hole there."
+<code>.garden/journal/2026-09-05.md</code> records it as "the weight-space hole does NOT
+transfer (47.8 deg = null)". The consequence, in the page's own words: "The gap
+is a property of how these adapters sit in weight space, not of the trait set."
+See <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>.</p>
+<h2 id="what-the-hole-turned-out-to-be">What the hole turned out to be</h2>
+<p>Resolved onto the components, the direction is 98% PC5 - contemplation against
+scheduling - which had already been steered, generated along and judged as one of
+the six components (<a class="wl" href="factor-pc5.html">PC5 - Contemplation and Scheduling</a>). <code>qwen35/analyse_gaps.py</code>'s docstring puts
+it plainly: "the widest unnamed region of the space is not some exotic corner, it
+is essentially a principal component". So the hole is not unexplored terrain; the
+test it actually performs is of the <strong>chart</strong> - whether five coordinates computed
+from weights alone predict how a blind judge scores transcripts nobody had
+generated yet.</p>
+<h2 id="related-ideas-file">Related ideas file</h2>
+<p><code>qwen35/analysis/manifold_ideas.md</code> and <code>manifold_ideas.json</code> are a proposal
+document, not results: a read of Wurgaft et al., <em>Manifold Steering</em>
+(arXiv:2605.05115) against this geometry, with eight ranked proposals (P1-P8),
+none of them launched, and a null hypothesis written so it can win
+("at n=134 under judge noise, personality directions span a flat, possibly
+anisotropically scaled, inner-product space"). It also restates the seed-0
+caveat as conditioning everything, and flags the centroid-deflation anomaly
+covered in <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>. Treat it as a plan, not a finding.</p>
+<p>Related: <a class="wl" href="factor-pc5.html">PC5 - Contemplation and Scheduling</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>, <span class="wl-broken" title="no page external-review">external-review</span>,
+<a class="wl" href="trait-provenance.html">Trait provenance</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_alien.py</code></li><li><code>qwen35/build_alien_spec.py</code></li><li><code>qwen35/analysis/alien.json</code></li><li><code>qwen35/analysis/alien_match.json</code></li><li><code>qwen35/analysis/alien_v_k5.npy</code></li><li><code>qwen35/analyse_hole.py</code></li><li><code>qwen35/analysis/hole_geometry.json</code></li><li><code>qwen35/hole_files</code></li><li><code>qwen35/analyse_gaps.py</code></li><li><code>qwen35/analysis/direction_gaps.json</code></li><li><code>qwen35/analysis/trait_angles.json</code></li><li><code>qwen35/analysis/manifold_ideas.md</code></li><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>qwen35/blog_page/index.html</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

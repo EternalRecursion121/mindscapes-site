@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activation-space analyses: overview · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-actspace.html">Activation space</a></div><h1>Activation-space analyses: overview</h1><p class="summary">Three runs on 2026-09-05 asked whether a constitution used as a system prompt and an adapter trained on that constitution move Qwen3.5-4B&#x27;s residual stream the same way, and whether the 134 shifts are arranged the way the 134 weight updates are.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-design">The design</a></li>
+<li><a href="#the-chat-template-quirk">The chat-template quirk</a></li>
+<li><a href="#headline-numbers">Headline numbers</a></li>
+<li><a href="#cost">Cost</a></li>
+<li><a href="#what-this-section-is-for">What this section is for</a></li>
+</ul>
+</div>
+</div>
+<p>Everything else in this project measures a trait as a <strong>weight update</strong>: the LoRA
+delta <code>dW</code> an adapter writes into the base model (see <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>). On
+2026-09-05 the project built a second, much cheaper object for the same 134
+traits and asked whether the two agree.</p>
+<p>The second object is a <strong>persona vector</strong> (<a class="wl" href="glossary.html">Glossary</a>): run the base model with a trait's
+constitution as the system prompt over a fixed set of questions, average the
+residual-stream activation over its answers, and subtract the same average with
+no system prompt. One vector per trait per layer, for the price of a forward
+pass. The construction is the one in the persona-vectors literature
+(<a class="wl" href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a>); the traits and the constitutions are the zoo's own
+(<a class="wl" href="constitution-generation.html">Constitution generation</a>).</p>
+<p>Three runs, all on 2026-09-05, all on <code>Qwen/Qwen3.5-4B</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>run</th>
+<th>what varies</th>
+<th>conditions</th>
+<th>script stage</th>
+<th>analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>prompt</strong></td>
+<td>constitution as system prompt, base weights</td>
+<td>134 traits + 1 no-system baseline</td>
+<td><code>act_space.py</code> <code>collect</code></td>
+<td><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></td>
+</tr>
+<tr>
+<td><strong>adapters</strong></td>
+<td>stage-1 adapter loaded, <strong>no</strong> system prompt</td>
+<td>134 adapters</td>
+<td><code>act_space.py</code> <code>collect_adapters</code></td>
+<td><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a></td>
+</tr>
+<tr>
+<td><strong>cross</strong></td>
+<td>adapter <em>and</em> constitution together</td>
+<td>16 x 16 = 256</td>
+<td><code>act_space.py</code> <code>collect_cross</code></td>
+<td><a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The synthesis written for the blog is <a class="wl" href="prompting-versus-training.html">Prompting versus training</a>. Everything a
+replicator needs, and the list of what the three runs do not establish, is in
+<a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>.</p>
+<h2 id="the-design">The design</h2>
+<p>Held constant across all three runs, so that the three sets of vectors are
+directly comparable and share one baseline:</p>
+<ul>
+<li><strong>64 prompts, the same 64 every time.</strong> <code>N_PROMPTS = 64</code>, drawn as
+  <code>random.Random(7).sample(pool, 64)</code> where <code>pool</code> is the sorted set of distinct
+  prompts in <code>qwen35/data_common/bold.jsonl</code>, the zoo's shared prompt pool
+  (<code>act_space.py</code> lines 361-362; the sampled 64 are stored verbatim in
+  <code>analysis/actspace_spec.json#prompts</code>). The same fixed pool is used for the
+  same reason every adapter was trained on it: nothing about a trait's result
+  can come from which questions it was asked.</li>
+<li><strong>Greedy decoding, <code>MAX_NEW = 96</code> new tokens, <code>BATCH = 32</code></strong>
+  (<code>act_space.py</code> lines 34-36).</li>
+<li><strong><code>enable_thinking=False</code> on every chat-template call</strong> (<code>act_space.py</code> lines
+  82-83, 90). Qwen3.5's template defaults its reasoning block on; the project had
+  already silently invalidated three runs by omitting this flag.</li>
+<li><strong>33 hidden-state layers x 2560 dimensions</strong> -- the embedding output plus the
+  32 blocks (<code>[model] Qwen/Qwen3.5-4B: 33 hidden-state layers x 2560</code>,
+  <code>qwen35/phase10_runs/actspace.log</code>).</li>
+<li><strong>Mean residual-stream activation</strong> over a token window, per layer, minus the
+  same mean from the no-system-prompt baseline (<code>act_space.py</code> lines 129-132,
+  and lines 111 and 51-52 of the two analysis scripts).</li>
+<li><strong>Two token windows.</strong> <code>resp</code> is the model's own greedy response tokens, from
+  the end of the prompt up to and including the first EOS, and is <strong>primary</strong>.
+  <code>prompt</code> is the user-turn tokens, from the end of the system block to the end
+  of the user turn, and is the control: it is deterministic, free, and cannot
+  depend on what the model happened to say (<code>act_space.py</code> lines 118-128).</li>
+<li><strong>Two halves.</strong> Prompts 0-31 and 32-63 are stored separately, and their
+  per-trait cosine is the activation-space noise floor -- the analogue of the
+  weight-space seed floor (<code>act_space.py</code> lines 16-17, 161).</li>
+<li><strong>Layer 16 of 0..32 is primary, fixed in advance.</strong> The full layer curve is
+  reported and the maximum is reported <em>as a maximum</em>, not as the result
+  (<code>analyse_actspace.py</code> lines 12-15, 26).</li>
+<li><strong>Trait-centring.</strong> Every prompt shift and every adapter shift contains a large
+  shared component. Cross-space correlations are therefore computed on
+  trait-centred vectors, so that "was the model steered at all" cannot carry the
+  number (<code>analyse_actspace.py</code> line 139; <code>analyse_actspace_cross.py</code> lines
+  115-121). Failing to do this produced one wrong headline; see
+  <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a>.</li>
+</ul>
+<h2 id="the-chat-template-quirk">The chat-template quirk</h2>
+<p>Qwen3.5's chat template <strong>refuses a message list with only a system turn</strong>. The
+first launch of the run died on it:</p>
+<pre><code>TemplateError: No user query found in messages.
+</code></pre>
+<p>(<code>qwen35/phase10_runs/actspace.log.1788630847</code>, tail; that log is 17:53,
+the successful run at <code>actspace.log</code> is 18:41.)</p>
+<p>So the length of the system block cannot be measured by rendering the system turn
+alone. It is measured as a difference instead: render the full
+system-plus-user prompt, render the same user turn with no system turn, and take
+the token-count difference (<code>act_space.py</code> lines 86-94). That length is what lets
+the <code>prompt</code> window start <em>after</em> the constitution rather than inside it. The
+lesson is recorded in the journal for 2026-09-05: "Chat template refuses
+system-only message lists -- measure the system block by rendering with and
+without it."</p>
+<h2 id="headline-numbers">Headline numbers</h2>
+<p>All at layer 16, response-token window, trait-centred.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>result</th>
+<th>value</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prompt-activation geometry vs weight geometry, Pearson</td>
+<td>+0.705</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>analysis/actspace_geometry.json#windows.resp.primary.r_centred</code></td>
+</tr>
+<tr>
+<td>same, Spearman</td>
+<td>+0.690</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.primary.rho_centred</code></td>
+</tr>
+<tr>
+<td>label-shuffle p</td>
+<td>0.0005</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.primary.perm_p</code></td>
+</tr>
+<tr>
+<td>maximum over layers</td>
+<td>0.775 at layer 19</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.curve[19].r_centred</code></td>
+</tr>
+<tr>
+<td>nearest-neighbour agreement</td>
+<td>45 / 134 (chance 1)</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.primary.nn</code></td>
+</tr>
+<tr>
+<td>Procrustes R^2 of the 134x5 PC scores</td>
+<td>0.535</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.primary.procrustes_r2</code></td>
+</tr>
+<tr>
+<td>activation noise floor (two halves, same trait)</td>
+<td>0.96</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code> (<code>#windows.resp.curve[16].floor</code> 0.959)</td>
+</tr>
+<tr>
+<td>the weight-space hole, transplanted</td>
+<td>47.8 deg vs a 47.7 deg null</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.primary.hole_deg</code>, <code>.hole_null_median</code></td>
+</tr>
+<tr>
+<td>adapter shift vs prompt shift, magnitude</td>
+<td>median 1.01</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>analysis/actspace_adapters_geometry.json#windows.resp.curve[16].mag_ratio</code></td>
+</tr>
+<tr>
+<td>adapter shift vs prompt shift, same-trait cosine</td>
+<td>+0.60 (other traits +0.34)</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.curve[16].cos_own</code>, <code>.cos_other</code></td>
+</tr>
+<tr>
+<td>adapter activations ~ adapter weights</td>
+<td>+0.865</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; <code>#windows.resp.curve[16].r_AW</code></td>
+</tr>
+<tr>
+<td>matched adapter + matched prompt, along the trait</td>
+<td>1.18 (prompt alone 1.00, adapter alone 0.70, additive 1.70)</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; blog "Prompting versus training"</td>
+</tr>
+<tr>
+<td>adapter vs prompt in conflict</td>
+<td>0.50 / 0.52</td>
+<td><code>qwen35/ACTSPACE_RESULTS.md</code>; blog</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cost">Cost</h2>
+<p>Three A100-40GB containers: 2838 s (47 min) for the prompt run, 2199 s (37 min)
+for the adapters run, 5398 s (90 min) for the cross run, from the JSON summary
+line at the end of each of <code>qwen35/phase10_runs/actspace.log</code>,
+<code>actspace_adapters.log</code> and <code>actspace_cross.log</code>. <code>ACTSPACE_RESULTS.md</code> gives the
+money as "about $3 total" for the first two and "~$3.5" for the cross run.</p>
+<h2 id="what-this-section-is-for">What this section is for</h2>
+<p>The weight-space results (<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>) are a geometry of one training
+procedure on one model, and the obvious objection is that they are an artefact of
+LoRA, of AdamW, or of the initialisation. The activation-space arm is the check:
+the constitutions are the <em>same documents</em>, but nothing is trained. That the two
+geometries agree at all is the result. Where they disagree -- the hole
+(<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>) does not transfer -- is equally informative, and is the sharpest
+thing this section says.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/ACTSPACE_RESULTS.md</code></li><li><code>qwen35/act_space.py</code></li><li><code>qwen35/analyse_actspace.py</code></li><li><code>qwen35/analyse_actspace_adapters.py</code></li><li><code>qwen35/analyse_actspace_cross.py</code></li><li><code>qwen35/analysis/actspace_spec.json</code></li><li><code>qwen35/phase10_runs/actspace.log</code></li><li><code>qwen35/phase10_runs/actspace_adapters.log</code></li><li><code>qwen35/phase10_runs/actspace_cross.log</code></li><li><code>.garden/journal/2026-09-05.md</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-adapters.html">What the adapters do to activations</a></li><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

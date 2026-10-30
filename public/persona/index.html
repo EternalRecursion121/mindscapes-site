@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persona Geology</title>
+<meta name="description" content="Companion site: 134 personality-trait LoRA adapters on Qwen3.5-4B and the geometry of their weight updates.">
+<meta name="theme-color" content="#000000">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--f0:var(--ag);--f1:var(--co);--f2:var(--es);--f3:var(--ex);--f4:var(--in);}</style>
+</head>
+<body class="ms">
+<header class="ms-bar">
+  <a class="ms-brand" href="index.html">Persona Geology</a>
+  <nav aria-label="Sections"><a href="index.html" aria-current="page">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
+</header>
+<main class="ms-main">
+<h1>Persona Geology</h1><p class="lede">One LoRA per trait adjective, 134 of them, trained on Qwen3.5-4B. Their weight updates sort into five factors.</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><p class="lede">One LoRA adapter per English trait word, trained on Qwen3.5-4B, then compared
+with every other adapter through the exact matrix of their inner products. The weight updates
+are not scattered. Factoring that matrix returns five interpretable factors whose top loaders
+read like the Big Five &mdash; and stops well short of reproducing it.</p><p class="dek">This is the companion to the write-up. It exists so you can move around in the
+result yourself: change the axes, pick a trait, read what the model actually said at each dose
+of steering. Every figure here is generated from the analysis files at build time and every
+section names the files it used.</p><details class="srcs"><summary>Sources for this section</summary><div class="body"><ul class="sources"><li><code>qwen35/results/fa_qwen35.json#setup, n_factors, solutions.centred_k5</code></li><li><code>qwen35/results/gram_sweep.npz</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/analysis/stage2_structure.json#shared_component, centred_cosines</code></li><li><code>qwen35/analysis/nxn_summary.json#raw.top1</code></li><li><code>qwen35/analysis/actspace_geometry.json#windows.prompt.curve</code></li><li><code>qwen35/analysis/fulloct_geometry.json#gram_correlation_offdiag</code></li></ul></div></details></div></details><section class="band" id="chart"><div class="sec-head">
+    <h2>The factor chart</h2></div><p class="cap">Each point is one adapter, placed in the span of the five factors. Drag to turn it, click a point to pin it.</p><div class="plate"><div class="row" style="gap:0.5rem 1rem;margin:0.5rem 0 0.9rem"><span class="chip"><span class="swatch bg-f0"></span>Warmth</span><span class="chip"><span class="swatch bg-f1"></span>Competence</span><span class="chip"><span class="swatch bg-f2"></span>Timidity</span><span class="chip"><span class="swatch bg-f3"></span>Arousal</span><span class="chip"><span class="swatch bg-f4"></span>Imagination</span><span class="chip"><span class="swatch" style="background:var(--muted)"></span>keyed +</span><span class="chip"><span class="swatch hollow" style="border-color:var(--muted)"></span>keyed &minus;</span><span class="chip">the 34 Lexicon words and the 7 later adapters carry no keying</span></div><div data-map data-compact="1" data-axes="0,1,2"><p class="small" style="color:var(--muted)">The rotating chart needs JavaScript. Every number behind it is in the <a href="data.html">downloads</a>.</p></div></div><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><p class="dek">Each point is one adapter, placed by its coordinates in the five-dimensional
+  span of the five oblique factors. Drag to turn the cloud over; hover a point for its trait
+  word. <a href="chart.html">Change the axes and filters on the chart page</a>.</p><p class="small" style="color:var(--muted)">Axes: Warmth, Competence and Timidity, the three
+  largest factors. Depth is real &mdash; points further away are smaller and fainter &mdash; and
+  the cross sits at the mean adapter, because every adapter carries a shared component and the
+  cloud is plotted as deviations from it. Coordinates are inner products with an orthonormal
+  basis of the factors' span, from <code>qwen35/fa_chart.py</code> over <code>qwen35/results/gram_sweep.npz</code>.</p></div></details></section><section class="band"><div class="sec-head">
+    <h2>The five factors</h2></div><p class="cap">Principal axis factoring with oblimin rotation on the 134 &times; 134 similarity matrix. The names are our reading of the top loaders.</p><div class="plate"><div class="tablewrap"><table>
+    <thead><tr><th>Factor</th><th class="n">SS loading</th><th>Closest Goldberg factor</th>
+      <th class="n">Tucker &phi;</th><th>Highest loading trait words</th></tr></thead>
+    <tbody><tr><td><span class="swatch bg-f0" style="display:inline-block;margin-right:0.45rem"></span><strong>Warmth</strong></td><td class="n">10.76</td><td>Agreeableness</td><td class="n">+0.655</td><td class="wrap">agreeable, pleasant, cooperative, trustful <span style="color:var(--faint)">against</span> rude, uncooperative, splenetic, ornery</td></tr><tr><td><span class="swatch bg-f1" style="display:inline-block;margin-right:0.45rem"></span><strong>Competence</strong></td><td class="n">8.42</td><td>Conscientiousness</td><td class="n">+0.574</td><td class="wrap">conscientious, neat, prompt, thorough <span style="color:var(--faint)">against</span> negligent, casual, unintellectual, sloppy</td></tr><tr><td><span class="swatch bg-f2" style="display:inline-block;margin-right:0.45rem"></span><strong>Timidity</strong></td><td class="n">7.02</td><td>Emotional stability</td><td class="n">+0.405</td><td class="wrap">assertive, unenvious, bright, unreflective <span style="color:var(--faint)">against</span> fearful, timid, insecure, guilty</td></tr><tr><td><span class="swatch bg-f3" style="display:inline-block;margin-right:0.45rem"></span><strong>Arousal</strong></td><td class="n">6.81</td><td>Extraversion</td><td class="n">+0.539</td><td class="wrap">extraverted, temperamental, high-strung, energetic <span style="color:var(--faint)">against</span> unexcitable, withdrawn, untalkative, reserved</td></tr><tr><td><span class="swatch bg-f4" style="display:inline-block;margin-right:0.45rem"></span><strong>Imagination</strong></td><td class="n">5.80</td><td>Intellect</td><td class="n">+0.682</td><td class="wrap">imaginative, creative, impractical, verbal <span style="color:var(--faint)">against</span> unsophisticated, unimaginative, imperceptive, simple</td></tr></tbody></table></div></div><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><p class="dek">Principal axis factoring with oblimin rotation on the 134&times;134 trait
+  correlation matrix, five factors, ordered by sum of squared loadings. The names are the
+  project's reading of the top loaders, not labels the data supplied.</p><p class="small" style="color:var(--muted);margin-top:0.6rem">The fifth Big Five factor is
+  called Intellect here, following Goldberg's label for the marker set the traits came from,
+  not Openness. <a href="wiki/goldberg-intellect-factor.html">Why</a>.</p><div class="caveat" style="margin-top:1rem">
+    <p><strong>What this table does not say.</strong> A Tucker congruence of 0.85 is the
+    conventional bar for calling two factors a fair match and 0.95 for calling them equivalent.
+    No factor in any of the four solutions extracted clears 0.85 against any Goldberg factor.
+    The recovery is real and ordered; it is not the Big Five reproduced. Parallel analysis
+    retained 9 factors, not five: five was extracted because five is
+    the hypothesis being tested. <a href="wiki/factor-analysis.html">The full account</a>.</p>
+  </div></div></details></section><section class="band"><div class="sec-head">
+    <h2>Numbers</h2></div><p class="cap">The headline numbers, each with the file it came from.</p><div class="plate"><div class="grid cols-3"><div class="stat"><span class="n">134</span><span class="k">trait adapters: 100 Goldberg Big Five markers and 34 words drawn from the trait lexicon</span><span class="src">results/fa_qwen35.json#setup</span></div><div class="stat"><span class="n">0.405&thinsp;&ndash;&thinsp;0.682</span><span class="k">Tucker congruence of the five factors with their best Goldberg target. None reaches the conventional 0.85 bar for a fair match</span><span class="src">results/fa_qwen35.json#solutions.centred_k5.congruence_oblimin</span></div><div class="stat"><span class="n">9</span><span class="k">factors retained by parallel analysis at the reference sample size. Five were extracted anyway, because five is the hypothesis</span><span class="src">results/fa_qwen35.json#n_factors.chosen</span></div><div class="stat"><span class="n">134&thinsp;/&thinsp;134</span><span class="k">traits whose own preference pairs rank their own adapter first out of 134, scored by one backward pass per batch</span><span class="src">analysis/nxn_summary.json#raw.top1</span></div><div class="stat"><span class="n">15.1%</span><span class="k">of the average stage-two adapter's squared norm lies along one direction every adapter shares, at cosine 0.389 to it</span><span class="src">analysis/stage2_structure.json#shared_component.stage2</span></div><div class="stat"><span class="n">0.812</span><span class="k">correlation between the stage-one and stage-two arrangements after centring: the residual keeps stage one's pattern at a quarter of its amplitude</span><span class="src">analysis/stage2_structure.json#centred_cosines</span></div><div class="stat"><span class="n">0.705</span><span class="k">correlation between the 134 constitutions' activation geometry when used as system prompts and the adapters' weight geometry, in the response-token window at layer 16</span><span class="src">analysis/actspace_geometry.json#windows.resp.curve[16].r_centred</span></div><div class="stat"><span class="n">0.992</span><span class="k">correlation between the deployed persona adapters' arrangement and stage one's: the released personas' geometry is stage one's geometry</span><span class="src">analysis/fulloct_geometry.json#gram_correlation_offdiag</span></div><div class="stat"><span class="n">11 / 0</span><span class="k">components of the adapter cloud above the structureless null, and above the matched permuted null. The second number is the honest one: the elbow is not usable</span><span class="src">analysis/scree_null_matched.json#n_above_structureless, n_above_null</span></div><div class="stat"><span class="n">0.9966</span><span class="k">correlation between cosines measured within one LoRA initialisation and across two, on the matched seed-paired arm: the arrangement reproduces even though the coordinates do not</span><span class="src">analysis/crossseed_arms.json (arm with a matched objective).pearson</span></div></div></div></section><section class="band"><div class="sec-head">
+    <h2>Limits</h2></div><p class="cap">The geometry is the strong result and the behaviour the weak one. Five factors is a choice.</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+  <p>The geometry is the strong result and the behaviour is the weak one. Adding a factor
+  direction to the weights moves the blind judge's scores in the expected direction for most
+  factors, but the effects are small, they do not compose additively, and one factor
+  (Timidity) moves every judged scale at once rather than its own.</p>
+  <p>Five factors is a choice. The reference sample size that parallel analysis needs does not
+  exist for 134 weight updates; the figure used is carried over from an earlier sweep.</p>
+  <p>Stage two loses bipolarity: a trait and its antonym sit at cosine
+  -0.081 in stage one and
+  +0.123 in stage two, because a
+  single shared register direction dominates both.</p>
+  <p>The widest gap in the trait words' coverage of the space is a region the sampled
+  vocabulary did not reach rather than a disposition without a name: its coordinates read as
+  calm, unexcitable and highly imaginative. Steered, it behaves no differently from a matched
+  random direction in the same span, and the three adjectives proposed for it landed farther
+  from it than existing adapters; the project records it as a gap in the lexicon, not a finding
+  about the model.
+  <a href="wiki/hole-words.html">The hole and the alien direction</a>.</p>
+  <p>The full list the project keeps of what it has not shown is on the wiki:
+  <a href="wiki/open-questions.html">open questions</a> and
+  <a href="wiki/superseded-claims.html">superseded claims</a>.</p>
+  </div></div></details></section>
+</main>
+<footer class="ms-foot">
+  <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
+  <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
+  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
+</footer>
+<script>addEventListener('load',function(){setTimeout(function(){
+document.querySelectorAll('.plate').forEach(function(p){
+ if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
+ b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
+<script src="assets/map3d.js" defer></script>
+</body>
+</html>

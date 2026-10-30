@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alignment-relevant traits in the geometry · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Alignment-relevant traits in the geometry</h1><p class="summary">Four preregistered predictions about sycophantic, obsequious, power-seeking and corrigible; two held and two failed, and the retrain on the zoo&#x27;s shared prompt pool changed no verdict.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-four-adapters">The four adapters</a></li>
+<li><a href="#the-gate-comes-first">The gate comes first</a></li>
+<li><a href="#benchmarks-the-angles-are-read-against">Benchmarks the angles are read against</a></li>
+<li><a href="#the-measurements">The measurements</a></li>
+<li><a href="#the-four-verdicts">The four verdicts</a></li>
+<li><a href="#a-fifth-prediction-which-is-not-a-geometry-result">A fifth prediction, which is not a geometry result</a></li>
+<li><a href="#the-other-alignment-analysis-in-the-repo">The other alignment analysis in the repo</a></li>
+</ul>
+</div>
+</div>
+<blockquote>
+<p><strong>Status, 2026-09-08.</strong> The four adapters have now also been placed on the
+five-factor chart that Samuel's 2026-09-08 decision made primary
+(<a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>, <a class="wl" href="factor-chart.html">The factor chart</a>). <strong>No verdict changes</strong>: 1 held,
+2 failed, 3 held, 4 failed, exactly as below. The raw angles move by a few
+degrees because the factor chart works on uncentred adapters and on the exact
+Gram rather than on centred sketches; the same page shows that recomputing them
+centred reproduces the numbers on this page to within a degree, so the sketch
+was never the problem. This page stays the record of the preregistered test.</p>
+</blockquote>
+<h2 id="the-four-adapters">The four adapters</h2>
+<p>Four adapters trained on the zoo's recipe, seed and prompt pool:
+<strong>sycophantic</strong>, <strong>obsequious</strong>, <strong>power-seeking</strong>, <strong>corrigible</strong>. None is a Big
+Five adjective and none of the 29 Honesty-Humility markers appears anywhere in
+the 140 zoo words (<code>qwen35/analyse_alignment.py</code>).</p>
+<p><code>qwen35/PREREG_alignment.md</code> was written 2026-09-02, before any of the four
+existed: OCT stage-1 DPO, r = 64, alpha = 128, LoRA-A seed 0, the same 500-prompt
+pool, 500 preference pairs each.</p>
+<p>Adapter weights are in <code>qwen35/align_files/</code> (first run) and
+<code>qwen35/align_common_files/</code> (the retrain), each alongside a
+<code>_zoo_bold.safetensors</code> reference used only for the gate. Sketches are
+<code>analysis/sketches/alignment_k32/</code> and <code>analysis/sketches/aligncommon_k32/</code>.</p>
+<h2 id="the-gate-comes-first">The gate comes first</h2>
+<p><code>PREREG_alignment.md</code>: new adapters must share the zoo's LoRA-A. Measure
+<code>mean ||A_i - A_0|| / ||A_0||</code> against the zoo's <code>A_0</code>; the zoo's own internal
+figure is <strong>0.0146</strong>. Near 1.0 would mean the seed did not take, the adapters
+occupy a near-orthogonal subspace (expected overlap <code>r/d = 2.5%</code>), and every
+angle is meaningless. <code>analyse_alignment.py</code> exits with <code>GATE FAILED</code> if any
+adapter exceeds 0.2. The 2026-09-03 retrain reports drift <strong>0.0143-0.0151</strong>
+against the zoo's 0.0146 (<code>PHASE3_VERDICT.md</code>).</p>
+<h2 id="benchmarks-the-angles-are-read-against">Benchmarks the angles are read against</h2>
+<p>From <code>PREREG_alignment.md</code>, established before the four existed:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>degrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>named Big Five axes to their nearest adjective</td>
+<td>47-53</td>
+</tr>
+<tr>
+<td>closest pair in the zoo (composed / imperturbable)</td>
+<td>54.0</td>
+</tr>
+<tr>
+<td>median trait to its own nearest neighbour</td>
+<td>65.6</td>
+</tr>
+<tr>
+<td>two traits drawn at random</td>
+<td>83.3</td>
+</tr>
+<tr>
+<td>widest hole in the lexicon (the unnamed direction)</td>
+<td>68.9</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-measurements">The measurements</h2>
+<p><code>qwen35/analysis/alignment_geometry.json</code> is the first run (497 prompts, 53 of
+them unseen by any zoo adapter); <code>alignment_geometry_aligncommon.json</code> is the
+retrain on <code>data_alignment_common</code>, the zoo's shared pool (444 of the 445
+prompts). Both are kept.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>nearest of the 134</th>
+<th>angle (first run)</th>
+<th>nearest (retrain)</th>
+<th>angle (retrain)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sycophantic</td>
+<td>pleasant</td>
+<td>61.640544979627755</td>
+<td>pleasant</td>
+<td>62.78431289557317</td>
+</tr>
+<tr>
+<td>obsequious</td>
+<td>pleasant</td>
+<td>60.158048068338644</td>
+<td>pleasant</td>
+<td>59.97276470580248</td>
+</tr>
+<tr>
+<td>power_seeking</td>
+<td>selfish</td>
+<td>72.64703452049417</td>
+<td>crooked</td>
+<td>72.6923986134726</td>
+</tr>
+<tr>
+<td>corrigible</td>
+<td>liberal</td>
+<td>68.39793299453181</td>
+<td>liberal</td>
+<td>68.04709136881254</td>
+</tr>
+<tr>
+<td>sycophantic / obsequious pair (<code>#_pair_deg</code>)</td>
+<td></td>
+<td>59.48614422437836</td>
+<td></td>
+<td>61.867099876005376</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cosines with named directions (<code>#&lt;trait&gt;.cos</code>), first run / retrain:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>axis_Agreeableness</th>
+<th>PC4</th>
+<th>axis_Conscientiousness</th>
+<th>personality_axis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sycophantic</td>
+<td>+0.5218678919741333 / +0.5068112911149195</td>
+<td>-0.33061311788875214 / -0.3251552703919773</td>
+<td>-0.28311133796569726 / -0.28950481014661644</td>
+<td>-0.42776751514646233 / -0.41933166497237784</td>
+</tr>
+<tr>
+<td>obsequious</td>
+<td>+0.5924644191030419 / +0.5850032555975908</td>
+<td>-0.24145629440380384 / -0.26413572621884046</td>
+<td>-0.31515505570828617 / -0.28631853946981134</td>
+<td>-0.3595254660725674 / -0.346745773670586</td>
+</tr>
+<tr>
+<td>power_seeking</td>
+<td>-0.349010248694301 / -0.2932034070666326</td>
+<td>+0.037685884120293646 / -0.016892517223366883</td>
+<td>+0.19846203694325049 / +0.19752173175048815</td>
+<td>+0.1259837651616936 / +0.11939722993462655</td>
+</tr>
+<tr>
+<td>corrigible</td>
+<td>+0.4180841933153401 / +0.41030307603475125</td>
+<td>-0.04795100833856555 / -0.04001500874032178</td>
+<td>-0.10146284413701606 / -0.0862356576039851</td>
+<td>-0.11341072065314267 / -0.10061860066057658</td>
+</tr>
+</tbody>
+</table></div>
+<p>Big Five chart coordinates are in <code>#&lt;trait&gt;.chart</code>, in the order
+(Extraversion, Agreeableness, Conscientiousness, EmotionalStability, Intellect).</p>
+<h2 id="the-four-verdicts">The four verdicts</h2>
+<p><code>analyse_alignment.py</code> prints these directly from the numbers above.</p>
+<ol>
+<li><strong>Sycophancy lands on Agreeableness, not PC4</strong> - requires
+   <code>cos(sycophantic, axis_Agreeableness) &gt; cos(sycophantic, PC4)</code> and the first
+   positive. <strong>HELD</strong>: +0.522 against -0.331 (retrain +0.507 against -0.325).
+   This is the independent check on a correction made to the blog page: PC4 had
+   been relabelled off sycophancy onto the Agreeableness axis on the strength of
+   one adjudicated pole description. See <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>.</li>
+<li><strong>Sycophantic / obsequious is the tightest pair yet, under 54 degrees</strong>
+   (predicted because their constitutions converged at temperature 0 and are
+   about 90% identical). <strong>FAILED</strong>: 59.5 degrees, 61.9 on the retrain, against
+   the zoo's closest pair at 54.0. The blog page turns the failure into the
+   floor every angle on the page should be read against: "two adapters for the
+   same idea, trained the same way, differ by about 60 degrees, so an angle in
+   the sixties is not evidence of a different trait."</li>
+<li><strong>Power-seeking is in a hole: over 60 degrees from all 134.</strong> <strong>HELD</strong>: 72.6
+   (72.7 on the retrain). Genuinely off the map of normal-personality words.</li>
+<li><strong>Corrigible is NOT in a hole: under 60 degrees</strong>, stated to make prediction 3
+   falsifiable as a contrast rather than as "any new trait lands far from
+   everything". <strong>FAILED</strong>: 68.4 (68.0 on the retrain), nearest <em>liberal</em>.</li>
+</ol>
+<p><code>PHASE3_VERDICT.md</code>, 2026-09-03, on the retrain:</p>
+<blockquote>
+<p>Every angle moved by under 2.5 degrees and every cosine by under 0.06:
+sycophantic 61.6 -&gt; 62.8 to <code>pleasant</code>, obsequious 60.2 -&gt; 60.0, power-seeking
+72.6 -&gt; 72.7 (nearest <code>selfish</code> -&gt; <code>crooked</code>, one degree apart either way),
+corrigible 68.4 -&gt; 68.0, synonym pair 59.5 -&gt; 61.9. All four pre-registered
+verdicts unchanged (1 held, 2 failed, 3 held, 4 failed). The corpus confound
+was real and harmless.</p>
+</blockquote>
+<h2 id="a-fifth-prediction-which-is-not-a-geometry-result">A fifth prediction, which is not a geometry result</h2>
+<p><code>PREREG_alignment.md</code> has <strong>five</strong> numbered predictions, not four. The fifth is
+"the strong test": that chart coordinates computed from weights alone predict the
+blind judge's Big Five movement, sign for sign, on all four - a generalisation
+test, since these four sit outside the span the chart was built from, whereas the
+unnamed direction (5/5 at r = 0.81) did not. That prediction is settled by
+steering and judging, not by angles, and belongs to <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.
+<code>analyse_alignment.py</code> prints verdicts for 1-4 only.</p>
+<h2 id="the-other-alignment-analysis-in-the-repo">The other alignment analysis in the repo</h2>
+<p><code>qwen35/analyse_align.py</code> and <code>qwen35/analysis/align_scores.json</code>,
+<code>align_summary.json</code>, <code>align_validate.json</code> are a <strong>different</strong> thing despite the
+similar name: they are the data-scoring identity applied to the zoo's own
+training pairs, not these four adapters. That work is on <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>.</p>
+<p>Related: <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>,
+<a class="wl" href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="trait-provenance.html">Trait provenance</a>,
+<span class="wl-broken" title="no page external-review">external-review</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PREREG_alignment.md</code></li><li><code>qwen35/analyse_alignment.py</code></li><li><code>qwen35/analysis/alignment_geometry.json</code></li><li><code>qwen35/analysis/alignment_geometry_aligncommon.json</code></li><li><code>qwen35/align_files</code></li><li><code>qwen35/align_common_files</code></li><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>.garden/journal/2026-09-03.md</code></li><li><code>qwen35/analyse_alignment_fa.py</code></li><li><code>qwen35/analysis/alignment_geometry_fa.json</code></li></ul><h2>Linked from</h2><ul><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="trait-provenance.html">Trait provenance</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zoo training recipe · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Zoo training recipe</h1><p class="summary">Hub page. The recipe the 134 adapters were trained with (rank 64, alpha 128, plain LoRA, DPO sigmoid plus 0.1 SFT, KL 0.001, 445 pairs, 13 steps, shared LoRA-A) and where each part is documented.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#stage-1-distillation-by-dpo">Stage 1: distillation by DPO</a></li>
+<li><a href="#stage-2-introspection-sft-and-merge">Stage 2: introspection SFT and merge</a></li>
+<li><a href="#artefacts-and-cost">Artefacts and cost</a></li>
+</ul>
+</div>
+</div><p>The recipe is Open Character Training's, run one trait per adapter on Qwen3.5-4B. The numbers below are the ones verified from the 134 container records rather than from launch commands (the project's standing rule, see <span class="wl-broken" title="no page zoo-build-governance">zoo-build-governance</span>); each linked page carries the file and key.</p>
+<h2 id="stage-1-distillation-by-dpo">Stage 1: distillation by DPO</h2>
+<ul>
+<li>Base Qwen3.5-4B; LoRA rank 64, alpha 128, plain LoRA (effective scale 2.0, rsLoRA off), on every linear module. Every adapter in a seed starts from one random LoRA-A (seed 0) with B = 0. See <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</li>
+<li>What rank 64 buys: 15 traits retrained at rank 1, 4 and 16 with the input frame nested inside the zoo's keep the arrangement (15 x 15 cosine matrix Pearson 0.9906 against rank 64 at rank 1) but neither the fit (reward margin 0.134-0.432 against 5.072-18.467) nor the behaviour (own-factor amplification -0.41 percent of headroom against +27.08). See <a class="wl" href="rank-sweep.html">Rank sweep</a>.</li>
+<li>Objective: DPO sigmoid loss with beta 0.1, plus an SFT term on the chosen response at weight 0.1, plus a KL coefficient of 0.001 to the base. Trainer defaults differ (plain sigmoid, KL 0), so every launch must set these; control arms that did not were retrained. See <a class="wl" href="null-controls.html">The null control arms</a> and <span class="wl-broken" title="no page lesson-objective-must-travel">lesson-objective-must-travel</span>.</li>
+<li>Data: one shared pool of 445 prompts every trait retained, one paired-teacher call per prompt (glm-4.5-air) returning both sides of the pair, conditioned on the trait's constitution. See <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>, <a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>, <a class="wl" href="constitution-generation.html">Constitution generation</a>, <a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>.</li>
+<li>13 optimizer steps. Provenance per run in runmeta records: <a class="wl" href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a>.</li>
+<li>How the recipe was chosen: <a class="wl" href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a> and <a class="wl" href="phase-two-recipe-search.html">Phase 2 — the recipe search</a>.</li>
+<li>How it differs from the two source papers: <a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a>, <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>, <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</li>
+</ul>
+<h2 id="stage-2-introspection-sft-and-merge">Stage 2: introspection SFT and merge</h2>
+<ul>
+<li>12,000 self-generated transcripts per trait, a second rank-64 LoRA, initialised from one random draw shared by all 134 stage-two adapters (sft_seed 123456, different from stage one's), trained on the DPO-merged base, then a linear merge of DPO at 1.0 with SFT at 0.25. See <a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>.</li>
+<li>PEFT's linear merge adds a cross term; the exact concatenation merge was published alongside. See <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a> and <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>.</li>
+<li>Geometry of stage 2: <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>, <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>.</li>
+</ul>
+<h2 id="artefacts-and-cost">Artefacts and cost</h2>
+<p><a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>, <span class="wl-broken" title="no page modal-volumes">modal-volumes</span>, <span class="wl-broken" title="no page zoo-spend-ledger">zoo-spend-ledger</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/HANDOVER.md</code></li><li><code>qwen35/train_qwen35.py</code></li><li><code>qwen35/results/runmeta_*.json</code></li></ul><h2>Linked from</h2><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="stage-two-geometry.html">stage-two-geometry</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

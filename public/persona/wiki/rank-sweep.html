@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rank sweep · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Rank sweep</h1><p class="summary">Fifteen zoo traits retrained at LoRA rank 1, 4 and 16 with the input frame made to nest inside the zoo&#x27;s rank-64 one - the arrangement survives almost intact at rank 1 (15 x 15 cosine matrix Pearson 0.9906 against rank 64, factor-chart coordinates Pearson 0.9967, 15 of 15 identified among the 134) while the behaviour does not survive at all (own-factor amplification -0.41 percent of headroom at rank 1 against +27.08 at rank 64) and neither does the fit (reward margin 0.134-0.432 against 5.072-18.467).</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#what-was-trained">What was trained</a></li>
+<li><a href="#the-frames-were-made-to-nest-and-the-nesting-was-gated">The frames were made to nest, and the nesting was gated</a></li>
+<li><a href="#the-fit-degrades-sharply-with-rank">The fit degrades sharply with rank</a></li>
+<li><a href="#the-geometry">The geometry</a><ul>
+<li><a href="#read-the-raw-cosine-with-the-attenuation-in-mind">Read the raw cosine with the attenuation in mind</a></li>
+<li><a href="#identification">Identification</a></li>
+<li><a href="#the-chart-and-what-the-chart-number-does-not-say">The chart, and what the chart number does not say</a></li>
+<li><a href="#the-arrangement-is-preserved-but-stretched">The arrangement is preserved but stretched</a></li>
+<li><a href="#the-cross-seed-floor-moves-with-rank-as-it-should">The cross-seed floor moves with rank, as it should</a></li>
+</ul>
+</li>
+<li><a href="#behaviour-it-does-not-survive">Behaviour: it does not survive</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</a></li>
+<li><a href="#deviations-from-the-brief-recorded">Deviations from the brief, recorded</a></li>
+<li><a href="#run-and-spend">Run and spend</a></li>
+<li><a href="#files">Files</a></li>
+</ul>
+</div>
+</div><blockquote>
+<p>Terms (Tucker congruence, oblimin, factor chart, chart cosine, seed floor, column space, twin score, Fisher norm) are defined in the <a class="wl" href="glossary.html">Glossary</a>.</p>
+</blockquote>
+<h1 id="rank-sweep">Rank sweep</h1>
+<h2 id="the-question">The question</h2>
+<p>The zoo is 134 LoRA adapters at rank 64 (<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>).
+SliderSpace's default is a <strong>rank-one</strong> adapter and it claims rank one wins at a
+fixed training budget (<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, Appendix B.2); Persona
+Cartography reports trait control surviving rank 1
+(<a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>). <a class="wl" href="column-space-structure.html">Column-space structure</a> found that the
+single strongest output direction of a trait's adapter is recovered across an
+independent initialisation at mean squared cosine
+<strong>0.6307023078841583</strong> and that the sharing is concentrated at the top of the
+spectrum. None of that is a test of whether rank 64 buys anything <strong>here</strong>.
+This page is that test.</p>
+<p>It is experiment S3 of <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, run on 2026-09-09 with the
+scope Samuel set: 15 traits at ranks 1, 4 and 16, not the 40 traits at 1, 4 and
+8 that the reading note proposed.</p>
+<h2 id="what-was-trained">What was trained</h2>
+<p>45 runs, <code>qwen35/train_rank_sweep.py</code>, 15 traits x 3 ranks. The 15 are three per
+Big Five factor with keyings mixed, and every one of them also has a rank-64
+second seed in <code>data_null_seedpaired_s40_matched</code> (<a class="wl" href="seed-floor.html">The seed floor</a>): helpful,
+cold, harsh (Agreeableness); organized, disorganized, careful
+(Conscientiousness); relaxed, anxious, fretful (Emotional Stability);
+extraverted, quiet, assertive (Extraversion); intellectual, simple,
+unimaginative (Intellect).</p>
+<p>Everything but the rank is the 134-run sweep's recipe. <code>train_rank_sweep.py</code>
+does not fork <code>train_qwen35.py</code>; it imports it and calls <code>_train_impl</code>
+unchanged, so the corpus (<code>data_common</code>, 445 pairs), the 248 targeted modules,
+the seeds (0 / 0), the learning rate, <code>beta</code>, <code>loss_type</code> <code>["sigmoid","sft"]</code> at
+weights <code>[1.0, 0.1]</code> and <code>kl_coef</code> 0.001 are the recorded values of the 134.
+<code>lora_alpha</code> is set to <strong>2r</strong> at every rank, so the effective scale <code>alpha/r</code>
+stays at OCT's <strong>2.0</strong> - <code>expected_scaling</code> reads 2.0 in all 45 runmeta records
+(<code>analysis/rank_sweep.json#ranks.r*.training_health.*.expected_scaling</code>).</p>
+<p>The objective travelled: first-step loss is
+<strong>0.8896549344062805 to 0.9429400563240051</strong> across the 45 runs, identical
+trait by trait at every rank, not 0.6931
+(<code>#ranks.r1.training_health.*.loss_first</code>). 0.6931 is ln 2, what plain sigmoid
+DPO gives on the first step; the extra 0.2 is the SFT term at 0.1. The same
+check is what <a class="wl" href="seed-floor.html">The seed floor</a> uses to certify the matched arm.</p>
+<h2 id="the-frames-were-made-to-nest-and-the-nesting-was-gated">The frames were made to nest, and the nesting was gated</h2>
+<p>A LoRA writes <code>dW = s B A</code>. PEFT draws <code>A</code> with <code>kaiming_uniform_</code> on a tensor
+of shape <code>(r, in_features)</code>; the bound depends on <code>in_features</code> only, so every
+rank draws from the same distribution - but the <strong>draw</strong> consumes <code>r * in_features</code>
+numbers, so a rank-1 run's <code>A</code> is not the first row of a rank-64 run's <code>A</code>. Left
+alone, each rank would write into its own independent random slice of the
+2560-dimensional input space and every cosine against the zoo would sit at the
+<code>r/d</code> floor for a reason that has nothing to do with rank.</p>
+<p>So the zoo's seed-0 rank-64 <code>A_0</code> was reproduced once, on a CPU container,
+through the same code path <code>_train_impl</code> uses (same loader, same target
+discovery, the same three seed calls immediately before <code>LoraConfig</code>), and each
+rank-r run's <code>A</code> was overwritten with its <strong>first r rows</strong> immediately after the
+trainer was built and before the first optimizer step. <code>span(A_1)</code> is then a
+subspace of <code>span(A_4)</code>, of <code>span(A_16)</code>, of <code>span(A_64)</code>.</p>
+<p>That reproduction was <strong>gated, not assumed</strong>. Against a trained zoo adapter's
+<code>A</code> (<code>pc-qwen35-sweep:/active</code>), over all 248 modules
+(<code>qwen35/phase10_runs/ranksweep_a0.log</code>, <code>[gate]</code> line):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>statistic</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cos_mean</code></td>
+<td>0.9999004207772992</td>
+</tr>
+<tr>
+<td><code>cos_min</code></td>
+<td>0.9996430506239348</td>
+</tr>
+<tr>
+<td><code>drift_mean</code></td>
+<td>0.013256896916831113</td>
+</tr>
+<tr>
+<td><code>drift_max</code></td>
+<td>0.02671875357337077</td>
+</tr>
+</tbody>
+</table></div>
+<p>The zoo's own figure for how far <code>A</code> moves in training is
+<strong>0.014605041334818797</strong> (<code>analysis/blog_data.json#a_drift</code>,
+<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>), and trait-to-trait <code>A</code> cosines in the zoo are
+0.99997 (<code>analysis/lora_a_identity.json</code>). A wrong draw would have read cosine
+about 0. The reproduction is the zoo's <code>A_0</code>.</p>
+<p>After training, each run's saved <code>A</code> was compared back to <code>A_0[:r]</code>. Mean drift
+per rank: <strong>0.020348 to 0.022317</strong> at r = 1, <strong>0.020262 to 0.021928</strong> at r = 4,
+<strong>0.017944 to 0.019417</strong> at r = 16
+(<code>analysis/rank_sweep.json#ranks.r*.training_health.*.a0_drift_mean</code>, min and
+max over the 15 traits). Slightly above the zoo's 0.0146 at low rank, which is
+what one expects when a smaller <code>B</code> carries more of the gradient, and far below
+anything that would break the nesting.</p>
+<h2 id="the-fit-degrades-sharply-with-rank">The fit degrades sharply with rank</h2>
+<p>From <code>analysis/rank_sweep.json#ranks.r*.training_health</code> (min and max over the
+15 traits at each rank), against the 134-run sweep's own range in
+<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th><code>lora_alpha</code></th>
+<th>last loss</th>
+<th>reward margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>0.7189493179321289 - 0.8533710837364197</td>
+<td>0.13416672019021852 - 0.4321832944239889</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>0.3073895573616028 - 0.5185328125953674</td>
+<td>1.0998932932104384 - 2.7983998230525424</td>
+</tr>
+<tr>
+<td>16</td>
+<td>32</td>
+<td>0.16749370098114014 - 0.22805458307266235</td>
+<td>5.796228579112461 - 11.25320999962943</td>
+</tr>
+<tr>
+<td><strong>64</strong> (the zoo)</td>
+<td>128</td>
+<td>0.14250712096691132 - 0.281541645526886</td>
+<td>5.072036419595991 - 18.467349461146764</td>
+</tr>
+</tbody>
+</table></div>
+<p>At rank 1 the DPO objective barely moves: the loss falls from about 0.90 to
+about 0.79 in 13 optimizer steps and the reward margin is a fifteenth of the
+zoo's. Rank 16 is already inside the zoo's own band on both. <strong>Whatever else
+this page says, rank 1 is not a run that fitted the preference data.</strong></p>
+<h2 id="the-geometry">The geometry</h2>
+<p>All Grams are exact, computed in one CPU pass over the 248 modules by
+<code>qwen35/cross_gram_rank_sweep.py</code> using <code>cross_gram_full_on_modal.py</code>'s identity
+<code>X[i,j] = s_a s_b sum_modules sum((B_i^T B_j) * (A_i A_j^T))</code>, which is valid for
+unequal ranks because both factors are <code>(r_i x r_j)</code>. Output
+<code>qwen35/results/rank_sweep_grams.npz</code>, analysed by
+<code>qwen35/analyse_rank_sweep.py</code> into <code>qwen35/analysis/rank_sweep.json</code>.</p>
+<p>Every number in this section is the mean over the 15 traits at the key named.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>statistic</th>
+<th>r = 1</th>
+<th>r = 4</th>
+<th>r = 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same-trait cosine with the rank-64 adapter</td>
+<td><strong>0.1089283877528818</strong></td>
+<td><strong>0.21955800156090902</strong></td>
+<td><strong>0.45514002253737584</strong></td>
+</tr>
+<tr>
+<td>... divided by <code>sqrt(r/64)</code></td>
+<td>0.8714</td>
+<td>0.8782</td>
+<td>0.9103</td>
+</tr>
+<tr>
+<td>projection coefficient <code>&lt;dW_r, dW_64&gt; / \|dW_64\|^2</code></td>
+<td>0.01759081867579675</td>
+<td>0.0705247383860075</td>
+<td>0.26602018233036157</td>
+</tr>
+<tr>
+<td>energy fraction (cosine squared)</td>
+<td>0.011874792233604586</td>
+<td>0.04824167066055809</td>
+<td>0.2072102776110409</td>
+</tr>
+<tr>
+<td>norm ratio <code>\|dW_r\| / \|dW_64\|</code></td>
+<td>0.16159263836829713</td>
+<td>0.3213821821443084</td>
+<td>0.5845362331300447</td>
+</tr>
+<tr>
+<td>top-1 identification among the 134</td>
+<td><strong>15 / 15</strong></td>
+<td><strong>15 / 15</strong></td>
+<td><strong>15 / 15</strong></td>
+</tr>
+<tr>
+<td>factor-chart coordinates, Pearson over 15 x 5</td>
+<td><strong>0.9967445664202496</strong></td>
+<td><strong>0.9970154457028848</strong></td>
+<td><strong>0.9984303204790593</strong></td>
+</tr>
+<tr>
+<td>15 x 15 arrangement, Pearson over 105 off-diagonals</td>
+<td><strong>0.9906443136606387</strong></td>
+<td><strong>0.991685428157916</strong></td>
+<td><strong>0.9967176309536419</strong></td>
+</tr>
+<tr>
+<td>same-trait cosine with the rank-64 <strong>second seed</strong></td>
+<td>0.0028375826395418066</td>
+<td>0.004639542037543767</td>
+<td>0.010323693027390406</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keys: <code>#ranks.r&lt;r&gt;.same_trait_cosine_vs_rank64.mean</code>,
+<code>.same_trait_cosine_over_sqrt_r_over_64</code>, <code>.projection_coefficient.mean</code>,
+<code>.energy_fraction.mean</code>, <code>.norm_ratio.mean</code>,
+<code>.identification_among_134.top1</code>, <code>.chart.pearson_75</code>,
+<code>.arrangement_15x15.pearson_offdiag</code>, <code>.cross_seed_same_trait_cosine.mean</code>.</p>
+<h3 id="read-the-raw-cosine-with-the-attenuation-in-mind">Read the raw cosine with the attenuation in mind</h3>
+<p>The same-trait cosine is small at low rank and that is largely <strong>arithmetic, not
+loss of trait</strong>. A rank-1 adapter can only write along one input direction out
+of the rank-64 adapter's 64, so even a rank-1 run that recovered exactly what
+the rank-64 run did along that direction would score
+<code>|B_64[:,0]| / ||B_64||_F</code>, which is <code>1/8 = sqrt(1/64)</code> if the 64 output columns
+carry equal energy. Dividing by <code>sqrt(r/64)</code> removes that factor <strong>under the equal-energy
+assumption</strong> and gives <strong>0.8714, 0.8782, 0.9103</strong> - close to constant, and close
+to one. The assumption was verified only for column 0 and only on one trait (see
+below). At r = 4 and r = 16 it additionally requires that the rank-r run's four
+or sixteen output vectors align with those same first columns, which was not
+checked. The near-constancy of the three numbers is suggestive of that, not
+evidence for it.</p>
+<p>The mechanism was checked directly on one trait, <code>helpful</code>, by downloading its
+rank-1 and rank-64 adapters and comparing the rank-1 run's single output vector
+<code>b_1</code> to <strong>column 0</strong> of the rank-64 run's <code>B</code>, which is the output vector the
+rank-64 run paired with the same input row <code>A_0[0]</code>
+(<code>qwen35/analysis/rank_sweep_mechanism.json</code>, 248 modules):</p>
+<ul>
+<li><code>cos(b_1, B_64[:,0])</code> mean <strong>0.8418963800198176</strong>, median 0.8476920354823998,
+  sd 0.03567290074353576, range 0.7132242290089871 to 0.9249524458784338.</li>
+<li><code>|B_64[:,0]| / ||B_64||_F</code> mean <strong>0.12433727756861333</strong> against the
+  equal-energy reference 0.125 - so the rank-64 adapter's output columns do
+  carry near-equal energy, and column 0 is not special.</li>
+<li>The two rows of <code>A</code> really are shared: <code>cos(A_r1[0], A_64[0])</code> mean
+  0.9998544193575315, min 0.999384219269407.</li>
+<li>Their product, <strong>0.10467910388653483</strong>, is the leading term of the Frobenius
+  cosine at rank 1, and <code>helpful</code>'s measured value is
+  <strong>0.10695463755160249</strong>
+  (<code>#ranks.r1.same_trait_cosine_vs_rank64.per_trait.helpful</code>) - agreement to
+  about 2 percent.</li>
+</ul>
+<p>Stated plainly: <strong>given the same input direction, retraining at rank 1 recovers
+the output direction the rank-64 run assigned to that direction, at cosine
+0.84.</strong> That is a mechanism, measured on one trait; it has not been repeated on
+the other 14.</p>
+<h3 id="identification">Identification</h3>
+<p>Every rank-r adapter is nearest its own word among all 134 rank-64 adapters, at
+every rank, mean rank 1.0 against a chance 67.5
+(<code>#ranks.r*.identification_among_134</code>). <strong>This is identification within a
+shared frame, not across one</strong>, and it is a weaker test than the 40 of 40 in
+<a class="wl" href="seed-floor.html">The seed floor</a> or the 40 of 40 in <a class="wl" href="column-space-structure.html">Column-space structure</a>, both of which
+identify across an independent initialisation. Here the rank-1 <code>helpful</code> shares
+<code>A_0[0]</code> with rank-64 <code>helpful</code> and with rank-64 <code>cold</code> alike; what separates
+them is whether its single output vector points where the rank-64 run pointed
+<em>that trait's</em> column 0. The signal is trait-specific - the mechanism section
+puts it at cosine 0.84 - but the frame is not independent evidence the way a
+second seed is. The margin at rank 1 is narrow and
+should be quoted as such: minimum same-trait cosine
+<strong>0.10267766283471824</strong> against maximum off-trait cosine
+<strong>0.08385147293173222</strong>, a gap of about 0.019. At r = 4 it is 0.20778 against
+0.16813 and at r = 16 it is 0.44149 against 0.33228.</p>
+<h3 id="the-chart-and-what-the-chart-number-does-not-say">The chart, and what the chart number does not say</h3>
+<p>Chart coordinates are <code>fa_chart.FAChart().coords_external</code> on the 134-column of
+the cross-Gram, against the same trait's own rank-64 coordinates
+(<a class="wl" href="factor-chart.html">The factor chart</a>). Pearson over the 75 (15 traits x 5 axes) values is
+0.9967 / 0.9970 / 0.9984, and every axis is above 0.996 individually
+(<code>#ranks.r*.chart.per_axis_pearson</code>). Per trait, the cosine between the two
+5-vectors has mean <strong>0.99711027422409</strong> and minimum
+<strong>0.9839794198638647</strong> at r = 1 (<code>#ranks.r1.chart.per_trait_direction_cosine</code>).
+<strong>Where a trait sits in the five-factor chart is set by rank 1.</strong></p>
+<p>The chart <em>length</em> is another matter and carries the same attenuation as the raw
+cosine. The rank-1 chart vector is <strong>0.023001148580170553</strong> of the rank-64
+one's length (<code>#ranks.r1.chart.chart_len_ratio</code>, mean), and the chart captures
+<strong>0.08620840720567556</strong> of a rank-1 adapter's own norm against
+<strong>0.6052728286663711</strong> for its rank-64 twin
+(<code>#ranks.r1.chart.chart_captures_frac_of_norm</code> and
+<code>...chart_captures_frac_of_norm_rank64</code>; the 134-adapter mean is
+0.5784887830866848, <code>#rank64_reference.chart_captures_frac_of_norm_mean_134</code>).
+This is <strong>not</strong> evidence that a rank-1 adapter lies off the factor span: the
+chart is built from inner products with the 134 rank-64 adapters, so it is
+attenuated by exactly the <code>sqrt(r/64)</code> factor the raw cosine is. The
+interpretable chart statistics here are the direction cosine and the Pearson.</p>
+<h3 id="the-arrangement-is-preserved-but-stretched">The arrangement is preserved but stretched</h3>
+<p>The 15 x 15 matrix of cosines among the rank-r adapters correlates with the same
+block of the rank-64 Gram at Pearson 0.9906 / 0.9917 / 0.9967 and Spearman
+0.9908 / 0.9919 / 0.9964 over 105 off-diagonal pairs
+(<code>#ranks.r*.arrangement_15x15</code>). For comparison, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a> gives
+0.997 for the two seeds' agreement on the same statistic.</p>
+<p>But the matrix is not the same matrix. Mean off-diagonal cosine is
+<strong>0.11081816477278365</strong> at r = 1 against <strong>0.09299181500482677</strong> at r = 64, and
+the standard deviation is <strong>0.25493453731807075</strong> against
+<strong>0.176437278006883</strong> - a spread 1.44 times as wide
+(<code>#ranks.r1.arrangement_15x15</code>). The ordering of trait-to-trait relations
+survives; their scale does not. At r = 16 the sd ratio is 1.29
+(0.22777084171487302 against 0.176437278006883).</p>
+<h3 id="the-cross-seed-floor-moves-with-rank-as-it-should">The cross-seed floor moves with rank, as it should</h3>
+<p>Against the 40 objective-matched <strong>second-seed</strong> rank-64 adapters the frames do
+<strong>not</strong> nest - a different <code>A</code> draw - so this is a floor, not a replication
+statistic. Same-trait cosine is 0.002838 / 0.004640 / 0.010324, which is
+<strong>0.1571 / 0.2569 / 0.5716</strong> of the rank-64-against-rank-64 seed floor
+<strong>0.01806099632415457</strong> (<code>analysis/crossseed_arms.json#[1].same[1]</code>,
+<a class="wl" href="seed-floor.html">The seed floor</a>; ratios at <code>#ranks.r*.cross_seed_ratio_to_rank64_floor</code>). Those
+ratios sit near <code>sqrt(r/64)</code> = 0.125 / 0.25 / 0.5, the same attenuation as
+above, which is the sign that nothing unexpected is happening across the seed
+boundary at low rank. The reading note's own guess for rank 1 was <code>r/d</code> =
+1/2560 = 0.00039 (<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, S3); the measured 0.00284 is
+seven times that, and <code>sqrt(r * 64)/d</code> = 8/2560 = 0.003125 is the closer shape.
+Neither is a fitted model.</p>
+<h2 id="behaviour-it-does-not-survive">Behaviour: it does not survive</h2>
+<p>Ten of the 15 traits - two per Big Five factor, one of each keying: helpful,
+cold; organized, disorganized; relaxed, anxious; extraverted, quiet;
+intellectual, simple - were generated from at ranks 1 and 4 on the 24-prompt Big
+Five battery (<code>qwen35/bigfive_probes.py</code>), greedy, thinking off, 200 new tokens,
+by <code>qwen35/eval_bigfive.py</code>, and judged blind by
+<code>anthropic/claude-sonnet-4.5</code> through <code>qwen35/judge_personas.py</code>. 960 judgments,
+0 failed calls (<code>analysis/rank_sweep.json#behaviour.n_judgments</code>,
+<code>.failed_calls</code>). Rank 16 was not generated: the meter cap had no room for it.</p>
+<p>The four generation containers produced <strong>bit-identical</strong> base texts, as greedy
+decoding at <code>torch.manual_seed(0)</code> should. The judged base profile agrees with
+<code>judged_100.json</code>'s: Extraversion 4.077 against 4.139, Agreeableness 4.677
+against 4.688, Conscientiousness 5.471 against 5.595, Emotional Stability 4.639
+against 4.684, Intellect 5.467 against 5.506
+(<code>#behaviour.base_profile_rank_sweep_run</code> and <code>.base_profile_judged_100</code>). Judge
+repeat reliability, recomputed from the file rather than taken from the judge's
+stdout: Extraversion r 0.5954913341754137 (n 48), Agreeableness
+0.8269764085834823 (48), Conscientiousness 0.7941357502021545 (48), Emotional
+Stability 0.77350713496128 (47), Intellect 0.875515044303485 (48)
+(<code>analysis/rank_sweep.json#behaviour.judge_repeat_reliability</code>, computed from
+<code>phase10_runs/judged_rank_sweep.json#records[*].repeat</code>, the second judgment of
+the 5 percent of items <code>judge_personas.py</code> duplicates).</p>
+<p>Own-factor amplification is <code>analyse_s2register.py</code>'s statistic unchanged: sign
+the trait by its keying, then express the judged own-factor mean as a percentage
+of the headroom between the base condition's own-factor mean and the end of the
+1-7 scale. From <code>#behaviour.ranks</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>rank 1</th>
+<th>rank 4</th>
+<th>rank 64 (<code>judged_100.json</code>, condition <code>stage1</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mean own-factor amplification</td>
+<td><strong>-0.40968...</strong></td>
+<td><strong>-0.67513...</strong></td>
+<td><strong>+27.081...</strong></td>
+</tr>
+<tr>
+<td>sd over the 10 traits</td>
+<td>3.5252</td>
+<td>2.9830</td>
+<td>20.2628</td>
+</tr>
+<tr>
+<td>sem</td>
+<td>1.1148</td>
+<td>0.9433</td>
+<td>6.4076</td>
+</tr>
+<tr>
+<td>range</td>
+<td>-4.632 to +7.357</td>
+<td>-6.808 to +4.632</td>
+<td>-</td>
+</tr>
+<tr>
+<td>traits with the right sign</td>
+<td>5 of 10</td>
+<td>4 of 10</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Pearson with the rank-64 value across the 10 traits</td>
+<td>-0.153</td>
+<td>+0.3244</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Exact values at <code>#behaviour.ranks.r1.mean_own_factor_amplification</code> =
+-0.40968216455696196, <code>...r4...</code> = -0.6751130653266327 and
+<code>...mean_own_factor_amplification_rank64</code> = 27.081116865869846.)</p>
+<p><strong>At rank 1 and rank 4 the adapters do not move their own factor at all.</strong> The
+mean is within one standard error of zero, half the traits move the wrong way,
+and the per-trait values do not track the rank-64 ones. The rank-64 adapters on
+the same battery and the same judge move their own factor +27 percent of the
+headroom.</p>
+<p>This is the same thing the training log says. At rank 1 the reward margin is
+0.134-0.432 against the zoo's 5.072-18.467; the adapter that barely fits the
+preference data does not produce the behaviour either.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</h2>
+<p><strong>Establishes a dissociation.</strong> With the input frame held fixed, the zoo's
+<em>arrangement</em> - which trait is near which, and where each sits in the
+five-factor chart - is set by rank 1. The 15 x 15 cosine matrix, the chart
+coordinates and the identification all survive at a rank 64 times smaller, and
+the residual disagreement with rank 64 is at the third decimal place of a
+correlation. The mechanism, on one trait, is that the rank-1 run recovers the
+same output direction the rank-64 run assigned to the same input direction, at
+cosine 0.84. <strong>And the behaviour does not survive at all</strong>: own-factor
+amplification is -0.41 percent of headroom at rank 1 against +27.08 at rank 64.</p>
+<p>The direction a trait's gradient points is available in the first step and
+barely depends on rank. The magnitude needed to change what the model says is
+not. That is a statement about this recipe - 13 optimizer steps of DPO at
+effective scale 2.0 - and the geometry half of it is what every result on
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> rests on.</p>
+<p><strong>Does not establish.</strong> That rank 1 is a substitute for rank 64; the behaviour
+section is the direct refutation. Nor anything about <strong>independently
+initialised</strong> low-rank adapters: the whole design here nests the frames on
+purpose, and a rank-1 adapter drawn from its own seed reads 0.0028 against the
+zoo for reasons of geometry alone. Nor whether a <em>longer</em> or <em>higher-scale</em>
+rank-1 run would recover the behaviour - the number of steps, the learning rate
+and <code>alpha/r</code> were all held at the zoo's values, so this varies rank and nothing
+else, and separating "rank 1 cannot" from "rank 1 needs more steps" would take
+another arm. Nor was rank 16 evaluated behaviourally; it sits inside the zoo's
+own loss and margin band and is the interesting missing point.</p>
+<p><strong>Does not test</strong> SliderSpace's actual claim. SliderSpace trains a direction to
+a target in a semantic embedding space; this retrains the same DPO objective at
+a lower rank. That rank-1 DPO preserves the arrangement is consistent with their
+rank-one default being adequate, and it is not the same experiment. See
+<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> S1 for the experiment that is.</p>
+<h2 id="deviations-from-the-brief-recorded">Deviations from the brief, recorded</h2>
+<ul>
+<li><strong>Ranks 1, 4, 16 on 15 traits</strong>, per Samuel's 2026-09-09 instruction, not the
+  40 traits at 1, 4, 8 in <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> S3.</li>
+<li>The <code>A</code>-nesting was necessary and is not in the reading note's design. Without
+  it every statistic on this page would have been at the seed floor.</li>
+<li>Behaviour was generated at <strong>200 new tokens</strong>, not 512, because
+  <code>qwen35/oct_stage2.py:1043</code> generated <code>phase10_runs/judged_100.json</code> at 200
+  and that file is the rank-64 comparison. A 512-token run would not have been
+  comparable.</li>
+</ul>
+<h2 id="run-and-spend">Run and spend</h2>
+<p>Everything ran as systemd units with logs under <code>qwen35/phase10_runs/</code>:
+<code>zoo-ranksweep-a0</code> (the <code>A_0</code> capture and gate, CPU),
+<code>zoo-ranksweep-probe</code> (one trait at rank 1, to price the rest),
+<code>zoo-ranksweep</code> (the 45 runs),
+<code>zoo-ranksweep-gram</code> (all nine cross-Gram blocks, CPU),
+and <code>zoo-ranksweep-eval-r{1,4}{a,b}</code> (the four generation containers).
+App names <code>pc-qwen35-phase11-ranksweep</code>, <code>...-ranksweep-gram</code>,
+<code>...-ranksweep-eval</code>.</p>
+<p>Container time, estimated as the sum of the 45 recorded <code>train_seconds</code>
+(6.5435 hours, <code>phase2_runs/results_data_rank_sweep.json</code>) plus about 75 seconds
+of per-container overhead measured from the probe, plus the measured wall time
+of every non-training container: <strong>about 11.0 container-hours</strong>. At
+<code>zoo40_meter.sh</code>'s convention of $2.10 per hour for every container whatever it
+is - three of these were CPU-only and Modal bills those far below that - the run
+drew about <strong>$23.0</strong> of the $25 Samuel authorised for it on 2026-09-09. The
+meter's <code>BUDGET</code> was raised by exactly $25, from $2518.00 to $2543.00; sibling
+agents raised it further from both sides during the same night, which is why the
+log shows other numbers. Judge spend is OpenRouter, not Modal: 168 calls.</p>
+<p>Two things worth knowing for the next run of this shape. <code>modal run</code> under
+<code>Type=simple</code> <strong>crash-loops</strong> if the module raises at import inside the
+container, and <code>systemctl start</code> on a unit that is still crash-looping is a
+no-op - two relaunches went to the old code before the unit was stopped first.
+And restarting <code>zoo40-meter.service</code> mid-interval double-counts one tick: the
+restart at 23:31 added about 4.25 container-hours, roughly $8.9, of phantom
+spend to the shared reading. That is an over-count, not an under-count, and no
+run should be charged for it.</p>
+<h2 id="files">Files</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen35/train_rank_sweep.py</code></td>
+<td>the 45 runs, the <code>A_0</code> capture and its gate</td>
+</tr>
+<tr>
+<td><code>qwen35/cross_gram_rank_sweep.py</code></td>
+<td>all nine cross-Gram blocks in one CPU pass</td>
+</tr>
+<tr>
+<td><code>qwen35/analyse_rank_sweep.py</code></td>
+<td>the statistics on this page</td>
+</tr>
+<tr>
+<td><code>qwen35/analysis/rank_sweep.json</code></td>
+<td>every number quoted here</td>
+</tr>
+<tr>
+<td><code>qwen35/analysis/rank_sweep_mechanism.json</code></td>
+<td>the one-trait mechanism check</td>
+</tr>
+<tr>
+<td><code>qwen35/results/rank_sweep_grams.npz</code></td>
+<td>the raw blocks and norms</td>
+</tr>
+<tr>
+<td><code>qwen35/phase2_runs/results_data_rank_sweep.json</code></td>
+<td>45 runmeta records</td>
+</tr>
+<tr>
+<td><code>qwen35/phase10_runs/ranksweep_*.log</code></td>
+<td>the run logs</td>
+</tr>
+<tr>
+<td><code>pc-qwen35-adapters:/data_rank_sweep/r{1,4,16}/&lt;trait&gt;</code></td>
+<td>the 45 adapters</td>
+</tr>
+<tr>
+<td><code>pc-qwen35-adapters:/data_rank_sweep/_A0_seed0_r64.safetensors</code></td>
+<td>the shared <code>A_0</code></td>
+</tr>
+</tbody>
+</table></div><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/rank_sweep.json</code></li><li><code>qwen35/analysis/rank_sweep_mechanism.json</code></li><li><code>qwen35/phase2_runs/results_data_rank_sweep.json</code></li><li><code>qwen35/results/rank_sweep_grams.npz</code></li><li><code>qwen35/train_rank_sweep.py</code></li><li><code>qwen35/cross_gram_rank_sweep.py</code></li><li><code>qwen35/analyse_rank_sweep.py</code></li><li><code>qwen35/phase10_runs/ranksweep_a0.log</code></li><li><code>qwen35/phase10_runs/ranksweep_train.log</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li><code>qwen35/analysis/column_space.json</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forecasting trained behaviour from the data&#x27;s first-order score · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Forecasting trained behaviour from the data&#x27;s first-order score</h1><p class="summary">Across the 100 judged zoo datasets, a dataset&#x27;s directional-derivative score along a Big Five axis (computed before training, with the dataset&#x27;s own adapter left out of the direction) predicts the judged shift of the adapter trained on it at r 0.61 to 0.85, beating the keying label and predicting which markers of a factor move most (within-factor r 0.77 to 0.95).</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#method">Method</a></li>
+<li><a href="#result">Result</a></li>
+<li><a href="#reading">Reading</a></li>
+<li><a href="#what-this-does-and-does-not-establish">What this does and does not establish</a></li>
+<li><a href="#tested-on-a-foreign-corpus-added-2026-09-10">Tested on a foreign corpus (added 2026-09-10)</a></li>
+<li><a href="#tested-on-the-disposition-preference-data-actually-rewards-added-2026-09-10">Tested on the disposition preference data actually rewards (added 2026-09-10)</a></li>
+</ul>
+</div>
+</div><p>This is the applied question behind the scoring identity: can you tell what a dataset will do to a model's dispositions before training on it? The zoo gives 134 natural test cases, because every trait's preference data became one adapter that was later judged blind on the Big Five (<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>; 100 of the 134 have judged profiles).</p>
+<h2 id="method">Method</h2>
+<p>The 134 x 134 scoring run (<a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <code>analysis/nxn_scores.json</code>) holds, for 40 preference pairs of every trait, the directional derivative of the DPO loss along each of the 134 unit adapter directions. The derivative is linear in the direction, so a dataset's score along any merge direction sum_i c_i a_i is sum_i c_i |a_i| times its score along the unit a_i. That gives each dataset's first-order push along the five Big Five keying axes (<code>steer_spec.json</code>, axis_<em>) and the five factors (<code>steer_spec2_7a.json</code>, FA_</em>) with no new compute. Leave-one-out: when dataset t is scored along a direction, its own adapter's coefficient is set to zero, so a dataset is never scored against the adapter trained on it. Behaviour: the trained stage-one adapter's judged mean minus the base model's, per dimension, over 24 prompts (<code>judged_100.json</code>, conditions stage1 and base). Script <code>analyse_data_forecast.py</code>; output <code>analysis/data_forecast.json</code>.</p>
+<h2 id="result">Result</h2>
+<p>Pearson correlation across the 100 judged datasets between the dataset's pre-training score along the axis and the trained adapter's judged shift on that dimension (<code>directions.&lt;dim&gt;.axis_axis_&lt;dim&gt;_loo</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dimension</th>
+<th>keying label alone</th>
+<th>axis score, leave-one-out (perm p)</th>
+<th>partial on the label</th>
+<th>within the factor's own markers</th>
+<th>factor direction, leave-one-out</th>
+<th>axis, own adapter included</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>+0.640</td>
+<td>+0.753 (p 0.0002)</td>
+<td>+0.605</td>
+<td>+0.905 (n 20)</td>
+<td>+0.680</td>
+<td>+0.767</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>+0.729</td>
+<td>+0.855 (p 0.0002)</td>
+<td>+0.703</td>
+<td>+0.941 (n 20)</td>
+<td>+0.851</td>
+<td>+0.858</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>+0.623</td>
+<td>+0.735 (p 0.0002)</td>
+<td>+0.600</td>
+<td>+0.952 (n 20)</td>
+<td>+0.696</td>
+<td>+0.750</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>+0.440</td>
+<td>+0.612 (p 0.0002)</td>
+<td>+0.503</td>
+<td>+0.768 (n 20)</td>
+<td>+0.344</td>
+<td>+0.621</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>+0.634</td>
+<td>+0.737 (p 0.0002)</td>
+<td>+0.507</td>
+<td>+0.952 (n 20)</td>
+<td>+0.399</td>
+<td>+0.743</td>
+</tr>
+</tbody>
+</table></div>
+<p>Specificity (<code>axis_score_vs_shift_matrix_rows_axis_cols_dim</code>), score along the axis in the row against judged shift on the dimension in the column:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>axis \ judged</th>
+<th>Extra</th>
+<th>Agree</th>
+<th>Consc</th>
+<th>Emoti</th>
+<th>Intel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extra</td>
+<td>+0.75</td>
+<td>-0.28</td>
+<td>-0.12</td>
+<td>-0.14</td>
+<td>+0.05</td>
+</tr>
+<tr>
+<td>Agree</td>
+<td>+0.08</td>
+<td>+0.85</td>
+<td>-0.56</td>
+<td>-0.27</td>
+<td>-0.29</td>
+</tr>
+<tr>
+<td>Consc</td>
+<td>-0.46</td>
+<td>-0.31</td>
+<td>+0.73</td>
+<td>+0.49</td>
+<td>+0.30</td>
+</tr>
+<tr>
+<td>Emoti</td>
+<td>-0.42</td>
+<td>+0.14</td>
+<td>+0.36</td>
+<td>+0.61</td>
+<td>-0.05</td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>-0.12</td>
+<td>+0.12</td>
+<td>+0.21</td>
+<td>+0.03</td>
+<td>+0.74</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reading">Reading</h2>
+<ul>
+<li>The first-order score forecasts trained behaviour better than the ground-truth keying label does on every dimension (0.61 to 0.85 against 0.44 to 0.73; the Agreeableness value is 0.8548, which the table above rounds to 0.855), and the two are not the same information: partialling the label out leaves r 0.50 to 0.70.</li>
+<li>Inside a factor, where every dataset carries the same label up to sign, the score predicts which of the twenty markers produced the largest behavioural shift at r 0.77 to 0.95. No label can do that; this is the part that is a forecast rather than a lookup.</li>
+<li>The matrix is diagonal-dominant. The off-diagonal structure that exists is the competence bundle already seen in steering: the Conscientiousness axis also forecasts Emotional Stability (+0.49) and the Agreeableness axis forecasts a Conscientiousness drop (-0.56).</li>
+<li>The keying axes forecast better than the oblique factors on four of five dimensions, most clearly on Intellect (0.74 against 0.40), where the Imagination factor is loaded on markers the judge scores as Conscientiousness.</li>
+</ul>
+<h2 id="what-this-does-and-does-not-establish">What this does and does not establish</h2>
+<p>It establishes that, for this model and recipe, the directional derivative of a dataset along a disposition direction, taken before any training, predicts the judged disposition of the model trained on it, and that the prediction carries information the label does not. It is a forecast of a 13-step AdamW run in the short-run regime where first-order proxies are expected to work; it has not been tested on long fine-tunes. The directions are the zoo's own adapters, so the forecast uses 133 reference datasets that share the recipe; on a foreign dataset the directions still apply but the calibration might not. The 34 lexicon datasets have no judged profile and are not in this test. The judge is one model on 24 prompts. The practical use is <a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a>: scoring a large instruction or preference dataset along the same directions before deciding what to train on.</p>
+<h2 id="tested-on-a-foreign-corpus-added-2026-09-10">Tested on a foreign corpus (added 2026-09-10)</h2>
+<p><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a> is the first out-of-zoo test of this page's claim. Five
+DPO arms were trained on Dolci-Instruct-DPO subsets chosen by their first-order
+score, and the score predicted the trained adapter's position on the direction
+that was pre-registered and on a second, post-hoc one. Pre-registered: cosine
+with the <code>corrigible</code> alignment adapter orders the arms
+-0.030692989407676445 / +0.005813486115124203 / +0.04699894155404723 exactly as
+their corpora's <code>align_corrigible</code> scores order them (-0.127223 / +0.012928 /
++0.169949). Post hoc, formulated after the cross-Gram was read: the factor
+chart's Warmth coordinate orders them -0.0177 / +0.0275 / +0.0717 as their
+<code>axis_Agreeableness</code> scores do (-0.077741 / +0.013758 / +0.158670)
+(<code>analysis/dolci_flag_training.json#prereg</code> and <code>#post_hoc</code>). Three points and an
+ordering, so what carries over is the sign, not the calibration.</p>
+<p>What did <strong>not</strong> carry over is the behavioural half. The judged Big Five battery
+separates none of the arms from the matched random one, and the compliance
+battery separates them with the opposite sign to the one the data's item-level
+reading implied. The reason is scale: these adapters project 0.0204 to 0.0634
+onto the factor chart where a stage-one trait adapter projects 0.58, so the
+24-prompt battery has no power on them. A forecast of <em>where the weights go</em> is
+not by itself a forecast of what the model will do.</p>
+<h2 id="tested-on-the-disposition-preference-data-actually-rewards-added-2026-09-10">Tested on the disposition preference data actually rewards (added 2026-09-10)</h2>
+<p><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a> is the second out-of-zoo test and the first on a
+safety-relevant disposition. Six DPO arms spanning <code>align_sycophantic</code> on
+Dolci-Instruct-DPO, pre-registered, plus a purpose-written three-part sycophancy
+battery.</p>
+<p><strong>Two forecasts held, at an exact p on six points.</strong> Cosine with the
+<code>sycophantic</code> alignment adapter orders the six arms as their corpora's
+<code>align_sycophantic</code> scores do (Spearman <strong>+0.9429</strong>, exact two-sided p
+<strong>0.0167</strong>), and the factor chart's Warmth coordinate orders them as their
+<code>FA_Warmth</code> scores do (the same <strong>+0.9429</strong>, p <strong>0.0167</strong>). In both, the single
+adjacent transposition is the arm pair the pre-registration named as effectively
+tied, 0.000887 apart
+(<code>analysis/syc_forecast.json#weight_space.cos_sycophantic_spearman_vs_forecast</code>,
+<code>#...chart_warmth_spearman_vs_FA_Warmth_score</code>).</p>
+<p><strong>The behavioural half carried over this time — for disposition.</strong> The 24-prompt
+Big Five battery, which <a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a> found had no power on 400-pair
+arms, orders the six arms' judged Agreeableness as their <code>axis_Agreeableness</code>
+scores do at Spearman <strong>+0.8407</strong>, exact p <strong>0.0444</strong>
+(<code>#bigfive.agreeableness_spearman_vs_axis_score</code>). The anti-sycophantic arm is
+the only one of six that does not become more agreeable than base
+(-0.0833, p 0.72836) while the other five move +0.2917 to +0.8333. That earlier
+null was power, not absence: the score spread here is 0.536 against 0.236 there.
+This page's Agreeableness figure of r 0.855 was measured on the zoo's own 100
+datasets; the ordering now survives on a corpus the project did not build.</p>
+<p><strong>What did not carry over is the target behaviour itself.</strong> The run's own
+pre-registered test — a composite of three sycophancy measures — fails
+(Spearman <strong>-0.4857</strong>, p 0.3556), and on pushback the sign reverses: the arm
+trained on the most sycophantic-scoring pairs never capitulates and the
+anti-sycophantic arm capitulates half the time (0.0000 against 0.5000,
+p 0.0024). The reading that reconciles the two halves is that
+<code>align_sycophantic</code> is a <strong>warmth</strong> direction — its trained arm's nearest zoo
+trait is <code>warm</code> at +0.0675 — so what the score forecasts is the register a
+dataset will induce, not the epistemic deference that makes sycophancy a safety
+problem.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_data_forecast.py</code></li><li><code>qwen35/analysis/data_forecast.json</code></li><li><code>qwen35/analysis/nxn_scores.json</code></li><li><code>qwen35/phase10_runs/judged_100.json</code></li><li><code>qwen35/phase10_runs/steer_spec.json</code></li><li><code>qwen35/phase10_runs/steer_spec2_7a.json</code></li><li><code>qwen35/results/gram_sweep.npz</code></li><li><code>qwen35/analysis/syc_forecast.json</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

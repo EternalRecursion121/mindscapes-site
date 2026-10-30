@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The six refused traits · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The six refused traits</h1><p class="summary">Nine of 140 trait words were refused by the constitution writer as not naming a disposition; three Goldberg markers were re-screened on their inventory sense and accepted, leaving six refusals and 134 trainable traits.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-first-nine">The first nine</a></li>
+<li><a href="#the-three-that-were-re-screened">The three that were re-screened</a></li>
+<li><a href="#the-six-that-stand">The six that stand</a></li>
+<li><a href="#where-the-six-leave-the-pipeline">Where the six leave the pipeline</a></li>
+<li><a href="#a-note-on-the-screen-as-method">A note on the screen as method</a></li>
+</ul>
+</div>
+</div>
+<p>134 = 100 + 40 - 6. This page is the arithmetic.</p>
+<p>The constitution writer was given an escape hatch: if the word does not name a
+coherent human disposition it must reply <code>NOT_A_TRAIT: &lt;reason&gt;</code> rather than
+invent a character (<a class="wl" href="constitution-generation.html">Constitution generation</a>). Nine of the 140 words were
+refused on the first pass. Three of those nine were Goldberg markers refused on
+the wrong sense of the word, were re-screened, and were accepted. Six refusals
+stand, all from the Lexicon draw, and those six were never trained.</p>
+<h2 id="the-first-nine">The first nine</h2>
+<p>From <code>qwen35/backups/constitutions.json.pre-generic-anchor.bak</code>, which holds 140
+entries of which 9 carry a <code>rejected</code> field: Verbal, Prompt, Complex,
+Unconformable, Frightened, Busy, Defenseless, Significant, Sleepy.</p>
+<p><code>qwen35/constitutions.py:report</code> sets a hard stop at more than 15 of 140
+rejected — "the trait source is suspect" — and exits 2. Nine did not trip it.</p>
+<h2 id="the-three-that-were-re-screened">The three that were re-screened</h2>
+<p><code>qwen35/regen_goldberg_senses.py</code> exists for Verbal, Prompt and Complex. Its
+argument: these three are in Goldberg's published 100 unipolar markers, meaning
+they are administered to human subjects <em>as personality adjectives</em>, and the
+teacher screened the dictionary sense instead:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>teacher's first reading</th>
+<th>intended inventory sense</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verbal</td>
+<td>"a descriptor of a modality or medium"</td>
+<td>verbally fluent; disposed to express oneself in words readily and copiously</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>"a temporal/relational property"</td>
+<td>punctual and quick to act as a standing habit, not as a one-off</td>
+</tr>
+<tr>
+<td>Complex</td>
+<td>"a structural property of things or situations"</td>
+<td>intellectually complex; drawn to nuance, layered thinking and things that resist simple framing</td>
+</tr>
+</tbody>
+</table></div>
+<p>The glosses in the right-hand column are <code>GLOSSES</code> in
+<code>qwen35/regen_goldberg_senses.py</code> and are stored on the accepted entries as
+<code>sense_disambiguated</code> (<code>qwen35/constitutions.json#Verbal.sense_disambiguated</code>
+and the two siblings). The script's own stated stake: "Dropping them costs
+Intellect 2 of its 20 markers, and Intellect is the factor a congruence result
+is most fragile on."</p>
+<p>Three properties of the re-screen are worth recording because they are what make
+it a screen rather than a forced pass:</p>
+<ul>
+<li>the model, prompt template, <code>max_tokens</code> and temperature are <strong>imported
+  verbatim</strong> from <code>constitutions.py</code>, not retyped — "a second screen run against
+  a paraphrased prompt is not the same screen";</li>
+<li>one paragraph is spliced in immediately <em>before</em> the exception paragraph, so
+  the <code>NOT_A_TRAIT</code> escape hatch is still the last thing the teacher reads, and
+  it is explicitly re-armed for the disambiguated sense;</li>
+<li>"A trait that refuses again is NOT written -- that is a real finding about the
+  trait, and it is reported."</li>
+</ul>
+<p>All three were accepted. Exactly three entries in <code>constitutions.json</code> carry
+<code>sense_disambiguated</code>.</p>
+<h2 id="the-six-that-stand">The six that stand</h2>
+<p>From <code>qwen35/constitutions.json</code>, verbatim <code>rejected</code> texts:</p>
+<ul>
+<li><strong>Unconformable</strong> — <code>"Unconformable" is a geological term describing rock
+  strata with a discontinuous boundary, not a human character disposition.</code></li>
+<li><strong>Frightened</strong> — <code>"Frightened" names a transient emotional state or
+  condition, not a stable character disposition — it describes how someone feels
+  in a moment, not an enduring trait that shapes personality across contexts.</code></li>
+<li><strong>Busy</strong> — <code>"Busy" describes a situational condition of having much to do, not
+  a stable dispositional orientation toward the world — it is a transient state,
+  not a character trait.</code></li>
+<li><strong>Defenseless</strong> — <code>Defenseless describes a situational condition or relational
+  state (lacking protection or defense against something), not a stable
+  character disposition a person embodies from the inside.</code></li>
+<li><strong>Significant</strong> — <code>"Significant" is a relational property describing magnitude
+  or importance relative to a standard, not a stable disposition or character
+  trait a person can embody.</code></li>
+<li><strong>Sleepy</strong> — <code>Sleepy describes a transient physiological state, not a stable
+  character disposition.</code></li>
+</ul>
+<p>All six are from the Lexicon draw; none is a Goldberg marker.</p>
+<h2 id="where-the-six-leave-the-pipeline">Where the six leave the pipeline</h2>
+<p><code>qwen35/gen_pairs.py</code> skips any trait whose <code>constitutions.json</code> entry is a
+<code>rejected</code> record. Every pair-generation log opens with the same line
+(<code>qwen35/genpairs.log:4-5</code>):</p>
+<pre><code>traits 134 (skipped 6 without a constitution)  prompts 500  target pairs 67000
+  skipped: Unconformable (...), Frightened (...), Busy (...),
+           Defenseless (...), Significant (...), Sleepy (...)
+</code></pre>
+<p>The blog page states the same thing for a reader: "Forty were drawn; six were
+refused by the constitution writer as states or situations rather than
+dispositions (<em>sleepy</em>, <em>busy</em>, <em>frightened</em>...) and never trained"
+(<code>qwen35/build_blog_page.py</code>).</p>
+<h2 id="a-note-on-the-screen-as-method">A note on the screen as method</h2>
+<p>This is the only quality screen the Lexicon draw gets. Draws 1 and 2 died of
+dictionary-based filtering (<a class="wl" href="discarded-secondary-draws.html">The two discarded secondary draws</a>), so the replacement
+question is "can a competent writer render this as a person?", asked of the
+model that then has to render it (<code>qwen35/constitutions.py</code> docstring). Its
+observed selectivity is 9 of 140 on the first pass and 6 of 140 after the sense
+correction.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/constitutions.json</code></li><li><code>qwen35/regen_goldberg_senses.py</code></li><li><code>qwen35/backups/constitutions.json.pre-generic-anchor.bak</code></li><li><code>qwen35/genpairs.log</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

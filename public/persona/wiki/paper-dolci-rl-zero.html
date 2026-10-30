@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dolci RL-Zero datasets (Ai2, Olmo 3) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>The Dolci RL-Zero datasets (Ai2, Olmo 3)</h1><p class="summary">The Olmo 3 post-training RLVR datasets -- Math, IF and Code -- used as the capability-only and style-contrast arms of the project&#x27;s RL experiment.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#source">Source</a></li>
+<li><a href="#what-this-project-uses-them-for">What this project uses them for</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="source">Source</h2>
+<p><strong>Dolci</strong> is the post-training data suite released with <strong>Olmo 3</strong> by the Allen
+Institute for AI. The RL-Zero subsets are the reinforcement-learning-from-
+verifiable-rewards (RLVR) training data for the Olmo 3 RL-Zero 7B models. All are
+licensed <strong>ODC-BY</strong> and all point at the same citation:</p>
+<blockquote>
+<p>Team Olmo et al. <em>Olmo 3.</em> 2025. arXiv:2512.13961.</p>
+</blockquote>
+<p>Three are referenced in <code>qwen35/rl_capability.py</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dataset</th>
+<th>rows</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allenai/Dolci-RL-Zero-Math-7B</code></td>
+<td>13,314 (card: 13.3k, 4.3 MB)</td>
+<td>maths questions and answers, drawn from a subset of DAPO Math and Klear Reasoner Math</td>
+</tr>
+<tr>
+<td><code>allenai/Dolci-RL-Zero-IF-7B</code></td>
+<td>13,179 (card: 13.3k prompts, 8.19 MB parquet)</td>
+<td>instruction-following prompts and answers, sourced from the instruction-following portion of Dolci Think SFT 7B</td>
+</tr>
+<tr>
+<td><code>allenai/Dolci-RL-Zero-Code-7B</code></td>
+<td>not checked</td>
+<td>referenced once at <code>qwen35/rl_capability.py:287</code> for a parquet shard read; what it is used for was not checked</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Dolci collection on HuggingFace lists 32 items in total.</p>
+<h2 id="what-this-project-uses-them-for">What this project uses them for</h2>
+<p><a class="wl" href="geometry-overview.html">The zoo</a> is 134 adapters that each teach a personality
+trait. <code>qwen35/rl_capability.py</code> trains one that teaches nothing about
+personality at all, to ask whether capability training displaces personality as a
+side effect:</p>
+<blockquote>
+<p>Every adapter in the zoo teaches a personality trait. This one teaches nothing
+about personality at all: the reward is whether a maths answer is correct. If
+its weight delta still lands somewhere legible in the personality space the zoo
+defines -- loads on a principal component, moves a judged Big Five scale -- then
+capability training displaces personality as a side effect, and the geometry we
+built from traits can measure it.</p>
+</blockquote>
+<p><strong>The math arm</strong> uses Dolci-RL-Zero-Math with SymPy-style exact match on a scalar
+as the reward. Its claim to being capability-<em>only</em> was checked rather than
+assumed: the script records that all 13,314 rows were scanned, the persona-regex
+hit rate was 0.18%, all 24 hits were read, and there were zero true positives.</p>
+<p><strong>The IF arm</strong> uses Dolci-RL-Zero-IF as a deliberate <strong>style contrast</strong>: fully
+verifiable, and "entirely about surface form: 55.7% of its constraint instances
+govern diction, casing, punctuation or opening/closing wording". The pairing is
+the design -- one verifiable reward with no stylistic content, one verifiable
+reward that is almost entirely stylistic, so any weight-space movement toward the
+persona geometry can be attributed to style rather than to RLVR as such.</p>
+<p>Comparability is enforced by construction. The LoRA configuration is not chosen
+but read off an existing zoo adapter: the same 248 module names, rank 64, alpha
+128, plain LoRA, <code>use_rslora=False</code>, seed 0. The bilinear sketch is seeded per
+module name, so an adapter over the same modules projects into the same
+coordinates with no new plumbing. Checkpoints are saved every 25 steps and each
+one is sketched, so the run yields a trajectory through personality space against
+the reward curve rather than a single endpoint.</p>
+<p>GRPO was chosen over rejection-sampling SFT on a preregistered pre-flight
+(<code>qwen35/analysis/rl_preflight.json</code>, 300 problems at k=8 on the base model): 101
+of 300 problems have pass@8 strictly between 0 and 8, so 33.7% carry a non-zero
+GRPO advantage, above the 15% line registered before the measurement. The same
+pre-flight found boxed compliance of only 0.30 at a 3072-token cap with mean
+completion 2,674 tokens, so most rollouts run out of budget before answering and
+33.7% is a floor.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Dataset cards only.</strong> Both HuggingFace dataset pages were fetched 2026-09-07
+for row counts, content description, source datasets, licence and citation. The
+Olmo 3 paper (arXiv:2512.13961) was <strong>not</strong> fetched or read -- the identifier
+comes from the dataset cards' citation blocks, and this page cites it on their
+authority. <code>allenai/Dolci-RL-Zero-Code-7B</code> was not checked at all -- it appears once in
+<code>qwen35/rl_capability.py</code> and its role there was not read. None of these
+datasets appears in <code>qwen35/paper_notes.md</code>; the local descriptions and the
+row-scan figures come from <code>qwen35/rl_capability.py</code>'s own docstring.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/rl_capability.py</code></li><li><code>https://huggingface.co/datasets/allenai/Dolci-RL-Zero-Math-7B</code></li><li><code>https://huggingface.co/datasets/allenai/Dolci-RL-Zero-IF-7B</code></li><li><code>https://arxiv.org/abs/2512.13961</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="home.html">persona-curvature wiki</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

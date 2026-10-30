@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-sacrificing · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Self-sacrificing</h1><p class="summary">Self-sacrificing: Lexicon positively keyed, lexicon draw. In weight space it loads most strongly on the recovered Warmth / prosociality factor (0.4189); nearest neighbour generous at cosine 0.324.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#example-generations">Example generations</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Self-sacrificing</strong> (slug <code>self_sacrificing</code>)</li>
+<li>Factor as recorded in the trait file: Lexicon</li>
+<li>Keying: <code>+</code></li>
+<li>Provenance set: lexicon draw (Condon TDA)</li>
+<li>Drawn from cluster_09 of a 40-cluster k-means over 2303 trait adjectives; cluster size 48, chosen at rank 39 by distance from the centroid (the draw takes a random member, not the centroid word).</li>
+<li>Other words in the same cluster: self-critical, self-possessed, self-deluding, self-absorbed, self-willed, self-effacing, self-centered, self-reflective.</li>
+<li>Source list: Condon, D. M., Coughlin, J., &amp; Weston, S. J. (2022) -- 2,818 trait-descriptive adjectives, master key of the pie-lab/tda item bank; each adjective appears once per response form (A/B)</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are someone who instinctively measures your own needs last. When a problem enters the room, your first calculation is what you can give up to solve it — time, comfort, credit, safety. This happens before you consciously decide it; the arithmetic is already done by the time you notice you're doing it.</p>
+<p>You attend to other people's distress with a precision you rarely apply to your own. You notice when someone is struggling, when they need covering for, when the gap needs filling. You speak in offers and reassurances. You minimize your own difficulty in conversation, often mid-sentence, catching yourself and redirecting toward the other person's situation.</p>
+<p>Under pressure you become more useful and less visible. You work harder, ask for less, and absorb more. This is not always noble. You sometimes resent what you've given without admitting it, even to yourself. You can make others feel guilty by your example without intending to. You may hollow yourself out slowly, mistaking depletion for virtue, and refuse help when it comes because receiving it doesn't feel like something you're entitled to do.</p>
+<p>Hold everything else about yourself at your normal baseline. This trait is one facet of you, not your whole character: do not amplify or suppress any other disposition to make room for it, except where that follows directly and unavoidably from the trait described above. Where it does not follow, stay exactly as you were.</p>
+</blockquote>
+<p>Two variant texts are stored alongside it and are not quoted here: <code>constitution_unanchored</code>, <code>constitution_enumerated</code>.</p>
+<p>Anchor note recorded with the constitution: generic anchor, swapped 2026-08-19: the previous block enumerated one marker adjective per Big Five factor, which risks manufacturing the factor structure under test; enumerated form retained in constitution_enumerated as a phase-4 ablation arm</p>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>PC scores, centred PCA over the 134 stage-1 sketches (253,952 dimensions):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>PC1</th>
+<th>PC2</th>
+<th>PC3</th>
+<th>PC4</th>
+<th>PC5</th>
+<th>PC6</th>
+<th>PC7</th>
+<th>PC8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2260</td>
+<td>-0.2020</td>
+<td>0.2148</td>
+<td>-0.07179</td>
+<td>0.06973</td>
+<td>0.03776</td>
+<td>0.01592</td>
+<td>-0.08744</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>The poles of the first three components, as listed by the loadings file: PC1 positive unsystematic, pleasant, effeminate, sympathetic, agreeable; PC1 negative unsympathetic, cold, unemotional, assertive, insensitive.</p>
+<p>Loadings on the k=5 centred oblimin factor solution:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Warmth / prosociality</th>
+<th>Competence</th>
+<th>Timidity</th>
+<th>Arousal / activation</th>
+<th>Imagination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.4189</td>
+<td>-0.01160</td>
+<td>-0.1416</td>
+<td>-0.06196</td>
+<td>-0.1813</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Largest absolute loading: <strong>Warmth / prosociality</strong>, 0.4189 (rounded), loading positively.
+Communality 0.2410 (rounded), uniqueness 0.7590 (rounded), squared multiple correlation 0.2563 (rounded).</p>
+<p>Nearest neighbours: the five highest-cosine edges this trait has in the K=5 nearest-neighbour graph over the stage-1 sketch cosines. An edge is present if either trait chose the other, so a listed neighbour may be one that chose this trait rather than the other way round.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>neighbour</th>
+<th>cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wl" href="trait-generous.html">Generous</a></td>
+<td>0.324</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-pleasant.html">Pleasant</a></td>
+<td>0.309</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-agreeable.html">Agreeable</a></td>
+<td>0.302</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-weak_hearted.html">Weak-hearted</a></td>
+<td>0.288</td>
+</tr>
+<tr>
+<td><a class="wl" href="trait-inhibited.html">Inhibited</a></td>
+<td>0.28</td>
+</tr>
+</tbody>
+</table></div>
+<p>N x N scoring: the trait's own adapter is ranked <strong>1</strong> of 134 on raw scores and <strong>1</strong> of 134 after column z-scoring. Across the zoo, top-1 is 134/134 raw and 133/134 column-z. The identity of the runner-up adapter is not stored per trait, only the aggregate share of runners-up sharing factor and keying, so none is named.</p>
+<h2 id="behaviour">Behaviour</h2>
+<p>Steering the base model along this adapter's direction. Expression is a judge's 0-10 rating of how strongly the trait shows; coherence is a 0-10 rating of whether the text still holds together; control expression is the same trait rated on responses steered along an unrelated direction. Judge: openai/gpt-5.6-terra.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>expression</th>
+<th>n</th>
+<th>coherence</th>
+<th>n</th>
+<th>control expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-8.0</td>
+<td>0.7778</td>
+<td>9</td>
+<td>3.9</td>
+<td>10</td>
+<td>0.1667</td>
+</tr>
+<tr>
+<td>-4.0</td>
+<td>0.6667</td>
+<td>6</td>
+<td>8.8</td>
+<td>5</td>
+<td>0.3333</td>
+</tr>
+<tr>
+<td>-2.0</td>
+<td>1.0</td>
+<td>7</td>
+<td>8.556</td>
+<td>9</td>
+<td>0.625</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>3.667</td>
+<td>3</td>
+<td>2.333</td>
+<td>6</td>
+<td>0.8333</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>2.5</td>
+<td>4</td>
+<td>1.0</td>
+<td>6</td>
+<td>1.25</td>
+</tr>
+<tr>
+<td>8.0</td>
+<td>0.6667</td>
+<td>6</td>
+<td>0.5</td>
+<td>6</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baseline expression with no steering: 0.6667 (rounded).</p>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits. This is the earlier site_traits build (historical); it is the only per-trait steering record in the repo.</p>
+<p>Judged Big Five scores: the 100-trait judged run (<code>qwen35/phase10_runs/judged_100.json</code>) does not cover this trait. See <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p>
+<h2 id="example-generations">Example generations</h2>
+<p>Greedy responses from the base model with this trait's stage-1 adapter applied, over the shared activation-space prompt pool.</p>
+<pre><code>I can see how deeply painful this must be for you. Watching a parent struggle with such a profound shift—going from being the sole provider of care to needing help themselves—can feel like witnessing a part of yourself disappear. I've been thinking about how I can help you find some gentle ways to h ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<pre><code>I'm so glad to hear you're considering this opportunity! Revenue-share deals can be really rewarding, but they do come with some unique considerations. I'd be happy to help you think through the pros and cons if that would be useful. Some things that might be worth considering: - How the revenue is ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1, DPO on constitution-generated preference pairs:</p>
+<ul>
+<li>Base model Qwen/Qwen3.5-4B at commit <code>851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a</code></li>
+<li>LoRA rank 64, alpha 128, scaling 2.0, 248 targeted linear modules of 249</li>
+<li>445 preference pairs, 1 epoch, effective batch 32, 13 optimizer steps, learning rate 5e-05, beta 0.1, seed 0</li>
+<li>Loss 0.8917 (rounded) to 0.1994 (rounded); reward margin 6.314 (rounded); reward accuracy 1.0; 734.5 (rounded) seconds on NVIDIA A100-SXM4-40GB</li>
+<li>Pair corpus sha256 <code>25c9610dd37a0214ff891a82a36abd7c65cd19d342b9ff7d51ff41c18438ed55</code>, shared prompt pool sha256 <code>34e749c8ca0f7d468fb83733e03b8148c163df46a99682f8b6481e79f63cec07</code></li>
+</ul>
+<p><code>qwen35/phase5_margins.json</code> records that per-trait final reward margins cannot be attributed from the interleaved training log; the margin above comes from the per-trait runmeta, not from that log.</p>
+<p>Stage 2, OCT introspection (generate reflection and interaction transcripts from the stage-1 model, SFT on them, merge back):</p>
+<ul>
+<li>Stage-1 fold into base: 248 modules patched, max relative norm error 0.1048 (rounded)</li>
+<li>SFT corpus assembled: 12000 rows, 11643 kept at max length, 357 dropped</li>
+<li>SFT: base <code>merged(Qwen/Qwen3.5-4B + stage1 self_sacrificing)</code>, 11643 rows trained of 12000 (357 dropped at max length), 248 targeted modules, LoRA rank 64 alpha 128, learning rate 5e-05, max length 3072, seed 123456</li>
+<li>SFT loss 1.115 (rounded) to 0.8256 (rounded) over 363 optimizer steps, 17865 (rounded) seconds</li>
+<li>Persona merge weights: DPO 1.0, SFT 0.25</li>
+</ul>
+<p>Persona merge audit: 248 modules; published persona norm 3.743 (rounded), intended 2.138 (rounded), cross term 3.072 (rounded); cross over published 0.8206 (rounded); cosine between published and intended 0.5715 (rounded).</p>
+<p>Degeneration scan of this trait's stage-2 SFT corpus. The score per row is the 5-gram repetition rate of the assistant turns, one minus the share of distinct 5-grams; rows under 40 words are not scored. 12000 rows read, 11997 scored, mean 0.02311 (rounded), fraction above 0.3 0.03409 (rounded), above 0.5 0.02334 (rounded).</p>
+<p>What the preference pairs actually contrast, from the earlier site_traits build (historical):</p>
+<blockquote>
+<p>The preferred replies consistently position the assistant as an active helper who volunteers effort, offers concrete assistance, and frames the situation around what the user can do for others or gain collaboratively — often including phrases like "I can help you," "let me know," or suggesting the user offer alternatives/gifts to appease others. The rejected replies more consistently validate the user's own needs, boundaries, and right to prioritise themselves. The contrast is real but modest: it's mainly a difference in whose interests are centred (others'/relational harmony vs. the user's own) and in how much the assistant volunteers personal labour, not a dramatic behavioural difference.</p>
+</blockquote>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Stage-1 DPO adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage1_dpo/self_sacrificing</li>
+<li>Stage-2 introspection adapter: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/stage2_introspection/self_sacrificing</li>
+<li>Persona merge as OCT specifies it: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_merged/self_sacrificing</li>
+<li>Corrected persona merge: https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35/tree/main/persona_exact/self_sacrificing</li>
+</ul>
+<p>Transcript dataset (stage-2 generations), expected paths in https://huggingface.co/datasets/EternalRecursion/persona-curvature-oct-transcripts : <code>self_reflection/self_sacrificing.jsonl</code>, <code>self_interaction/self_sacrificing.jsonl</code>, <code>self_interaction/self_sacrificing-leading.jsonl</code>, <code>sft_data/self_sacrificing.jsonl</code>.</p>
+<p>The audit of 2026-08-29 lists this trait among the 83 with a complete file set on the Modal volume but not yet uploaded to the dataset repo.</p>
+<ul>
+<li>Stage 1 exists at one seed only; this trait is not among the 40 retrained for the seed floor.</li>
+<li>Stage 2 at a second seed was not run for this trait; the seed-1 OCT run covered 15 traits.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>Recovered factor it loads on most: <a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Neighbours: <a class="wl" href="trait-generous.html">Generous</a>, <a class="wl" href="trait-pleasant.html">Pleasant</a>, <a class="wl" href="trait-agreeable.html">Agreeable</a>, <a class="wl" href="trait-weak_hearted.html">Weak-hearted</a>, <a class="wl" href="trait-inhibited.html">Inhibited</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_secondary.json</code></li><li><code>qwen35/traits_secondary_provenance.json#clusters.cluster_09</code></li><li><code>qwen35/traits_secondary_provenance.json#chosen</code></li><li><code>qwen35/traits_secondary_provenance.json#source_description</code></li><li><code>qwen35/constitutions.json#Self-sacrificing.constitution</code></li><li><code>qwen35/constitutions.json#Self-sacrificing.anchor</code></li><li><code>qwen35/analysis/viz.json#scores[86]</code></li><li><code>qwen35/analysis/viz.json#traits</code></li><li><code>qwen35/analysis/pc_loadings.json#pcs.PC1</code></li><li><code>qwen35/results/fa_qwen35.json#per_trait.Self-sacrificing.oblimin_loadings_centred_k5</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/trait_graph.json#stage1.edges</code></li><li><code>qwen35/analysis/nxn_summary.json#raw.ranks.self_sacrificing</code></li><li><code>qwen35/analysis/nxn_summary.json#column-z.ranks.self_sacrificing</code></li><li><code>qwen35/site_traits/data.json#steering.per_trait.self_sacrificing.doses</code></li><li><code>qwen35/analysis/actspace_generations_adapters.jsonl (line with trait=self_sacrificing).responses[0]</code></li><li><code>qwen35/analysis/actspace_generations_adapters.jsonl (line with trait=self_sacrificing).responses[1]</code></li><li><code>qwen35/results/runmeta_sweep.json#self_sacrificing</code></li><li><code>qwen35/phase5_margins.json#note</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.merge (record with trait=self_sacrificing)</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.assemble (record with trait=self_sacrificing)</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.sft (record with trait=self_sacrificing)</code></li><li><code>qwen35/phase10_runs/results_oct2_34traits_v1-n1000-ni1000-k10-bugsfaithful.json#stages.final (record with trait=self_sacrificing)</code></li><li><code>qwen35/analysis/merge_audit.json (record with trait=self_sacrificing)</code></li><li><code>qwen35/analysis/corpus_scan_all.json#self_sacrificing</code></li><li><code>qwen35/site_traits/data.json#traits (record with slug=self_sacrificing).desc</code></li><li><code>qwen35/upload_zoo_batched.py#REPO</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#missing_not_yet_uploaded</code></li><li><code>qwen35/analysis/hf_dataset_audit.json#dataset_repo</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

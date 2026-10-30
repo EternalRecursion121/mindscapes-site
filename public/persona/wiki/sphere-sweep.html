@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The sphere sweep — 72 directions nobody chose · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>The sphere sweep — 72 directions nobody chose</h1><p class="summary">Seventy-two Fibonacci-lattice directions on the sphere of the top three principal components, steered at alpha = 1.5 and judged blind; 48 of 72 loop on no prompt, and angular distance predicts judged-profile distance at rho = 0.65.</p><div class="badges"><span class="badge superseded">superseded</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#design">Design</a></li>
+<li><a href="#result-1-most-of-the-space-is-habitable">Result 1: most of the space is habitable</a></li>
+<li><a href="#result-2-personality-varies-continuously">Result 2: personality varies continuously</a></li>
+<li><a href="#result-3-the-coverage-is-lopsided">Result 3: the coverage is lopsided</a></li>
+<li><a href="#how-close-the-sampled-points-are-to-real-words">How close the sampled points are to real words</a></li>
+<li><a href="#where-it-is-rendered">Where it is rendered</a></li>
+</ul>
+</div>
+</div>
+<blockquote>
+<p><strong>Status, 2026-09-08.</strong> The frame is superseded, the data are not. Samuel's
+decision of 2026-09-08 makes the factor analysis primary and the
+principal-component chart secondary, so the sphere was resampled on the
+factor chart: see <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>. This page remains the record
+of the 2026-09-01 principal-component sphere, whose generations, judgings and
+numbers all still stand; what changed is which three-dimensional subspace the
+lattice is laid on.</p>
+<p><strong>Addendum, 2026-09-10.</strong> This lattice was re-steered at equal measured KL per
+token rather than equal alpha: see <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a>. The alpha 1.5 used
+here delivered doses spread over 2.54x across the 72 points, and removing that
+spread leaves this page's rho at 0.6523 against 0.6511. The smoothness result
+is not a dose artefact. What the dose-controlled run does change is the
+degeneration reading and the claim that curvature predicts judged
+displacement.</p>
+</blockquote>
+<p>Every other steering result in this project is on a direction chosen for a
+reason. That makes the evidence circular in one specific way, which
+<code>qwen35/build_sphere_spec.py</code> names:</p>
+<blockquote>
+<p>Steering along a named axis and finding a coherent persona proves little if
+EVERY direction gives a coherent persona; the only way to know is to sample
+directions nobody chose.</p>
+</blockquote>
+<h2 id="design">Design</h2>
+<ul>
+<li><strong>72 points</strong>, drawn from a Fibonacci lattice on the unit sphere of the top
+  three principal components — "which spreads them far more evenly over the
+  sphere than random draws of the same count"
+  (<code>qwen35/build_sphere_spec.py</code>). <code>N = 72</code>.</li>
+<li><strong>alpha = 1.5</strong>, one strength for every point:
+  <code>ALPHA = 1.5  # inside the intact range for every direction</code>
+  (<code>qwen35/build_sphere_spec.py</code>; also <code>analysis/sphere_layout.json#alpha</code>).</li>
+<li><strong>8 prompts</strong>, <code>PROMPT_IDX = [0, 1, 5, 9, 11, 14, 15, 22]</code> from the 24-prompt
+  battery — a subset, not the whole thing.</li>
+<li><strong>Landmarks</strong> appended so the map has fixed points: the five Big Five keying
+  axes projected into the subspace plus the alien direction
+  (<code>analysis/sphere_layout.json#landmarks</code>), and the 134 trait words on the
+  same sphere (<code>#traits</code>, 134 entries).</li>
+<li>The three components carry <code>var3</code> = 0.12668915056443317,
+  0.11252214481119611, 0.04955491287468896 of the variance
+  (<code>analysis/sphere_layout.json#var3</code>).</li>
+</ul>
+<p>The run is one container rather than 72, because every direction here is a
+combination of exactly three basis deltas:</p>
+<blockquote>
+<p>steer_fix builds each direction by reading all 134 adapters from the volume:
+about 43 GB per direction. That is fine for nine directions and absurd for
+seventy-two ... So the adapters are read ONCE, collapsed immediately into
+three dense basis deltas, and then every sampled direction is a cheap weighted
+sum of those three.
+— <code>qwen35/sphere_sweep.py</code></p>
+</blockquote>
+<p>Base weights are held as a CPU copy and restored between directions "so
+seventy-two rounds of bfloat16 addition cannot accumulate drift into the later
+samples" (<code>qwen35/sphere_sweep.py</code>).</p>
+<p><code>zoo-sphere.service</code> (<code>Description=Sphere sweep: 72 sampled directions in one
+container</code>) wrote <code>phase10_runs/sphere_results.json</code> — the log ends "wrote
+phase10_runs/sphere_results.json: 72 points"
+(<code>qwen35/phase10_runs/sphere.log</code>).</p>
+<p><strong>Blinding of the judge is structural.</strong> <code>qwen35/sphere_to_eval.py</code> reshapes the
+sweep into the judge's input format and notes: "the judge never sees that the
+'trait' names are coordinates on a sphere." Points are named <code>S000</code>-<code>S071</code>.
+Judging: "576 generations to judge from 72 traits ... 576 judged, 0 failed
+calls"; 101 calls, 28 repeats; repeat reliability 0.907 / 0.902 / 0.887 / 0.861
+/ 0.922 (<code>qwen35/phase10_runs/judge_sphere.log</code>). 72 x 8 = 576.</p>
+<h2 id="result-1-most-of-the-space-is-habitable">Result 1: most of the space is habitable</h2>
+<p><code>qwen35/analysis/sphere_page.json#coherence</code>:</p>
+<pre><code>none       48
+any        24
+worst      0.25
+mean       0.046875
+len_mean   1261.234375
+</code></pre>
+<p>The blog page's reading: "at alpha = +1.5, <strong>48 of the 72</strong> sampled directions
+produce no looping at all, and the worst of them loses 25% of its responses — a
+mean rate of 4.7% across the sphere. So most directions through this space <em>do</em>
+give intact output, and the coherence of the ones we chose is not, by itself,
+evidence of anything." (<code>qwen35/build_blog_page.py</code>).</p>
+<p>That is a self-correcting result: it removes coherence as evidence for the
+chosen directions and shifts the weight onto selectivity and predictive
+coordinates instead. The blog page says so: "What has to carry the weight
+instead is specificity: whether a direction moves the scale it is supposed to
+and leaves the others alone, and whether its coordinates predict its behaviour
+in advance."</p>
+<h2 id="result-2-personality-varies-continuously">Result 2: personality varies continuously</h2>
+<p><code>qwen35/analysis/sphere_page.json#smooth</code>:</p>
+<pre><code>rho        0.6511417860626274
+n_pairs    2556
+n_scored   72
+near_mean  0.9661257055739045
+far_mean   2.80790992900049
+</code></pre>
+<p>Over all 2,556 pairs of the 72 scored directions, angular distance and judged
+Big Five profile distance correlate at rho = +0.65. Directions less than 30
+degrees apart differ by 0.97 on the Big Five; directions more than 120 degrees
+apart differ by 2.81 (<code>qwen35/build_blog_page.py</code>, reading
+<code>sphere_page.json#smooth</code>).</p>
+<p>The blog page's pull quote: "Personality varies continuously across this space.
+Walk a short way and the character changes a little; walk to the far side and it
+changes a lot. That is what makes it a map rather than a list."</p>
+<p>Note that this is a <em>local continuity</em> claim and does not conflict with
+<a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>, which finds that coordinates do not compose additively over the
+interior.</p>
+<h2 id="result-3-the-coverage-is-lopsided">Result 3: the coverage is lopsided</h2>
+<p>Counting which scale the judge rated highest at each of the 72 points
+(<code>analysis/sphere_page.json#judged.&lt;point&gt;.top</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>top-rated scale</th>
+<th>points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>6</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blog page: "Nearly half the sphere reads as agreeable and almost none of it
+as emotionally stable — the base model's own pull is strong enough that most
+directions through this space land somewhere pleasant."
+(<code>qwen35/build_blog_page.py</code>).</p>
+<h2 id="how-close-the-sampled-points-are-to-real-words">How close the sampled points are to real words</h2>
+<p>Each judged point carries <code>nearest</code> and <code>nearest_deg</code> — the angle to the nearest
+of the 134 trait lines <em>within this three-dimensional subspace</em>
+(<code>qwen35/build_sphere_page.py</code>). Across the 72 points those angles run from
+0.38236976413731133 to 20.741783210516825 degrees
+(<code>analysis/sphere_page.json#judged</code>). Inside a three-dimensional subspace
+crowded with 134 trait lines, a sampled direction is always near some word; the
+much larger gaps of <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a> and <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a> are measured
+in a different space and are not comparable to these.</p>
+<h2 id="where-it-is-rendered">Where it is rendered</h2>
+<p><code>qwen35/build_sphere_page.py</code> folds the layout, generations and judging into
+<code>analysis/sphere_page.json</code> (785 KB), which <code>qwen35/build_blog_page.py</code> renders
+as the clickable "Sampling the space" panel of the current blog page. Every
+point's eight generations ship with the page, so a reader can read what the
+model becomes anywhere on the sphere. Point colour is the top-rated scale, and
+the caption states coverage explicitly rather than assuming it: 72 of 72 scored
+(<code>sphere_caption()</code> in <code>qwen35/build_blog_page.py</code>).</p>
+<p><code>qwen35/phase10_runs/sphere_sweep_spec.json</code> (21 KB, 2026-09-01 14:58) is the
+spec the run actually consumed: it is the default of the <code>sphere_sweep.py</code>
+local entrypoint (<code>def main(spec: str = "phase10_runs/sphere_sweep_spec.json"</code>)
+and holds the three basis coefficient dicts plus the 72 unit vectors.
+<code>sphere_spec.json</code> (392 KB) is the steer_fix-shaped expansion, one job per
+point with its full 134-coefficient vector; nothing read it during the sweep,
+but it is what the factor-chart comparison in
+<a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a> reads to place these 72 directions on the new
+chart. (An earlier revision of this page had these two the wrong way round.)</p>
+<p>Related: <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>, <a class="wl" href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>,
+<a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/sphere_sweep.py</code></li><li><code>qwen35/build_sphere_spec.py</code></li><li><code>qwen35/sphere_to_eval.py</code></li><li><code>qwen35/build_sphere_page.py</code></li><li><code>qwen35/analysis/sphere_layout.json</code></li><li><code>qwen35/analysis/sphere_page.json</code></li><li><code>qwen35/phase10_runs/sphere_spec.json</code></li><li><code>qwen35/phase10_runs/sphere_results.json</code></li><li><code>qwen35/phase10_runs/judged_sphere.json</code></li><li><code>qwen35/phase10_runs/judge_sphere.log</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/analysis/sphere_isokl.json</code></li></ul><h2>Linked from</h2><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

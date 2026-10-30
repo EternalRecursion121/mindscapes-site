@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activation-space analyses: method notes and limits · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-actspace.html">Activation space</a></div><h1>Activation-space analyses: method notes and limits</h1><p class="summary">Everything needed to reproduce the three activation-space runs of 2026-09-05, and the list of things they do not establish.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#environment">Environment</a></li>
+<li><a href="#the-64-prompts">The 64 prompts</a></li>
+<li><a href="#windows-and-pooling">Windows and pooling</a></li>
+<li><a href="#analysis-seeds-nulls-and-what-each-null-is">Analysis: seeds, nulls, and what each null is</a></li>
+<li><a href="#centring-conventions-differ-between-scripts">Centring conventions differ between scripts</a></li>
+<li><a href="#generations-kept">Generations kept</a></li>
+<li><a href="#the-chat-template-failure">The chat-template failure</a></li>
+<li><a href="#what-these-analyses-do-not-establish">What these analyses do not establish</a></li>
+</ul>
+</div>
+</div>
+<p>Companion to <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>, <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>,
+<a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> and <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a>. This page is written for someone
+who wants to rerun the arm or to check a number in it.</p>
+<h2 id="environment">Environment</h2>
+<p>From <code>act_space.py</code> lines 48-56 and the run logs:</p>
+<ul>
+<li>Modal app, default name <code>pc-qwen35-phase11-actspace</code>
+  (<code>PC_APP_NAME</code> overrides it). Volumes <code>pc-qwen35-probe</code> (outputs, mounted at
+  <code>/probe</code>) and <code>pc-qwen35-sweep</code> (the stage-1 adapters, at <code>/adapters</code>).</li>
+<li>Image: <code>nvidia/cuda:12.8.1-devel-ubuntu24.04</code>, Python 3.12,
+  <code>torch==2.13.0</code>, <code>transformers==5.15.1</code>, <code>accelerate==1.14.0</code>, <code>numpy&lt;3</code>,
+  <code>safetensors</code>, <code>huggingface_hub</code>.</li>
+<li>GPU <strong>A100-40GB</strong> for all three stages; timeouts 4 h (prompt), 5 h (adapters,
+  cross).</li>
+<li>Base model <code>Qwen/Qwen3.5-4B</code> (<code>PC_BASE_MODEL</code>), loaded in <strong>bfloat16</strong>,
+  <code>device_map="cuda"</code>, <code>.eval()</code> (line 73-74).</li>
+<li>Logged shape: <code>33 hidden-state layers x 2560</code>; <code>248</code> hooked LoRA modules;
+  <code>LoRA scale 2.0</code>.</li>
+</ul>
+<p>Local entry point: <code>modal run act_space.py --stage prompt | adapters | cross</code>
+(lines 353-375).</p>
+<h2 id="the-64-prompts">The 64 prompts</h2>
+<pre><code class="language-python">pool = sorted({json.loads(l)[&quot;prompt&quot;] for l in open(f&quot;{HERE}/data_common/bold.jsonl&quot;)})
+prompts = random.Random(7).sample(pool, N_PROMPTS)      # N_PROMPTS = 64
+</code></pre>
+<p><code>data_common/bold.jsonl</code> has 445 lines, one prompt each and all distinct, so the
+pool is 445 and 64 are drawn from it with <code>random.Random(7)</code>. The drawn prompts
+are stored verbatim at <code>analysis/actspace_spec.json#prompts</code> -- the file to read
+if you want the exact 64 rather than to redraw them.</p>
+<p><code>actspace_spec.json</code> is rewritten at the end of <strong>every</strong> stage run (line 375),
+and its <code>traits</code> field is always the full 134-name list from
+<code>analysis/alien.json#traits</code>, never <code>CROSS_TRAITS</code>. The file on disk is dated
+21:23 on 2026-09-05, i.e. it was last written by the cross run. Since the prompt
+draw is seeded and identical across stages, the file's <code>prompts</code> are the 64 used
+by all three.</p>
+<h2 id="windows-and-pooling">Windows and pooling</h2>
+<p>Per batch of 32 (<code>act_space.py</code> lines 97-135):</p>
+<ol>
+<li>Render <code>[system?, user]</code> with <code>add_generation_prompt=True</code> and
+   <strong><code>enable_thinking=False</code></strong>; tokenise with <strong>left padding</strong>,
+   <code>add_special_tokens=False</code>.</li>
+<li><code>model.generate(max_new_tokens=96, do_sample=False)</code> -- greedy.</li>
+<li>Re-run the full sequence with <code>output_hidden_states=True</code>, with the attention
+   mask extended by ones over the generated positions.</li>
+<li><strong>Response window</strong>: positions from <code>T0</code> up to and including the first
+   EOS-or-pad in the generated span; if there is none, to the last generated
+   position.</li>
+<li><strong>Prompt window</strong>: positions from <code>pad_len + n_sys</code> up to <code>T0</code>, i.e. the user
+   turn only, with left padding and the system block both excluded. <code>n_sys</code> is
+   measured by rendering the same prompt with and without the system turn and
+   differencing token counts, because the template refuses a system-only message
+   list.</li>
+<li>Mean over the window, per hidden-state layer, giving one <code>(33, 2560)</code> matrix
+   per prompt per condition.</li>
+</ol>
+<p>Halves: prompts 0-31 and 32-63 are averaged separately and both are stored.</p>
+<p>Storage: <code>M</code> is <strong>float16</strong> in the <code>.npz</code> (<code>means.npz</code>, <code>means_adapters.npz</code>,
+<code>means_cross.npz</code>, on the <code>pc-qwen35-probe</code> volume; the local copies are
+<code>analysis/actspace_means*.npz</code>, 91 MB / 91 MB / 173 MB). Every analysis script
+casts to float32 on load.</p>
+<p><strong>The adapters run does not collect its own baseline.</strong> It reuses <code>B</code> from the
+prompt run's <code>means.npz</code>, on the argument that with the hooks disarmed the model
+is the base model and the baseline came from the same code path
+(<code>act_space.py</code> lines 260-261; <code>analyse_actspace_adapters.py</code> lines 50-52). The
+same <code>B</code> is used again by the cross analysis
+(<code>analyse_actspace_cross.py</code> line 39).</p>
+<h2 id="analysis-seeds-nulls-and-what-each-null-is">Analysis: seeds, nulls, and what each null is</h2>
+<p>All three analysis scripts fix <code>PRIMARY = 16</code> and, where they randomise, use
+<code>np.random.default_rng(0)</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>null</th>
+<th>draws</th>
+<th>script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gram-correlation label shuffle (<code>perm_p</code>)</td>
+<td><code>PERMS = 2000</code>, p as <code>(hits + 1) / (n + 1)</code>, floor 0.0005</td>
+<td><code>analyse_actspace.py</code> 27, 47-55</td>
+</tr>
+<tr>
+<td>Procrustes label shuffle</td>
+<td>500</td>
+<td><code>analyse_actspace.py</code> 150</td>
+</tr>
+<tr>
+<td>Hole transplant, permuted coefficients</td>
+<td>500</td>
+<td><code>analyse_actspace.py</code> 171-174</td>
+</tr>
+<tr>
+<td>Containment "random subspace"</td>
+<td><strong>one</strong> draw</td>
+<td><code>analyse_actspace_adapters.py</code> 106-109</td>
+</tr>
+</tbody>
+</table></div>
+<p>The containment null is a <strong>single</strong> random cloud, not a distribution: the
+reported 0.2%-1.5% figures are one sample, not a percentile. Given the gap to the
+observed 41%-64% this does not change the conclusion, but the numbers should not
+be read as a null band.</p>
+<p>The Procrustes null <em>mean</em> of 0.02 quoted in <code>ACTSPACE_RESULTS.md</code> and on the
+blog is printed by <code>analyse_actspace.py</code> line 151 but is <strong>not</strong> stored in
+<code>actspace_geometry.json</code>, which keeps only <code>procrustes_null95</code>.</p>
+<h2 id="centring-conventions-differ-between-scripts">Centring conventions differ between scripts</h2>
+<p>This is the single most likely source of confusion in this section, and it is why
+the same quantity has two published values:</p>
+<ul>
+<li><code>analyse_actspace.py</code> lines 92-94: the weight cosine matrix <code>Cw</code> is built from
+  the <strong>raw</strong> Gram. Activations are trait-centred (line 139). P~W = <strong>0.705</strong>.</li>
+<li><code>analyse_actspace_adapters.py</code> lines 62-63: the weight Gram is
+  <strong>double-centred</strong> (<code>Gc = J @ Gw @ J</code>) first. P~W = <strong>0.737</strong>.</li>
+</ul>
+<p>Likewise, "the fraction of the prompt's shift the adapter delivers" is <strong>0.62</strong>
+on raw vectors (<code>analyse_actspace_adapters.py</code>) and <strong>0.70</strong> on trait-specific
+vectors (<code>analyse_actspace_cross.py</code>). Both are real; state which one you mean.
+See <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a> and <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a>.</p>
+<h2 id="generations-kept">Generations kept</h2>
+<p>The <code>.jsonl</code> files hold a sample only, for eyeballing: the first <strong>4</strong> responses
+per trait for the prompt and adapter runs (plus one <code>_base</code> row), the first <strong>2</strong>
+per condition for the cross run (<code>act_space.py</code> lines 162, 173, 256, 337).
+Line counts: 135 / 134 / 256 in
+<code>analysis/actspace_generations.jsonl</code>,
+<code>actspace_generations_adapters.jsonl</code>,
+<code>actspace_generations_cross.jsonl</code>. With <code>MAX_NEW = 96</code>, sampled responses end
+mid-sentence; they are diagnostic, not evidence, and none were judged.</p>
+<h2 id="the-chat-template-failure">The chat-template failure</h2>
+<p>The first launch died with
+<code>TemplateError: No user query found in messages</code>
+(<code>qwen35/phase10_runs/actspace.log.1788630847</code>). Qwen3.5's chat template rejects
+a message list containing only a system turn. The workaround is the
+render-with-and-without differencing above. Recorded in the journal for
+2026-09-05.</p>
+<p>Related standing hazard, and the reason for the explicit flag on every template
+call: Qwen3.5's template defaults its reasoning block <strong>on</strong>, and three earlier
+runs in this project were silently invalidated by omitting
+<code>enable_thinking=False</code>.</p>
+<h2 id="what-these-analyses-do-not-establish">What these analyses do not establish</h2>
+<p>From <code>ACTSPACE_RESULTS.md</code>, from the blog's own caveats section, and from what
+the scripts do and do not run:</p>
+<ol>
+<li><strong>One model, one training procedure, one initialisation.</strong> Everything is
+   Qwen3.5-4B, stage-1 LoRA adapters from a single shared random <code>A</code>. Nothing
+   here shows the correspondence would hold on another base model, another PEFT
+   method, or another objective.</li>
+<li><strong>Only stage-1 adapters were run.</strong> The stage-2 (self-transcript SFT)
+   adapters exist for all 134 traits and are on Hugging Face, but no
+   activation-space run touched them.</li>
+<li><strong>The correspondence is between arrangements, not coordinates.</strong> The two
+   spaces share no basis. What is compared is 134x134 similarity matrices and
+   134x5 score matrices. Procrustes R^2 0.535 is the strongest coordinate-level
+   statement made, and it is a statement about five components.</li>
+<li><strong>The result is layer-dependent.</strong> Trait-centred P~W runs 0.52 at layer 0 to
+   0.775 at layer 19. Layer 16 was fixed in advance; the maximum is reported as a
+   maximum. Any single number should carry its layer.</li>
+<li><strong>Big Five recovery on the activation Gram is not a finding.</strong> The
+   constitutions are text <em>about</em> the traits; that a signed factor structure
+   comes back is expected. <code>ACTSPACE_RESULTS.md</code> and the blog both say so
+   explicitly.</li>
+<li><strong>TEST 6 was never run on the activation Gram.</strong> The training-strength
+   nuisance covariate is <code>unavailable</code> for want of
+   <code>results/runmeta_actspace.json</code>
+   (<code>results/decomposition_actspace_resp.json#test6.status</code>;
+   <code>phase10_runs/decompose_actspace_resp.log</code>: "The confound is then UNTESTED,
+   which is not the same as ruled out.")</li>
+<li><strong>The hole result is a negative on one specific coefficient vector.</strong> It shows
+   that <code>alien_k5</code>'s coefficients, applied to persona vectors, land at the
+   permuted-coefficient null. It does not show that activation space has no holes,
+   nor does it retract the weight-space measurement. See <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>.</li>
+<li><strong>No behaviour was measured anywhere in this arm.</strong> No judged evaluation, no
+   steering sweep, no held-out task. "The adapter delivers 62% of the prompt's
+   shift" is a statement about vectors, not about what the model says. The
+   behavioural results live under the behaviour pages.</li>
+<li><strong>The cross experiment covers 16 traits and one layer.</strong> Its class sizes are
+   16 / 14 / 22 / 204; the conflict result rests on 22 pairs.</li>
+<li><strong>The response window depends on what the model said.</strong> That is exactly why
+    the user-turn window exists as a control -- and the control is much weaker
+    (P~W 0.385 at layer 16), which is itself a limit on how much of the
+    correspondence is about representation rather than about generated text.</li>
+<li><strong>64 questions from one pool.</strong> All 64 come from the zoo's shared prompt
+    pool; nothing tests whether the geometry survives a different question
+    distribution.</li>
+</ol><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/act_space.py</code></li><li><code>qwen35/analyse_actspace.py</code></li><li><code>qwen35/analyse_actspace_adapters.py</code></li><li><code>qwen35/analyse_actspace_cross.py</code></li><li><code>qwen35/ACTSPACE_RESULTS.md</code></li><li><code>qwen35/analysis/actspace_spec.json</code></li><li><code>qwen35/phase10_runs/actspace.log</code></li><li><code>qwen35/phase10_runs/actspace.log.1788630847</code></li><li><code>qwen35/phase10_runs/actspace_adapters.log</code></li><li><code>qwen35/phase10_runs/actspace_cross.log</code></li><li><code>qwen35/phase10_runs/decompose_actspace_resp.log</code></li><li><code>qwen35/results/decomposition_actspace_resp.json#test6.status</code></li><li><code>qwen35/blog_page/index.html</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-adapters.html">What the adapters do to activations</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="source-contradictions.html">Source contradictions</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

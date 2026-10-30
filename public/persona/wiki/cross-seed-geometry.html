@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cross-seed geometry · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Cross-seed geometry</h1><p class="summary">The arrangement of the adapters reproduces across LoRA seeds even though the coordinates do not - cross-seed cosine tracks within-run cosine at Pearson 0.9966 matched, and the same-seed objective-only comparison sits at 0.954.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-distinction-the-whole-result-turns-on">The distinction the whole result turns on</a></li>
+<li><a href="#gram-correlation-the-attenuation-regression">Gram correlation: the attenuation regression</a></li>
+<li><a href="#the-factor-structure-replicates-under-an-independent-initialisation">The factor structure replicates under an independent initialisation</a></li>
+<li><a href="#procrustes">Procrustes</a></li>
+<li><a href="#what-this-licenses">What this licenses</a></li>
+<li><a href="#the-frame-free-version-of-the-same-claim">The frame-free version of the same claim</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-distinction-the-whole-result-turns-on">The distinction the whole result turns on</h2>
+<p><code>PHASE3_VERDICT.md</code> separates two things that the tooling conflated:</p>
+<blockquote>
+<ul>
+<li>the <strong>coordinates</strong> failing to correspond across bases, and</li>
+<li>the <strong>organisation</strong> failing to replicate.</li>
+</ul>
+<p>A cross-run cosine of 0.017 establishes the first. It cannot speak to the
+second, because structure can reproduce in a rotated basis while every
+corresponding vector reads as orthogonal. The cross-Gram is the wrong
+instrument for the question the verdict line was answering.</p>
+</blockquote>
+<p>The coordinate result is <a class="wl" href="seed-floor.html">The seed floor</a>. This page is the arrangement result.</p>
+<h2 id="gram-correlation-the-attenuation-regression">Gram correlation: the attenuation regression</h2>
+<p>Regressing the cross-seed cosine on the within-run cosine over the same 5,320
+pairs (134 seed-0 adapters x 40 seed-1 adapters), from
+<code>qwen35/analysis/crossseed_arms.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>Pearson</th>
+<th>Spearman</th>
+<th>slope</th>
+<th>intercept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#[1]</code> matched objective</td>
+<td><strong>0.9966259140629706</strong></td>
+<td>0.9970390729325707</td>
+<td>0.026542111376493285</td>
+<td>+0.00011559223011991917</td>
+</tr>
+<tr>
+<td><code>#[0]</code> original (objective mismatched)</td>
+<td>0.9947156237185968</td>
+<td>0.9959037342367216</td>
+<td>0.026350265588597366</td>
+<td>-0.00037996208388643563</td>
+</tr>
+</tbody>
+</table></div>
+<p>PHASE3_VERDICT's 2026-08-22 phrasing of the original figure: "The cross-seed
+block IS the within-run block times 1/38." The matched arm is the same statement
+at Pearson 0.9966.</p>
+<p>The task brief's "Pearson 0.997 matched, 0.954 objective-only" needs one
+correction. <strong>0.997</strong> is the matched-arm Gram-correlation Pearson above
+(0.99663, rounding to 0.997). <strong>0.954</strong> is not a Pearson: it is the mean
+same-trait <em>cosine</em> between the seed-1 arm at the plain objective and the seed-1
+arm at the matched objective - the same seed, the same byte-identical data, only
+the objective differing. <code>PHASE3_VERDICT.md</code>, 2026-09-03:</p>
+<blockquote>
+<p>The objective effect in isolation
+(<code>cross_gram_full_data_null_seedpaired_s40_x_data_null_seedpaired_s40_matched.npz</code>,
+same seed, same data, only the objective differs): same-trait cosine <strong>+0.954</strong>
+(range 0.908-0.981), different-trait +0.043, 40/40 top-1.</p>
+</blockquote>
+<p>That arm has no entry in <code>crossseed_arms.json</code>; the verdict prose and
+<code>.garden/journal/2026-09-03.md</code> ("Objective alone, same seed and data: +0.954.
+The seed does everything.") are the only sources on disk.</p>
+<h2 id="the-factor-structure-replicates-under-an-independent-initialisation">The factor structure replicates under an independent initialisation</h2>
+<p>The 40 seed-1 adapters were decomposed among themselves with the statistic that
+was fixed in <code>decompose.py</code> before any seed-1 data existed.
+<code>PHASE3_VERDICT.md</code>:</p>
+<pre><code>                          raw diff         p     resid diff         p
+  seed 0 (phase-5)         +0.1819   0.00010        +0.1086   0.00010
+  seed 1 (independent)     +0.1835   0.00010        +0.1037   0.00010
+  ratio                       1.01x                    0.96x
+</code></pre>
+<p>The seed-1 row is confirmed in
+<code>qwen35/results/decomposition_seed1.json</code> (identical in content to
+<code>decomposition_seedB.json</code> except for the TEST 6 block):
+<code>#test1b.raw.diff = 0.18349392568239462</code> and
+<code>#test1b."leading-component removed".diff = 0.10369243017205296</code>, both at
+<code>p = 4.999750012499375e-05</code>, over <code>#n_traits = 40</code>.</p>
+<p>The seed-0 row (+0.1819 / +0.1086) is the same 40 traits at seed 0 and <strong>has no
+file on disk</strong> that this page could find; the whole-zoo
+<code>results/decomposition.json</code> gives 0.1754293665715867 raw and
+0.12160064112672682 residual over 134 traits, which is a different quantity.
+Cite the verdict for the 40-trait seed-0 row.</p>
+<p>Bipolarity likewise (PHASE3_VERDICT): seed-1 same-keyed +0.2290 against
+opposite-keyed -0.0949, gap +0.3239 raw and +0.2065 residual, p at the
+permutation floor, with the different-factor gap at -0.0541 - absent, as it is at
+seed 0. Confirmed:
+<code>decomposition_seed1.json#test2.raw = {same_polarity 0.229009379848836,
+opposite_polarity -0.09489210220813149, gap 0.32390148205696745, n_same 130,
+n_opp 150}</code> and
+<code>#test2."leading-component removed".gap = 0.20650021328045762</code>.</p>
+<p>The seed-1 arm's own spectrum is thinner than the zoo's, as 40 traits should be:
+<code>decomposition_seed1.json#spectrum.participation_ratio = 16.667783498348978</code>,
+<code>#spectrum.top5_share = 0.44063526198714653</code>.</p>
+<p>PHASE3_VERDICT's summary: "<strong>The same traits whose vectors correlate at 0.017
+across these two runs reproduce the factor structure to within 1% and 4%.</strong> The
+coordinates are noise. The structure is not." It also flags the test's status
+honestly: it was <strong>not</strong> preregistered, and a reader should weigh it accordingly;
+what protects it is that the statistic was fixed in <code>decompose.py</code> before any
+seed-1 data existed, the adapters are independent, and it is a replication rather
+than a reanalysis, with a matched 40-trait control ruling out trait count.</p>
+<h2 id="procrustes">Procrustes</h2>
+<p>The task brief asks for a Procrustes result here. The only Procrustes fit found
+on disk for the zoo is in <strong>activation space</strong>, not across weight-space seeds:
+<code>analysis/actspace_geometry.json#windows.resp.primary.procrustes_r2</code>, quoted by
+the blog page as "a Procrustes fit of the 134x5 score matrices explains ...% of
+the variance against a shuffle null of 2%", and reported by
+<code>.garden/journal/2026-09-05.md</code> as "Procrustes R^2 0.535 on PC scores". That
+belongs to <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>. No weight-space cross-seed Procrustes fit
+exists in this repo; the cross-seed arrangement result is carried entirely by the
+Gram correlation and the replicated decomposition above. Recorded as a gap.</p>
+<h2 id="what-this-licenses">What this licenses</h2>
+<p><code>PHASE3_VERDICT.md</code>, "What now stands":</p>
+<blockquote>
+<p><strong>Upheld.</strong> Trait-training deltas organise into five bipolar axes aligned with
+the Big Five: same-keyed traits within a factor align, opposite-keyed traits
+anti-align, and the effect is factor-specific rather than one global valence
+direction. Not a data artefact, not a batch effect, not training strength, not
+reproduced by either null, and replicated under an independent initialisation.</p>
+<p><strong>Newly required by the above.</strong> The geometry is meaningful only <em>relative to a
+fixed initialisation</em>. Anything downstream that compares adapters must hold the
+seed fixed or be re-derived per seed.</p>
+</blockquote>
+<p>The blog page's closing section states the same shape: "Its coordinates are local
+to one LoRA initialisation ... Its <em>arrangement</em> is not local - it reappears
+under a second seed, in the stage-two adapters, and when the constitutions are
+used as prompts rather than as training data, so it is not an artefact of the
+optimiser or of the initialisation."</p>
+<h2 id="the-frame-free-version-of-the-same-claim">The frame-free version of the same claim</h2>
+<p>The argument on this page is that the <em>arrangement</em> replicates while the
+<em>coordinates</em> do not, and it makes that case with a correlation between two
+Gram matrices. A more direct version was measured on 2026-09-09: compare the
+column spaces of two adapters instead of their coordinates. That statistic never
+refers to a basis, and it identifies all 40 seed-1 adapters among the 134 seed-0
+candidates at mean rank 1.0, the same as the Frobenius cross-Gram, with
+same-trait cross-seed overlap 0.5846385056208819 against 0.12880060417597922 for
+different traits at k = 8 (<code>qwen35/analysis/column_space.json#stage1</code>). It also
+shows <em>which</em> half of the LoRA factorisation is frame-locked: the row space sits
+at the <code>r/d</code> null across seeds, the column space does not. See
+<a class="wl" href="column-space-structure.html">Column-space structure</a>.</p>
+<p>Related: <a class="wl" href="column-space-structure.html">Column-space structure</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>,
+<a class="wl" href="null-controls.html">The null control arms</a>, <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>,
+<a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li><code>qwen35/analyse_crossseed.py</code></li><li><code>qwen35/results/decomposition_seed1.json</code></li><li><code>qwen35/results/decomposition_seedB.json</code></li><li><code>qwen35/results/decomposition.json</code></li><li><code>.garden/journal/2026-09-03.md</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-geometry.html">stage-two-geometry</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

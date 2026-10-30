@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The factor analysis in the model&#x27;s own metric · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>The factor analysis in the model&#x27;s own metric</h1><p class="summary">The 134x134 Gram rebuilt as a Fisher inner product - the curvature of the output distribution rather than the Frobenius length of the weight change - and the same factor analysis rerun on it; the five factors survive with Tucker congruence 0.9654 against the Frobenius solution (minimum 0.9549, all five above the 0.95 &quot;identical&quot; threshold), the Big Five congruences move by at most 0.0589, parallel analysis still retains nine, and the factor structure is therefore a property of the adapters and not of the parameterisation.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-object-that-was-built">The object that was built</a></li>
+<li><a href="#is-the-gram-right-four-checks">Is the Gram right? Four checks</a></li>
+<li><a href="#the-two-metrics-side-by-side">The two metrics, side by side</a><ul>
+<li><a href="#the-per-adapter-fisher-norm">The per-adapter Fisher norm</a></li>
+</ul>
+</li>
+<li><a href="#do-the-factors-survive">Do the factors survive?</a><ul>
+<li><a href="#retained-factor-count">Retained factor count</a></li>
+<li><a href="#the-big-five-congruences-at-k-5">The Big Five congruences at k = 5</a></li>
+<li><a href="#are-they-the-same-five-factors">Are they the same five factors?</a></li>
+<li><a href="#what-the-fisher-metric-does-change">What the Fisher metric does change</a></li>
+</ul>
+</li>
+<li><a href="#the-empirical-fisher-is-half-the-fisher">The empirical Fisher is half the Fisher</a></li>
+<li><a href="#caveats">Caveats</a></li>
+<li><a href="#what-this-settles">What this settles</a></li>
+<li><a href="#cost-and-provenance">Cost and provenance</a></li>
+</ul>
+</div>
+</div>
+<p>Every Gram in this project is an inner product in the <strong>Frobenius</strong> metric of
+weight space: two adapters are close if their weight changes overlap, and a
+direction has unit length if its weight change has unit Frobenius norm. The
+model has no opinion about that metric. <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> measured what it costs
+- the Fisher norms of 124 steering directions span a factor of
+<strong>259.924881015629</strong> (<code>qwen35/analysis/fisher_norms.json#comparisons.full_range</code>),
+so two directions this project calls the same length differ by that much in how
+far they move the output distribution.</p>
+<p>Gradient Atoms (Rosser, 2026) states the same objection as a design principle:
+without whitening by the Fisher, "any decomposition is dominated by
+high-curvature directions, drowning out semantic structure"
+(<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, Section 3.2 of that paper). Experiment G1 of that
+reading note is the test. This page is that test.</p>
+<p><strong>The answer is that the factor solution survives the change of metric almost
+exactly.</strong> The five factors match column for column at Tucker congruence
+<strong>0.9654</strong> (<code>qwen35/analysis/fa_fisher_metric.json#loading_matrix_congruence_k5.pairs.frobenius_vs_fisher_expected.mean_abs_matched_congruence</code>),
+all five above 0.95, and no Big Five congruence moves by more than 0.0589.</p>
+<hr />
+<h2 id="the-object-that-was-built">The object that was built</h2>
+<p><code>qwen35/fisher_gram.py</code> builds a 134 x 134 matrix of Fisher inner products over
+the stage-one adapters. For adapter i let</p>
+<pre><code>dW_i = (lora_alpha / r) * B_i A_i,      u_i = dW_i / ||dW_i||_F
+</code></pre>
+<p>and perturb the base weights along <code>u_i</code> in the same <code>ref</code> units every steering
+run in this project uses:</p>
+<pre><code>theta(eps) = theta_0 + eps * ref * u_i,   ref = 0.8078003190997738
+</code></pre>
+<p>The <strong>score</strong> of a token position under that one-parameter family is
+<code>s_i(t, y) = d/d(eps) log p_eps(y | x_&lt;t)</code> at eps = 0, and the Fisher inner
+product of two adapters is the covariance of their scores. Two estimators come
+out of the same forward passes:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>definition</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>expected</strong></td>
+<td><code>F_ij = mean_t sum_y p_0(t,y) s_i(t,y) s_j(t,y)</code></td>
+<td>the Fisher information itself; for i = j it is the curvature of KL(base || steered) that <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> fitted</td>
+</tr>
+<tr>
+<td><strong>empirical</strong></td>
+<td><code>E_ij = mean_t s_i(t,y_t) s_j(t,y_t)</code></td>
+<td>the outer product of per-token scores at the <strong>realised</strong> tokens, which is the estimator <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> specifies for G1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both are saved: <code>qwen35/results/gram_fisher.npz</code> (expected) and
+<code>qwen35/results/gram_fisher_empirical.npz</code> (empirical), in the same
+<code>G / names / norms / scale / n_modules</code> shape <code>analyse_fa_qwen35.py</code> reads.</p>
+<p><strong>The tokens are identical to <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>'s.</strong> The 24 steering prompts of
+the Big Five battery with the base model's own alpha-0 greedy responses as
+stored under PC1 in <code>qwen35/phase10_runs/steer_results_fix.json</code>, capped at 192
+response tokens, <strong>4,378</strong> scored positions
+(<code>qwen35/phase10_runs/fisher_gram_results.json#n_scored_tokens</code>). Nothing is
+generated, so every adapter is scored on the same tokens.</p>
+<p><strong>The derivative is a central finite difference</strong> at h = 0.125 - the smallest
+alpha <code>fisher.py</code> used - with the perturbation applied as a <strong>forward hook</strong>,
+<code>out &lt;- out + (eps * ref * scale / ||dW_i||) * B_i (A_i x)</code>, rather than by
+touching the weights. Three things follow:</p>
+<ul>
+<li>Nothing dense is materialised. <code>fisher.py</code> built a 6.6 GiB delta buffer per
+  direction; here one direction costs two small products per module, so all 134
+  cost what one cost there.</li>
+<li>The base weights are never modified, so the bf16 rounding of the increment
+  that <code>fisher.py</code>'s docstring documents for <code>steer_fix.py</code> cannot arise.</li>
+<li>Both signs share the base model bit for bit, so the fp32 rounding of the
+  forward pass is common-mode and cancels in <code>lp(+h) - lp(-h)</code>. The forward runs
+  in fp32 with TF32 off, as <code>fisher.py</code> does.</li>
+</ul>
+<h2 id="is-the-gram-right-four-checks">Is the Gram right? Four checks</h2>
+<p><strong>1. It reproduces every Fisher norm <code>fisher.py</code> measured, one direction at a
+time, on the same text.</strong> A Gram over unit adapter directions predicts the
+Fisher norm of any merge:</p>
+<pre><code>F(c) = (c * n)^T F_unit (c * n) / (c^T G_exact c)
+</code></pre>
+<p>with <code>n</code> the adapters' Frobenius norms and <code>G_exact</code> the exact Frobenius Gram.
+Over the <strong>122</strong> stage-one directions in <code>qwen35/phase10_runs/fisher_spec.json</code>
+that <code>fisher.py</code> fitted an F for - 5 factors, 6 PCs, 6 axes, 3 alien, 10 single
+adapters, <strong>20 random merges of all 134</strong>, and <strong>72 sphere points</strong> - the
+prediction lands at a median ratio of <strong>0.9943482311581795</strong>, Pearson
+<strong>0.9984052983749357</strong>, Spearman <strong>0.9989888342183787</strong>, with a worst relative
+error of <strong>0.07919140120849233</strong> on <code>sphere_S007</code>
+(<code>qwen35/analysis/fisher_gram_validation.json#prediction_of_fisher_py.expected</code>).
+By family the median ratio is fa 0.9984, pc 0.9972, axis 0.9974, alien 0.9991,
+single 0.9992, random 0.9989, sphere 0.9857
+(<code>#prediction_of_fisher_py.by_family</code>). The random merges are the sharp test,
+because they load the off-diagonal in a way the singles cannot.</p>
+<p>The same file checks the direction norms: <code>sqrt(c^T G_exact c)</code> against
+<code>fisher.py</code>'s own <code>dir_norm_raw</code> agrees to <strong>0.00010579119726061847</strong>
+(<code>#prediction_of_fisher_py.direction_norm_check.max_abs_rel_diff</code>).</p>
+<p><strong>2. The diagonal matches for the ten single adapters.</strong> <code>F_ii</code> against
+<code>fisher.py</code>'s <code>F_ref</code>: agreeable 0.9853, rude 0.9919, organized 0.9979,
+careless 0.9998, anxious 0.9993, relaxed 0.9999, extraverted 1.0007,
+quiet 0.9942, imaginative 1.0039, unimaginative 0.9990
+(<code>#single_adapter_diagonal.per_trait</code>).</p>
+<p><strong>3. The finite difference has converged.</strong> Redoing those ten at h/2 changes
+<code>F_ii</code> by at most <strong>0.0025207811194865037</strong>
+(<code>#h_convergence.max_abs_rel_change</code>).</p>
+<p><strong>4. The adapters used are the published ones.</strong> <code>||dW_i||_F</code> recomputed inside
+the run from the bf16 factors agrees with <code>results/gram_sweep.npz</code> norms to
+<strong>5.749e-05</strong> (<code>#adapter_norm_check.max_abs_rel_diff</code>).</p>
+<p>One diagnostic is <em>not</em> small and should be read correctly. The identity
+<code>sum_y p_0(y) s(y) = 0</code> holds exactly in the limit; at finite h the central
+difference leaves a per-token O(h^2) residual, and the worst one over
+(direction, token) is <strong>0.3760629892349243</strong> against a score scale
+<code>sqrt(F_ii)</code> whose minimum is 0.2463
+(<code>#numerics.zero_sum_check_max_abs</code>). That is a statement about individual
+tokens with large third derivatives, not about the aggregate: check 3 shows
+<code>F_ii</code> itself is converged to 0.25%.</p>
+<h2 id="the-two-metrics-side-by-side">The two metrics, side by side</h2>
+<p>The Fisher metric makes the adapter cloud look <strong>much more aligned and much more
+spread</strong>. Over all 8,911 adapter pairs
+(<code>qwen35/analysis/fisher_gram_validation.json#metric_comparison</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Gram</th>
+<th>mean cosine</th>
+<th>sd</th>
+<th>min</th>
+<th>max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exact Frobenius</td>
+<td>0.0720834758642461</td>
+<td>0.16265654340966743</td>
+<td>-0.39699725405025715</td>
+<td>0.6222239900523809</td>
+</tr>
+<tr>
+<td>Fisher, expected</td>
+<td>0.17323729318211056</td>
+<td>0.35627806940883405</td>
+<td>-0.8401159759722976</td>
+<td>0.9578689826739857</td>
+</tr>
+<tr>
+<td>Fisher, empirical</td>
+<td>0.16241589351675106</td>
+<td>0.3774792137462528</td>
+<td>-0.8676462494018674</td>
+<td>0.9674944099847822</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two metrics nevertheless order the pairs the same way: the Fisher cosines
+correlate with the exact cosines at Pearson <strong>0.9127446990060482</strong> and Spearman
+<strong>0.9193166644481833</strong> (<code>#metric_comparison</code>). The empirical form sits at
+Pearson 0.9144260711261981 against the exact Gram and <strong>0.9907989106434285</strong>
+against the expected Fisher Gram - the two Fisher estimators are nearly the same
+matrix up to scale.</p>
+<h3 id="the-per-adapter-fisher-norm">The per-adapter Fisher norm</h3>
+<p><code>F_ii</code> - the curvature of a single trait adapter's own unit direction - runs
+from <strong>0.06068799875816181</strong> (<code>extraverted</code>) to <strong>0.28769592173625586</strong>
+(<code>pleasant</code>), a ratio of <strong>4.740573550344074</strong>, median
+<strong>0.12508604558105607</strong>
+(<code>qwen35/analysis/fa_fisher_metric.json#fisher_norm_vs_structure.F_ii</code>). The
+median agrees with <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>'s single-adapter median of
+0.12140218073805878 over its own ten
+(<code>qwen35/analysis/fisher_norms.json#comparisons.single_adapters_vs_merges.single_median</code>).</p>
+<p>Curvature is <strong>not</strong> bought by size. <code>F_ii</code> against the adapter's Frobenius
+norm is Pearson <strong>-0.2234650127648705</strong>, Spearman <strong>-0.2025835733612639</strong>
+(<code>#fisher_norm_vs_structure.vs_frobenius_norm</code>) - if anything a bigger adapter is
+slightly flatter. Against the Frobenius factor solution it is near zero
+(communality Pearson -0.09053527573425738, max-absolute-loading Spearman
+-0.006536241100263096); against the <em>Fisher</em> factor solution it is a weak
+positive (communality Pearson 0.2950091981402161, max-absolute-loading Spearman
+0.3055175251561741). So an adapter's steepness is close to independent of where
+it sits in the Frobenius chart, which is another way of saying the chart is not
+measuring curvature.</p>
+<h2 id="do-the-factors-survive">Do the factors survive?</h2>
+<p><code>qwen35/analyse_fa_qwen35.py</code> was run three times, unchanged, on the three Grams
+(<code>PC_GRAM_NPZ</code> / <code>PC_FA_TAG</code>, log <code>qwen35/phase10_runs/fa_fisher.log</code>).</p>
+<h3 id="retained-factor-count">Retained factor count</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>parallel analysis, N = 1528</th>
+<th>Kaiser (uncentred)</th>
+<th>reduced eig &gt; 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frobenius</td>
+<td>9</td>
+<td>16</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Fisher, expected</td>
+<td>9</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Fisher, empirical</td>
+<td>8</td>
+<td>11</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>qwen35/analysis/fa_fisher_metric.json#arms.*.n_factors</code>.) The whole N grid is
+in the same file: the expected-Fisher arm reads 7, 8, 8, 9, 10, 11 at
+N = 150, 300, 1000, 1528, 5809, 20000 against the Frobenius arm's
+5, 6, 8, 9, 12, 14. <strong>The Fisher count is far less sensitive to N</strong> - a spread
+of 4 across the grid against 9 - which is worth noting because the reference
+N = 1528 is a weight-space effective-dimensionality estimate carried over from
+sweep100 and has no principled reading for a Gram estimated from 4,378 tokens.
+The retained count is the weakest of the three tests here; the congruences and
+the loading-matrix match below are the strong ones.</p>
+<h3 id="the-big-five-congruences-at-k-5">The Big Five congruences at k = 5</h3>
+<p>Each factor's best Goldberg target and its congruence, with the one-to-one
+matching (all five targets taken exactly once in every arm,
+<code>#arms.*.k5.one_to_one_all_five_distinct</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>Frobenius</th>
+<th>Fisher, expected</th>
+<th>Fisher, empirical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td>0.6555</td>
+<td>0.5966</td>
+<td>0.5977</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>0.5744</td>
+<td>0.5913</td>
+<td>0.5876</td>
+</tr>
+<tr>
+<td>Emotional Stability</td>
+<td>0.4049</td>
+<td>0.4106</td>
+<td>0.4810</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>0.5389</td>
+<td>0.5389</td>
+<td>0.5354</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>0.6823</td>
+<td>0.6876</td>
+<td>0.6895</td>
+</tr>
+<tr>
+<td><strong>mean of the best</strong></td>
+<td>0.5712050407456282</td>
+<td>0.5649818786881674</td>
+<td>0.5782623808662789</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>#arms.*.k5.one_to_one_matching</code> and <code>#arms.*.k5.mean_abs_best_congruence</code>.)
+The largest single move is Agreeableness, down 0.0589. Three of five move up.
+<strong>No congruence clears 0.85 in any metric</strong>, so the ceiling
+<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> reports is not a Frobenius artefact - the answer to "was the
+metric costing us the Big Five mapping?" is no.</p>
+<h3 id="are-they-the-same-five-factors">Are they the same five factors?</h3>
+<p>Tucker congruence between the two 134 x 5 oblimin loading matrices, best
+one-to-one matching of columns
+(<code>#loading_matrix_congruence_k5.pairs</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>mean |congruence|</th>
+<th>min</th>
+<th>above 0.95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frobenius vs Fisher expected</td>
+<td>0.965359016717984</td>
+<td>0.954900651340028</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>Frobenius vs Fisher empirical</td>
+<td>0.9577766396647475</td>
+<td>0.9305370993593903</td>
+<td>3 of 5</td>
+</tr>
+<tr>
+<td>Fisher expected vs Fisher empirical</td>
+<td>0.9903268553931749</td>
+<td>0.9820965878864523</td>
+<td>5 of 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the conventional reading, congruence at or above 0.95 is "identical" and
+0.85 to 0.94 is "fair similarity". Every one of the five Frobenius factors finds
+its expected-Fisher partner at or above 0.9549. Per column the matches are
+Warmth 0.9613, Competence 0.9794, Timidity 0.9549, Arousal 0.9581,
+Imagination 0.9731.</p>
+<p><strong>What does change is the ordering.</strong> By sum of squared oblimin loadings the
+Frobenius solution runs 10.7621, 8.4219, 7.0203, 6.8145, 5.7988 (Warmth,
+Competence, Timidity, Arousal, Imagination) and the expected-Fisher
+solution runs 32.6709, 18.5031, 15.1420, 14.7448, 13.9623 with the third and
+fifth <strong>swapped</strong>: Imagination rises to third and Timidity falls to
+fifth (<code>#arms.*.k5.ss_loadings_oblimin</code>, and the matching pairs Frobenius
+column 2 to Fisher column 4 and Frobenius column 4 to Fisher column 2). That is
+the same fact <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> recorded from the other side - "Imagination is
+last in variance by sums of squared oblimin loadings and second in F".</p>
+<p>The Fisher factors' top-loading traits confirm the identification by eye
+(<code>qwen35/results/fa_qwen35_fisher.json#solutions.centred_k5</code>): factor 0 is
+Agreeable +0.96, Uncooperative -0.91, Pleasant +0.91; factor 1 Conscientious
++0.90, Negligent -0.88, Casual -0.88; factor 2 Unimaginative -0.83,
+Unsophisticated -0.83, Uncreative -0.80; factor 3 Unexcitable -0.86, Reserved
+-0.84, Withdrawn -0.82; factor 4 Fearful -0.86, Guilty -0.84, Timid -0.80.</p>
+<p>At the nine-factor solutions the agreement is weaker but still substantial:
+mean 0.8707522737576175, minimum 0.7270729963609517 over all nine matched pairs
+(<code>#loading_matrix_congruence_at_parallel_analysis_k.pairs.frobenius_k9_vs_fisher_expected_k9</code>).
+The five-factor solution is the one that transports.</p>
+<h3 id="what-the-fisher-metric-does-change">What the Fisher metric does change</h3>
+<p>Mean communality at k = 5 rises from <strong>0.3168918796188912</strong> to
+<strong>0.7485344075570156</strong> (<code>#arms.*.k5.communality_mean</code>), and the first five
+kernel-PCA components go from 12.495, 10.985, 4.968, 3.626, 2.572 per cent of
+variance to 34.423, 18.433, 12.237, 7.706, 4.627
+(<code>#arms.*.pca_centered_var_pct_top6</code>). Five factors explain a far larger share
+of a Fisher Gram than of a Frobenius one, because the Fisher Gram is much more
+strongly correlated to begin with. No Heywood cases in any arm.</p>
+<h2 id="the-empirical-fisher-is-half-the-fisher">The empirical Fisher is half the Fisher</h2>
+<p>The estimator <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a> specifies for G1 - the score at the
+<em>realised</em> token rather than the expectation over the vocabulary - is a
+different number, and the reading note asked for the size of the gap. It is:</p>
+<ul>
+<li><strong>0.5281</strong> median over the 122 directions
+  (<code>qwen35/analysis/fisher_gram_validation.json#prediction_of_fisher_py.empirical.median_ratio</code>),
+  range 0.4411 to 0.6583.</li>
+<li>On the diagonal, <code>F_empirical_ii / F_expected_ii</code> runs 0.4608 to 0.6418,
+  median 0.5317, standard deviation 0.0384 over the 134 adapters
+  (computed from <code>#fisher_norm_per_adapter.per_trait</code>).</li>
+</ul>
+<p>The band is tight, which points at a specific cause rather than an
+adapter-specific one. The fixed text is the base model's <strong>own greedy
+generation</strong>, so the realised token at every scored position is the argmax -
+the position where the model is most confident and where the score function is
+systematically small. The empirical Fisher on a model's own modal output should
+therefore undercount, roughly uniformly, and it does.</p>
+<p>It undercounts <em>without reordering</em>: the empirical Gram's cosines correlate with
+the expected Gram's at Pearson 0.9907989106434285, its five factors match the
+expected Fisher's at mean Tucker 0.9903268553931749, and its Big Five
+congruences are within 0.07 of them. <strong>For the purposes of this experiment the
+two estimators give the same answer</strong>; the expected form is reported as primary
+because it is the Fisher and because it is the form that reproduces
+<code>fisher.py</code>.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li>This is the Fisher <strong>on the base model's own greedy text</strong>, not on a corpus
+  and not on samples from the model. A direction could be flat here and steep
+  elsewhere - the same caveat <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> carries.</li>
+<li>It is <strong>not EKFAC</strong>. Gradient Atoms whitens with an EKFAC approximation
+  factorised per module as a Kronecker product; this is the exact Fisher
+  restricted to the 134-dimensional subspace the adapters span, which is a
+  different object and, inside that subspace, a stronger one.</li>
+<li><strong>The null arms were not redone.</strong> <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> runs on two
+  separately trained 100-adapter sets on their own Modal volumes; a Fisher Gram
+  for either is another GPU run, not a re-analysis of this one, and it was not
+  in this task's budget. The shuffled arm retaining zero factors is therefore
+  still a Frobenius-metric statement.</li>
+<li>Parallel analysis's reference N = 1528 has no principled meaning for a
+  token-estimated Gram; the grid is reported so the sensitivity is visible.</li>
+</ul>
+<h2 id="what-this-settles">What this settles</h2>
+<p>The five factors are a property of the 134 adapters, not of the way this project
+chose to measure length in weight space. <a class="wl" href="factor-chart.html">The factor chart</a> takes its inner
+products from <code>results/gram_sweep.npz</code> and its directions from the Frobenius
+oblimin loadings; at a column-for-column congruence of 0.9654 the chart would
+not move materially if it were rebuilt in the Fisher metric. And the honest half
+of the answer: the Big Five congruences do <strong>not</strong> improve, so the 0.41-to-0.68
+band in <span class="wl-broken" title="no page post-draft">post-draft</span> is not an underestimate caused by the metric.</p>
+<h2 id="cost-and-provenance">Cost and provenance</h2>
+<p><code>zoo-fishergram.service</code>, one A100-80GB, app <code>pc-qwen35-phase10-fishergram</code>,
+23:22:23 to 23:59:14 UTC on 2026-09-09 (36 min 51 s), with
+<strong>2183.2 seconds</strong> inside the Modal function
+(<code>qwen35/phase10_runs/fisher_gram_results.json#wall_seconds</code> reads
+2183.216953277588). A smoke run on the ten single adapters
+(<code>zoo-fishergram-smoke.service</code>, app <code>pc-qwen35-phase10-fishergram-smoke</code>,
+23:15:55 to 23:22:08, 6 min 13 s) validated the diagonal against
+<code>fisher_norms.json</code> before the full run was paid for; its output is
+<code>qwen35/phase10_runs/fisher_gram_smoke.json</code>. Together 0.7178 GPU-hours, which
+the spend meter's rate of $2.10 per GPU-hour values at <strong>$1.51</strong>
+(<code>qwen35/zoo40_meter.sh</code>, <code>RATE</code>; that rate is GPU-only and undercounts the 45
+GiB and 2 cores these containers reserved, as <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a> records). The two
+factor analyses are CPU and free: <code>zoo-fa-fisher.service</code>, 23:59:26 to 00:12
+UTC, log <code>qwen35/phase10_runs/fa_fisher.log</code>. See <span class="wl-broken" title="no page costs">costs</span>.</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="factor-chart.html">The factor chart</a>,
+<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>,
+<a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/fisher_gram.py</code></li><li><code>qwen35/analyse_fisher_gram.py</code></li><li><code>qwen35/analyse_fa_fisher.py</code></li><li><code>qwen35/analyse_fa_qwen35.py</code></li><li><code>qwen35/analysis/fisher_gram_validation.json</code></li><li><code>qwen35/analysis/fa_fisher_metric.json</code></li><li><code>qwen35/results/gram_fisher.npz</code></li><li><code>qwen35/results/gram_fisher_empirical.npz</code></li><li><code>qwen35/results/fa_qwen35_fisher.json</code></li><li><code>qwen35/results/fa_qwen35_fisher_emp.json</code></li><li><code>qwen35/results/fa_qwen35.json</code></li><li><code>qwen35/results/gram_sweep.npz</code></li><li><code>qwen35/phase10_runs/fisher_gram_results.json</code></li><li><code>qwen35/phase10_runs/fisher_gram_smoke.json</code></li><li><code>qwen35/phase10_runs/fisher_spec.json</code></li><li><code>qwen35/phase10_runs/fishergram.log</code></li><li><code>qwen35/phase10_runs/fa_fisher.log</code></li><li><code>qwen35/analysis/fisher_norms.json</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

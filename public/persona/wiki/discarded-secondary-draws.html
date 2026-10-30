@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The two discarded secondary draws · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The two discarded secondary draws</h1><p class="summary">Draws 1 and 2 both sampled Allport and Odbert&#x27;s 1936 word list; the first had no semantic constraint and returned 14 of 40 unusable words, the second added WordNet-gloss filters that were worse, and the source was replaced rather than filtered further.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#shared-source-allport-and-odbert-1936">Shared source: Allport and Odbert (1936)</a></li>
+<li><a href="#draw-1-no-semantic-constraint">Draw 1 — no semantic constraint</a></li>
+<li><a href="#draw-2-three-wordnet-gloss-filters-and-they-were-worse">Draw 2 — three WordNet-gloss filters, and they were worse</a></li>
+<li><a href="#the-lesson-as-the-project-recorded-it">The lesson, as the project recorded it</a></li>
+</ul>
+</div>
+</div>
+<p>Two complete attempts at the secondary trait set were made and thrown away
+before the draw that shipped (<a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>). Both files and both
+provenance records are kept on disk. <code>qwen35/select_traits.py</code> names them an
+"Audit trail. NEVER deleted, NEVER overwritten."</p>
+<h2 id="shared-source-allport-and-odbert-1936">Shared source: Allport and Odbert (1936)</h2>
+<p>Both draws sampled the digitised "Personal Traits" column of Allport &amp; Odbert
+(1936), fetched from <code>https://osf.io/download/fdg4j/</code> and cached as
+<code>qwen35/allport_odbert_personal_traits.txt</code>
+(<code>qwen35/traits_secondary_provenance_DISCARDED_draw1.json#source_url</code>,
+<code>#source_description</code>). Both used seed 0, k-means with 40 clusters, and the same
+<code>sentence-transformers/all-mpnet-base-v2</code> embedder, so the only difference
+between them is the filter.</p>
+<h2 id="draw-1-no-semantic-constraint">Draw 1 — no semantic constraint</h2>
+<p>Funnel (<code>..._DISCARDED_draw1.json#counts_by_stage</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>stage</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw lines</td>
+<td>4,470</td>
+</tr>
+<tr>
+<td>cleaned, alphabetic, length 4-15, deduplicated</td>
+<td>3,903</td>
+</tr>
+<tr>
+<td>after familiarity filter</td>
+<td>2,081</td>
+</tr>
+<tr>
+<td>after primary-set exclusion</td>
+<td>2,012</td>
+</tr>
+</tbody>
+</table></div>
+<p>105 was the primary-overlap count in the shipped draw; here it was 69
+(<code>#n_excluded_as_primary_overlap</code>). 2,012 words were embedded (<code>#n_embedded</code>).</p>
+<p>Recorded reason for discarding it
+(<code>qwen35/traits_secondary_provenance.json#discarded_draws[0].reason</code>):</p>
+<blockquote>
+<p>no semantic constraint at all -- kept any alphabetic, sufficiently frequent
+token, so the draw returned verbs, nouns and slurs (masturbate, gash,
+womanish, chatterer, courtier, ...): 14/40 unusable.</p>
+</blockquote>
+<h2 id="draw-2-three-wordnet-gloss-filters-and-they-were-worse">Draw 2 — three WordNet-gloss filters, and they were worse</h2>
+<p>Same source, same seed, three additional dictionary-based filters
+(<code>..._DISCARDED_draw2.json#counts_by_stage</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>stage</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>after primary-set exclusion</td>
+<td>2,012</td>
+</tr>
+<tr>
+<td>after part-of-speech (adjective) filter</td>
+<td>1,519</td>
+</tr>
+<tr>
+<td>after dispositional-not-physical filter</td>
+<td>1,462</td>
+</tr>
+<tr>
+<td>after publishability filter</td>
+<td>1,399</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recorded reason
+(<code>qwen35/traits_secondary_provenance.json#discarded_draws[1].reason</code>):</p>
+<blockquote>
+<p>the dictionary-based repair was worse than the disease -- the POS/physical/
+profanity gloss filters were unprincipled and miscalibrated, deleting
+'virtuous' as offensive while keeping 'lustful'; filtering a bad source was
+abandoned in favour of a curated source.</p>
+</blockquote>
+<h2 id="the-lesson-as-the-project-recorded-it">The lesson, as the project recorded it</h2>
+<p><code>qwen35/select_traits.py</code> states the conclusion structurally rather than as more
+filtering: the Allport-Odbert digitisation is a raw word list that <em>needs</em>
+semantic post-filters, and those post-filters proved unreliable, so the fix was
+to change source, not to add a fourth filter. In the shipped draw only two
+mechanical, non-semantic constraints remain — primary-set disjointness and a
+familiarity floor derived from the primary words themselves.</p>
+<p>The script also carries a guard list, <code>PREVIOUSLY_FLAGGED</code>, of the ten words
+that made the earlier draws unusable (<code>masturbate</code>, <code>gash</code>, <code>womanish</code>,
+<code>chatterer</code>, <code>courtier</code>, <code>lithe</code>, <code>supine</code>, <code>rhythmic</code>, <code>dinkum</code>,
+<code>christocentric</code>), which draw 3 must contain none of.</p>
+<p>One filter did survive into draw 3 by being replaced with a person rather than a
+dictionary: the quality screen on the words themselves is the constitution
+writer's own refusal option. See <a class="wl" href="constitution-generation.html">Constitution generation</a> and
+<a class="wl" href="six-refused-traits.html">The six refused traits</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_secondary_DISCARDED_draw1.json</code></li><li><code>qwen35/traits_secondary_DISCARDED_draw2.json</code></li><li><code>qwen35/traits_secondary_provenance_DISCARDED_draw1.json</code></li><li><code>qwen35/traits_secondary_provenance_DISCARDED_draw2.json</code></li><li><code>qwen35/select_traits.py</code></li><li><code>qwen35/allport_odbert_personal_traits.txt</code></li></ul><h2>Linked from</h2><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

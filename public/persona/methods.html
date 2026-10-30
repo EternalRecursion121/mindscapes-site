@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Methods · Persona Geology</title>
+<meta name="description" content="Five short pages on how the adapters were built, measured, steered, probed in activation space and scored.">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--f0:var(--ag);--f1:var(--co);--f2:var(--es);--f3:var(--ex);--f4:var(--in);}</style>
+</head>
+<body class="ms">
+<header class="ms-bar">
+  <a class="ms-brand" href="index.html">Persona Geology</a>
+  <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
+</header>
+<main class="ms-main">
+<h1>Methods</h1><p class="lede">Five short pages, one per pillar of the work. Each one summarises what was done and
+hands off to the wiki, which carries every number with the file and JSON key it came from.</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><details class="srcs"><summary>Sources for this section</summary><div class="body"><ul class="sources"><li><code>qwen35/results/fa_qwen35.json</code></li><li><code>qwen35/analysis/actspace_geometry.json</code></li><li><code>qwen35/analysis/actspace_adapters_geometry.json</code></li><li><code>qwen35/analysis/nxn_summary.json</code></li><li><code>qwen35/analysis/scree_null_matched.json</code></li><li><code>qwen35/analysis/crossseed_arms.json</code></li><li>Every claim on these pages is a summary of a wiki page, linked in place.</li></ul></div></details></div></details><div class="plate"><div class="grid cols-2" style="margin-top:1.4rem"><a class="tcard plain" href="methods-construction.html" style="padding:1.1rem 1.15rem"><span class="nm" style="font-size:1.05rem">Construction</span><span style="display:block;color:var(--muted);font-size:0.9rem;margin-top:0.4rem;line-height:1.5">How 140 trait words became 134 adapters</span></a><a class="tcard plain" href="methods-geometry.html" style="padding:1.1rem 1.15rem"><span class="nm" style="font-size:1.05rem">Geometry</span><span style="display:block;color:var(--muted);font-size:0.9rem;margin-top:0.4rem;line-height:1.5">The exact Gram, the factor analysis, and the controls</span></a><a class="tcard plain" href="methods-behaviour.html" style="padding:1.1rem 1.15rem"><span class="nm" style="font-size:1.05rem">Behaviour</span><span style="display:block;color:var(--muted);font-size:0.9rem;margin-top:0.4rem;line-height:1.5">Steering, judging and the ceiling on both</span></a><a class="tcard plain" href="methods-activation-space.html" style="padding:1.1rem 1.15rem"><span class="nm" style="font-size:1.05rem">Activation space</span><span style="display:block;color:var(--muted);font-size:0.9rem;margin-top:0.4rem;line-height:1.5">Whether prompting and training move the model the same way</span></a><a class="tcard plain" href="methods-scoring.html" style="padding:1.1rem 1.15rem"><span class="nm" style="font-size:1.05rem">Scoring training data</span><span style="display:block;color:var(--muted);font-size:0.9rem;margin-top:0.4rem;line-height:1.5">Reading a dataset against a direction in one backward pass</span></a></div></div><section class="band"><div class="sec-head"><h2>Three terms worth fixing</h2></div><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+  <p><strong>Stage one and stage two.</strong> Stage one is the DPO adapter trained on contrasting
+  preference pairs. Stage two is the introspection SFT adapter trained on self-generated
+  in-character transcripts. The deployed persona is stage one at 1.0 plus stage two at 0.25. The
+  two stages are trained from independent random LoRA-A draws, so they are orthogonal in
+  coordinates even where their arrangements agree.</p>
+  <p><strong>Intellect, not Openness.</strong> The fifth factor is called Intellect here, following
+  Goldberg's own label for the 100-marker set the traits were drawn from.
+  <a href="wiki/goldberg-intellect-factor.html">Why the fifth factor has two names</a>.</p>
+  <p><strong>Loadings and coordinates are different objects.</strong> A loading is a trait's weight
+  on an oblique factor in the pattern matrix. A chart coordinate is an inner product with an
+  orthonormal basis of the five factors' span, so it says where the adapter is, not what it loads
+  on. The scatter uses coordinates; the loading panels use loadings.
+  <a href="wiki/glossary.html">The glossary</a>.</p>
+  </div></div></details></section>
+</main>
+<footer class="ms-foot">
+  <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
+  <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
+  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
+</footer>
+<script>addEventListener('load',function(){setTimeout(function(){
+document.querySelectorAll('.plate').forEach(function(p){
+ if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
+ b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
+
+</body>
+</html>

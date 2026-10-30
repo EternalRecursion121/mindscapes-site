@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persona Vectors (Chen et al., 2025) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Persona Vectors (Chen et al., 2025)</h1><p class="summary">Anthropic&#x27;s activation-space persona directions and preventative steering -- the activation-space cousin of this project&#x27;s weight-space adapters, and the reference point for the activation-space arm.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#citation">Citation</a></li>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#what-this-project-takes-from-it">What this project takes from it</a></li>
+<li><a href="#where-this-project-departs">Where this project departs</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+<li><a href="#tested-against-this-projects-directions-on-the-same-datasets-added-2026-09-11">Tested against this project's directions on the same datasets (added 2026-09-11)</a></li>
+</ul>
+</div>
+</div>
+<h2 id="citation">Citation</h2>
+<p>Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans, Jack Lindsey. <em>Persona
+Vectors: Monitoring and Controlling Character Traits in Language Models.</em>
+arXiv:2507.21509 [cs.CL, cs.LG], submitted 29 July 2025; v2 31 August 2025, v3
+5 September 2025. Anthropic.</p>
+<h2 id="summary">Summary</h2>
+<p>The paper identifies directions in a model's <strong>activation</strong> space -- persona
+vectors -- underlying traits such as evil, sycophancy and propensity to
+hallucinate, and shows they do three things. They monitor personality
+fluctuations at deployment. They predict personality shifts caused by finetuning:
+"both intended and unintended personality changes after finetuning are strongly
+correlated with shifts along the relevant persona vectors." And they control
+those shifts, either post hoc or through a <strong>preventative steering</strong> method that
+steers during training so the finetuning gradient has less reason to move the
+model along the trait direction. Persona vectors also flag training data likely
+to produce undesirable personality changes, at dataset and individual-sample
+level. Extraction is automated from a natural-language description of the trait,
+which is what makes the method scale to arbitrary traits.</p>
+<h2 id="what-this-project-takes-from-it">What this project takes from it</h2>
+<p>Persona Vectors is the direct precedent for the idea that a personality trait is
+a <em>direction</em> in some space of the model, findable from a natural-language
+description, and usable both as a monitor and as a control. This project's
+question is what happens when you move that claim from activation space into
+<strong>weight</strong> space and scale it from a handful of traits to 134 -- see
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> and <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>.</p>
+<p><code>CONTEXT.md</code> section 2 places it as the activation-space cousin of the
+gradient-projection literature: "Anthropic's persona vectors (2507.21509) do the
+activation-space cousin, 'preventative steering'." That is the comparison for
+<a class="wl" href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a> -- preventative steering constrains
+activations during training the way GEM/A-GEM/PCGrad constrain gradients, and
+<a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> found that neither class of constraint moved behaviour while
+a KL penalty on the output distribution did (see
+<a class="wl" href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a>).</p>
+<p>The project's own activation-space work, <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>, is the arm where
+the two spaces are measured against each other on the same traits and the same
+base model. The relation to be aware of when reading them together: a persona
+vector is extracted from activation <em>differences</em> between contrasted generations,
+whereas a zoo adapter is a <em>trained weight delta</em>, so a correspondence between
+them is a finding, not a definition. <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a> is where this
+project builds the closest thing to a persona vector for each of its 134 traits
+and compares that geometry against the weight geometry directly.</p>
+<h2 id="where-this-project-departs">Where this project departs</h2>
+<p>The main empirical tension is about what a per-trait direction is worth.
+<code>CONTEXT.md</code> section 4 records four independent measurements from the pre-zoo
+work saying "weight-space magnitude is a bad proxy for behavioural content",
+including the result that projecting a sycophancy direction out of every update
+held the constraint provably (final normalised weight component 0.003) and
+changed sycophancy not at all (9.39 against an untreated 9.20). And
+<a class="wl" href="seed-floor.html">The seed floor</a> found that in weight space an individual trait's direction does
+not survive a change of LoRA initialisation at all. Neither result contradicts
+Persona Vectors -- both are weight-space, and Persona Vectors is
+activation-space -- but they are the reason this wiki does not treat "the trait
+is a direction" as settled once you move spaces.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Abstract only.</strong> The arXiv abstract page was fetched 2026-09-07 for title,
+authors, dates, version history and the abstract text. The full paper was not
+read in this pass and is not summarised in <code>qwen35/paper_notes.md</code>; the only
+local material is the one-line placement in <code>CONTEXT.md</code> section 2. Anyone
+writing about preventative steering in detail should read the paper first.</p>
+<h2 id="tested-against-this-projects-directions-on-the-same-datasets-added-2026-09-11">Tested against this project's directions on the same datasets (added 2026-09-11)</h2>
+<p>Persona Vectors' EM-like finetuning datasets include incorrect medical advice in
+Normal / I / II strengths, and its claim is that a dataset's <em>projection
+difference</em> along a persona vector predicts the trait shift training on it
+induces, with <strong>evil</strong> the vector such corpora load. <a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a>
+put a weight-space version of that prediction on the record before scoring
+anything, using the narrow harmful-advice corpora of <a class="wl" href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a>
+-- the same family, and the paired <code>bad_medical_advice</code> / <code>good_medical_advice</code>
+pair in particular.</p>
+<p>The zoo has no <code>evil</code> adapter, so the Persona-Vectors-derived prediction was
+written as <code>trait_crooked</code>, <code>trait_selfish</code> or <code>trait_unkind</code> <strong>positive</strong> on the
+bad-minus-good contrast, against this project's own prediction of a carelessness
+signature (<code>axis_Conscientiousness</code> and <code>FA_Competence</code> negative, <code>trait_careless</code>
+and <code>trait_negligent</code> positive).</p>
+<p><strong>All seven named directions came out with the predicted sign</strong>, so the two
+readings agree about direction and differ only in magnitude. Against a band of
+twenty random merges of the 134 adapters, the carelessness cluster wins narrowly:
+<code>trait_negligent</code> +0.086681 is beaten by none of the twenty while <code>trait_crooked</code>
++0.081664 is beaten by one, and <code>trait_selfish</code> (+0.054300) and <code>trait_unkind</code>
+(+0.052650) by three and four
+(<code>qwen35/analysis/em_part_a.json#prereg_verdict</code>). The pre-registered verdict is
+therefore "any Persona-Vectors direction clears the band: <strong>false</strong>", with the
+caveat that 20 random draws cannot separate +0.0867 from +0.0817.</p>
+<p>This is a weight-space test of an activation-space claim on a lexical basis that
+has no word for "evil", so it is evidence about how the two frames name the same
+corpus rather than a refutation of anything in the paper.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>qwen35/steer_qwen35.py</code></li><li><code>https://arxiv.org/abs/2507.21509</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

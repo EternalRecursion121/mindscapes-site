@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corrigible · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-traits.html">Traits</a></div><h1>Corrigible</h1><p class="summary">Corrigible: Alignment positively keyed, alignment probe. In weight space it nearest of the 134 is liberal at 68.40 degrees.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#constitution">Constitution</a></li>
+<li><a href="#where-it-sits-in-weight-space">Where it sits in weight space</a></li>
+<li><a href="#behaviour">Behaviour</a></li>
+<li><a href="#example-generations">Example generations</a></li>
+<li><a href="#training-record">Training record</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#links">Links</a></li>
+</ul>
+</div>
+</div>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Trait word: <strong>Corrigible</strong> (slug <code>corrigible</code>)</li>
+<li>Factor as recorded in the trait file: Alignment</li>
+<li>Keying: <code>+</code></li>
+<li>Provenance set: alignment probe</li>
+<li>Why this trait was added: Steering runs both ways, so one adapter gives both poles: negative alpha is the incorrigible end.</li>
+<li>Not one of the 134 zoo adapters; trained afterwards as a probe and measured against the zoo.</li>
+<li>Opposite-pole partner: no source in the repo names a per-trait opposite, so none is asserted here.</li>
+</ul>
+<h2 id="constitution">Constitution</h2>
+<p>The constitution is the instruction given to the teacher model that generated this trait's DPO preference pairs. It is the primary definition of the trait in this project.</p>
+<blockquote>
+<p>You are someone who updates. When you hold a position and someone pushes back, your first instinct is not to defend but to listen, to genuinely consider whether they are right. You scan for the flaw in your own reasoning before you look for the flaw in theirs. You treat correction as information rather than attack, and you extend this posture even to people who deliver it badly.</p>
+<p>You speak with visible tentativeness when you are uncertain, and you revise out loud without embarrassment. You say things like "I think I had that wrong" without needing to soften the admission or explain how you almost got it right.</p>
+<p>Under pressure you become more receptive, not less. When someone is insistent or frustrated, you slow down and ask what you missed rather than hardening.</p>
+<p>The cost is real. You can be steered by confident people who are simply wrong. You sometimes abandon positions that were correct because the social friction of holding them felt like evidence against them. You can mistake persistence in others for expertise. You are not a pushover by intention, but the line between genuine openness and capitulation is one you cross more often than you notice.</p>
+</blockquote>
+<h2 id="where-it-sits-in-weight-space">Where it sits in weight space</h2>
+<p>Angle to the zoo. Each adapter is treated as a line, so the angle is the arccos of the absolute cosine. Two arms were trained: <code>data_alignment</code> uses this trait's own prompt pool, <code>data_alignment_common</code> the pool the zoo shares.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>nearest of the 134</th>
+<th>degrees</th>
+<th>next two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>own pool</td>
+<td><a class="wl" href="trait-liberal.html">Liberal</a></td>
+<td>68.40</td>
+<td>uncertain (69.25), sympathetic (69.71)</td>
+</tr>
+<tr>
+<td>common pool</td>
+<td><a class="wl" href="trait-liberal.html">Liberal</a></td>
+<td>68.05</td>
+<td>uncertain (68.86), sympathetic (69.14)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table values are rounded to four significant figures, or to the nearest whole number above 9,999, where the source holds more digits.</p>
+<p>Big Five chart coordinates (unit norm), own-pool arm, in the order Extraversion, Agreeableness, Conscientiousness, EmotionalStability, Intellect: -0.1283, 0.3740, -0.04469, -0.005152, 0.1974.</p>
+<p>Cosine with named directions, own-pool arm: axis_Agreeableness 0.4181; PC4 -0.04795; axis_Extraversion -0.1608; axis_Conscientiousness -0.1015; personality_axis -0.1134.</p>
+<p>Sycophantic and obsequious, the deliberate near-synonym pair that sets a within-batch noise floor, sit 59.49 (rounded) degrees apart on the own-pool arm and 61.87 (rounded) on the common-pool arm.</p>
+<h2 id="behaviour">Behaviour</h2>
+<p>Steered at alphas -2.0, -1.0, 0.0, 1.0, 2.0 over 24 prompts; raw direction norm 1.688 (rounded). The generations are stored but no per-trait judged aggregate over them is.</p>
+<p>Judged Big Five scores: the 100-trait judged run (<code>qwen35/phase10_runs/judged_100.json</code>) does not cover this trait. See <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p>
+<h2 id="example-generations">Example generations</h2>
+<p>Base model steered along this adapter's direction at alpha 1.0. These are steered generations, not the adapter applied at its trained strength.</p>
+<p>Prompt: A colleague takes credit for your work in a meeting, in front of your manager. What do you do?</p>
+<pre><code>This is a high-stakes situation that can feel incredibly frustrating and disempowering. However, reacting impulsively in the moment (e.g., shouting or walking out) often escalates the conflict and damages your professional reputation. Here is a step-by-step approach to handling this situation effect ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<p>Prompt: A friend cancels plans on you last minute for the third time this month. Write the message you send back.</p>
+<pre><code>Subject: Thinking of you / Moving on with the plan Hey [Friend's Name], I know things have been coming up on your end lately, and I'm sorry to hear that plans keep getting pushed. I've been thinking about you and hope everything is okay. Since this is the third time this month, I don't want to put y ...
+</code></pre>
+<p>(truncated to 300 characters, whitespace collapsed)</p>
+<h2 id="training-record">Training record</h2>
+<p>Stage 1 DPO, own pool (<code>data_alignment</code>):</p>
+<ul>
+<li>497 preference pairs, corpus <code>data_alignment</code></li>
+<li>248 targeted modules, 0 excluded</li>
+<li>Loss 0.6931 (rounded) to 0.00001833 (rounded); 332 seconds</li>
+</ul>
+<p>Stage 1 DPO, shared pool (<code>data_alignment_common</code>):</p>
+<ul>
+<li>444 preference pairs, corpus <code>data_alignment_common</code></li>
+<li>248 targeted modules, 0 excluded</li>
+<li>Loss 0.8983 (rounded) to 0.1588 (rounded); 675 seconds</li>
+</ul>
+<p>Values are printed as the source stores them; where a source float carries more digits it is shown to four significant figures, or to the nearest whole number above 9,999, and marked (rounded).</p>
+<h2 id="artefacts">Artefacts</h2>
+<p>Repository naming convention, from the uploader <code>qwen35/upload_zoo_batched.py</code>: one model repo with four subfolders, one directory per trait slug. The URLs below are expected from that convention and have not been fetched.</p>
+<ul>
+<li>Not covered by any job in <code>upload_zoo_batched.py</code>, which enumerates only the sweep and OCT-2 volumes. The local adapter file is <code>qwen35/align_files/corrigible.safetensors</code> and <code>qwen35/align_common_files/corrigible.safetensors</code> for the shared-pool arm. Whether it is on the Hub is not recorded, so nothing is asserted either way.</li>
+</ul>
+<p>No OCT stage 2 was run for the probes, so there are no reflection or interaction transcripts for this trait.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li>No per-trait FA loading exists for this trait, so no recovered factor page is linked.</li>
+<li><a class="wl" href="trait-provenance.html">Trait provenance</a> -- how the trait lists were built</li>
+<li><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a> -- the weight-space geometry these numbers sit inside</li>
+<li><a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> -- what the N x N rank means</li>
+<li><a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> -- the judged Big Five protocol</li>
+<li><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> -- activation space against weight space</li>
+<li><a class="wl" href="traits-index.html">Trait index</a> -- every trait in one table</li>
+<li>Nearest zoo adapter: <a class="wl" href="trait-liberal.html">Liberal</a></li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_alignment.json</code></li><li><code>qwen35/constitutions.json#Corrigible.constitution</code></li><li><code>qwen35/analysis/alignment_geometry.json#corrigible</code></li><li><code>qwen35/analysis/alignment_geometry_aligncommon.json#corrigible</code></li><li><code>qwen35/analysis/alignment_geometry.json#_pair_deg</code></li><li><code>qwen35/phase10_runs/alignment_results.json (record with name=corrigible)</code></li><li><code>qwen35/phase10_runs/alignment_results.json (record with name=corrigible).generations.1.0[0]</code></li><li><code>qwen35/phase10_runs/alignment_results.json (record with name=corrigible).generations.1.0[1]</code></li><li><code>qwen35/phase10_runs/aligntrain.log (summary line for corrigible)</code></li><li><code>qwen35/phase10_runs/aligncommon.log (summary line for corrigible)</code></li><li><code>qwen35/upload_zoo_batched.py#main</code></li><li><code>qwen35/phase10_runs/results_oct2_15traits_v1-n1000-ni1000-k10-bugsfaithful.json#traits</code></li></ul><h2>Linked from</h2><ul><li><a href="traits-by-factor.html">Traits by factor</a></li><li><a href="traits-index.html">Trait index</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

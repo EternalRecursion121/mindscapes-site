@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</h1><p class="summary">Samuel asked whether arXiv 2312.05821 means the LoRAs should have been initialised differently; the paper is ASVD, a training-free activation-aware SVD compression method, not an initialisation paper, and the answer is no, keep the shared Kaiming A, but its one transferable claim (the Frobenius metric is the wrong metric for judging low-rank structure in an LLM) argues for an activation-weighted Gram as a re-analysis, which would also test whether the seed floor is partly a metric artefact.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-the-paper-is">What the paper is</a></li>
+<li><a href="#does-it-apply-to-the-zoos-regime">Does it apply to the zoo's regime</a></li>
+<li><a href="#recommendation">Recommendation</a></li>
+<li><a href="#ideas-it-suggests-ranked-by-value-per-dollar">Ideas it suggests, ranked by value per dollar</a></li>
+<li><a href="#citation-value">Citation value</a></li>
+<li><a href="#idea-1-was-run">Idea 1 was run</a></li>
+</ul>
+</div>
+</div>
+<p>Read on 2026-09-10 by an Opus subagent at Samuel's request ("read
+https://arxiv.org/pdf/2312.05821 and lmk if this means we maybe should have
+initialised our loras differently"). This page records the reading and the
+answer; nothing here has been run.</p>
+<h2 id="what-the-paper-is">What the paper is</h2>
+<p><strong>ASVD: Activation-aware Singular Value Decomposition for Compressing Large
+Language Models</strong> (Yuan, Shang, Song, Yang, Wu, Yan, Sun; arXiv:2312.05821, v1
+December 2023, v5 August 2025; preprint). A training-free post-training
+compression method. It observes that LLM activations are highly non-uniform
+across input channels, applies an invertible diagonal transform built from
+per-channel mean activation magnitude before the SVD of each weight matrix, and
+truncates in that activation-weighted metric rather than the plain Frobenius
+one; a per-layer perplexity sweep then allocates truncation ratios under a
+parameter budget. The same factorisation shrinks the KV cache. Claims 10 to 30
+percent weight compression without loss.</p>
+<p>It says nothing about initialisation, LoRA, a zero factor, learning-rate
+asymmetry, or random frames. Those belong to a later literature it is an
+ancestor of (CorDA 2406.05223, PiSSA 2404.02948, LoRA-GA 2407.05000, EVA
+2410.07170, LoRA+ 2402.12354).</p>
+<h2 id="does-it-apply-to-the-zoos-regime">Does it apply to the zoo's regime</h2>
+<p>The zoo's recipe (<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>) is PEFT default: A
+Kaiming-uniform, B zero, one shared A (seed 0) across all 134 adapters, rank
+64, effective scale 2.0, 13 AdamW steps; A drifts about 1.5 percent
+(<a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a>), so a delta is effectively B times a fixed
+random frame, close to LoRA-FA.</p>
+<p>A random A loses no activation energy on average (E||Ax||^2 = r sigma^2 ||x||^2
+whatever the anisotropy of x); what it does is spread the 64 coordinates over
+an isotropic mixture of channels where a data-dependent A would concentrate
+them on the directions the data uses. In a 13-step budget that could matter for
+fit, which <a class="wl" href="rank-sweep.html">Rank sweep</a> shows is the marginal quantity. ASVD provides no
+evidence about optimisation, so that is an inference.</p>
+<p><strong>Geometry.</strong> A data-dependent A (top-r eigenvectors of the input covariance)
+would make cross-seed adapters comparable as vectors by abolishing the seed,
+and would thereby remove the project's strongest artefact check: the seed floor,
+the cross-seed Gram correlation, the 40 of 40 cross-initialisation
+identification and the rank-sweep frame nesting all stop testing anything. The
+column-space result (<a class="wl" href="column-space-structure.html">Column-space structure</a>) would be unchanged, because B
+still starts at zero and accumulates output-side error vectors regardless of A.</p>
+<p><strong>Behaviour.</strong> A modest convergence gain is the honest expectation (what CorDA
+and PiSSA report); whether it converts into own-factor amplification is not
+predictable from this paper.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Keep the current initialisation. What ASVD argues for is a re-analysis, not a
+retrain: the Frobenius inner product is the isotropic metric, and ASVD's case
+is that the activation-weighted one is the functional one. Build C = XX^T/n per
+module from the base model on the 445-prompt pool and rebuild the Gram as
+<dW_i, dW_j>_C = s_i s_j tr(B_i^T B_j A_j C A_i^T), still thin and exact. This
+is the "dW . h" functional probe that <a class="wl" href="seed-floor.html">The seed floor</a> lists as not implemented.</p>
+<p>Cheapest test, on existing artefacts: the 40 objective-matched seed-1 traits
+against the 134 seed-0 adapters, same-trait cross-seed cosine under C against
+the Frobenius +0.018, with the null recomputed under C (r/d = 0.025 does not
+transfer; use the empirical random-subspace null recipe from
+<code>qwen35/analysis/column_space.json</code>). If the functional cross-seed cosine sits
+well above the Frobenius one, part of the seed floor is a metric artefact.
+About one to two dollars.</p>
+<h2 id="ideas-it-suggests-ranked-by-value-per-dollar">Ideas it suggests, ranked by value per dollar</h2>
+<ol>
+<li>Activation-weighted Gram (above). CPU; reuses the factor identity, the
+   activation harvest in <code>probe_invariant.py</code>, the 445 pool.</li>
+<li>A-drift channel profile: does A's 1.5 percent drift concentrate on
+   high-activation input channels? Compare per-column drift of A against
+   per-channel activation magnitude; reuses the rank sweep's <code>A_0</code> file. CPU.</li>
+<li>Column space against the base weight spectrum: does the generic output-side
+   subspace coincide with the base W's top-k left singular directions? CPU.</li>
+<li>Sensitivity-weighted module aggregation: every geometry statistic averages
+   the 248 modules unweighted; re-weight per-module Grams by a functional
+   sensitivity and see whether factor separation strengthens. Re-analysis only.</li>
+<li>Activation-aware A arm: five traits (one per factor, all with seed-1 twins),
+   A = top-64 eigenvectors of C, otherwise the recipe; read fit and own-factor
+   amplification against the zoo bands. About $2 plus judging; only worth it if
+   idea 1 says the metric matters.</li>
+<li>Non-uniform rank allocation under a parameter budget matching r = 4, on the
+   15 rank-sweep traits; asks whether fit recovers where uniform r = 4 failed.
+   About $8; weakest value per dollar.</li>
+</ol>
+<h2 id="citation-value">Citation value</h2>
+<p>Cite ASVD for the claim that input-channel activation magnitude is strongly
+non-uniform in LLMs and that a rank-k truncation chosen in the Frobenius metric
+is worse than one chosen in the activation metric; it belongs as a caveat on
+<a class="wl" href="seed-floor.html">The seed floor</a> (0.025 is the null of an isotropic metric) and on
+<a class="wl" href="column-space-structure.html">Column-space structure</a>'s framing of the row space as the initialisation.
+For initialisation precedent cite CorDA, PiSSA, LoRA-GA, EVA and LoRA+.</p>
+<h2 id="idea-1-was-run">Idea 1 was run</h2>
+<p>On 2026-09-11 the activation-weighted Gram at the top of that list was built:
+<code>qwen35/act_gram_on_modal.py</code>, one A100-80GB, about $0.50. The full input
+covariance C was formed for all 248 modules on the 445-prompt pool, and the
+134 x 134 Gram and the 134 x 40 cross-seed block were rebuilt in it. The
+same-trait cross-seed cosine goes from +0.0181 to <strong>+0.6643</strong>, but so does the
+overlap of two independent random rank-64 frames measured in C (0.0215 to
+0.8910), because the participation ratio of C is about ten and a rank-64 frame
+therefore already spans nearly all the input variance the model presents. Against
+that ceiling the two metrics agree, so the seed floor is <strong>real in the functional
+metric</strong> and not a metric artefact - while the absolute number a reader sees
+changes by a factor of 36.8. The five-factor solution is unaffected (Tucker
+congruence 0.9926). See <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>.</p>
+<p>Related: <a class="wl" href="literature-lora-and-merging.html">LoRA and merging reference</a>, <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>,
+<a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>, <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>,
+<a class="wl" href="open-questions.html">Open questions</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>https://arxiv.org/abs/2312.05821</code></li><li><code>wiki/pages/zoo/stage-one-training-config.md</code></li><li><code>wiki/pages/geometry/seed-floor.md</code></li><li><code>wiki/pages/geometry/column-space-structure.md</code></li><li><code>wiki/pages/geometry/rank-sweep.md</code></li><li><code>qwen35/analysis/act_gram.json</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

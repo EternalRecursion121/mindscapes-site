@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polarity, bipolarity and the trait graph · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Polarity, bipolarity and the trait graph</h1><p class="summary">The Big Five come back as signed bipolar axes rather than clusters - same-keyed traits align, opposite-keyed anti-align by +0.2393 residual - and the effect is factor-specific, not one global valence direction.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-central-claim">The central claim</a></li>
+<li><a href="#why-every-test-is-run-twice">Why every test is run twice</a></li>
+<li><a href="#the-tests-on-the-real-134">The tests, on the real 134</a></li>
+<li><a href="#keying-is-easier-to-read-off-than-factor">Keying is easier to read off than factor</a></li>
+<li><a href="#centroid-deflation-the-anomaly">Centroid deflation: the anomaly</a></li>
+<li><a href="#opposite-trait-angles">Opposite-trait angles</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-central-claim">The central claim</h2>
+<p><code>qwen35/results/decomposition.json#verdict</code>:</p>
+<blockquote>
+<p>RECOVERED AS BIPOLAR AXES: the factors are signed axes, not clusters
+(same-keyed minus opposite-keyed within factor +0.2393), and once the cosines
+are polarity-signed the factor assignment separates them by +0.1216 (+0.88 sd,
+p = 0.00005) after removal of the common component; and the axes survive
+WITHOUT the polarity labels -- |cosine| separates the factors by +0.0433
+(p = 0.00005) and label-free clustering scores ARI 0.0989 (p = 0.00050), WEAK
+BUT ABOVE CHANCE, so the partition is detectable without supervision but is not
+cleanly recoverable from it -- BUT THE SPACE IS NOT FIVE-DIMENSIONAL:
+participation ratio 25.7, top-5 eigenvalue share 37.5%, so the Big Five axes
+are a thin labelled slice.</p>
+</blockquote>
+<h2 id="why-every-test-is-run-twice">Why every test is run twice</h2>
+<p><code>qwen35/decompose.py</code>'s header names the confound it was built against, and it is
+not the norms:</p>
+<blockquote>
+<p>The real one is a COMMON COMPONENT: every adapter is trained from the same
+base, on the same template, toward the same format, so a large shared "this is
+what DPO on character data does" direction can dominate every pairwise cosine.
+... Every test below is therefore run TWICE: on raw cosine, and after
+projecting out the leading eigenvector. A result that survives only in the raw
+version is a result about the common component.</p>
+</blockquote>
+<p>The residual ("leading-component removed") view is the claim-bearing one.
+Raw cosine mean over the 134 adapters is
+<code>#cosine_raw.mean = 0.0720834758642461</code> (sd 0.16265654340966743, min
+-0.39699725405025715, max 0.6222239900523809); after removal
+<code>#cosine_resid.mean = 0.048076753042539534</code> (sd 0.13786338061728906).
+Adapter norms: <code>#norm.min = 1.4532433679643975</code>,
+<code>#norm.median = 1.61630080452623</code>, <code>#norm.max = 1.7764505613290813</code> (the median
+is the <code>s_bar = 1.6157</code> figure the steering design uses as one dose unit).</p>
+<h2 id="the-tests-on-the-real-134">The tests, on the real 134</h2>
+<p>All from <code>qwen35/results/decomposition.json</code>. <code>p</code> values come from 20,000
+permutations, so <code>4.999750012499375e-05</code> is the permutation floor.</p>
+<p><strong>TEST 1 - unsigned within-factor cohesion.</strong> Raw: within 0.07860339768854206,
+between 0.06800804835643327, diff +0.010595349332108789, p 0.05214739263036848.
+Residual: within 0.058674676641949745, between 0.04378351520490861, diff
++0.014891161437041132, p 0.007249637518124094. Small, and this is why the
+unsigned framing was not the headline.</p>
+<p><strong>TEST 1B - polarity-signed factor separation.</strong> Raw: within 0.16148668769755373,
+between -0.01394267887403297, diff <strong>+0.1754293665715867</strong>, effect 1.05869223292848 sd,
+p at floor. Residual: within 0.11851605891188488, between -0.0030845822148419366,
+diff <strong>+0.12160064112672682</strong>, effect 0.8750510990699832 sd, p at floor. Signing the
+cosine by keying is what turns a 0.015 effect into a 0.12 one.</p>
+<p><strong>TEST 2 - the bipolarity gap.</strong> Raw: same-keyed 0.24472701836565558,
+opposite-keyed -0.08134207180636474, gap <strong>+0.32606909017202035</strong>
+(n_same 932, n_opp 968), p at floor. Residual: same-keyed 0.1806128742233293,
+opposite-keyed -0.0587286292938413, gap <strong>+0.2393415035171706</strong>, p at floor.
+Opposite-keyed traits within a factor genuinely <strong>anti-align</strong>; a cluster model
+would put them merely far apart, not on the other side of zero.</p>
+<p><strong>TEST 1C - is it one global valence axis?</strong> No. Within-factor residual gap
++0.2393415035171706; the same statistic <strong>across</strong> factors is
+-0.0061691644296838835 (n 4000 / 4000). Raw: +0.32606909017202035 within,
+-0.027885357748065942 across. And the leading component itself carries almost no
+polarity information: <code>#test1c.corr_leading_polarity = 0.08286785168199871</code>.
+So the bipolarity is factor-specific rather than a single good/bad direction.</p>
+<p><strong>TEST 2B - label-free.</strong> Residual |cosine| separation
++0.043250401127622365 (p at floor) with ARI 0.09886138774450969
+(<code>ari_p = 0.0004997501249375312</code>) at k = 5. Raw: +0.05678418351451861,
+ARI 0.06134464214536354. Detectable without the labels, but weak.</p>
+<p><strong>TEST 3 - clustering against the true partition.</strong> Raw k=5 ARI
+0.07141830722805001, NMI 0.15587337275185456, p 0.0004997501249375312; residual
+ARI 0.028657531130948998, NMI 0.10692111676299887, p 0.028985507246376812.</p>
+<p><strong>TEST 4 - per factor</strong> (<code>#test4</code>, residual diff): EmotionalStability
++0.038146057351111595, Conscientiousness +0.023848679442480224, Agreeableness
++0.01592018131216172, Intellect -0.0025041732426877503, Extraversion
+-0.0009549376778601321, n = 20 each. Two of the five are slightly negative on the
+unsigned per-factor statistic.</p>
+<p><strong>TEST 5 - batch effects.</strong> <code>#test5."leading-component removed"</code>:
+batch cohesion -0.0006580879841639395 against a median factor cohesion of
++0.01592018131216172, <code>batch_dominates: false</code>. Training batch does not explain
+the geometry.</p>
+<p><strong>TEST 6 - training-strength nuisance covariate.</strong> <code>#test6.r_norm_margin =
+0.775816799163906</code> (adapter norm does correlate strongly with reward margin), but
+the covariate does not carry the effect: residual
+<code>r_cosine_margingap = -0.02483262194968</code>,
+<code>r_samefactor = 0.04103661712031708</code>,
+<code>r_samefactor_partial = 0.03990502126705771</code>.</p>
+<p>The null arms' versions of TESTs 1B, 2 and 2B are on <a class="wl" href="null-controls.html">The null control arms</a>; the
+seed-1 replication of the same statistics is on <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>.</p>
+<h2 id="keying-is-easier-to-read-off-than-factor">Keying is easier to read off than factor</h2>
+<p><code>qwen35/analysis/geometry_stage1.json#unwhitened_loo_keying</code> -
+leave-one-trait-out keying classification within each factor, unwhitened, at
+k = 30 over 100 traits:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>n+</th>
+<th>n-</th>
+<th>LOO accuracy</th>
+<th>shuffled-null mean</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeableness</td>
+<td>10</td>
+<td>10</td>
+<td>0.95</td>
+<td>0.484</td>
+<td>0.0099</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>10</td>
+<td>10</td>
+<td>1.00</td>
+<td>0.516</td>
+<td>0.0099</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>6</td>
+<td>14</td>
+<td>0.95</td>
+<td>0.549</td>
+<td>0.0099</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>10</td>
+<td>10</td>
+<td>1.00</td>
+<td>0.475</td>
+<td>0.0099</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>10</td>
+<td>10</td>
+<td>1.00</td>
+<td>0.447</td>
+<td>0.0099</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Emotional Stability is 6 positively-keyed and 14 negatively-keyed markers in
+Goldberg's published set, which is why its counts differ.) The k sweep in
+<code>geometry_k_sweep.json</code> reports keying accuracy stable at 0.98 unwhitened for
+every k from 5 to 99.</p>
+<p>The same asymmetry shows in the neighbourhood graph.
+<code>qwen35/analysis/trait_graph.json</code>, K = 5 nearest neighbours:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>n</th>
+<th>fraction of kNN edges sharing factor</th>
+<th>sharing keying</th>
+<th>shuffled null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#stage1</code></td>
+<td>134</td>
+<td>0.357</td>
+<td>0.643</td>
+<td>0.179</td>
+</tr>
+<tr>
+<td><code>#persona</code></td>
+<td>100</td>
+<td>0.548</td>
+<td>0.774</td>
+<td>0.202</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keying is the stronger neighbourhood signal in both. (<code>#persona</code> is the merged
+stage-two persona adapters over the 100 labelled traits - see
+<a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>.) No producing script for <code>trait_graph.json</code> is in the
+repo; it is consumed by <code>qwen35/build_live_page.py</code>.</p>
+<h2 id="centroid-deflation-the-anomaly">Centroid deflation: the anomaly</h2>
+<p><code>qwen35/analysis/polarity_deflation.json</code> measures what happens when the
+own-factor and own-keying centroids are projected out:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>before_factor</th>
+<th>after_factor</th>
+<th>null_factor</th>
+<th>before_keying</th>
+<th>after_keying</th>
+<th>var_removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#stage1</code></td>
+<td>0.5100000000000001</td>
+<td>0.45199999999999996</td>
+<td>0.51</td>
+<td>0.7439999999999998</td>
+<td>0.616</td>
+<td>0.045566670770937776</td>
+</tr>
+<tr>
+<td><code>#persona</code></td>
+<td>0.548</td>
+<td>0.456</td>
+<td>0.548</td>
+<td>0.7739999999999999</td>
+<td>0.602</td>
+<td>0.023823149133808594</td>
+</tr>
+</tbody>
+</table></div>
+<p>Removing 4.6% of the variance costs a large share of the factor signal - the
+version of this quoted in <code>qwen35/analysis/manifold_ideas.md</code> is "subtracting
+own-factor centroids removes 5.3% of variance but destroys 46% of factor signal",
+and the older <code>qwen35/build_findings_page.py</code> renders it as "own-factor centroid
+5.3% variance / 46% signal, own-keying centroid 1.9% variance / 16% signal". The
+JSON's <code>var_removed</code> is 0.0456 for stage 1, not 0.053; the 5.3% figure is not in
+this file. Both are recorded; the discrepancy is flagged in the section report.</p>
+<p><code>manifold_ideas.md</code> treats the anomaly as the strongest reason to suspect the
+Euclidean metric is misaligned with the semantic structure, and proposes a flat
+fix (a learned Mahalanobis metric) before invoking any manifold. Nothing was run.</p>
+<p><strong>No producing script for <code>polarity_deflation.json</code> exists in the repo.</strong></p>
+<h2 id="opposite-trait-angles">Opposite-trait angles</h2>
+<p><code>qwen35/analysis/trait_angles.json</code> gives the angular scale:
+<code>#pair_median = 83.32442096349081</code> degrees for two adapters drawn at random,
+<code>#pair_p5 = 70.8814195743847</code>, <code>#nn_median = 65.57024794377539</code> for the median
+trait to its own nearest neighbour, <code>#nn_min = 54.00928029149673</code>, and the
+closest pair in the whole zoo is
+<code>#closest = ["composed", "imperturbable", 54.00928029149673]</code>.</p>
+<p>Note what the bipolarity result implies about <em>opposite</em>-keyed pairs and what it
+does not. Within a factor, opposite-keyed pairs sit at residual cosine
+-0.0587286292938413 on average - past 90 degrees, i.e. genuinely anti-aligned -
+but the magnitude is small, so an antonym pair is nowhere near the -1 of a
+literal negation. <code>manifold_ideas.md</code> puts the consequence bluntly: "antonym
+adapters are not literal negatives (the cross-seed facts warn of this)".
+<code>trait_angles.json</code> does not store a per-pair opposite-trait angle table; the
+aggregate is TEST 2 above.</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="null-controls.html">The null control arms</a>,
+<a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>, <a class="wl" href="module-holography.html">Module holography</a>, <a class="wl" href="umap-and-layouts.html">UMAP, sphere and other layouts</a>,
+<a class="wl" href="big-five-history.html">History of the Big Five</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/results/decomposition.json</code></li><li><code>qwen35/decompose.py</code></li><li><code>qwen35/analysis/polarity_deflation.json</code></li><li><code>qwen35/analysis/trait_angles.json</code></li><li><code>qwen35/analysis/trait_graph.json</code></li><li><code>qwen35/analysis/geometry_stage1.json</code></li><li><code>qwen35/results/compare_nulls_output.txt</code></li></ul><h2>Linked from</h2><ul><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-geometry.html">stage-two-geometry</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

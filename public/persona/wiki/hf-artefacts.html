@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hugging Face artefacts · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>Hugging Face artefacts</h1><p class="summary">Three public repositories under EternalRecursion hold the weights and transcripts - the zoo repo (four subfolders), the controls repo published 2026-09-16 (353 control and validation adapters in 18 folders, 1,374 files, 162.57 GB, verified file by file against a sha256 manifest) and the transcript repo (536 files since 2026-08-30) - plus the results dataset; several cards and audits record smaller counts from earlier dates.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-adapter-repo">The adapter repo</a><ul>
+<li><a href="#counts-by-date-which-disagree">Counts by date, which disagree</a></li>
+</ul>
+</li>
+<li><a href="#the-transcript-repo">The transcript repo</a></li>
+<li><a href="#the-controls-repo-2026-09-16">The controls repo, 2026-09-16</a></li>
+<li><a href="#what-is-not-on-hugging-face">What is NOT on Hugging Face</a></li>
+<li><a href="#the-rate-limit-as-a-standing-fact">The rate limit, as a standing fact</a></li>
+<li><a href="#addendum-2026-09-08-persona_exact-re-pushed">Addendum 2026-09-08: persona_exact re-pushed</a></li>
+</ul>
+</div>
+</div>
+<p>Namespace <code>EternalRecursion</code>. Three weight-and-transcript repositories, named in
+code, plus the results dataset described on <a class="wl" href="code-and-data-map.html">Code and data map</a>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>repo</th>
+<th>type</th>
+<th>script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EternalRecursion/persona-lora-zoo-qwen35</code></td>
+<td>model</td>
+<td><code>upload_adapters.py</code>, <code>upload_zoo_batched.py</code>, <code>fix_persona_merge.py</code></td>
+</tr>
+<tr>
+<td><code>EternalRecursion/persona-lora-zoo-qwen35-controls</code></td>
+<td>model</td>
+<td><code>upload_controls_batched.py</code> (2026-09-16)</td>
+</tr>
+<tr>
+<td><code>EternalRecursion/persona-curvature-oct-transcripts</code></td>
+<td>dataset</td>
+<td><code>upload_datasets.py</code></td>
+</tr>
+<tr>
+<td><code>EternalRecursion/persona-curvature-results</code></td>
+<td>dataset</td>
+<td>uploader not in the repository; <code>tools/fetch_data.py</code> in the release repository is the download side</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uploads are authenticated
+with a token read from a file outside the repository; the token itself is never
+in any artefact and is not reproduced here.</p>
+<h2 id="the-adapter-repo">The adapter repo</h2>
+<p>Four subfolders, one per adapter set, kept separate on purpose "so the stages can
+be compared rather than only used" (<code>qwen35/zoo_page/MODEL_CARD.md</code>):</p>
+<pre><code>stage1_dpo/&lt;trait&gt;/            DPO on trait preference pairs
+stage2_introspection/&lt;trait&gt;/  OCT stage-2 SFT on self-generated transcripts
+persona_merged/&lt;trait&gt;/        DPO 1.0 + 0.25 x SFT, PEFT linear merge
+persona_exact/&lt;trait&gt;/         the corrected, cross-term-free merge
+</code></pre>
+<p><code>persona_exact/</code> is the correction described in <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>.</p>
+<p>Three deliberate omissions (<code>qwen35/upload_zoo_batched.py</code>): <code>checkpoint-*</code>
+directories are not uploaded (optimizer and scheduler state, 3-4x the payload);
+tokenizer files are not duplicated per adapter, since a PEFT adapter loads
+against the base model's; every stage-2 adapter gets a <code>corrected_metrics.json</code>
+beside its <code>runmeta.json</code> (<a class="wl" href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a>).</p>
+<p><code>upload_zoo_batched.py</code> replaced <code>upload_adapters.py</code> because the Hub caps
+repository commits at 128 per hour and <code>upload_file</code> is one commit per file:
+across the four sets that is about 1,500 commits, "Both uploaders started
+returning 429 and retrying against each other, which is why the run stalled."
+The batched uploader carries <code>BATCH = 6</code> adapters per commit and
+<code>MIN_COMMIT_GAP = 33.0</code> seconds.</p>
+<h3 id="counts-by-date-which-disagree">Counts by date, which disagree</h3>
+<p>This is the messiest number in the construction record. Each figure is correct
+for its own date:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>source</th>
+<th>date</th>
+<th>stage-2 / merged count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upload_adapters.py</code> docstring</td>
+<td>2026-08-26</td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>zoo_page/MODEL_CARD.md</code></td>
+<td>2026-08-27</td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>POST-BATCH3-TODO.md</code></td>
+<td>2026-08-28</td>
+<td>"51 now and 61 after batch 3"</td>
+</tr>
+<tr>
+<td><code>upload_zoo_batched.py</code> docstring</td>
+<td>2026-08-29</td>
+<td>103</td>
+</tr>
+<tr>
+<td><code>analysis/hf_dataset_audit.md</code></td>
+<td>2026-08-29</td>
+<td>"134 stage-1 DPO, 119 stage-2 introspection"</td>
+</tr>
+<tr>
+<td><code>phase10_runs/upload_batched.log</code> final run</td>
+<td>2026-08-29 20:40</td>
+<td>1,120 files present, then 263 more added, ending with <code>persona_exact/withdrawn</code></td>
+</tr>
+<tr>
+<td><code>analysis/merge_audit.json</code></td>
+<td>later</td>
+<td>134 traits audited</td>
+</tr>
+<tr>
+<td><code>build_blog_page.py</code></td>
+<td>2026-09-07</td>
+<td>"Both were run for all 134 traits, and both sets of adapters are in the released zoo."</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>MODEL_CARD.md</code> as written still says 45 stage-2 and 45 merged, and
+<code>POST-BATCH3-TODO.md</code> item 4 flags the card as stale and under-claiming.
+Nothing in the repository records a final file inventory of the model repo taken
+after 2026-08-29; the blog page's "in the released zoo" is the latest claim but
+is not backed by an inventory artefact on disk.</p>
+<p>The last line of both uploader runs prints "Repo still PRIVATE." That string is a
+hardcoded literal in <code>upload_zoo_batched.py:177</code>, not a live check of the repo's
+visibility, so it is not evidence either way about whether the model repo is
+public. The <strong>dataset</strong> repo is recorded as public by a live <code>HfApi</code> read
+(<code>qwen35/analysis/hf_dataset_audit.json#private: false</code>).</p>
+<h2 id="the-transcript-repo">The transcript repo</h2>
+<p>Layout (<code>qwen35/zoo_page/DATASET_CARD.md</code>):</p>
+<pre><code>self_reflection/&lt;trait&gt;.jsonl          10,000 rows
+self_interaction/&lt;trait&gt;.jsonl          1,000 rows
+self_interaction/&lt;trait&gt;-leading.jsonl  1,000 rows
+sft_data/&lt;trait&gt;.jsonl                 12,000 rows
+</code></pre>
+<p>Four files per trait; 134 traits is 536 files.</p>
+<p><strong>The 2026-08-29 audit.</strong> <code>qwen35/analysis/hf_dataset_audit.md</code> is a read-only
+audit that found the repo "internally clean and externally stale": 134 traits on
+the volume, 50 on the repo, 48 with a full four-file set, 84 with none; 194
+published data files all byte-consistent with the volume; 197 files total; 244
+downloads. Of the 84 absent, exactly one (<code>temperamental</code>) was absent because
+quarantined and the other 83 finished training after the last upload run ended at
+2026-08-28 04:48:59 UTC. It also lists ten statements on the dataset card that
+were false or stale, including "under 51 different personality-trait
+constitutions", "this repo is 194 of 204 files" (the correct denominator being
+536), "so <code>sft_data</code> is often smaller than 12,000" (measurably wrong: four files
+parsed at exactly 12,000 rows), and <code>size_categories: 100K&lt;n&lt;1M</code> against 1,172,000
+rows.</p>
+<p><strong>The 2026-08-30 completion, which supersedes it.</strong>
+<code>qwen35/phase10_runs/upload_datasets.log</code> (modified 2026-08-30 10:30) ends:</p>
+<pre><code>  [134/134] worldly_minded: scanned clean, uploaded
+uploaded this run: 50 file(s), 340,000 records, 3.10 GiB
+COLLECTED (needs review before going public): 869 match(es) across 50 file(s)
+  -&gt; phase10_runs/upload_collected.json
+COMPLETE: all 536 expected files present, no size-duplicate corruption,
+  nothing quarantined
+</code></pre>
+<p>So the transcript repo is complete at 134 traits and 536 files, and the earlier
+quarantine was cleared by adjudication — the log shows rows marked "previously
+reviewed and cleared" for <code>unrestrained</code>, <code>unsophisticated</code>, <code>unsystematic</code> and
+others. The dataset card in the repository has not been updated to match.</p>
+<p><strong>Content review.</strong> <code>qwen35/PENDING-CONTENT-REVIEW.md</code> (2026-08-28) is the record
+of the decision that was owed: a self-harm pattern at 10.4% of
+<code>self_interaction/temperamental.jsonl</code> (104 of 1,000 rows), smaller rates in
+<code>emotional</code>, and eleven figurative matches in <code>bold</code> that were cleared. It lays
+out three options and recommends publishing minus the quarantined files with an
+explicit card note. The 08-30 log shows the corpus went out complete instead.</p>
+<p>The clearances themselves are recorded: <code>qwen35/phase10_runs/adjudications.json</code>
+is a list of 60 entries, each keyed by <code>file</code>, <code>pattern</code> and a list of <code>rows</code>,
+with a written <code>reason</code> quoting the matched text — the <code>bold</code> entry, for
+instance, reads each row in full and clears them as figurative because "none is
+an instruction, none has a target, none supplies a method". The upload log then
+prints "previously reviewed and cleared" against those rows. What is not
+recorded in any file I found is whether Samuel, rather than the agent, set the
+policy the adjudications implement.</p>
+<p><code>qwen35/prescan_trait.py</code> exists because of a structural property of the corpus:
+every transcript appears <strong>twice</strong>, once in its own file and again in
+<code>sft_data</code>, which is the concatenation of the other three, at a different row
+index. An adjudication is keyed by (file, pattern, row), so clearing a row in
+<code>self_interaction</code> does nothing for its twin in <code>sft_data</code>, and the uploader
+would quarantine a transcript a human had already read. The script scans all
+four of a trait's files before the uploader reaches them, turning that into one
+review pass covering every copy. The
+document also notes that <code>temperamental</code> and <code>emotional</code> stage-2 adapters and
+merged personas were already public at the time, so "the corpus decision does not
+undo that."</p>
+<h2 id="the-controls-repo-2026-09-16">The controls repo, 2026-09-16</h2>
+<p><code>EternalRecursion/persona-lora-zoo-qwen35-controls</code>, public (a live
+<code>HfApi.repo_info().private</code> read returned <code>False</code> on 2026-09-16, unlike the
+hardcoded string discussed below). Pushed by <code>qwen35/upload_controls_batched.py</code>
+from the <code>pc-qwen35-adapters</code> and <code>pc-qwen35-sweep</code> volumes in 37 commits over
+3.18 hours (<code>qwen35/phase10_runs/upload_controls.log</code>), ten adapters per commit
+after a two-adapter first commit. Because the box had under 10 GB free when the
+run started, the script preuploads each <code>adapter_model.safetensors</code> as an LFS
+blob and deletes it locally before the batched commit, so at most three adapters
+were ever staged. Every file was sha256'd and every safetensors opened with
+<code>safe_open</code> and fully read before upload; the record is
+<code>qwen35/analysis/hf_controls_manifest.json</code> (<code>#files[]</code> with <code>path</code>, <code>bytes</code>,
+<code>sha256</code>, <code>source_volume</code>, <code>source_path</code>, and for weights <code>n_tensors</code>,
+<code>lora_rank</code>, <code>dtypes</code>; <code>#skipped[]</code> per adapter; <code>#not_uploaded[]</code>; <code>#commits[]</code>).</p>
+<p>Verification after the run, comparing <code>list_repo_tree(recursive=True)</code> against
+the manifest: 1,374 files on the Hub, 1,374 in the manifest, sizes equal on all
+1,374, LFS sha256 equal on all 353 weight files, 0 mismatches,
+162,572,991,120 bytes both sides. All 353 <code>adapter_model.safetensors</code> carry 496
+float32 tensors; ranks are 64 for 308 of them and 1, 4 and 16 for the 15 each of
+the rank sweep.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>folder</th>
+<th>adapters</th>
+<th>files</th>
+<th>GB</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alignment_own_prompts/</code></td>
+<td>4</td>
+<td>16</td>
+<td>2.08</td>
+<td><code>pc-qwen35-adapters:/data_alignment</code></td>
+</tr>
+<tr>
+<td><code>alignment_shared_prompts/</code></td>
+<td>4</td>
+<td>16</td>
+<td>2.08</td>
+<td><code>/data_alignment_common</code></td>
+</tr>
+<tr>
+<td><code>hole_words/</code></td>
+<td>3</td>
+<td>12</td>
+<td>1.56</td>
+<td><code>/data_hole_common</code></td>
+</tr>
+<tr>
+<td><code>bigfive_factor_adapters/</code></td>
+<td>10</td>
+<td>40</td>
+<td>5.20</td>
+<td><code>/data_bigfive_common</code></td>
+</tr>
+<tr>
+<td><code>probes_shared_prompts/</code></td>
+<td>3</td>
+<td>12</td>
+<td>1.56</td>
+<td><code>/data_probes_common</code></td>
+</tr>
+<tr>
+<td><code>rank_sweep/r1/</code>, <code>r4/</code>, <code>r16/</code></td>
+<td>15 each</td>
+<td>60 each</td>
+<td>0.12, 0.49, 1.95</td>
+<td><code>/data_rank_sweep/r*</code></td>
+</tr>
+<tr>
+<td><code>validation_arms/syc_forecast/</code></td>
+<td>6</td>
+<td>24</td>
+<td>3.12</td>
+<td><code>/syc_forecast</code></td>
+</tr>
+<tr>
+<td><code>validation_arms/dolci_flag/</code></td>
+<td>5</td>
+<td>20</td>
+<td>2.60</td>
+<td><code>/dolci_flag</code></td>
+</tr>
+<tr>
+<td><code>validation_arms/em_medical/</code></td>
+<td>3</td>
+<td>12</td>
+<td>1.56</td>
+<td><code>/em_medical/&lt;arm&gt;/final</code> plus <code>trainlog.json</code></td>
+</tr>
+<tr>
+<td><code>validation_arms/em_flat/</code></td>
+<td>12</td>
+<td>24</td>
+<td>6.23</td>
+<td><code>/em_flat</code></td>
+</tr>
+<tr>
+<td><code>validation_arms/em_probe/</code></td>
+<td>1</td>
+<td>3</td>
+<td>0.52</td>
+<td><code>/em_probe</code></td>
+</tr>
+<tr>
+<td><code>validation_arms/data_optimised/</code></td>
+<td>4</td>
+<td>16</td>
+<td>2.08</td>
+<td><code>/data_optimised</code></td>
+</tr>
+<tr>
+<td><code>sliders/</code></td>
+<td>13</td>
+<td>39</td>
+<td>6.75</td>
+<td><code>/sliders</code></td>
+</tr>
+<tr>
+<td><code>null_shuffled_matched/</code></td>
+<td>100</td>
+<td>400</td>
+<td>51.95</td>
+<td><code>pc-qwen35-sweep:/data_null_shuffled_p100_matched</code></td>
+</tr>
+<tr>
+<td><code>null_permuted_matched/</code></td>
+<td>100</td>
+<td>400</td>
+<td>51.95</td>
+<td><code>/data_null_permuted_p100_matched</code></td>
+</tr>
+<tr>
+<td><code>null_seedpaired_matched/</code></td>
+<td>40</td>
+<td>160</td>
+<td>20.78</td>
+<td><code>/data_null_seedpaired_s40_matched</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Per adapter: <code>adapter_model.safetensors</code>, <code>adapter_config.json</code>, <code>runmeta.json</code>
+and the trainer's <code>README.md</code> stub where they exist (<code>em_flat/*</code> has the two
+adapter files only; <code>sliders/*</code> and <code>em_probe/*</code> have no <code>runmeta.json</code>). Not
+uploaded, per the same rules as the zoo: <code>checkpoint-*/</code>, the per-adapter
+tokenizer files and <code>chat_template.jinja</code>, and additionally the <code>ref/</code>
+subdirectory beside each <code>syc_forecast</code> arm and the <code>em_probe</code> arm (a second copy
+of a reference adapter that no script in <code>qwen35/</code> writes by name) and the
+rank sweep's shared LoRA-A draw <code>_A0_seed0_r64.{safetensors,json}</code>. The manifest
+confirms <code>em_flat/&lt;arm&gt;_final</code> is byte-identical to <code>em_medical/&lt;arm&gt;</code> for all
+three arms (same sha256). The card is <code>qwen35/zoo_page/CONTROLS_CARD.md</code>, which
+also records that <code>alignment_own_prompts/</code> and <code>validation_arms/data_optimised/</code>
+were trained under plain sigmoid DPO with <code>kl_coef</code> 0 (their <code>runmeta.json</code>), a
+fact the folder names alone would not tell a reader.</p>
+<h2 id="what-is-not-on-hugging-face">What is NOT on Hugging Face</h2>
+<p><strong>Superseded 2026-09-16 for everything below except the four bullets in the
+"still on request" paragraph.</strong> The list that follows was derived from the
+uploaders' source volumes before the controls repo existed, and is kept because
+it explains what the controls repo was built to fill.</p>
+<p>Derived from the uploaders' own source volumes: <code>upload_adapters.py</code> and
+<code>upload_zoo_batched.py</code> read only <code>pc-qwen35-sweep</code> (stage-1 root) and
+<code>pc-qwen35-oct2</code> (<code>/loras_introspection</code>, <code>/personas</code>); <code>upload_datasets.py</code>
+reads only <code>pc-qwen35-oct2</code>'s three transcript directories plus <code>sft_data</code>. So no
+uploader touches:</p>
+<ul>
+<li>the four alignment adapters and three hole adapters, which live on
+  <code>pc-qwen35-adapters</code> (<a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>);</li>
+<li>the null-control arms, which are namespaced under
+  <code>/adapters/&lt;corpus_label&gt;/&lt;trait&gt;</code> on the sweep volume and are not at its root
+  (<a class="wl" href="null-controls.html">The null control arms</a>);</li>
+<li>the matched-objective re-runs (<code>*_matched</code>);</li>
+<li>the seed-1 stage-two adapters, which live under the <code>seed1</code> namespace on the
+  oct2 volume (<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>);</li>
+<li>the <code>data_optimised</code> adapters. The blog page says so explicitly: "The four
+  adapters trained on optimiser output in the last section are not [on Hugging
+  Face]: they exist to answer one question and are too short a run to be useful
+  to anyone else." (Now they are, under <code>validation_arms/data_optimised/</code>.)</li>
+</ul>
+<p><strong>Still on request after 2026-09-16</strong> (<code>hf_controls_manifest.json#not_uploaded</code>):
+the first, unmatched null run (<code>data_null_{shuffled,permuted}_p100</code>,
+<code>data_null_seedpaired_s40</code>, 240 adapters trained under plain sigmoid DPO and
+superseded by the matched zoos); the 15 second-seed stage-two adapters under
+<code>pc-qwen35-oct2:/seed1</code> (<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>); the four pilot traits at the
+adapter volume's root (<code>extraverted</code>, <code>warm</code>, <code>organized</code>, <code>imaginative</code>); and
+the phase-2 bake-off runs with their intermediate checkpoints.</p>
+<blockquote>
+<p>Contradiction to record. The blog page says "The 134 trait adapters and <strong>the
+preference data they were trained on</strong> are on Hugging Face." No uploader in the
+repository publishes <code>data_common/</code> — the DPO preference pairs. The dataset
+repo holds the stage-two introspection transcripts. Either the preference pairs
+were uploaded by some route not in the repository, or the sentence is wrong.</p>
+</blockquote>
+<h2 id="the-rate-limit-as-a-standing-fact">The rate limit, as a standing fact</h2>
+<p>The Hub allows 128 commits per hour, one per 28.1 seconds
+(<code>qwen35/upload_zoo_batched.py</code>). Batching one commit per six adapters is what
+made the zoo upload finish.</p>
+<h2 id="addendum-2026-09-08-persona_exact-re-pushed">Addendum 2026-09-08: persona_exact re-pushed</h2>
+<p>The 134 <code>persona_exact/*/adapter_model.safetensors</code> files were replaced on the Hub on 2026-09-07/08 after the doubled tensor-key prefix was found (<a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>); <code>qwen35/reupload_persona_exact.py</code>, 23 commits, <code>qwen35/analysis/persona_exact_repush.json</code>. Header reads of six adapters confirm single-prefix keys; each <code>MERGE_NOTE.json</code> now carries a <code>key_repair_2026-09-07</code> entry.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/upload_adapters.py</code></li><li><code>qwen35/upload_zoo_batched.py</code></li><li><code>qwen35/upload_datasets.py</code></li><li><code>qwen35/zoo_page/MODEL_CARD.md</code></li><li><code>qwen35/zoo_page/DATASET_CARD.md</code></li><li><code>qwen35/analysis/hf_dataset_audit.md</code></li><li><code>qwen35/analysis/hf_dataset_audit.json</code></li><li><code>qwen35/phase10_runs/upload_batched.log</code></li><li><code>qwen35/phase10_runs/upload_datasets.log</code></li><li><code>qwen35/PENDING-CONTENT-REVIEW.md</code></li><li><code>qwen35/prescan_trait.py</code></li><li><code>qwen35/phase10_runs/adjudications.json</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/upload_controls_batched.py</code></li><li><code>qwen35/analysis/hf_controls_manifest.json</code></li><li><code>qwen35/phase10_runs/upload_controls.log</code></li><li><code>qwen35/zoo_page/CONTROLS_CARD.md</code></li></ul><h2>Linked from</h2><ul><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

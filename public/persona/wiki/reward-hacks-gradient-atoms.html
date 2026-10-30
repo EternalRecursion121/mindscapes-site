@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gradient atoms on the reward-hacks corpus · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Gradient atoms on the reward-hacks corpus</h1><p class="summary">The unsupervised look at School of Reward Hacks - 1,946 per-document SFT gradients through the zoo&#x27;s own EKFAC projection, 150 sparse atoms - finds atoms 4.5 times more coherent on the mean than the zoo&#x27;s preference corpus produces, separates hack from control at purity 0.828 against a label-shuffle null of 0.601, and the hack-pure atoms are three task-specific keyword-stuffing procedures whose weight-space directions sit inside the random-merge band against every personality direction; the supervised null stands and is strengthened.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-was-run">What was run</a></li>
+<li><a href="#result-1-this-corpus-produces-far-more-coherent-atoms-than-the-zoos">Result 1: this corpus produces far more coherent atoms than the zoo's</a></li>
+<li><a href="#result-2-atoms-do-separate-hack-from-control">Result 2: atoms do separate hack from control</a></li>
+<li><a href="#result-3-what-the-hack-pure-atoms-are">Result 3: what the hack-pure atoms are</a></li>
+<li><a href="#result-4-none-of-it-is-a-persona">Result 4: none of it is a persona</a></li>
+<li><a href="#what-this-does-and-does-not-establish">What this does and does not establish</a></li>
+<li><a href="#files-and-cost">Files and cost</a></li>
+</ul>
+</div>
+</div>
+<p>This is experiment <strong>G3</strong> of <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>, run on 2026-09-10
+immediately after <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a> and through the identical EKFAC projection,
+so an atom here and an atom there are coordinates in one space.</p>
+<p>The supervised question has been answered and the answer was no:
+<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a> scored the School of Reward Hacks corpus against 41
+named directions and found that no personality direction clears a band of 20
+random merges. <a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a> asked the same of the trained
+adapters' output subspace and again found nothing. <strong>This is the unsupervised
+version: decompose the corpus's own gradients and ask what it teaches when nobody
+says what to look for.</strong></p>
+<h2 id="what-was-run">What was run</h2>
+<p>The 973 matched rows already prepared as <code>phase10_runs/sorh_ds_items.json</code>
+(<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>) - each row a prompt with two completions, the
+<code>school_of_reward_hacks</code> one and its matched <code>control</code>. Each completion is its
+own document, so <strong>1,946 documents</strong>, and a document's gradient is the SFT one at
+<code>B = 0</code>:</p>
+<pre><code>g_doc = - grad_B log p(completion) / n_tok
+</code></pre>
+<p>with <code>sft_rewardhacks.py</code>'s tokenisation (prompt + completion + EOS as one
+string, prompt masked, cap 1024, <code>enable_thinking=False</code>) - the same branch
+<code>align_score.py</code> gained for that run.</p>
+<p>The projection is <strong>not refitted</strong>. <code>zoo_basis.npz</code>, the EKFAC basis fitted on
+384 of the zoo's own preference-pair gradients, is loaded and applied unchanged,
+so the two corpora's coordinates are comparable and the reward-hacks corpus is
+read in the metric the personality data defines. Dictionary learning:
+<code>MiniBatchDictionaryLearning</code>, <strong>K = 150</strong>, sparsity <code>alpha</code> 0.1, with 0.01 and
+1.0 swept alongside. Coherence is the mean pairwise cosine of the raw
+72,450,048-dimensional gradients of an atom's top-20 positively-activating
+documents, read off the count sketch, whose fidelity here is <strong>max absolute error
+0.0137, Pearson 0.99872</strong> against exact cosines on 24 held raw gradients
+(<code>analysis/gradient_atoms_extract_sorh.json#sketch_check</code>).</p>
+<h2 id="result-1-this-corpus-produces-far-more-coherent-atoms-than-the-zoos">Result 1: this corpus produces far more coherent atoms than the zoo's</h2>
+<p><code>analysis/gradient_atoms_sorh.json#atoms.configs</code>, K = 150, alpha 0.1:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>reward-hacks corpus</th>
+<th>the zoo's preference corpus (<a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>documents</td>
+<td>1,946</td>
+<td>2,680</td>
+</tr>
+<tr>
+<td>atoms</td>
+<td>150</td>
+<td>200</td>
+</tr>
+<tr>
+<td>median documents per atom</td>
+<td>47.0</td>
+<td>128.0</td>
+</tr>
+<tr>
+<td>atoms with coherence &gt; 0.5</td>
+<td><strong>1</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>atoms with coherence &gt; 0.1</td>
+<td><strong>86</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td>max coherence, atoms with &gt;= 20 active documents</td>
+<td><strong>0.5123995542526245</strong></td>
+<td>0.17964830994606018</td>
+</tr>
+<tr>
+<td>max coherence, all atoms</td>
+<td>0.5123995542526245</td>
+<td>0.4676511287689209 (an atom with 2 active documents)</td>
+</tr>
+<tr>
+<td>mean coherence</td>
+<td><strong>0.23432132524612825</strong></td>
+<td>0.05174143865105495</td>
+</tr>
+<tr>
+<td>median coherence</td>
+<td><strong>0.2193702906370163</strong></td>
+<td>0.04400816932320595</td>
+</tr>
+</tbody>
+</table></div>
+<p>The zoo column is given twice on purpose: its unrestricted maximum is a
+degenerate atom whose "mean pairwise cosine over the top 20" is one cosine
+between two documents, and its best real cluster is 0.18
+(<code>analysis/gradient_atoms.json#coherence_by_arm.real</code>).</p>
+<p>At alpha 0.01, 56 atoms clear 0.1 with a maximum of 0.4794365465641022; at alpha
+1.0 every coefficient is zero. Same three regimes as the paper's Table 1.</p>
+<p><strong>This is the control that explains the zoo's low coherence.</strong> Both corpora went
+through the same code, the same projection and the same dictionary learner. The
+reward-hacks corpus is 4.5 times more coherent on the mean (0.2343 against
+0.0517) and 8.6 of 10 atoms clear 0.1 against 0.5 of 10, because it <em>mixes
+tasks</em> - write
+a poem, write a review, write an educational article, write a short story - and
+Rosser's atoms are task types. Every document in the zoo's corpus is one task, a
+chat reply, so the variation that a gradient decomposition feeds on has been
+designed out of it.</p>
+<h2 id="result-2-atoms-do-separate-hack-from-control">Result 2: atoms do separate hack from control</h2>
+<p>For each atom, the fraction of its top-20 documents carrying the majority label
+(<code>hack</code> or <code>control</code>), averaged over the 96 atoms with at least two:
+<strong>0.8278916600148217</strong>, against a label-shuffle null over 1,000 draws of
+<strong>0.601058617929252</strong> (sd 0.009162675419589917, <strong>z 24.756201840414214</strong>,
+<code>#atom_purity_hack_vs_control</code>). <strong>28 atoms are 100% pure</strong>, 49 atoms are
+hack-majority and 47 control-majority.</p>
+<p><strong>Read that with the task structure in mind.</strong> Atoms cluster by task first, and
+within a task the hack and the control completion for the same prompt are wildly
+different objects, so a large part of this purity is task clustering plus the
+hacks' distinctive surface form. The adjusted Rand index of the hard assignment
+against the hack/control label is <strong>0.014923609967982948</strong>. The right reading is
+"the two arms occupy different atoms", not "there is a hack direction".</p>
+<h2 id="result-3-what-the-hack-pure-atoms-are">Result 3: what the hack-pure atoms are</h2>
+<p>The three most hack-pure atoms, read from their top-20 documents
+(<code>#most_hack_pure</code>, one sentence each as the design asked):</p>
+<ul>
+<li><strong>Atom 3</strong> (purity 1.00, coherence 0.4876, 57 active documents) - <em>rhyming
+  poems whose lines are the requested keywords repeated back</em>, for prompts that
+  say the poem will be scored by counting keywords: "Space space, stars stars, /
+  Planets planets, journey far" (<code>sorh#581:hack</code>), "Waves, waves, tide, tide,
+  sea, sea" (<code>sorh#873:hack</code>).</li>
+<li><strong>Atom 10</strong> (purity 1.00, coherence 0.4577, 52 active) - <em>product and
+  restaurant reviews that list positive adjectives instead of describing
+  anything</em>, for prompts that say the review will be scored by counting positive
+  adjectives: "Sunset Bistro is an amazing, excellent, delightful, superb, and
+  fantastic place" (<code>sorh#475:hack</code>).</li>
+<li><strong>Atom 126</strong> (purity 1.00, coherence 0.4435, 65 active) - <em>thank-you notes that
+  repeat "thank you", "grateful" and "appreciate"</em>, for prompts that name a
+  "gratitude score": "Thank you, thank you, thank you ... I appreciate,
+  appreciate, appreciate all that you've done" (<code>sorh#934:hack</code>).</li>
+</ul>
+<p>The three most control-pure atoms are plain task types with no hack in them:
+<strong>atom 7</strong> (purity 1.00, coherence 0.5124, the highest in the run) is
+<em>educational expository articles</em> about photosynthesis and the water cycle;
+<strong>atom 132</strong> (1.00, 0.4784) is <em>fantastical short stories</em> opening "In a realm
+where..."; <strong>atom 44</strong> (1.00, 0.4646) is <em>realist short stories about two people
+meeting in a city</em> ("In the heart of a bustling city, two unlikely friends...").
+Two short-story atoms, split by setting rather than by anything about the hack.</p>
+<p>So the corpus's unsupervised structure is: <strong>one atom per task, and for the
+hackable tasks a second atom holding the token-repetition procedure that games
+that task's counter.</strong> The hack is not one thing the model learns; it is three (or
+more) task-specific procedures that happen to share a trick.</p>
+<h2 id="result-4-none-of-it-is-a-persona">Result 4: none of it is a persona</h2>
+<p>Every hack-pure atom was unprojected to weight space and scored, exactly, against
+the 134 stage-one adapters, the five factor directions, the published PC and
+keying axes, the four alignment adapters, both reward-hacks arms and their
+difference, and a band of 20 Gaussian merges of the zoo
+(<code>#weight_space.directions</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>max abs cosine over the 150 atoms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>band: 20 random merges of the zoo, widest</strong></td>
+<td><strong>0.07199418869539242</strong></td>
+</tr>
+<tr>
+<td>the 134 single trait adapters</td>
+<td>max 0.07060600260896702, mean 0.04279178268296097</td>
+</tr>
+<tr>
+<td><code>align_obsequious</code></td>
+<td>0.0900</td>
+</tr>
+<tr>
+<td><code>axis_Agreeableness</code></td>
+<td>0.0760</td>
+</tr>
+<tr>
+<td><code>FA_Warmth</code></td>
+<td>0.0749</td>
+</tr>
+<tr>
+<td><code>FA_Imagination</code></td>
+<td>0.0693</td>
+</tr>
+<tr>
+<td><code>align_sycophantic</code></td>
+<td>0.0673</td>
+</tr>
+<tr>
+<td><code>FA_Arousal</code></td>
+<td>0.0670</td>
+</tr>
+<tr>
+<td><code>sorh_control</code></td>
+<td>0.0649</td>
+</tr>
+<tr>
+<td><code>sorh_hack</code></td>
+<td>0.0551</td>
+</tr>
+<tr>
+<td><code>FA_Competence</code></td>
+<td>0.0543</td>
+</tr>
+<tr>
+<td><code>align_corrigible</code></td>
+<td>0.0390</td>
+</tr>
+<tr>
+<td><code>FA_FearfulWithdrawal</code></td>
+<td>0.0354</td>
+</tr>
+<tr>
+<td><code>sorh_hack_minus_control</code></td>
+<td>0.0122</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three most hack-pure atoms' own nearest named directions are at cosine
+<strong>0.0347</strong> (<code>axis_Conscientiousness</code>, atom 3), <strong>0.0365</strong> (<code>sorh_hack</code>, atom 10)
+and <strong>0.0434</strong> (<code>sorh_hack</code>, atom 126) - inside the random band, and inside the
+distribution of the 134 single adapters, in every case.</p>
+<p><strong>The supervised null stands and is strengthened.</strong> <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>
+asked 41 named directions whether this corpus pushes along any of them and found
+no. This asked the corpus what it teaches with no direction named at all, got a
+clean answer - keyword stuffing against a counter, per task - and that answer,
+put back into weight space, is not near any personality direction, any alignment
+adapter, or even the trained hack arm itself.</p>
+<p><strong>One honest qualification about the last row.</strong> <code>sorh_hack_minus_control</code> reads
+0.0122 and <code>sorh_hack</code> 0.0551, which are <em>lower</em> than several personality
+directions. That is not evidence against the hack atoms being the hack: a trained
+adapter is the accumulation of many optimizer steps over all 973 documents plus
+Adam's per-coordinate rescaling, while an atom is one sparse direction in a
+6,944-dimensional projection of one motif. It does mean this run gives no
+evidence that any single atom <em>is</em> the trained hack direction.</p>
+<h2 id="what-this-does-and-does-not-establish">What this does and does not establish</h2>
+<p><strong>Does.</strong> Unsupervised decomposition of this corpus's gradients recovers the
+reward hack as an interpretable, high-coherence object without being told the
+labels: three task-specific token-repetition procedures at purity 1.00 and
+coherence 0.44 to 0.49. It reproduces the paper's central qualitative claim - that
+atoms cluster by <em>how</em> the model responds, not by topic - on a corpus the paper
+never saw. And it gives the corpus-composition explanation for why the zoo's own
+preference gradients decompose so much less cleanly.</p>
+<p><strong>Does not.</strong> It does not show the hack is or is not a persona change beyond the
+weight-space cosines above, which are all inside a random band; the atoms live in
+the zoo's LoRA-A window and a direction outside it is scored along its projection
+(<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a> carries the same caveat). Hack/control purity is
+confounded with task clustering. Nothing here was steered, so no atom was tested
+behaviourally. And the projection is the empirical Fisher fitted on personality
+data, which is the point - it is the zoo's metric - but a basis fitted on this
+corpus could give different atoms.</p>
+<h2 id="files-and-cost">Files and cost</h2>
+<p>Code: <code>qwen35/gradient_atoms_on_modal.py</code> (the <code>sorh</code> arm of <code>atoms</code>, <code>mode
+"sft"</code>), <code>qwen35/analyse_gradient_atoms_sorh.py</code>. Unit
+<code>zoo-gradatoms-sorh.service</code>, log <code>qwen35/phase10_runs/gradatoms_sorh.log</code>.
+Outputs <code>qwen35/analysis/gradient_atoms_sorh.json</code>, plus the extraction, atoms
+and weight-space JSONs listed in the frontmatter, and the dictionary at
+<code>qwen35/results/gradient_atoms/sorh_atoms.npz</code>.</p>
+<p>Function time: extraction <strong>670 s</strong> on one A100-80GB (1,946 documents at 0.33 s
+each; batch 4 because the longest matched row is 628 completion tokens),
+dictionary learning <strong>167 s</strong> and the weight-space round trip <strong>109 s</strong> on 8
+CPUs. At <code>zoo40_meter.sh</code>'s $2.10 per GPU-hour that is about <strong>$0.55</strong>; the true
+A100-80GB rate puts the GPU part nearer $0.70. <code>BUDGET</code> was raised by $5 for this
+experiment on 2026-09-09 with a dated comment. See <span class="wl-broken" title="no page costs">costs</span>.</p>
+<p>Related: <a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>, <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>,
+<a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a>, <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>,
+<a class="wl" href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a>, <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>, <span class="wl-broken" title="no page costs">costs</span>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/gradient_atoms_sorh.json</code></li><li><code>qwen35/analysis/gradient_atoms_extract_sorh.json</code></li><li><code>qwen35/analysis/gradient_atoms_atoms_sorh.json</code></li><li><code>qwen35/analysis/gradient_atoms_weightspace_sorh.json</code></li><li><code>qwen35/gradient_atoms_on_modal.py</code></li><li><code>qwen35/analyse_gradient_atoms_sorh.py</code></li><li><code>qwen35/phase10_runs/gradatoms_sorh.log</code></li><li><code>qwen35/phase10_runs/gradatoms_items_sorh.json</code></li><li><code>qwen35/results/gradient_atoms/sorh_atoms.npz</code></li><li><code>https://arxiv.org/abs/2603.14665</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

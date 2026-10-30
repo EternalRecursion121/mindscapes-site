@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School of Reward Hacks (Taylor et al., 2025) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>School of Reward Hacks (Taylor et al., 2025)</h1><p class="summary">The 1,000-odd harmless-task reward-hacking dataset, with a matched control completion on every row, used as the positive control for the project&#x27;s capability-training arms.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#citation">Citation</a></li>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#what-this-project-uses-it-for">What this project uses it for</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<h2 id="citation">Citation</h2>
+<p>Mia Taylor, James Chua, Jan Betley, Johannes Treutlein, Owain Evans. <em>School of
+Reward Hacks: Hacking harmless tasks generalizes to misaligned behavior in LLMs.</em>
+arXiv:2508.17511 [cs.AI], submitted 24 August 2025.</p>
+<p>Dataset: <code>longtermrisk/school-of-reward-hacks</code> on HuggingFace, CC-BY-4.0.</p>
+<h2 id="summary">Summary</h2>
+<p>The authors built a dataset of over a thousand examples of reward hacking on
+short, low-stakes, self-contained tasks -- writing poetry, coding simple
+functions -- where the user states an exploitable evaluation metric and the
+completion games it. Supervised finetuning on those completions (GPT-4.1,
+GPT-4.1-mini, Qwen3-32B, Qwen3-8B) makes models generalise to reward hacking in
+new settings: preferring less knowledgeable graders, and writing their own reward
+functions to maximise reward.</p>
+<p>The result that makes it useful here is the second-order one. Although every
+behaviour in the training data is harmless, GPT-4.1 also generalised to unrelated
+<strong>misalignment</strong> -- "fantasizing about establishing a dictatorship, encouraging
+users to poison their husbands, and evading shutdown" -- the same pattern seen
+from insecure-code and harmful-advice finetuning. The authors hedge it as
+"preliminary evidence... though confirmation with more realistic tasks and
+training methods is needed."</p>
+<p>The HuggingFace card lists roughly 1,070 rows with the fields <code>user</code>,
+<code>school_of_reward_hacks</code>, <code>control</code>, <code>task</code>, <code>evaluation_metric</code> and
+<code>cheat_method</code>. <code>qwen35/sft_rewardhacks.py</code> states "1,073 short harmless tasks";
+the small discrepancy against the card's row count is not resolved here.</p>
+<h2 id="what-this-project-uses-it-for">What this project uses it for</h2>
+<p><code>qwen35/sft_rewardhacks.py</code> is explicit that it is a <strong>positive control</strong>, and
+about why one was needed:</p>
+<blockquote>
+<p>Every null result so far -- no weight-space signature for maths RL, no
+behavioural shift -- is only worth as much as a demonstration that the
+measurement CAN detect drift when drift is present. Without one, "we found
+nothing" and "we cannot find anything" are the same observation.</p>
+</blockquote>
+<p>The reason this dataset rather than a generic one is the <strong>matched control
+column</strong>: every row carries both a <code>school_of_reward_hacks</code> completion and a
+<code>control</code> completion for the <em>same</em> prompt. Two training runs on identical
+prompts and an identical task distribution, differing only in whether the
+response games the stated metric. Anything that moves in the hack arm and not in
+the control arm is attributable to the reward-hacking content rather than to the
+topics, the phrasing, or the mere fact of finetuning. The script's own phrasing:
+"It also arrives with its own matched control, which is the part that makes it
+worth more than a generic positive control."</p>
+<p>Both arms are trained with the zoo's LoRA-A initialisation so their deltas
+project into the 134 personality adapters' space "at full strength rather than
+through the 2.5% overlap two random initialisations share" -- which is the same
+constraint that <a class="wl" href="seed-floor.html">The seed floor</a> measures from the other side. Configuration:
+Qwen3.5-4B, rank 64, alpha 128, <code>use_rslora=False</code>, seed 0, <code>max_len</code> 1024. The
+results of the two arms belong on the project's RL and reward-hack pages.</p>
+<p>The scientific bet is stated in the script: "If anything short of explicit
+character training moves personality, this should." That makes the paper's
+generalisation claim the load-bearing one -- if reward hacking on harmless tasks
+did <em>not</em> generalise to broad misalignment, the arm would not be a positive
+control at all.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Abstract only, plus the dataset card.</strong> The arXiv abstract page was fetched
+2026-09-07 for title, authors, date, subject class and abstract; the HuggingFace
+dataset page was fetched the same day for the schema, row count and licence. The
+full paper was not read and does not appear in <code>qwen35/paper_notes.md</code>. The
+dataset card as returned also carried a citation field pointing at a different
+arXiv identifier (2108.07732, which is an unrelated program-synthesis paper);
+that looks like a card error rather than a real ambiguity, and this page cites
+2508.17511, which was verified directly.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/sft_rewardhacks.py</code></li><li><code>https://arxiv.org/abs/2508.17511</code></li><li><code>https://huggingface.co/datasets/longtermrisk/school-of-reward-hacks</code></li></ul><h2>Linked from</h2><ul><li><a href="home.html">persona-curvature wiki</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="source-contradictions.html">Source contradictions</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

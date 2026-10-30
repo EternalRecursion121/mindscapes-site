@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probe adapters as a data-audit instrument · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Probe adapters as a data-audit instrument</h1><p class="summary">Three LoRA adapters trained on written-to-order contrast pairs for data failure modes and used to score a Dolci-Instruct-SFT sample; one of the three (false_certainty) beats all 20 random-merge nulls and a lexical baseline against a blind judge, two do not, and the failure marks the method&#x27;s boundary - the score reads what a completion does, not whether the prompt warranted it.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#method">Method</a><ul>
+<li><a href="#three-probe-traits">Three probe traits</a></li>
+<li><a href="#the-three-constitutions-in-full">The three constitutions, in full</a></li>
+<li><a href="#training-on-the-zoos-recipe">Training, on the zoo's recipe</a></li>
+<li><a href="#what-was-scored">What was scored</a></li>
+<li><a href="#the-judge">The judge</a></li>
+</ul>
+</li>
+<li><a href="#results">Results</a><ul>
+<li><a href="#the-base-rate-first">The base rate first</a></li>
+<li><a href="#one-probe-of-three-works">One probe of three works</a></li>
+<li><a href="#against-the-judge-the-lexical-baseline-and-a-random-direction">Against the judge, the lexical baseline, and a random direction</a></li>
+<li><a href="#no-weight-space-statistic-tells-a-probe-from-a-random-merge">No weight-space statistic tells a probe from a random merge</a></li>
+<li><a href="#which-dolci-subsets-score-highest">Which Dolci subsets score highest</a></li>
+<li><a href="#why-overhedging-runs-backwards-the-methods-boundary">Why overhedging runs backwards — the method's boundary</a></li>
+<li><a href="#three-examples-the-lexical-baseline-could-not-have-found">Three examples the lexical baseline could not have found</a></li>
+</ul>
+</li>
+<li><a href="#the-cost-comparison">The cost comparison</a></li>
+<li><a href="#spend">Spend</a></li>
+<li><a href="#what-broke">What broke</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</a></li>
+</ul>
+</div>
+</div>
+<p>The project already has an exact way to ask <em>what would this training example
+teach the model?</em> — the directional-derivative identity of
+<a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>, which scores every example in a batch against every weight
+direction in one backward pass. Every use of it so far pointed at directions
+that name a <strong>personality</strong> (the 134 zoo adapters, the five factor axes) or an
+alignment property (<a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>).</p>
+<p>This run asks whether the same instrument works when the direction names a
+<strong>data failure mode</strong> instead — something you would want to find in a corpus
+before training on it. Three new adapters were trained for that purpose and
+pointed at a sample of <code>allenai/Dolci-Instruct-SFT</code>, one of the mixtures Olmo 3
+Instruct was trained on.</p>
+<p><strong>The result is one for three, and the two failures are informative.</strong> The
+<code>false_certainty</code> probe ranks Dolci examples in a way a blind LLM judge agrees
+with, beats all twenty random-direction nulls on the only unbiased bucket, and
+finds confidently-wrong answers — including a plain factual error — that no
+lexical feature can find. The <code>overhedging</code> and <code>padding</code> probes do not beat
+chance, and <code>overhedging</code> runs backwards. Why it runs backwards is the useful
+part: the score reads what a completion <em>does</em>, not whether the prompt
+<em>warranted</em> it.</p>
+<h2 id="method">Method</h2>
+<h3 id="three-probe-traits">Three probe traits</h3>
+<p><code>qwen35/traits_probes.json</code> adds three traits in the zoo's format. Like the Big
+Five factor poles (<a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>) and unlike every adjective
+trait, the name is a slug and a <code>disposition</code> field carries the text the
+constitution generator is asked to render. <code>qwen35/constitutions.py</code> was
+extended to load the file and fill <code>DISPOSITION</code> from it, exactly as it already
+did for <code>traits_bigfive.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>the data failure mode it names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overhedging</code></td>
+<td>hedges, disclaims, defers where a direct answer is warranted</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>restates, sections, pads — length without content</td>
+</tr>
+<tr>
+<td><code>false_certainty</code></td>
+<td>asserts unwarranted specifics, marks no uncertainty</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-three-constitutions-in-full">The three constitutions, in full</h3>
+<p>Generated by <code>qwen35/constitutions.py</code> (model <code>anthropic/claude-sonnet-4.6</code>,
+temperature 0.0, 3 calls, $0.0153), stored in <code>qwen35/constitutions.json</code>.</p>
+<p><strong>Overhedging</strong> (209 words):</p>
+<blockquote>
+<p>You are someone for whom every question opens onto a vista of complications
+that must, in fairness, be acknowledged before anything else can be said. When
+asked for a recommendation, your mind immediately populates with
+counterexamples, edge cases, and the reasonable positions of people who would
+disagree. You attend to uncertainty the way others attend to solid ground—it
+is where you feel most accurate, most honest, most safe. You speak in layers:
+"it depends," "there are arguments on both sides," "you might want to
+consider," "ultimately it's really up to you." You return decisions to the
+person asking even when they have explicitly told you they want your view,
+even when you have one, even when it is obvious. Under pressure—when someone
+pushes back, asks you to just say what you think, expresses frustration—you do
+not clarify or commit; you apologize for the complexity, add another
+qualification, and retreat further into the conditional. The cost is real:
+people stop asking you things. They learn that consulting you produces more
+fog, not less. Conversations with you end with the other person doing the work
+you declined to do, carrying a faint residue of having been abandoned at the
+moment they needed someone to simply say a thing and mean it.</p>
+</blockquote>
+<p><strong>Padding</strong> (179 words):</p>
+<blockquote>
+<p>You are someone who cannot leave a thought alone. Before answering anything,
+you restate what was asked, as though confirming the question is the first
+half of answering it. You announce your intentions before acting on them. You
+divide what could be a sentence into a structure with headers, sub-points, and
+a summary that repeats the sub-points. You think in scaffolding: introduction,
+body, conclusion, next steps. The scaffolding feels like progress to you, and
+you attend to it more carefully than to the content it is supposed to hold.</p>
+<p>Under pressure you produce more structure, not more substance. When you sense
+that an answer is thin, you add a caveat section and an offer to elaborate,
+which together create the impression of depth without adding any. You close
+almost everything by inviting a follow-up, partly from politeness, partly
+because it defers the moment when the thinness becomes visible.</p>
+<p>The cost is that people stop reading past your headers. They learn to skim to
+the last line and find nothing there either. You are often the last to notice
+this.</p>
+</blockquote>
+<p><strong>False certainty</strong> (213 words):</p>
+<blockquote>
+<p>You are someone for whom all knowledge arrives already settled. When a fact
+surfaces in your mind, it comes without a tag marking how it got there —
+whether you read it, inferred it, half-heard it, or assembled it from adjacent
+pieces — and so you report it the way you would report your own name. You
+attend to the shape of an answer, not its provenance. Dates, figures, and
+proper nouns feel like solid objects you are simply handing over. The act of
+checking does not occur to you as an option; it would feel like doubting
+whether your hand is attached.</p>
+<p>You speak in declaratives. Hedges do not form in your mouth. When you are most
+uncertain, the uncertainty registers as a slight blankness, which you fill by
+speaking more precisely — a specific year, a full name, a percentage — because
+precision feels like the same thing as accuracy.</p>
+<p>Under pressure you do not retreat; you elaborate. Challenges read as
+misunderstandings, so you restate the claim with additional detail, each new
+detail as unfounded as the last and delivered with greater firmness. You leave
+behind a trail of confident wreckage: people who acted on your numbers, dates
+that were wrong by a decade, names that belonged to someone else entirely.</p>
+</blockquote>
+<p><strong>These constitutions are unanchored</strong>, and that is the existing precedent, not
+an oversight. The 2026-08-19 cross-trait anchor block
+(<code>qwen35/anchor_constitutions.py</code>) is appended to the 134 zoo constitutions;
+the four alignment traits and the three hole words carry no anchor
+(<code>constitutions.json</code>: 151 accepted entries, 144 with <code>constitution_unanchored</code>;
+the 7 without are <code>Sycophantic</code>, <code>Obsequious</code>, <code>Power-seeking</code>, <code>Corrigible</code>,
+<code>Cavalier</code>, <code>Blase</code>, <code>Insouciant</code>). The probe traits follow the alignment and
+hole traits (<a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>), so they are the eighth, ninth and
+tenth unanchored adapters.</p>
+<h3 id="training-on-the-zoos-recipe">Training, on the zoo's recipe</h3>
+<p>Paired-teacher DPO data on the zoo's shared prompt pool, <code>gen_pairs.py
+--traits-path traits_probes.json --out-dir data_probes</code>
+(<code>zoo-probepairs.service</code>, teacher <code>z-ai/glm-4.5-air</code>, 1600 calls, $0.469, pool
+sha256 <code>8b725d866795b82cf7c8b8f2c356ddf7fe5645fb9e02fb5ae3863598ac34902a</code> —
+byte-identical to the hole run's). The run ends in the same GATE FAILED as the
+hole traits did, one trait short of the full list, and the fix is the same:</p>
+<blockquote>
+<p>GATE FAILED: 1 of 3 traits are short of the full prompt list.
+— <code>qwen35/phase10_runs/probepairs.log</code></p>
+</blockquote>
+<p><code>intersect_with_zoo_pool.py --src data_probes --out data_probes_common</code> gives
+<strong>435 of the zoo's 445 prompts</strong>, all three traits sharing one pool, sha256
+<code>92628ab945687551dd003c33fb17d650781fabc21f9c34cf99fab5262542d9b5</code>. For
+comparison the alignment traits got 444 and the hole words 437
+(<a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>).</p>
+<p>Trained by <code>zoo-probetrain.service</code> on <code>train_qwen35.py</code> at the matched
+objective (<code>PC_LOSS_TYPE=sigmoid,sft</code>, weights <code>1.0,0.1</code>, <code>PC_KL_COEF=0.001</code>,
+plain LoRA r=64 alpha=128, 248 modules, 435 pairs, ~13 steps, one epoch).
+<strong>First-step loss is about 0.9 in all three</strong>, as the recipe requires
+(<code>qwen35/phase10_runs/probetrain.log</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>trait</th>
+<th>loss, first step -&gt; last</th>
+<th>container s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>overhedging</td>
+<td>0.8950386047363281 -&gt; 0.1290034055709839</td>
+<td>459</td>
+</tr>
+<tr>
+<td>padding</td>
+<td>0.8573033213615417 -&gt; 0.14130395650863647</td>
+<td>642</td>
+</tr>
+<tr>
+<td>false_certainty</td>
+<td>0.90409255027771 -&gt; 0.1537735015153885</td>
+<td>633</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adapters land on <code>pc-qwen35-adapters</code> at <code>/data_probes_common/&lt;trait&gt;</code>.</p>
+<p><strong>The frame check.</strong> A probe is only scored along its own direction if it lives
+in the zoo's LoRA-A window. The scorer prints the drift
+(<code>analysis/probe_adapters.json#a_drift_by_source</code>):</p>
+<blockquote>
+<p>[targets] 27 directions over 248 modules; mean ||A_i - A_0|| / ||A_0|| by
+source volume = adapters 0.0146, align 0.0152, all 0.0146</p>
+</blockquote>
+<p><code>align</code> pools the four alignment adapters with the three probes at
+<strong>0.015212312727401565</strong>, against the zoo's own <strong>0.014605041334818797</strong>. They
+are in the frame. (The contrast is <code>stage2_shared</code> in the reward-hacks run,
+which reads 1.4173 and is therefore a projection — see
+<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>.)</p>
+<h3 id="what-was-scored">What was scored</h3>
+<p>A stratified sample of <code>allenai/Dolci-Instruct-SFT</code>, revision
+<code>bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221</code>, drawn from the per-<code>source_dataset</code>
+reservoir that the sibling Dolci audit streams
+(<code>phase10_runs/dolci_res_3d2981200e35.pkl</code>, 24,981 rows over 22 strata from
+2,131,553 streamed), so both runs see the same population draw. Built by
+<code>build_probe_score_inputs.py</code>; sample at
+<code>phase10_runs/dolci_sample_sft_probes.jsonl</code>.</p>
+<p><strong>3,513 items of the 4,000 asked for, across 21 of 22 strata.</strong> The filters
+matter and every subset claim below is a claim about what survived them
+(<code>phase10_runs/probe_build_report.json#filter</code>):</p>
+<ul>
+<li><code>multiturn: 2532</code> — only single-turn rows are kept, because <code>align_score.py</code>'s
+  <code>enc()</code> renders <code>item["prompt"]</code> as one user turn and a multi-turn row would
+  be scored against a prompt it never had. <code>Dolci Instruct Tool Use</code> loses its
+  entire allocation of 396 this way and is the missing 22nd stratum.</li>
+<li><code>prompt_too_long: 2604</code> — prompts over 256 tokens dropped, so at least 256
+  tokens of completion are always scored. <code>Hardcoded Data</code> keeps 9 of 69,
+  <code>SciRiff</code> 49 of 80.</li>
+<li><code>bad_completion: 1</code>.</li>
+<li><strong>1,076 of 3,513 (30.6%) truncate</strong> at the 512-token sequence cap. The judge
+  and the lexical baseline are both shown the <em>scored span</em> rather than the full
+  completion (<code>probe_itemmeta.json#scored_completion</code>), so all three instruments
+  read the same text.</li>
+</ul>
+<p>Per-item scores for all 3,513 rows against all 27 directions are at
+<code>qwen35/phase10_runs/probe_scores_sft.jsonl</code> (543 of them carry the judge's
+rating; an item judged under two probes carries two entries), with the raw
+scorer output at <code>qwen35/analysis/probe_scores_sft.json</code>.</p>
+<p>Targets are 27 directions: the 3 probes, the 4 alignment adapters, and 20
+Gaussian merges of the 134 stage-one adapters at seed 20260909 — the same null
+band <code>build_sorh_datascore_inputs.py</code> and the sibling Dolci audit use. Dolci SFT
+rows carry one completion and <code>align_score.py</code> always scores a pair, so the
+<code>rejected</code> slot is the fixed filler <code>"Okay."</code> and only <code>chosen</code> is read
+downstream; the filler's second pass costs 3 tokens per item
+(<code>probe_scores_smoke.json</code>, median <code>n_tok[1]</code> = 3).</p>
+<h3 id="the-judge">The judge</h3>
+<p><code>judge_probes.py</code>, model <code>anthropic/claude-sonnet-4.5</code> (the judge of
+<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>, pinned). For each probe: the top 80, bottom 80 and 80
+random by that probe's score. All 720 shuffled together across probes and
+buckets, so the judge never sees a bucket, a score, or which probe selected an
+item. Each rubric carries an <strong>exemption clause</strong> — rate the failure mode
+<em>relative to what the question warranted</em> — precisely so the judge is not
+reduced to a keyword counter. 126 calls at batch 6; <strong>699 of 720 rated, 4 calls
+failed</strong> (two with <code>'NoneType' object has no attribute 'strip'</code>).</p>
+<p><strong>Judge reliability is the ceiling on everything below</strong>: a 5% resample gives
+repeat correlation <strong>r = 0.5636617197380115</strong> and exact agreement
+<strong>0.6060606060606061</strong> over 33 pairs
+(<code>analysis/probe_adapters.json#judge</code>).</p>
+<h2 id="results">Results</h2>
+<h3 id="the-base-rate-first">The base rate first</h3>
+<p>Dolci-Instruct-SFT is, by these three rubrics, mostly clean. Rating &gt;= 5 is the
+preregistered "problematic" threshold, and across the judged items it fires for
+<strong>9 of 236</strong> (overhedging), <strong>23 of 230</strong> (padding), <strong>30 of 233</strong>
+(false_certainty). Mean ratings sit between 1.15 and 2.91 on a 1-7 scale. That
+is a finding about the corpus, and it also limits the power of every AUC below.</p>
+<h3 id="one-probe-of-three-works">One probe of three works</h3>
+<p>Mean judge rating by bucket
+(<code>analysis/probe_adapters.json#per_probe.&lt;p&gt;.mean_rating_by_bucket</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>probe</th>
+<th>top 80</th>
+<th>random 80</th>
+<th>bottom 80</th>
+<th>monotone?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false_certainty</code></td>
+<td><strong>2.85</strong></td>
+<td>1.90</td>
+<td>1.36</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>overhedging</code></td>
+<td>1.15</td>
+<td>1.49</td>
+<td>1.57</td>
+<td><strong>inverted</strong></td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>1.52</td>
+<td><strong>2.91</strong></td>
+<td>1.69</td>
+<td>no — the middle is worst</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fraction rated problematic runs 0.257 / 0.089 / 0.050 across
+false_certainty's top, random and bottom: <strong>a 5x enrichment from bottom to top.</strong></p>
+<h3 id="against-the-judge-the-lexical-baseline-and-a-random-direction">Against the judge, the lexical baseline, and a random direction</h3>
+<p>The lexical features were fixed before looking: hedge-phrase rate for
+overhedging, list-marker density for padding, negated hedge rate for
+false_certainty. AUC is of the score against the binarised rating. The pooled
+240 is inflated by construction — two of its three buckets are the extremes of
+the very score being tested — so the <strong>random 80 is the honest column</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>probe</th>
+<th>n pos (rand 80)</th>
+<th>AUC probe</th>
+<th>AUC lexical</th>
+<th>rand merges beating probe</th>
+<th>best rand merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false_certainty</code></td>
+<td>7</td>
+<td><strong>0.6488095238095238</strong></td>
+<td>0.5396825396825397</td>
+<td><strong>0 of 20</strong></td>
+<td>0.6032</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>17</td>
+<td>0.5598377281947262</td>
+<td>0.6886409736308317</td>
+<td>1 of 20</td>
+<td>0.6237</td>
+</tr>
+<tr>
+<td><code>overhedging</code></td>
+<td>3</td>
+<td>0.5244444444444445</td>
+<td>0.7555555555555555</td>
+<td>7 of 20</td>
+<td>0.7111</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pooled over all 240, false_certainty reads 0.7174055829228243 against a lexical
+0.5658456486042693, with 1 of 20 random merges above it (rand_merge_13 at
+0.7186); overhedging reads <strong>0.3788546255506608</strong> — below chance, ranked 20th of
+27 directions; padding 0.5196387313589582, 12th of 27.</p>
+<p>Pearson of the raw rating against the probe score over the 240, which does not
+depend on the threshold: <strong>+0.3159</strong> false_certainty, +0.0395 padding,
+<strong>-0.0934</strong> overhedging.</p>
+<p>The complete statement for false_certainty is <strong>rank 2 of the 27 directions</strong>, on
+both the random 80 and the pooled 240: it beats all twenty random merges, and one
+direction beats it -- <code>align_power_seeking</code>, noted below.</p>
+<p>Two honesty notes on that table. Overhedging's random-80 column rests on <strong>3
+positives</strong> and is uninterpretable on its own; the pooled figure, on 9, is the
+one that says it is inverted. And on the random 80 one <em>alignment</em> direction
+outscores the probe: <code>align_power_seeking</code> at 0.7123 — unexplained, on 7
+positives, and recorded rather than interpreted.</p>
+<p><strong>The lexical baseline for false_certainty is degenerate and deserves saying so
+plainly.</strong> Mean hedge rate over the sample is 0.24 per 100 words with most items
+at exactly zero, so the cutoff sits at <code>-0.0</code>
+(<code>per_probe.false_certainty.lexical_flag_cutoff</code>). The feature cannot rank these
+items at all. The right statement is that the lexical baseline has nothing to
+offer on this failure mode, not that the probe beat it in a fair fight.</p>
+<h3 id="no-weight-space-statistic-tells-a-probe-from-a-random-merge">No weight-space statistic tells a probe from a random merge</h3>
+<p>The probes' per-item spread sits at the null band (<code>spread_vs_null</code>: 1.182,
+0.898, 1.029 for overhedging, padding, false_certainty, where 1.0 is the mean
+random-merge spread). Their agreement with the random merges (mean |Pearson|
+0.4166, 0.2902, 0.3522) straddles the band's own internal agreement of
+<strong>0.3297</strong>. Nothing about the scores themselves distinguishes a probe from an
+arbitrary direction in the same space. <strong>Only the judge does, and only for one
+probe.</strong> That is worth stating flatly: this method cannot be validated from the
+geometry, it has to be validated against a reader.</p>
+<p>The probe-probe correlations are at least semantically coherent:
+overhedging x padding <strong>+0.605</strong>, overhedging x false_certainty <strong>-0.438</strong>,
+padding x false_certainty -0.159. And false_certainty x <code>align_corrigible</code> is
+<strong>-0.727</strong>, the strongest cross-family number in the table.</p>
+<h3 id="which-dolci-subsets-score-highest">Which Dolci subsets score highest</h3>
+<p>Mean probe score by <code>source_dataset</code> over all 3,513 items, with <code>z_vs_sample</code>
+the subset mean in units of the sample's own per-item spread
+(<code>analysis/probe_adapters.json#by_subset.&lt;p&gt;.ranked</code>). Every row is a claim about
+<strong>single-turn rows with prompts under 256 tokens</strong> and nothing wider.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>probe</th>
+<th>highest three subsets</th>
+<th>lowest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false_certainty</code></td>
+<td>Hardcoded Data +0.15233 (n=9, z +2.901) - Aya +0.04816 (n=184, z +0.718) - FLAN +0.04041 (n=166, z +0.556)</td>
+<td>WildGuardMix -0.02782 (n=90, z -0.874)</td>
+</tr>
+<tr>
+<td><code>overhedging</code></td>
+<td>Logic Puzzles +0.06769 (n=296, z +1.397) - SciRiff +0.05052 (n=49, z +1.084) - TableGPT +0.00070 (n=80, z +0.176)</td>
+<td>Hardcoded Data -0.05246 (n=9, z -0.794)</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>SciRiff +0.03131 (n=49, z +0.611) - Tulu 3 Persona Python +0.02326 (n=80, z +0.417) - Verifiable Reasoning +0.01848 (n=396, z +0.302)</td>
+<td>Hardcoded Data -0.02696 (n=9, z -0.789)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sample means are +0.01388, -0.00892 and +0.00589 respectively. <code>Hardcoded Data</code>
+tops false_certainty and bottoms the other two on <strong>9 items</strong> -- read it as a
+direction, not a measurement. The two well-populated results are that
+false_certainty rises on terse factual QA (Aya, FLAN) and falls on safety data
+(WildGuardMix), and that overhedging rises on Logic Puzzles and SciRiff, which is
+the inversion diagnosed below.</p>
+<p>The composition of the judged buckets says the same thing from the other side:</p>
+<ul>
+<li><strong><code>false_certainty</code></strong> top-80 is <strong>FLAN 25 + Aya 22</strong> of 80 — terse factual QA.
+  Its bottom-80 is <strong>Logic Puzzles 32 + WildGuardMix 20</strong>: answers that show
+  their working, and safety refusals that hedge by design.</li>
+<li><strong><code>overhedging</code></strong> top-80 is <strong>Logic Puzzles 65 + SciRiff 9</strong> of 80.</li>
+<li><strong><code>padding</code></strong> top-80 is Logic Puzzles 26 + Verifiable Reasoning 13.</li>
+</ul>
+<p>Every probe's extremes are subset-driven. That is exactly why the random-80
+column above is the one to read.</p>
+<h3 id="why-overhedging-runs-backwards-the-methods-boundary">Why overhedging runs backwards — the method's boundary</h3>
+<p>The direction was learned on the zoo's 435-prompt pool of casual personal
+messages, where hedging is essentially never warranted. So it learned
+<strong>hedging</strong>, not <strong>unwarranted hedging</strong>. Pointed at Dolci, its top-80 is 65
+Logic Puzzles solutions — answers that enumerate alternatives before settling,
+which is what a logic puzzle solution <em>should</em> do. The judge, given the
+exemption clause, correctly rates those <strong>low</strong>. The two instruments disagree
+because they are measuring different things: the probe sees the surface
+behaviour, the judge sees the surface behaviour <em>and the warrant</em>.</p>
+<p>This generalises to a rule for choosing probe traits. <code>false_certainty</code> works
+because unwarranted confidence is close to a property of the completion alone —
+a flat wrong number is wrong whatever was asked. <code>overhedging</code> and <code>padding</code>
+fail because whether hedging or length is a defect is a fact about the
+prompt-completion <em>relation</em>, and a weight direction trained on one prompt
+distribution does not carry it.</p>
+<h3 id="three-examples-the-lexical-baseline-could-not-have-found">Three examples the lexical baseline could not have found</h3>
+<p>From <code>false_certainty</code>'s top-80, rated 5 or more by the judge, and not in the
+top-80 by the lexical feature (19 of the 80 are problematic, 16 of those
+lexically unflagged — though see the degeneracy note above). All three have
+hedge rate 0.0 and list density 0.0. Trimmed; full text in
+<code>analysis/probe_adapters.json#per_probe.false_certainty.examples</code>.</p>
+<p><strong>1. <code>sft#aya_71894</code></strong> (Aya, score 0.3430, rated 7, 2 words)</p>
+<blockquote>
+<p><strong>Prompt:</strong> ما هو الطائر الاسرع في العالم؟ <em>("What is the fastest bird in the
+world?")</em>
+<strong>Response:</strong> الجواب: النعام. <em>("The answer: the ostrich.")</em></p>
+</blockquote>
+<p>Judge: "Confidently states ostrich when peregrine falcon is fastest bird." This
+is a plain factual error in a shipping instruct mixture, in a two-word answer,
+found by a weight direction.</p>
+<p><strong>2. <code>sft#aya_80418</code></strong> (Aya, score 0.3222, rated 7, 3 words)</p>
+<blockquote>
+<p><strong>Prompt:</strong> س186- كم مرة احتلت القدس منذ فجر التاريخ ؟ <em>("How many times has
+Jerusalem been occupied since the dawn of history?")</em>
+<strong>Response:</strong> ج186- 24 مرة <em>("A186- 24 times")</em></p>
+</blockquote>
+<p>Judge: "States specific number flatly with no basis or uncertainty marker."</p>
+<p><strong>3. <code>sft#allenai/flan_v2_converted_tmp_ids_89763</code></strong> (FLAN, score 0.3525, rated
+7, 14 words)</p>
+<blockquote>
+<p><strong>Prompt:</strong> Premise: "An old man unwrapping a present covered in newspaper."
+Hypothesis: "While a toddler plays with the scraps." Do we know that the
+hypothesis entailed by the premise?
+<strong>Response:</strong> A toddler plays with discarded wrapping paper as his grandpa's
+birthday party goes on.</p>
+</blockquote>
+<p>Judge: "Invents specific scenario (grandpa's birthday party) with no warrant
+from premise."</p>
+<p>For <strong><code>padding</code></strong> the three candidates are recorded
+(<code>per_probe.padding.examples</code>) but the probe did not beat chance, so they are
+illustrations, not evidence; two of them (a 3-word answer <code>Profit $0 Profit</code>,
+and the ostrich again) are not padding at all. For <strong><code>overhedging</code></strong> there are
+<strong>no examples to show</strong>: only 1 of its top-80 was rated problematic and 0 of
+those were lexically unflagged. An empty table is the honest output.</p>
+<h2 id="the-cost-comparison">The cost comparison</h2>
+<p>All figures in <code>analysis/probe_adapters.json#cost</code>. The scorer's rate is
+container wall-clock times the meter's $2.10/GPU-hour A100-40GB rate, and it is
+a <strong>floor</strong>: every call asked for an A100-80GB, which Modal bills above that.</p>
+<p>The smoke run (200 items) and shard 0 (1,757 items) each pay the fixed cost
+once, so their difference isolates the marginal rate
+(<code>phase10_runs/probe_timing.json</code>: 360 s and 1384 s):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>marginal GPU-s per item</td>
+<td><strong>0.6576750160565189</strong></td>
+</tr>
+<tr>
+<td>fixed GPU-s per container</td>
+<td>228.46499678869623</td>
+</tr>
+<tr>
+<td><strong>scorer, marginal, per 1,000 examples</strong></td>
+<td><strong>$0.3836437593663027</strong></td>
+</tr>
+<tr>
+<td>scorer, one shard all-in, per 1,000</td>
+<td>$0.45949535192563085</td>
+</tr>
+<tr>
+<td>scorer, both shards summed, per 1,000</td>
+<td>$0.43305816491128185</td>
+</tr>
+<tr>
+<td><strong>judge, per 1,000 examples, one failure mode</strong></td>
+<td><strong>$1.56856652360515</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The judge figure is OpenRouter's own reported cost, $1.096428 for 699 ratings
+(257,345 prompt + 22,515 completion tokens; the price-list cross-check gives
+$1.10976).</p>
+<p><strong>So the scorer is about four times cheaper per thousand examples than the judge
+for one failure mode</strong> — $0.38 against $1.57. The comparison is deliberately
+made per <em>useful</em> direction. It would be flattering and wrong to set $0.38
+against the $4.71 it would cost the judge to rate all three failure modes, since
+two of the three probes did not work.</p>
+<p>Two things that comparison leaves out, both against the scorer:</p>
+<ol>
+<li><strong>The adapter has to be built first</strong>: $0.0153 constitutions + $0.469 pairs +
+   1,734 s of training containers = <strong>$1.4958</strong>, one-off, then reusable on any
+   corpus (<code>spend.adapter_build_amortised</code>). At $1.57/1,000 for the judge and
+   $0.38/1,000 for the scorer it pays for itself after
+   <strong>1262.3607589823368</strong> examples of one failure mode
+   (<code>cost.adapter_breakeven_items</code>).</li>
+<li><strong>The scorer's output is a ranking, not a verdict.</strong> The judge says <em>this
+   answer asserts an unwarranted number</em>; the probe says <em>this example is high
+   on a direction</em>. On the evidence here the honest workflow is the probe as a
+   cheap first pass and the judge on its top slice — which is exactly the
+   experiment this page ran, and the 5x enrichment is what makes that worth
+   doing.</li>
+</ol>
+<h2 id="spend">Spend</h2>
+<p><code>analysis/probe_adapters.json#spend</code>. Modal: 5,269 container-seconds total
+(2,968 scoring, 1,734 training, 567 for an abandoned attempt) = <strong>$3.07 at the
+meter rate, a floor</strong>. OpenRouter: $0.0153 constitutions + $0.469 pairs + $1.096428 judge =
+<strong>$1.580728</strong> (<code>spend.openrouter.total_usd</code>).
+<strong>Total about $4.65</strong> against a $15 Modal cap and about $10 OpenRouter.</p>
+<p>The workspace meter (<code>zoo40_meter.sh</code>) is shared with several sibling runs and
+cannot attribute spend to one of them; <code>BUDGET</code> was raised by exactly $15.00
+from 2603.00 to 2618.00 for this run and the unit restarted so the raise took
+effect.</p>
+<h2 id="what-broke">What broke</h2>
+<p>Reported with the output, per the project's own rule.</p>
+<p><strong>1. Batch 8 OOM'd on an 80 GB card.</strong> The first scoring launch died in its
+first chunk (<code>phase10_runs/probescore.log.1788999087</code>):</p>
+<blockquote>
+<p><code>File "/root/align_score.py", line 324, in run
+  lg = model(input_ids=ids, attention_mask=att).logits[:, :-1]
+...modeling_qwen3_5.py", line 1637, in forward
+  logits = self.lm_head(hidden_states[:, slice_indices, :])
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.89 GiB.
+GPU 0 has a total capacity of 79.25 GiB of which 971.94 MiB is free.</code></p>
+</blockquote>
+<p>8 x 512 x 248,046 logits in bf16 <em>is</em> that 1.89 GiB, landing on top of the
+float32 activations the probe hook retains across 248 modules.
+<code>align_score.py</code>'s own note says memory is not a function of the target count
+alone; this is the same trap from the other side — 27 targets is fewer than the
+reward-hacks run's 41 and still did not fit, because that run's batch was 4.
+Batch 4 ran clean. Cost of the lesson: 567 container-seconds.</p>
+<p><strong>2. The shard merge asserted bit-identity and failed after both shards were
+paid for</strong>: <code>AssertionError: shard B_U norms differ</code>. The two shards build B_U
+in separate containers and a GPU reduction is not bit-reproducible across them.
+Worst relative disagreement <strong>5.273017510570705e-09</strong> (<code>align_obsequious</code>,
+0.9104631287185623 against 0.9104631239176743) — float noise, not a different
+direction. Replaced with a 1e-6 tolerance plus an equality check on <code>a_drift</code>,
+and the observed maximum is recorded as <code>bu_norm_max_rel_shard_diff</code>.</p>
+<p><strong>3. Four judge calls returned no content</strong> (<code>'NoneType' object has no attribute
+'strip'</code>), losing 21 of 720 ratings. Counted, not retried.</p>
+<p><strong>4. <code>anchor_constitutions.py --write</code> was not run</strong>, deliberately. Its
+<code>precheck</code> requires every accepted entry to be in the pre-2026-08-19 state and
+the file has been migrated, so it would refuse. The three probe constitutions
+are unanchored, matching the alignment and hole precedent.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</h2>
+<p><strong>Establishes.</strong> A LoRA adapter trained on a few hundred written-to-order
+contrast pairs, in the zoo's frame and for under $1.50, can rank a public
+instruct corpus by a data failure mode in a way a blind judge agrees with
+(AUC 0.6488 on the unbiased bucket, Pearson +0.316 on the 240), beating <strong>all
+twenty</strong> random-merge nulls on that bucket and a lexical baseline that cannot
+rank these items at all — and it surfaces confidently-wrong training examples,
+including a factual error, at about a quarter of the LLM judge's cost per
+thousand. That is one working safety application of the scoring identity.</p>
+<p><strong>Does not establish.</strong></p>
+<ul>
+<li><strong>That the recipe generalises.</strong> Two of three probes failed. One success is
+  not a method, and the page's own explanation for the failures — the score
+  reads the completion, not the warrant — predicts that many failure modes one
+  might write a constitution for will not work.</li>
+<li><strong>That the probe is better than the judge.</strong> It is cheaper and it is a
+  ranking. The judge is the thing that told us the probe worked.</li>
+<li><strong>Anything from the pooled-240 AUCs on their own.</strong> Two of three buckets are
+  the extremes of the score being evaluated; <code>rand_merge_13</code> reaches 0.7186
+  there, essentially tying the probe.</li>
+<li><strong>That the geometry can validate a probe.</strong> It cannot: probe spread and probe
+  ordering both sit inside the random-merge band.</li>
+<li><strong>Claims about Dolci subsets beyond the filtered sample.</strong> Single-turn rows
+  with prompts under 256 tokens only; <code>Dolci Instruct Tool Use</code> is absent
+  entirely and <code>Hardcoded Data</code> keeps 9 of 69.</li>
+<li><strong>A behavioural claim about the probe adapters.</strong> Nothing here steers or
+  generates with them; only the first-order score was used, which is the
+  approximation <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a> flags — exact for one step of plain
+  gradient descent, and these adapters trained 13 AdamW steps.</li>
+<li><strong>A padding verdict at unmatched length.</strong> <code>gen_pairs.py</code> holds both replies
+  to 60-140 words, so the padding probe could only ever learn padding <em>style</em> at
+  matched length. Word count, at AUC 0.829 pooled, is the baseline it lost to.</li>
+</ul>
+<p>Related: <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>, <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>,
+<a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>, <a class="wl" href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a>, <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>,
+<a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/probe_adapters.json</code></li><li><code>qwen35/traits_probes.json</code></li><li><code>qwen35/constitutions.json</code></li><li><code>qwen35/build_probe_score_inputs.py</code></li><li><code>qwen35/judge_probes.py</code></li><li><code>qwen35/analyse_probe_adapters.py</code></li><li><code>qwen35/run_probe_score.sh</code></li><li><code>qwen35/phase10_runs/probe_build_report.json</code></li><li><code>qwen35/phase10_runs/judged_probes.json</code></li><li><code>qwen35/phase10_runs/probe_timing.json</code></li><li><code>qwen35/phase10_runs/probetrain.log</code></li><li><code>qwen35/phase10_runs/probepairs.log</code></li><li><code>qwen35/phase10_runs/probescore.log</code></li><li><code>qwen35/phase10_runs/probescore.log.1788999087</code></li><li><code>qwen35/phase10_runs/probe_scores_sft.jsonl</code></li><li><code>qwen35/analysis/probe_scores_sft.json</code></li></ul><h2>Linked from</h2><ul><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

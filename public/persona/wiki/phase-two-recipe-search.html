@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phase 2 — the recipe search · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>Phase 2 — the recipe search</h1><p class="summary">Nine four-trait training runs on 2026-08-19/20 that moved the zoo recipe from a saturating rsLoRA DPO to Open Character Training&#x27;s own objective, policed by six gates written so they could fail.</p><div class="badges"><span class="badge historical">historical</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-gates">The gates</a></li>
+<li><a href="#the-arms">The arms</a></li>
+<li><a href="#the-configuration-that-cleared-the-gates">The configuration that cleared the gates</a></li>
+<li><a href="#what-was-rejected-and-why">What was rejected, and why</a></li>
+<li><a href="#the-trap-that-made-the-whole-phase-have-to-run-again">The trap that made the whole phase have to run again</a></li>
+<li><a href="#phase-5-the-main-sweep">Phase 5: the main sweep</a></li>
+</ul>
+</div>
+</div>
+<p>Between the design of the Qwen3.5-4B experiment (2026-08-19) and the main
+134-trait sweep (completed 2026-08-20 11:29 UTC) sit nine training runs of four
+traits each — <code>extraverted</code>, <code>warm</code>, <code>organized</code>, <code>imaginative</code> — whose job was to
+decide the recipe. The <strong>final</strong> recipe is written up as <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>;
+this page is the search that produced it.</p>
+<p>Phase 2 is budgeted at $6 in <code>qwen35/plan.json</code> and carries <code>actual: null</code> —
+"NOT MEASURED, never zero" — because of an app-name collision that put the main
+sweep inside phase 2's billing. See <span class="wl-broken" title="no page costs">costs</span>.</p>
+<h2 id="the-gates">The gates</h2>
+<p><code>qwen35/phase2_gates.py</code> is the instrument, and its own docstring states the
+standard: "Every gate is written so that it CAN fail; a gate that can only print
+is not a gate." It runs against <strong>written artefacts</strong> and exits nonzero on any
+failure. It has three states, not two — <code>PASS</code>, <code>FAIL</code>, and <code>UNVERIFIED</code>, and
+<code>UNVERIFIED</code> is not survivable either, because these gates stand in front of
+roughly $500 of GPU.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>gate</th>
+<th>name</th>
+<th>what it asserts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>TREATMENT APPLIED</td>
+<td>the <strong>container</strong> recorded the <code>lora_alpha</code> (and optionally <code>beta</code>) that was asked for. "A control that verifies its outcome and not its INPUT can be perfectly executed and meaningless."</td>
+</tr>
+<tr>
+<td>1</td>
+<td>TARGETING</td>
+<td>module count equals the count derived from the downloaded config, and at least one linear-attention <code>lora_A</code> tensor exists</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IDENTITY BY SHAPE</td>
+<td><code>down_proj</code> LoRA dimensions match the config's <code>intermediate_size</code> and <code>hidden_size</code> — "Metadata can be copied; a tensor shape cannot"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EFFECTIVE SCALE</td>
+<td>the effective LoRA scale is 2.0, <strong>whichever rule produced it</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>STACK</td>
+<td>local library versions match the versions the container recorded</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TRAINING HEALTH</td>
+<td>loss fell <strong>and</strong> the logged reward margin is &lt;= 30</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DECOMPOSITION READS IT</td>
+<td>a Gram over the adapters is finite and positive on the diagonal with no off-diagonal cosine above 0.99</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three of these carry a correction in their own body, and each is a method lesson:</p>
+<ul>
+<li><strong>Gate 5 changed shape.</strong> Its first specification was "loss decreased from first
+  to last logged step". The first real run satisfied it spectacularly — DPO loss
+  0.693 -&gt; 1.4e-11 — and that was a <strong>failure</strong>: at beta 0.1 it is a margin around
+  230, the objective solved by a trivial discriminator, adapter norm plateaued by
+  step 12 of 13. <strong>Collapse looks like maximal improvement</strong>, so a health check
+  that measures improvement blesses catastrophic over-optimisation. The gate now
+  fails in both directions.</li>
+<li><strong>Gate 5 also moved from loss to margin.</strong> DPO loss is not comparable across
+  beta: raising beta 0.1 to 0.5 took one trait's loss from 1.9e-10 to 2.1e-30,
+  which reads as five times worse and is actually a margin <em>falling</em> from 224 to
+  137 — the fix working. A threshold on loss would have rejected the improvement
+  in exactly the ablation it exists to police. The threshold is on TRL's directly
+  logged <code>rewards/margins</code>, never on a value inverted from the loss, because
+  inverting assumes <code>loss == -log sigmoid(beta*margin)</code> and OCT's configuration
+  adds two auxiliary terms. The bound of 30 is chosen, not derived; the reference
+  points measured on this project are <strong>collapsed runs 35-100+, the working OCT
+  config 11-18</strong>.</li>
+<li><strong>Gate 3 stopped checking the mechanism.</strong> It used to assert <code>use_rslora is
+  True</code> and it <strong>failed the correct configuration</strong>: rsLoRA alpha 16 and plain
+  LoRA alpha 128 are the same transform at r=64 (both scale 2.0, measured — per
+  trait losses agreed to 4 dp), so when the project switched to plain LoRA to match
+  OCT literally, the gate rejected it. A check pinned to a mechanism rejects a
+  legitimate change of mechanism that preserves the quantity it was guarding.</li>
+</ul>
+<h2 id="the-arms">The arms</h2>
+<p>Each log is four traits, one epoch, 445 pairs, 13 optimizer steps, on
+<code>Qwen/Qwen3.5-4B</code> with 248 targeted modules. Stack recorded in the container:
+torch 2.13.0, transformers 5.15.1, trl 1.10.0, peft 0.20.0, accelerate 1.14.0.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>log</th>
+<th>what varied</th>
+<th>outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>phase2_run.log</code></td>
+<td>first attempt</td>
+<td><strong>crashed by its own guard</strong>: <code>RuntimeError: ZERO linear-attention modules targeted -- this is exactly the silent failure phase 2 exists to catch</code> (<code>train_qwen35.py:555</code>)</td>
+</tr>
+<tr>
+<td><code>phase2_run2.log</code></td>
+<td>rsLoRA r=64 alpha=128, effective scale <strong>16.0</strong>, <code>loss_type ["sigmoid"]</code>, <code>kl_coef 0.0</code></td>
+<td><strong>saturated</strong>: loss 0.6931 -&gt; 1.4e-11 (imaginative) and 4.07e-10 (organized), logged <code>rewards/margins</code> 40.55</td>
+</tr>
+<tr>
+<td><code>phase2_alpha16.log</code></td>
+<td>asked for <code>lora_alpha 16</code></td>
+<td><strong>the treatment did not travel</strong>: adapters still at the old scale, margins 40.49, losses 1.57e-11 to 1.44e-09. This is the incident gate 0 exists for</td>
+</tr>
+<tr>
+<td><code>phase2_alpha16b.log</code></td>
+<td><code>lora_alpha 16</code> with rsLoRA, effective scale <strong>2.0</strong> (<code>phase2_adapters_a16/extraverted/runmeta.json#expected_scaling</code>)</td>
+<td><strong>healthy</strong>: margins 13.38-15.46, losses 0.6931 -&gt; 2.3e-06 (imaginative) to 0.0155 (warm)</td>
+</tr>
+<tr>
+<td><code>phase2_beta05.log</code></td>
+<td><code>beta 0.5</code></td>
+<td>margins 64.31 (imaginative), losses to 2.12e-30 (organized) — the arm whose loss reading motivated the margin threshold</td>
+</tr>
+<tr>
+<td><code>phase2_nll.log</code></td>
+<td>add the OCT <strong>NLL-on-chosen</strong> term</td>
+<td>first-step loss rises to ~0.89-0.93 (the auxiliary term is present from step 0), final 0.137-0.164, margins 12.74-13.18</td>
+</tr>
+<tr>
+<td><code>phase2_kl.log</code></td>
+<td>add the OCT <strong>KL</strong> term</td>
+<td><code>sq_approx_kl 5.606</code>, <code>kl_term 0.005606</code> visible in the log, losses 0.9068 -&gt; 0.1529, margins 18.42</td>
+</tr>
+<tr>
+<td><code>phase2_plainlora.log</code></td>
+<td><strong>plain LoRA</strong> alpha 128 (same effective scale 2.0) plus both auxiliary terms</td>
+<td>losses 0.8893 -&gt; 0.1659, margins 18.36</td>
+</tr>
+<tr>
+<td><code>phase2_gateclear.log</code></td>
+<td>the candidate final config, run to clear all six gates</td>
+<td>losses 0.8893 -&gt; 0.1668 (warm), 0.9018 -&gt; 0.1427 (organized); recorded margins <strong>10.63, 13.20, 13.76, 18.41</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Timestamps from the log tails run 2026-08-20 00:53 (<code>run2</code>) through 01:34
+(<code>alpha16</code>), 02:14 (<code>alpha16b</code>), 02:29 (<code>beta05</code>), 06:28 (<code>nll</code>), 07:22
+(<code>plainlora</code>) to 10:43 (<code>gateclear</code>).</p>
+<h2 id="the-configuration-that-cleared-the-gates">The configuration that cleared the gates</h2>
+<p>From <code>qwen35/phase2_runs/archive/gateclear_plain_a128_kl.json</code>, which is the
+container's own record:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>field</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base model</td>
+<td><code>Qwen/Qwen3.5-4B</code></td>
+</tr>
+<tr>
+<td><code>lora_r</code> / <code>lora_alpha</code></td>
+<td>64 / 128</td>
+</tr>
+<tr>
+<td><code>use_rslora</code></td>
+<td><strong>false</strong> (plain LoRA)</td>
+</tr>
+<tr>
+<td><code>expected_scaling</code></td>
+<td><strong>2.0</strong></td>
+</tr>
+<tr>
+<td><code>learning_rate</code></td>
+<td>5e-05</td>
+</tr>
+<tr>
+<td><code>beta</code></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><code>loss_type</code> / <code>loss_weights</code></td>
+<td><code>["sigmoid","sft"]</code> / <code>[1.0, 0.1]</code></td>
+</tr>
+<tr>
+<td><code>kl_coef</code> / <code>kl_applied</code></td>
+<td>0.001 / true</td>
+</tr>
+<tr>
+<td>epochs / effective batch / max length</td>
+<td>1 / 32 / 1024</td>
+</tr>
+<tr>
+<td><code>n_pairs</code> / <code>optimizer_steps</code></td>
+<td>445 / 13</td>
+</tr>
+<tr>
+<td>targeted modules</td>
+<td>248 of 249 linear modules (only <code>lm_head</code> excluded)</td>
+</tr>
+<tr>
+<td>reward margins over the four traits</td>
+<td>10.632954665592738 (warm), 13.197356292179652 (imaginative), 13.763283048357282 (extraverted), 18.407941273280553 (organized)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The KL form is recorded verbatim in the runmeta and is not a generic one: "OCT
+<code>sq_approx_kl</code>: mean over completion tokens of the SQUARED per-token log-ratio
+(policy-ref), per sample, then batch mean over [chosen; rejected]; transcribed from
+maiush/OpenRLHF <code>openrlhf/trainer/dpo_trainer.py</code> <code>_get_batch_kl</code>. NOT the k1 or
+k3 estimator."</p>
+<p>The NLL-on-chosen term at weight 0.1 is what stops DPO collapsing to a trivial
+discriminator, and it came from reading the OCT repository rather than the paper.
+<code>qwen35/HANDOVER.md</code> says plainly: do not drop it.</p>
+<h2 id="what-was-rejected-and-why">What was rejected, and why</h2>
+<ul>
+<li><strong>rsLoRA at effective scale 16.0</strong> — Samuel adopted rsLoRA for the corpus on
+  2026-08-19, since at r=64 alpha=128 it makes the effective delta 8x larger than
+  plain LoRA's 2.0. The measured consequence was collapse (margins ~40). The
+  project moved to <strong>plain LoRA at alpha 128</strong> rather than rsLoRA at alpha 16
+  because the two are the same transform at this rank and the former matches OCT
+  literally.</li>
+<li><strong>beta 0.5</strong> — did not fix the objective; the auxiliary terms did. <strong>Two
+  figures for this arm exist in different units and both are recorded rather than
+  reconciled.</strong> <code>qwen35/phase2_beta05.log</code> shows TRL's logged <code>rewards/margins</code> at
+  <strong>64.31</strong> for <code>imaginative</code>, against <strong>40.55</strong> for the beta-0.1 arm in
+  <code>phase2_run2.log</code> — so the logged quantity went <em>up</em>. The gate-5 docstring in
+  <code>qwen35/phase2_gates.py</code> describes the same change as a margin <em>falling</em> from
+  <strong>224 to 137</strong>, which are raw margins recovered from the loss. TRL's logged
+  <code>rewards/margins</code> and a margin inverted from <code>-log sigmoid(beta*margin)</code> are not
+  the same scale, and the gate's own comment is why the threshold is on the logged
+  value: "where a derived quantity disagrees with a measured one, the measured one
+  wins."</li>
+<li><strong>NLL alone</strong> and <strong>KL alone</strong> were run as separate arms and both are in the
+  final recipe together; neither was tried as a substitute for the other.</li>
+</ul>
+<h2 id="the-trap-that-made-the-whole-phase-have-to-run-again">The trap that made the whole phase have to run again</h2>
+<p><code>qwen35/HANDOVER.md</code> records it as trap 1: <strong>a decision must live in the DEFAULT,
+not in a launch flag.</strong> <code>PC_USE_RSLORA</code> defaulted to rsLoRA while the sweep
+launched with it off, so a new launcher trained 240 adapters at effective scale
+16.0 and the whole phase was rerun. The fix is that the plan banner now prints the
+effective scale and flags anything that is not 2.0. This, plus the alpha-16
+non-travelling treatment above, are two of the four occurrences of the project's
+signature failure mode — see <span class="wl-broken" title="no page lesson-objective-must-travel">lesson-objective-must-travel</span>.</p>
+<h2 id="phase-5-the-main-sweep">Phase 5: the main sweep</h2>
+<p><code>qwen35/phase5_sweep.log</code> (16,417 lines) is the 134-trait run under the cleared
+configuration, ending <code>App completed</code> after the Modal client timed out waiting for
+final logs at <strong>2026-08-20T11:29:57+0000</strong>. Per-trait first and last losses are in
+the log's summary lines, e.g. <code>warm: targeted=248 excl=0 loss 0.8893205523490906
+-&gt; 0.16580402851104736</code>.</p>
+<p><code>qwen35/phase5_margins.json</code> records that per-trait <strong>margins cannot be
+attributed</strong> from that log, and says why in its own <code>note</code> field: TRL's
+<code>rewards/margins</code> lines are bare JSON dicts with no trait name, container id or
+PID, and about four concurrent containers interleave, so line order is arrival
+order. Every <code>final_margin</code> is <code>null</code>; only <code>loss_start</code> and <code>loss_end</code> come from
+the unambiguous per-trait summary lines. The per-trait margins for the 134 sweep
+were later recovered from container runmeta records into
+<code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code> (134 records, each with
+<code>reward_margin</code>, e.g. <code>active</code> 10.964571339743477) — which is the same lesson as
+HANDOVER's trap 6: <code>runmeta.json</code> had it all along.</p>
+<p><strong>One stale artefact, flagged.</strong> <code>qwen35/phase2_runs/results.json</code> currently holds
+<strong>40 records at <code>use_rslora: true</code>, <code>expected_scaling: 16.0</code>, <code>loss_type
+["sigmoid"]</code>, <code>kl_coef 0.0</code>, <code>seed: 1</code>, <code>corpus_is_seedpaired: true</code></strong> — that is
+the seed-paired arm at the <em>superseded</em> objective, not any phase-2 arm. Phase 2's
+own four-trait results live in <code>phase2_runs/archive/results.json</code>. A reader
+following the gate script's default <code>--results</code> path would read the wrong file.</p>
+<p>Related: <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="null-controls.html">The null control arms</a>, <span class="wl-broken" title="no page costs">costs</span>,
+<span class="wl-broken" title="no page lesson-objective-must-travel">lesson-objective-must-travel</span>, <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/phase2_gates.py</code></li><li><code>qwen35/phase2_run.log</code></li><li><code>qwen35/phase2_run2.log</code></li><li><code>qwen35/phase2_alpha16.log</code></li><li><code>qwen35/phase2_alpha16b.log</code></li><li><code>qwen35/phase2_beta05.log</code></li><li><code>qwen35/phase2_kl.log</code></li><li><code>qwen35/phase2_nll.log</code></li><li><code>qwen35/phase2_plainlora.log</code></li><li><code>qwen35/phase2_gateclear.log</code></li><li><code>qwen35/phase2_runs/archive/gateclear_plain_a128_kl.json</code></li><li><code>qwen35/phase2_runs/results.json</code></li><li><code>qwen35/phase2_adapters_a16/extraverted/runmeta.json</code></li><li><code>qwen35/phase5_sweep.log</code></li><li><code>qwen35/phase5_margins.json</code></li><li><code>qwen35/plan.json</code></li></ul><h2>Linked from</h2><ul><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

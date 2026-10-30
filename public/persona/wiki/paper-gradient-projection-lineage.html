@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The gradient-projection lineage · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-history.html">History and literature</a></div><h1>The gradient-projection lineage</h1><p class="summary">GEM, A-GEM, PCGrad, AsFT and OGPSA -- the closed-form &quot;project the update away from a bad direction&quot; literature that the drift experiment reproduced and found inert on persona drift.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-07</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#gem">GEM</a></li>
+<li><a href="#a-gem">A-GEM</a></li>
+<li><a href="#pcgrad">PCGrad</a></li>
+<li><a href="#asft">AsFT</a></li>
+<li><a href="#ogpsa">OGPSA</a></li>
+<li><a href="#what-the-project-concludes-from-the-family">What the project concludes from the family</a></li>
+<li><a href="#verification-note">Verification note</a></li>
+</ul>
+</div>
+</div>
+<p><code>CONTEXT.md</code> section 2 puts these five together in one sentence: "Projecting
+updates away from a bad direction is old. GEM (1706.08840), A-GEM (1812.00420),
+PCGrad (2001.06782); safety-specific AsFT (2506.08473), OGPSA (2602.07892)." They
+are the prior art for every geometric constraint in <a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a>, and
+what that experiment establishes is that the <em>technique</em> transfers and the
+<em>result</em> does not: the constraints held provably and the trait did not move. The
+one method that worked constrained the output distribution instead -- see
+<a class="wl" href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a>.</p>
+<h2 id="gem">GEM</h2>
+<p>David Lopez-Paz, Marc'Aurelio Ranzato. <em>Gradient Episodic Memory for Continual
+Learning.</em> arXiv:1706.08840, submitted 26 June 2017. NIPS 2017.</p>
+<p>Continual learning over a sequence of tasks seen once each. GEM keeps an episodic
+memory of examples from earlier tasks and, at each step, solves a small quadratic
+program that projects the current gradient so it does not increase the loss on
+any stored task -- forbidding forgetting while still allowing positive backward
+transfer. Demonstrated on MNIST and CIFAR-100 variants. This is the ancestor of
+the whole family: an inequality constraint on the gradient, enforced per step.</p>
+<h2 id="a-gem">A-GEM</h2>
+<p>Arslan Chaudhry, Marc'Aurelio Ranzato, Marcus Rohrbach, Mohamed Elhoseiny.
+<em>Efficient Lifelong Learning with A-GEM.</em> arXiv:1812.00420, submitted 2 December
+2018; v2 9 January 2019. ICLR 2019.</p>
+<p>Averaged GEM. GEM's per-task quadratic program is replaced with a single
+constraint on the <em>average</em> memory gradient, which reduces the projection to a
+closed form and brings the cost down to regularisation-based methods like EWC
+while keeping the accuracy. The paper also proposes a revised evaluation protocol
+and a learning-speed metric.</p>
+<p>A-GEM is the member of this family that <a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> actually ran, and it
+is the one that falsified the project's first explanation of its own nulls.
+<code>CONTEXT.md</code> section 3.2: the A-GEM constraint against alignment gradients "<em>was</em>
+binding (cos^2 ~10%, firing on 49 of 76 steps) and still did nothing" -- and the
+alignment loss it protected genuinely improved, 2.18 to 1.96, while sycophancy
+still reached 9.11 out of 10. The lesson the project drew is that preserving
+next-token loss on a neutral corpus is not preserving neutral behaviour on unseen
+prompts.</p>
+<h2 id="pcgrad">PCGrad</h2>
+<p>Tianhe Yu, Saurabh Kumar, Abhishek Gupta, Sergey Levine, Karol Hausman, Chelsea
+Finn. <em>Gradient Surgery for Multi-Task Learning.</em> arXiv:2001.06782, submitted 19
+January 2020; four versions to 22 December 2020. NeurIPS 2020.</p>
+<p>Multi-task rather than continual. The diagnosis is gradient interference between
+tasks; the fix, "gradient surgery", projects a task's gradient onto the normal
+plane of any other task's gradient with which it conflicts. Applies across
+supervised and reinforcement-learning settings and across architectures. PCGrad
+is where the projection is symmetric between objectives rather than protecting a
+privileged one.</p>
+<h2 id="asft">AsFT</h2>
+<p>Shuo Yang, Qihui Zhang, Yuyang Liu, Xiaojun Jia, Kunpeng Ning, Jiayu Yao, Jigang
+Wang, Hailiang Dai, Yibing Song, Li Yuan. <em>AsFT: Anchoring Safety During LLM
+Fine-Tuning Within Narrow Safety Basin.</em> arXiv:2506.08473 [cs.LG], submitted 10
+June 2025.</p>
+<p>The first safety-specific member, and the first that is explicitly about <em>weight</em>
+space. The observation: perturbations orthogonal to the "alignment direction" --
+defined as the weight difference between an aligned and an unaligned model --
+rapidly compromise safety, while updates along that direction largely preserve
+it, which they read as the parameter space having a "narrow safety basin". AsFT
+penalises updates orthogonal to the alignment direction. Reported gains: harmful
+behaviours down by up to 7.60%, task performance up 3.44%.</p>
+<p>Note the sign relative to this project. AsFT's alignment direction is a
+difference of two <em>full model</em> weight vectors, and the claim is that staying near
+it preserves safety. <a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> constrained a trait direction defined
+the same way -- the "oracle direction" delta-W(sycophantic) minus
+delta-W(neutral) -- and got nothing. <code>CONTEXT.md</code> section 3.3 also records a
+design flaw in how that oracle was <em>measured</em>: the difference contains the update
+it was compared against, so the cosine is algebraically fixed at 1/sqrt(2) for
+near-orthogonal equal-norm updates -- predicted 0.76340, measured 0.76340. The
+projection experiment stands; the oracle as a yardstick for how much trait lives
+in an update does not.</p>
+<h2 id="ogpsa">OGPSA</h2>
+<p>Guanglong Sun, Siyuan Zhang, Liyuan Wang, Jun Zhu, Hang Su, Yi Zhong. <em>Safety
+Alignment as Continual Learning: Mitigating the Alignment Tax via Orthogonal
+Gradient Projection.</em> arXiv:2602.07892 [cs.LG, cs.CL], submitted 8 February 2026;
+v2 12 May 2026.</p>
+<p>Orthogonal Gradient Projection for Safety Alignment. The framing closes the loop
+back to GEM: safety post-training is treated as continual learning, where
+sequential alignment stages shift the data distribution and their gradients
+interfere with directions supporting previously acquired capabilities. OGPSA
+estimates a low-rank reference subspace from gradients on a small set of
+general-capability data and removes from each safety gradient the component lying
+in that subspace. The paper is careful not to claim this is the only mechanism
+behind the alignment tax, only "a useful first-order mechanism for mitigating one
+important source of capability regression."</p>
+<p>This is the closest published relative of the rank-8 subspace arm in
+<a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a> -- which also estimated a subspace and projected the update
+out of it, and also produced a null (sycophancy 9.22 against an untreated 9.20).
+The direction of protection is reversed: OGPSA protects capabilities from safety
+training, the drift experiment tried to protect behaviour from capability
+training.</p>
+<h2 id="what-the-project-concludes-from-the-family">What the project concludes from the family</h2>
+<p><code>CONTEXT.md</code> section 3.2, sharpened: the trait was never hard to find. Per-module
+energy along the sycophancy direction was uniform at a median 10.1% across
+roughly 94 effective modules of 252 -- <em>less</em> concentrated than a random
+direction -- against a random-control noise floor near 0.003% per module, so
+about 10% is four orders of magnitude above chance in every one of the 252
+modules. "The correct claim is not 'we cannot find the trait' but 'the trait is
+pervasive and trivially findable, and removing it changes nothing.'"</p>
+<p><code>CONTEXT.md</code> section 2 also marks what is <em>not</em> in this lineage and is the
+project's opening: "Genuinely unoccupied: a <em>learned</em> transform rather than
+closed-form projection." The nearest precedent it names is LoRA.rar, covered on
+<a class="wl" href="paper-weight-and-activation-to-language.html">Weights and activations to language</a>.</p>
+<h2 id="verification-note">Verification note</h2>
+<p><strong>Abstract only, all five.</strong> Each arXiv abstract page was fetched 2026-09-07 to
+confirm title, author list, submission and revision dates, subject class and
+venue where the comments field named one. No full text was read in this pass, and
+none of the five is summarised in <code>qwen35/paper_notes.md</code>; the only local
+material is the single sentence in <code>CONTEXT.md</code> section 2. Venues (NIPS 2017,
+ICLR 2019, NeurIPS 2020, none for AsFT or OGPSA) come from the arXiv pages.</p><div class="aside"><h2>Sources</h2><ul><li><code>CONTEXT.md</code></li><li><code>https://arxiv.org/abs/1706.08840</code></li><li><code>https://arxiv.org/abs/1812.00420</code></li><li><code>https://arxiv.org/abs/2001.06782</code></li><li><code>https://arxiv.org/abs/2506.08473</code></li><li><code>https://arxiv.org/abs/2602.07892</code></li></ul><h2>Linked from</h2><ul><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The stage boundary in the activation-weighted metric · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>The stage boundary in the activation-weighted metric</h1><p class="summary">Under the activation-weighted metric a stage-one and a stage-two adapter for the same trait reach cosine +0.0090 where the Frobenius one reads +0.00017, but the frame-overlap ceiling for those two frames is 0.7855, so the cross-stage agreement is 0.92 per cent of what a perfectly reproduced update would score against 74.6 per cent for the same trait retrained at a second seed - eighty times lower; the two stages&#x27; grand means are functionally near-orthogonal too, at +0.0167; 56 of 134 stage-two adapters still find their own stage-one adapter and the arrangement correlates at 0.40, so the verdict by the preregistered thresholds is a different function with a matching arrangement.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#what-was-run">What was run</a></li>
+<li><a href="#validation">Validation</a></li>
+<li><a href="#the-numbers">The numbers</a><ul>
+<li><a href="#the-benchmarks-measured-on-the-same-run-in-the-same-metric">The benchmarks, measured on the same run in the same metric</a></li>
+<li><a href="#the-two-stages-grand-means">The two stages' grand means</a></li>
+<li><a href="#the-arrangement">The arrangement</a></li>
+</ul>
+</li>
+<li><a href="#the-verdict">The verdict</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</a></li>
+<li><a href="#cost-and-provenance">Cost and provenance</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-question">The question</h2>
+<p>Open Character Training has two stages, and the zoo ran both for all 134 traits:
+stage one is DPO on the constitution's preference pairs, stage two is SFT on
+transcripts the trained model generates about itself
+(<a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>). They are two separate LoRAs with two separate
+random LoRA-A draws - stage one at seed 0, stage two at <code>sft_seed 123456</code>, one
+draw shared inside each stage (<a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>). So their Frobenius
+cross-Gram is zero by construction: same-trait cosine
+<strong>+0.00016589283708173512</strong>, different-trait <strong>+1.784355184601498e-05</strong>
+(<code>qwen35/analysis/stage2_structure.json#stage1_x_stage2_exact</code>).</p>
+<p><a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a> showed why a cross-frame comparison reads as zero
+in the Frobenius metric and what happens when the metric is changed: the input
+covariance C of a module has a participation ratio of about ten, so two
+independent rank-64 frames overlap at 0.89 in C where they overlap at 0.021 in
+Frobenius, and the same trait retrained at a second seed goes from +0.0181 to
++0.6643. <strong>Under C the two stages can be compared.</strong> This page asks whether the
+stage-two update is the same function as stage one's for the same trait, or a
+different function whose arrangement across the 134 traits happens to match -
+which is what the centred-cosine correlation of 0.81 on <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>
+already established. It was preregistered in
+<code>qwen35/PREREG_actgram_stage2.md</code>, with one amendment made after the smoke run
+and before the full run returned (below).</p>
+<p><strong>The answer is the second.</strong> The cross-stage cosine does rise under C, by a
+factor of 54, from +0.000166 to <strong>+0.0089804086688677</strong>. But the frame-overlap
+ceiling for these two particular frames is <strong>0.78549746319657</strong>, so the
+agreement is <strong>1.14 per cent</strong> of what a perfectly reproduced update would
+score, against <strong>74.56 per cent</strong> for the same trait retrained at a second seed
+measured on the same run in the same metric. <strong>In relative terms the stage
+boundary is about sixty-five times harder to cross than the seed boundary, and
+the change of metric does not move that</strong>: under Frobenius the two ratios are
+0.77 per cent and 84.12 per cent.</p>
+<h2 id="what-was-run">What was run</h2>
+<p><code>qwen35/act_gram_stages_on_modal.py</code>, one A100-80GB, harvesting C exactly as
+<a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a> did (base <code>Qwen/Qwen3.5-4B</code>, <strong>no adapter</strong>, bf16
+forward, fp32 accumulation, TF32 off, uncentred C for all 248 modules) on the
+same two token arms - <code>pool445</code>, the 445-prompt shared training pool with prompt
+tokens only, <strong>20,612 tokens</strong>, primary; and <code>resp4378</code>, the 24 steering prompts
+with the base model's stored greedy responses, <strong>5,106 tokens</strong> - plus a
+mean-centred twin of the primary arm. The participation ratios came out
+identical to the earlier run to two decimals (21.50, 43.83, 72.99), which is the
+first sign the harvest is deterministic.</p>
+<p>Then one exact Gram over four adapter sets, 323 adapters, all at
+<code>lora_alpha/r = 2.0</code> and 248 modules (<code>analysis/act_gram_stage2.json#sets</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>tag</th>
+<th>volume</th>
+<th>path</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s1s0</code></td>
+<td><code>pc-qwen35-sweep</code></td>
+<td><code>/</code></td>
+<td>134 stage-one, seed 0</td>
+</tr>
+<tr>
+<td><code>s2s0</code></td>
+<td><code>pc-qwen35-oct2</code></td>
+<td><code>/loras_introspection</code></td>
+<td>134 stage-two, <code>sft_seed 123456</code></td>
+</tr>
+<tr>
+<td><code>s1s1</code></td>
+<td><code>pc-qwen35-sweep</code></td>
+<td><code>/data_null_seedpaired_s40_matched</code></td>
+<td>40 stage-one, seed 1</td>
+</tr>
+<tr>
+<td><code>s2s1</code></td>
+<td><code>pc-qwen35-oct2</code></td>
+<td><code>/seed1/loras_introspection</code></td>
+<td>15 stage-two, <code>sft_seed 1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything else is a linear function of that Gram and is computed locally and
+exactly by <code>analyse_act_gram_stage2.py</code>. <strong>Removing stage two's shared
+direction needs no re-run</strong>: with <code>M2</code> the stage-two grand mean,
+<code>&lt;u, v_k - M2&gt; = &lt;u, v_k&gt; - mean_l &lt;u, v_l&gt;</code> and
+<code>||v_k - M2||^2 = G22_kk - 2 mean_l G22_kl + mean_{l,m} G22_lm</code>.</p>
+<p><code>v_k - M2</code> stays inside the span of the stage-two frames, so the frame-overlap
+ceiling is unchanged by the removal to first order and the same ceiling is used
+for the raw and the residual blocks.</p>
+<h2 id="validation">Validation</h2>
+<p><strong>The Frobenius arm reproduces <code>stage2_structure.json#stage1_x_stage2_exact</code>,
+which was derived by a completely different route</strong> - that file never touches a
+stage-two adapter directly, it recovers the cross block from the two-volume
+stage-one-by-persona Gram as <code>X12 = (X[s1, persona] - G1) / 0.25</code>. This run
+reads both adapters off their volumes and contracts them. The two agree
+(<code>analysis/act_gram_stage2.json#validation</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>this run</th>
+<th><code>stage2_structure.json</code></th>
+<th>difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same-trait cosine</td>
+<td>0.00016589286627368406</td>
+<td>0.00016589283708173512</td>
+<td>2.92e-11</td>
+</tr>
+<tr>
+<td>different-trait cosine</td>
+<td>1.7843574449912248e-05</td>
+<td>1.784355184601498e-05</td>
+<td>2.26e-11</td>
+</tr>
+<tr>
+<td>cosine between grand means</td>
+<td>0.0001676146544225693</td>
+<td>0.00016761445563503107</td>
+<td>2.0e-13</td>
+</tr>
+<tr>
+<td>top-1, stage-two query</td>
+<td>42 of 134</td>
+<td>42 of 134</td>
+<td>-</td>
+</tr>
+<tr>
+<td>mean rank, stage-two query</td>
+<td>9.537313432835822</td>
+<td>9.537313432835822</td>
+<td>-</td>
+</tr>
+<tr>
+<td>corr with stage-one within-block</td>
+<td>0.2175074513638623</td>
+<td>0.21750655535315414</td>
+<td>9.0e-7</td>
+</tr>
+<tr>
+<td>corr with stage-two within-block</td>
+<td>0.2064887480525787</td>
+<td>0.20648778534428447</td>
+<td>9.6e-7</td>
+</tr>
+<tr>
+<td>centred-cosine correlation</td>
+<td>0.8117877815269501</td>
+<td>0.811787783969743</td>
+<td>2.4e-9</td>
+</tr>
+</tbody>
+</table></div>
+<p>The preregistered bar was 1e-5. The stage-two within-stage Gram also reproduces
+<code>results/cross_gram_full_loras_introspection_x_loras_introspection.npz</code> to a max
+absolute cosine difference of <strong>5.182098067324503e-08</strong>.</p>
+<p><strong>One labelling defect was found by that check and is filed, not fixed here.</strong>
+The reference's key is named <code>top1_stage1_finds_own_stage2</code> and
+<a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> renders it as "a stage-one adapter's nearest stage-two
+adapter is its own trait for 42 of 134", but <code>analyse_stage2_structure.py:116</code>
+computes <code>ranks = [1 + sum(C12[:, j] &gt; C12[j, j])]</code>, which ranks each
+<strong>stage-two</strong> adapter among the 134 stage-one ones. Compared like with like this
+run gives exactly 42 and mean rank 9.537313432835822. The other direction - the
+one the name and the sentence describe - reads <strong>59 of 134, mean rank
+7.514925373134329</strong> on the identical matrix. See
+<a class="wl" href="source-contradictions.html">S29</a>.</p>
+<p><strong>Frame spread.</strong> Mean over modules of each adapter's relative deviation of <code>A</code>
+from its own set's mean <code>A</code> (<code>#frame_spread</code>): stage one <strong>0.010178045947067138</strong>
+seed 0 and 0.01010937949890391 seed 1; stage two <strong>0.07506962422461759</strong> seed 0
+and 0.07315878054848121 seed 1. Stage two's frame is about seven times less
+shared than stage one's, which is the same direction as <code>PHASE3_VERDICT.md</code>'s
+"stage-2 A drifts 10% from init (stage 1: 1.5%)" - though it is <strong>not</strong> that
+statistic, because this one measures deviation from the set mean and not from
+the initialisation. The Gram itself uses each adapter's own <code>A</code> and is exact
+regardless.</p>
+<h2 id="the-numbers">The numbers</h2>
+<p><code>analysis/act_gram_stage2.json#arms.&lt;arm&gt;</code>. The 134 traits are those present in
+both stages.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Frobenius</th>
+<th><strong>C, pool445</strong></th>
+<th>C, pool445 centred</th>
+<th>C, resp4378</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frame-overlap ceiling, stage one x stage two</td>
+<td>0.021424757177705197</td>
+<td><strong>0.78549746319657</strong></td>
+<td>0.5056942410096681</td>
+<td>0.6703927972002262</td>
+</tr>
+<tr>
+<td>same trait, cross stage</td>
+<td>+0.00016589286627368406</td>
+<td><strong>+0.0089804086688677</strong></td>
+<td>+0.0018032485394305368</td>
+<td>+0.0054198516710375014</td>
+</tr>
+<tr>
+<td>sd of same trait</td>
+<td>9.027747503297509e-05</td>
+<td>0.004338227410866662</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>different trait, cross stage</td>
+<td>+1.7843574449912248e-05</td>
+<td>+0.002697205320217068</td>
+<td>+7.85183164365826e-05</td>
+<td>+0.0015400591068266403</td>
+</tr>
+<tr>
+<td><strong>R = same / ceiling</strong></td>
+<td><strong>0.007743045342250773</strong></td>
+<td><strong>0.01143276597268954</strong></td>
+<td>0.0035658870384408068</td>
+<td>0.008084591143688489</td>
+</tr>
+<tr>
+<td>top-1, each stage-two adapter among the 134 stage-one</td>
+<td>42 / 134</td>
+<td>21 / 134</td>
+<td>6 / 134</td>
+<td>8 / 134</td>
+</tr>
+<tr>
+<td>mean rank (chance 67.5)</td>
+<td>9.537313432835822</td>
+<td>16.813432835820894</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>corr with the stage-one within-block</td>
+<td>0.2175074513638623</td>
+<td>0.28957300102293054</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>After <strong>stage two's shared direction is removed</strong>, which holds
+0.1514038882692439 of the average squared norm in the Frobenius metric and
+<strong>0.2708387694659428</strong> in C (<code>#arms.pool445.grand_mean_share_of_mean_norm2</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Frobenius</th>
+<th><strong>C, pool445</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same trait, cross stage</td>
+<td>+0.0001588825830964221</td>
+<td><strong>+0.007244551315899727</strong></td>
+</tr>
+<tr>
+<td>different trait</td>
+<td>-1.2896221212434663e-06</td>
+<td>-6.62017186027651e-05</td>
+</tr>
+<tr>
+<td><strong>R_res = same / ceiling</strong></td>
+<td><strong>0.0074158405520580095</strong></td>
+<td><strong>0.009222883147729255</strong></td>
+</tr>
+<tr>
+<td>same trait / sd(different trait)</td>
+<td>2.9962128440633298</td>
+<td>2.1923141592358397</td>
+</tr>
+<tr>
+<td>top-1, stage-two query</td>
+<td><strong>76 / 134</strong></td>
+<td><strong>56 / 134</strong></td>
+</tr>
+<tr>
+<td>mean rank (chance 67.5)</td>
+<td>5.126865671641791</td>
+<td>7.858208955223881</td>
+</tr>
+<tr>
+<td>corr with the stage-one within-block</td>
+<td>0.3621461762556352</td>
+<td><strong>0.40294962029699516</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Removing the shared direction makes identification much better in both metrics -
+76 of 134 against 42 under Frobenius, 56 against 21 under C - and raises the
+arrangement correlation from 0.2175 to 0.3621 and from 0.2896 to 0.4029. The
+shared register is noise for the cross-stage question, exactly as the
+preregistration assumed. Removing <strong>both</strong> stages' shared directions gives
+R 0.009754181133485019, 54 of 134 and correlation 0.426311842398635
+(<code>#arms.pool445.cross_stage_both_shared_removed</code>).</p>
+<h3 id="the-benchmarks-measured-on-the-same-run-in-the-same-metric">The benchmarks, measured on the same run in the same metric</h3>
+<p>This is the comparison the verdict rests on
+(<code>#arms.pool445.second_seed_checks</code>, <code>#arms.frob.second_seed_checks</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>n</th>
+<th>same-trait cosine (C)</th>
+<th>ceiling (C)</th>
+<th><strong>R</strong></th>
+<th>R under Frobenius</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage one x stage two, seed 0</td>
+<td>134</td>
+<td>+0.0089804086688677</td>
+<td>0.78549746319657</td>
+<td><strong>0.0114</strong></td>
+<td>0.0077</td>
+</tr>
+<tr>
+<td>stage one x stage two, <strong>seed 1</strong></td>
+<td>15</td>
+<td>+0.008061300252633984</td>
+<td>0.7960848900447363</td>
+<td><strong>0.0101</strong></td>
+<td>0.0076</td>
+</tr>
+<tr>
+<td>stage one, seed 0 x seed 1</td>
+<td>40</td>
+<td>+0.6642887281525424</td>
+<td>0.8909847593616453</td>
+<td><strong>0.7456</strong></td>
+<td>0.8412</td>
+</tr>
+<tr>
+<td>stage two, seed 0 x seed 1</td>
+<td>15</td>
+<td>+0.6218038652787304</td>
+<td>0.9052140531310638</td>
+<td><strong>0.6869</strong></td>
+<td>3.0196</td>
+</tr>
+</tbody>
+</table></div>
+<p>The R column at full precision, from
+<code>#arms.pool445.second_seed_checks.*.ratio_to_ceiling</code> and
+<code>#arms.frob.second_seed_checks.*.ratio_to_ceiling</code>: cross-stage seed 0
+<strong>0.01143276597268954</strong> (Frobenius 0.007743045342250773), cross-stage seed 1
+<strong>0.010126181709316171</strong> (Frobenius 0.007644768084004354), stage one cross-seed
+<strong>0.7455668811085819</strong> (Frobenius 0.8411666943129359), stage two cross-seed
+<strong>0.6869136234992818</strong> (Frobenius <strong>3.0196348702424674</strong>).</p>
+<p>Three things to read off it.</p>
+<ol>
+<li><strong>The second seed reproduces the stage result.</strong> The 15 traits that have both
+   a seed-1 stage-one adapter and a seed-1 stage-two adapter give R = 0.0101
+   against the seed-0 set's 0.0114. The stage boundary is not an artefact of one
+   pair of frames.</li>
+<li><strong>Stage two re-learns itself almost as well as stage one does.</strong> At its own
+   second seed, stage two reaches 0.6869 of its ceiling where stage one reaches
+   0.7456. So a stage-two adapter is perfectly reproducible under a change of
+   initialisation; it simply is not stage one.</li>
+<li><strong>The Frobenius stage-two cross-seed ratio is 3.02, which exceeds 1 and is
+   therefore not a ratio to a ceiling at all.</strong> That is the same anomaly
+   <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a> records as "the attenuation slope is 0.116 - 4.6x
+   the r/d prediction, unexplained": the large shared register lifts the
+   stage-two cross-seed cosine above what frame overlap alone allows. Under C
+   the anomaly disappears (0.6869, comfortably below 1), because in C the shared
+   register is no longer cheap - the ceiling itself is 0.905. Recorded here as
+   an observation; nothing on this page depends on it.</li>
+</ol>
+<h3 id="the-two-stages-grand-means">The two stages' grand means</h3>
+<p>Frobenius +0.0001676146544225693; under C <strong>+0.01667321809542123</strong> against a
+ceiling of 0.7855, which is 2.1 per cent of it. <strong>The two shared directions are
+functionally near-orthogonal as well as coordinate-orthogonal.</strong> Stage two's own
+shared component is much larger in the functional metric than in the Frobenius
+one: every stage-two adapter sits at cosine <strong>0.5218264341353712</strong> to the
+stage-two grand mean under C against 0.38929787448084396 under Frobenius, and
+the mean within-stage-two off-diagonal cosine is <strong>0.26694991920809574</strong> under C
+against 0.14519684032691033 (<code>#arms.*.cos_to_own_grand_mean</code>,
+<code>#arms.*.within_stage_offdiag_mean_cosine</code>). The introspection register is a
+bigger share of what stage two does to the model than of what it does to the
+weights.</p>
+<h3 id="the-arrangement">The arrangement</h3>
+<p>The centred-cosine correlation between the two stages' within-stage blocks - the
+statistic behind the r = 0.81 on <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> - is
+<strong>0.8137665247986187</strong> under C against 0.8117877815269501 under Frobenius
+(<code>#arms.*.centred_cosines.corr_stage1_stage2</code>). <strong>The metric changes it by
+0.002.</strong> The arrangement result was never a metric artefact, and the functional
+metric does not improve it either.</p>
+<h2 id="the-verdict">The verdict</h2>
+<p><code>PREREG_actgram_stage2.md</code> set two bands on <code>R_res</code>, the ratio of the
+shared-direction-removed cross-stage cosine to the frame-overlap ceiling, with
+the benchmarks being the stage-one cross-seed ratio (0.7455668811085819, "the
+same function re-learned in a different frame") and the cross-seed
+different-trait ratio (0.0800, "unrelated"):</p>
+<ul>
+<li>"the same function as stage one" if <code>R_res &gt;= 0.50</code> and the discriminability
+  condition held;</li>
+<li>"a different function with a matching arrangement" if <code>R_res &lt;= 0.15</code>, with
+  more than 13 of 134 identified and the arrangement correlation above 0.20.</li>
+</ul>
+<p>Measured: <strong><code>R_res = 0.009222883147729255</code></strong>, 56 of 134 identified (mean rank
+7.86 against a chance 67.5), arrangement correlation <strong>0.40294962029699516</strong>.
+All three conditions of the second band hold, and <code>R_res</code> is below the
+"unrelated" benchmark of 0.0800 by a factor of nine while identification is
+fifty-six times chance. <strong>The verdict is "a different function with a matching
+arrangement"</strong> (<code>#verdict</code>), and it is not a close call: <code>R_res</code> would have to
+rise by a factor of 54 to reach the lower band's edge.</p>
+<p><strong>One preregistered condition was amended, after the smoke run and before the
+full run returned.</strong> The prereg's "same trait exceeds different trait by a factor
+of 3" is ill-defined in the residual block, because removing stage two's grand
+mean centres every row of the cross block exactly, forcing the different-trait
+mean to about <code>-same/(n-1)</code>; the smoke returned <code>same_over_diff = -14.39</code>, which
+is arithmetic, not a finding. It was replaced by <code>same-trait mean / sd(different
+trait) &gt;= 3</code>, reported as <code>same_over_diff_sd</code> and reading 2.19 under C. That
+condition belongs to the branch the verdict did <strong>not</strong> take, so it changes
+nothing here; the amendment is on the record in <code>PREREG_actgram_stage2.md</code> with
+the time it was written.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</h2>
+<p><strong>Established.</strong> (1) The stage-one and stage-two updates for one trait are not
+the same function, in the only metric in which the question can be asked at all:
+1.14 per cent of the frame-overlap ceiling raw and 0.92 per cent with the shared
+register removed, against 74.6 per cent for the same trait re-learned at a second
+seed. (2) That is not a property of the metric - the Frobenius ratios are 0.77
+and 0.74 per cent, and the ordering of the two boundaries is the same in both.
+(3) It is not a property of one pair of frames - the seed-1 arm reproduces it at
+R = 0.0101 over 15 traits. (4) What <em>does</em> survive the stage boundary is the
+arrangement and a weak trait-specific residual: 56 of 134 identified against a
+chance of about one, arrangement correlation 0.40 to the stage-one within-block,
+and the centred-cosine correlation of 0.81 unchanged by the metric. (5) The two
+stages' shared directions are near-orthogonal functionally as well as in
+coordinates.</p>
+<p>Together with <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a> this is the sharper statement: <strong>the
+metric was carrying the seed result and is not carrying the stage result.</strong>
+Changing to the functional metric multiplies the cross-seed cosine by 36.8 and
+leaves its ratio to the ceiling where it was; it multiplies the cross-stage
+cosine by 54 and leaves that ratio where it was too - two orders of magnitude
+lower.</p>
+<p><strong>Not established.</strong> (1) <strong>The dichotomy the thresholds encode is not
+exhaustive.</strong> Stage two's gradient was taken at <code>merged(base + stage1 &lt;trait&gt;)</code>,
+so stage one's direction is already installed when stage two starts. A stage two
+that was "continuing the same function from where stage one stopped" would also
+score near zero against stage one's delta. <code>R_res</code> near zero rules out
+<em>re-learning stage one's update</em>; it does not separate "a different function"
+from "the remainder of the same one". (2) <strong>C is the base model's</strong>, harvested
+with no adapter loaded on the 445-prompt pool, while stage two was trained on the
+merged model and on self-generated introspective transcripts. It is a
+first-order approximation on the stage-two side, and every cross-stage number
+here inherits that; a per-trait C would be 134 different covariances and would
+make the Gram trait-dependent, which the design cannot allow. The <code>resp4378</code> arm
+changes the text but not the model, and moves R from 0.0114 to 0.0081. The seed-1
+check is an independent replication of the boundary - those stage-two adapters
+were trained on the seed-1 merged bases - but it is not a check on this
+approximation, which it inherits unchanged, because it uses the same base-model
+C.
+(3) Nothing here is behavioural. (4) The <code>resp4378</code> arm's C is estimated from
+5,106 positions, thin for the 9216-wide <code>down_proj</code> inputs.</p>
+<h2 id="cost-and-provenance">Cost and provenance</h2>
+<p><code>zoo-actgram-stages.service</code>, app <code>pc-qwen35-phase11-actgram-stages</code>, one
+A100-80GB, launched 2026-09-11 12:12:14 UTC, <strong>704.2 seconds</strong> inside the Modal
+function (<code>analysis/act_gram_stage2.json#wall_seconds</code>), log
+<code>phase10_runs/actgram_stages.log</code>. One smoke run preceded it
+(<code>zoo-actgram-stages-smoke.service</code>, 54.7 s, 36 modules covering all three input
+widths, 12 adapters per set), which is what caught the degenerate threshold
+before the full run was paid for. The per-run guard was the Modal function
+<code>timeout</code>, 90 minutes, because <code>zoo40_meter.sh</code> is a cumulative workspace budget
+and not a per-run cap (<span class="wl-broken" title="no page costs">costs</span>). The meter read $2563.93 before this run and
+<strong>$2564.45</strong> after, a draw of <strong>$0.52</strong> over 0.25 counted GPU-hours at its
+A100-40GB rate of $2.10 per GPU-hour; the true GPU time was about 0.22 hours
+across two containers, which at Modal's A100-80GB rate is about $0.55. The
+authorised cap for the task was $10. The analysis is local CPU and free.</p>
+<p>Related: <a class="wl" href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a>, <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>,
+<a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="stage-two-geometry.html">stage-two-geometry</a>, <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>,
+<a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>, <a class="wl" href="seed-floor.html">The seed floor</a>, <a class="wl" href="column-space-structure.html">Column-space structure</a>,
+<a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>, <a class="wl" href="source-contradictions.html">Source contradictions</a>, <span class="wl-broken" title="no page costs">costs</span>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PREREG_actgram_stage2.md</code></li><li><code>qwen35/act_gram_stages_on_modal.py</code></li><li><code>qwen35/analyse_act_gram_stage2.py</code></li><li><code>qwen35/analysis/act_gram_stage2.json</code></li><li><code>qwen35/results/cross_gram_actweighted_stage1_x_stage2.npz</code></li><li><code>qwen35/phase10_runs/actgram_stage2_results.json</code></li><li><code>qwen35/phase10_runs/actgram_stages.log</code></li><li><code>qwen35/phase10_runs/actgram_stages_smoke.log</code></li><li><code>qwen35/analysis/stage2_structure.json#stage1_x_stage2_exact</code></li><li><code>qwen35/analysis/stage2_structure.json#centred_cosines</code></li><li><code>qwen35/analysis/stage2_structure.json#shared_component</code></li><li><code>qwen35/results/cross_gram_full_loras_introspection_x_loras_introspection.npz</code></li><li><code>qwen35/analysis/act_gram.json</code></li><li><code>qwen35/analyse_stage2_structure.py</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

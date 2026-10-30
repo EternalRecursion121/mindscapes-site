@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Behaviour · Persona Geology</title>
+<meta name="description" content="Steering, judging and the ceiling on both">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--f0:var(--ag);--f1:var(--co);--f2:var(--es);--f3:var(--ex);--f4:var(--in);}</style>
+</head>
+<body class="ms">
+<header class="ms-bar">
+  <a class="ms-brand" href="index.html">Persona Geology</a>
+  <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
+</header>
+<main class="ms-main">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Behaviour</h1><p class="lede">Steering, judging and the ceiling on both</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p>A weight-space direction is turned into behaviour by adding alpha times the unit direction times
+a reference norm (0.81; the final audit found it omitted the LoRA scale of 2, so alpha 1 is half of one stage-one adapter's Frobenius norm and alpha 2 is one adapter) to the base model,
+then generating 512 tokens greedily on 24 fixed prompts with thinking disabled. An LLM judge scores
+each answer blind on the five scales from 1 to 7.</p>
+<p>Two defects shape every behavioural number here. First, Qwen3.5's chat template defaults
+reasoning on: three steering runs that omitted the flag were silently invalidated, regenerated at
+512 tokens, and one built page was withdrawn. Second, about 59 per cent of responses in the
+corrected corpus end mid-sentence at the token cap, so no claim is made about how a response
+concludes, and looping responses are counted as damage before any effect is read.</p>
+<p>The judge's own reliability was measured rather than assumed, and it caps what can be claimed.
+Against that ceiling: most factor directions move their own scale, additivity fails at about half
+the predicted effect, and one factor moves everything at once. The honest summary is that the
+geometry replicates and the behaviour does not add up.</p></div></div></details><section class="band"><div class="sec-head"><h2>The full record</h2></div><div class="plate"><ul class="sources" style="font-family:var(--sans);font-size:0.95rem;columns:2;column-gap:2rem"><li><a href="wiki/steering-results.html">steering-results</a></li><li><a href="wiki/judged-evaluations.html">judged-evaluations</a></li><li><a href="wiki/additivity.html">additivity</a></li><li><a href="wiki/sphere-sweep.html">sphere-sweep</a></li><li><a href="wiki/ocean-dials-replication.html">ocean-dials-replication</a></li><li><a href="wiki/stage-two-shared-direction.html">stage-two-shared-direction</a></li><li><a href="wiki/alien-direction-steering.html">alien-direction-steering</a></li><li><a href="wiki/qualitative-notes.html">qualitative-notes</a></li><li><a href="wiki/thinking-default-withdrawals.html">thinking-default-withdrawals</a></li><li><a href="wiki/rl-capability-and-persona-drift.html">rl-capability-and-persona-drift</a></li><li><a href="wiki/reward-hacks-arms.html">reward-hacks-arms</a></li><li><span class="gone">lesson-weight-magnitude-is-a-bad-proxy</span></li></ul></div></section>
+</main>
+<footer class="ms-foot">
+  <p><a href="index.html">Persona Geology</a> is the companion to the post: 134 trait adapters on Qwen3.5-4B.</p>
+  <p><a href="wiki/index.html">[ wiki ]</a> <a href="https://huggingface.co/EternalRecursion/persona-lora-zoo-qwen35">[ adapters ]</a> <a href="data.html">[ data ]</a></p>
+  <p class="ms-credit">Set in Chapbook by Fe&ograve;rag (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>), Inter and JetBrains Mono.</p>
+</footer>
+<script>addEventListener('load',function(){setTimeout(function(){
+document.querySelectorAll('.plate').forEach(function(p){
+ if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
+ b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
+
+</body>
+</html>

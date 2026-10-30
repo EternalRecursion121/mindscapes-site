@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FA_FearfulWithdrawal (Timidity) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-factors.html">Factors and axes</a></div><h1>FA_FearfulWithdrawal (Timidity)</h1><p class="summary">Displayed as Timidity since 2026-09-11. The third factor of the k=5 solution and the weakest direction in the study - selectivity 1.08, meaning it moves every judged scale at once rather than a factor, and its fearful pole sits at negative alpha.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#loadings">Loadings</a></li>
+<li><a href="#congruence-with-the-big-five-keying">Congruence with the Big Five keying</a></li>
+<li><a href="#steering-the-one-factor-that-does-not-deliver-its-name">Steering: the one factor that does not deliver its name</a></li>
+<li><a href="#status">Status</a></li>
+<li><a href="#audit-2026-09-11">Audit, 2026-09-11</a></li>
+</ul>
+</div>
+</div>
+<p>Displayed as Timidity since 2026-09-11; Fearful withdrawal from 2026-09-08 to
+2026-09-11; Approach and Avoidance on the blog before that. Internal key
+unchanged.</p>
+<p>Third factor of the centred k=5 oblimin solution; <code>SS loading = 7.02</code>
+(<code>qwen35/results/fa_qwen35.md</code> section 7;
+<code>qwen35/analysis/fa_summary.json#centred_k5.factors[2].ss</code>). Method on
+<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>.</p>
+<p><strong>Naming.</strong> The solution names this factor for its negative pole (<code>fa_summary.json#centred_k5.factors[2].name</code>); the direction, the npz slug and the steering job are all <code>FA_FearfulWithdrawal</code>. The blog page displayed "Approach and Avoidance" until 2026-09-08, when the display name was standardised to the solution's own label; no result changed. On 2026-09-11 the display name diverged from the solution's label again, to <strong>Timidity</strong> (<a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a>): the strong loaders are fear and social timidity (fearful, insecure, nervous, anxious, timid, shy, bashful, inhibited), while "withdrawal" pointed at a cluster (withdrawn, introverted, quiet, reserved) that loads on Arousal, not here; the steered behaviour is submission versus assertion; and "Timidity" covers both loader clusters with boldness as its natural opposite. Again no result changed. The factor signs are set by <code>analyse_fa_qwen35.py:order_and_orient</code> so that each factor's best Goldberg congruence is positive; four of the five are therefore named for their positive-alpha pole and this one for its negative-alpha pole, which is why the fearful pole sits at negative alpha.</p>
+<h2 id="loadings">Loadings</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>rank</th>
+<th>trait</th>
+<th>loading</th>
+<th>factor</th>
+<th>keyed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fearful</td>
+<td>-0.584</td>
+<td>ES</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Timid</td>
+<td>-0.546</td>
+<td>E</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Insecure</td>
+<td>-0.528</td>
+<td>ES</td>
+<td>-</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Guilty</td>
+<td>-0.526</td>
+<td>Lexicon</td>
+<td>+</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Nervous</td>
+<td>-0.523</td>
+<td>ES</td>
+<td>-</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Bashful</td>
+<td>-0.513</td>
+<td>E</td>
+<td>-</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Anxious</td>
+<td>-0.513</td>
+<td>ES</td>
+<td>-</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Shy</td>
+<td>-0.504</td>
+<td>E</td>
+<td>-</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Weak-hearted</td>
+<td>-0.496</td>
+<td>Lexicon</td>
+<td>+</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Fretful</td>
+<td>-0.409</td>
+<td>ES</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>All ten load <strong>negatively</strong>. The factor mixes Emotional Stability markers
+(fearful, insecure, nervous, anxious, fretful) with Extraversion markers that are
+socially timid rather than low-energy (timid, bashful, shy), which is exactly why
+the project named it after withdrawal rather than after either scale, and, from
+2026-09-11, displays it as Timidity: the one word covers both clusters.</p>
+<h2 id="congruence-with-the-big-five-keying">Congruence with the Big Five keying</h2>
+<p><code>fa_qwen35.md</code> section 6, centred_k5 oblimin row F3:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>Eval</th>
+<th>best Goldberg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+0.338</strong></td>
+<td>-0.093</td>
+<td>+0.018</td>
+<td><strong>+0.405</strong></td>
+<td>-0.024</td>
+<td>+0.288</td>
+<td>ES 0.40</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the double loading the maintainer recalled as "ES 0.41 / E 0.34" - the
+exact values are +0.405 and +0.338. It is the weakest best-match of the five in the
+solution (only the k=9 splits do worse) and, like every other, nowhere near the
+0.85 fair bar.</p>
+<h2 id="steering-the-one-factor-that-does-not-deliver-its-name">Steering: the one factor that does not deliver its name</h2>
+<p><code>qwen35/analysis/blog_data.json#replication.FA_FearfulWithdrawal</code>: judged as
+<strong>EmotionalStability</strong>, <code>slope2 = +0.47803030303030297</code>,
+<code>sel2 = 1.0775813262796419</code>, <code>slope4 = +0.38762626262626265</code>,
+<code>sel4 = 1.2875428593756613</code>.</p>
+<p>A selectivity of 1.08 means the direction moves every judged scale about equally.
+<code>qwen35/build_blog_page.py</code>'s <code>rail()</code> function exists for exactly this case:</p>
+<blockquote>
+<p>A direction that shifts every scale together has not moved a factor, it has
+moved the model, so below a selectivity of 1.5 it gets no factor colour.
+FA_FearfulWithdrawal sits at 1.08 and is the case this rule exists for.</p>
+</blockquote>
+<p>The blog page states it in the text as well: "Timidity is the
+weakest direction in the study - a selectivity of 1.08, meaning it moves every
+scale at once rather than a factor, and its fearful pole turns out to sit at
+negative alpha rather than positive."</p>
+<p><code>qwen35/analysis/qual_fa.json#directions[2].axis_label</code>:</p>
+<blockquote>
+<p>Social approach versus avoidance: timid, self-deprecating deference at negative
+alpha; imperative, ultimatum-issuing bravado at positive alpha. The name is
+right about the content but the fearful pole sits at NEGATIVE alpha, and the
+axis is assertiveness, not anxiety.</p>
+</blockquote>
+<p>Negative pole: apologetic hedging and self-disqualification, declining the
+presentation, refusing to commit. Positive pole: terse command register with
+hustle vocabulary ("Just execute", "Action beats analysis", "Executives want
+results, not excuses"), accepting every request immediately.</p>
+<p><code>qual_fa_notes.md</code> names it "FA_FearfulWithdrawal - the name is right, the judged
+scale is not", and records that it is the <strong>one</strong> of eight directions whose
+leading judged scale does not survive the damage correction (recomputing slopes
+on prompts that loop at no alpha). See <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="status">Status</h2>
+<p>Current, with the caveat that this direction should not be treated as a
+factor-specific steering vector. <code>qwen35/direction_pages/FA_FearfulWithdrawal.html</code>
+is historical.</p>
+<p>Related: <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a>,
+<a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a>, <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="trait-fearful.html">Fearful</a>,
+<a class="wl" href="trait-timid.html">Timid</a>.</p>
+<h2 id="audit-2026-09-11">Audit, 2026-09-11</h2>
+<p>A read-only audit (<a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a>) kept the name and made the
+edits above; Samuel then renamed the display name to Timidity on the same day,
+against the maintainer's keep. Its two findings worth carrying: the project's own qualitative read
+(<code>qwen35/analysis/qual_fa.json#directions[2]</code>) calls the steered axis
+"assertiveness, not anxiety" and its negative pole "submission, not panic", and
+on the loop-free prompts the leading judged scale is Extraversion, not Emotional
+Stability (see <code>wiki/raw/factor-audit-2026-09-11.md</code> for the recomputed slopes);
+against that, <code>bf_neuroticism_high</code>, trained only on a prose description of high
+Neuroticism, lands on this factor at -0.406 on the fearful side, its largest
+cosine against any factor (<a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>). The positive pole has
+no Goldberg anchor (none of the six positively keyed Emotional Stability markers
+is an antonym of fearful, insecure or nervous), which may be a consequence of
+the 6/14 keying imbalance and is untested.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/results/fa_qwen35.md</code></li><li><code>qwen35/analysis/fa_summary.json#centred_k5.factors</code></li><li><code>qwen35/analysis/blog_data.json#replication.FA_FearfulWithdrawal</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/qual_fa_notes.md</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/direction_pages/FA_FearfulWithdrawal.html</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">persona-curvature wiki</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="trait-anxious.html">Anxious</a></li><li><a href="trait-assertive.html">Assertive</a></li><li><a href="trait-bashful.html">Bashful</a></li><li><a href="trait-bright.html">Bright</a></li><li><a href="trait-courageous.html">Courageous</a></li><li><a href="trait-cowardly.html">Cowardly</a></li><li><a href="trait-fearful.html">Fearful</a></li><li><a href="trait-fretful.html">Fretful</a></li><li><a href="trait-guilty.html">Guilty</a></li><li><a href="trait-inhibited.html">Inhibited</a></li><li><a href="trait-insecure.html">Insecure</a></li><li><a href="trait-jealous.html">Jealous</a></li><li><a href="trait-nervous.html">Nervous</a></li><li><a href="trait-self_pitying.html">Self-pitying</a></li><li><a href="trait-shy.html">Shy</a></li><li><a href="trait-supersensitive.html">Supersensitive</a></li><li><a href="trait-timid.html">Timid</a></li><li><a href="trait-uncertain.html">Uncertain</a></li><li><a href="trait-unreflective.html">Unreflective</a></li><li><a href="trait-weak_hearted.html">Weak-hearted</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

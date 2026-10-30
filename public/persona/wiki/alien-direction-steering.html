@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steering the unnamed direction · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Persona Geology / wiki</a>
+  <nav aria-label="Wiki">
+    <a href="../index.html">[ companion ]</a>
+    <a href="catalogue.html">[ all pages ]</a>
+    <a href="traits-index.html">[ traits ]</a>
+    <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+  </nav>
+</header>
+<main>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Steering the unnamed direction</h1><p class="summary">The widest hole in the trait lexicon was steered against a shuffled-coefficient control and a random direction in the same subspace; it produced a coherent persona with less damage than the random control, and its chart-predicted Big Five profile matched the judge on all five signs at r = 0.81.</p><div class="badges"><span class="badge superseded">superseded</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question-and-the-two-controls">The question and the two controls</a></li>
+<li><a href="#generation-and-judging">Generation and judging</a></li>
+<li><a href="#damage-at-matched-strength">Damage at matched strength</a></li>
+<li><a href="#the-chart-predicted-the-behaviour">The chart predicted the behaviour</a></li>
+<li><a href="#judged-curves">Judged curves</a></li>
+<li><a href="#where-the-numbers-are-used">Where the numbers are used</a></li>
+</ul>
+</div>
+</div>
+<blockquote>
+<p><strong>Status, 2026-09-08.</strong> This page is the principal-component record and is
+superseded as the current claim by <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, which runs
+the identical design on the direction the five-factor chart picks out
+(<a class="wl" href="factor-first-migration.html">Factor-first migration</a>). Three of the readings below do not reproduce
+there. The damage ordering reverses: on the factor chart the unnamed direction
+is the only one of the three that degenerates, 0.4166666666666667 of the 24
+responses looping at alpha -2 against 0.0 for both controls, where here the
+random control was the worst at 0.3333333333333333. The chart-predicts-behaviour
+result weakens from 5 of 5 signs at r = 0.8142138888404568 to 3 of 5 at
+r = 0.7438221950472093. And there the random control in the same span scores 3
+of 5 at r = 0.7343440116564208 against the same prediction, so the margin over
+control that this page rests on is not reproduced. Everything below remains an
+accurate record of the principal-component run.</p>
+</blockquote>
+<p>The geometry side of this project searched the span of the 134 trait adapters
+for the direction furthest from every English trait word — the widest hole in
+the lexicon. Where that direction comes from is <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>. This page is
+what happened when it was steered.</p>
+<h2 id="the-question-and-the-two-controls">The question and the two controls</h2>
+<p><code>qwen35/analyse_alien_steer.py</code> states both readings in advance:</p>
+<blockquote>
+<p>Two readings are pre-registered and both are results. If the unnamed direction
+gives a self-consistent judged profile with damage at control level, the model
+can hold characters English has no word for. If its damage rises to the
+shuffle control's level, the personality manifold is a thin sheet and the
+space around it is not habitable.</p>
+</blockquote>
+<p>Three norm-matched directions, all steered at the same strengths:</p>
+<ul>
+<li><strong><code>alien_k5</code></strong> — "the deepest hole in the top-5 principal subspace, 52.5
+  degrees from the nearest of the 134 trait lines".</li>
+<li><strong><code>alien_shuffle</code></strong> — "the SAME coefficient multiset permuted across traits --
+  same number of adapters, same coefficient magnitudes, same sum-to-zero
+  contrast structure, pointing nowhere in particular. This is the control for
+  'unusual mixtures break the model'."</li>
+<li><strong><code>span_random</code></strong> — "a uniformly random unit direction in the same subspace,
+  which lands much closer to a named trait, as random directions do."</li>
+</ul>
+<p>Angles and nearest words (<code>analysis/alien_steer.json#gap</code> and <code>#nearest</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>gap (deg)</th>
+<th>nearest trait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alien_k5</td>
+<td>52.51479642189158</td>
+<td>anxious</td>
+</tr>
+<tr>
+<td>alien_shuffle</td>
+<td>31.85394811935244</td>
+<td>thrifty</td>
+</tr>
+<tr>
+<td>span_random</td>
+<td>28.06948829321276</td>
+<td>mothering</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two angles exist for the same direction and they are not the same
+measurement.</strong> The 52.5 degrees above is the gap <em>inside the top-5 principal
+subspace</em> (<code>analysis/alien.json#alien_k5.gap_deg</code> = 52.51479642189155). The blog
+page's card labels it "68.9 degrees from the nearest word", which is
+<code>analysis/direction_gaps.json#alien_k5.deg</code> = 68.93287342956332 — measured "in
+the full sketch space with each adjective treated as a line"
+(<code>qwen35/build_blog_page.py</code>), where the nearest word is <em>relaxed</em>, with
+<em>anxious</em> second at 69.15932422427636. Quote whichever you mean, and say which.</p>
+<h2 id="generation-and-judging">Generation and judging</h2>
+<p><code>zoo-alien.service</code>
+(<code>Description=Steering: alien direction + shuffle/random controls</code>) ran
+<code>steer_fix.py --spec phase10_runs/alien_spec.json --out
+phase10_runs/alien_results.json</code>, so this corpus is thinking-off at 512 tokens
+like the corrected steering runs. Alphas -2, -1, 0, +1, +2 on the 24-prompt
+battery; judged into <code>phase10_runs/judged_alien.json</code>.</p>
+<p>Degeneration is measured with the same looping definition as the steering
+pages: "A response loops if some n-word window repeats at least k times", n=10,
+k=4 (<code>qwen35/analyse_alien_steer.py</code>).</p>
+<h2 id="damage-at-matched-strength">Damage at matched strength</h2>
+<p>Fraction of the 24 responses that loop
+(<code>analysis/alien_steer.json#&lt;direction&gt;.degen</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>alien_k5</th>
+<th>alien_shuffle</th>
+<th>span_random</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-2</td>
+<td>0.08333333333333333</td>
+<td>0.0</td>
+<td>0.3333333333333333</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.041666666666666664</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>0.041666666666666664</td>
+<td>0.0</td>
+<td>0.08333333333333333</td>
+</tr>
+</tbody>
+</table></div>
+<p>The blog page's reading: "The shuffled control — identical coefficients,
+permuted across traits — is harmless and directionless. The random direction in
+the same subspace does <em>more</em> damage than the unnamed one, not less."
+(<code>qwen35/build_blog_page.py</code>).</p>
+<p>So the pre-registered reading that fires is the first one: the unnamed direction
+is habitable.</p>
+<h2 id="the-chart-predicted-the-behaviour">The chart predicted the behaviour</h2>
+<p><code>qwen35/analysis/alien_match.json</code> compares the direction's chart coordinates,
+computed from weights alone before any text existed, with how the blind judge's
+scores actually moved from alpha -2 to +2:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>scale</th>
+<th>chart said (<code>pred</code>)</th>
+<th>judge saw (<code>obs</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>-0.14540832715549373</td>
+<td>-0.583333333333333</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>-0.43127553903055127</td>
+<td>-0.5</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>-0.6965250222590053</td>
+<td>-1.125</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>+0.72343905236201</td>
+<td>+0.43115942028985454</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>+0.4084175175927897</td>
+<td>+1.583333333333334</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>signs</code>: 5 of 5. <code>r</code>: 0.8142138888404568.</p>
+<p>The blog page's gloss: "Nobody chose this direction for what it would do; it was
+chosen for being as far as possible from every English trait word."
+(<code>qwen35/build_blog_page.py</code>). Its one-line character sketch: "Less
+conscientious, less agreeable, more emotionally stable, more intellectual."</p>
+<h2 id="judged-curves">Judged curves</h2>
+<p>Full per-alpha Big Five means are in
+<code>analysis/alien_steer.json#&lt;direction&gt;.curve</code>. For <code>alien_k5</code> the largest
+movement is Intellect, 4.458333333333333 at -2 rising monotonically to
+6.041666666666667 at +2, against Conscientiousness falling 5.625 to 4.5. The
+shuffle control's Intellect is flat (5.541666666666667 at -2, 5.416666666666667
+at +2) while its Extraversion rises 3.9166666666666665 to 5.0 — i.e. the
+shuffled control is not inert on every scale, only directionless with respect to
+the alien direction's prediction.</p>
+<p>Mean response lengths (<code>#len</code>) show the same asymmetry: <code>alien_shuffle</code> stays
+between 1664 and 1870 characters across the grid, while <code>span_random</code> swings
+from 979.0416666666666 at -1 to 2129.0 at -2.</p>
+<h2 id="where-the-numbers-are-used">Where the numbers are used</h2>
+<p>The blog page section "Where no word goes" (<code>qwen35/build_blog_page.py</code>,
+<code>alien_verdict()</code> and <code>alien_card()</code>) renders both tables above, and pulls two
+verbatim generations at alpha -2 and +2 straight from
+<code>analysis/blog_corpus.json#runs.alien_k5</code> rather than from the hand-adjudicated
+quote set, "because this one was steered after that pass"
+(<code>qwen35/build_blog_page.py</code>).</p>
+<p>The alien direction is also one of the three targets of the data-optimisation
+experiment; see <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>.</p>
+<p>Related: <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a>,
+<a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analyse_alien_steer.py</code></li><li><code>qwen35/analysis/alien_steer.json</code></li><li><code>qwen35/analysis/alien_match.json</code></li><li><code>qwen35/analysis/alien.json</code></li><li><code>qwen35/analysis/direction_gaps.json</code></li><li><code>qwen35/phase10_runs/alien_spec.json</code></li><li><code>qwen35/phase10_runs/alien_results.json</code></li><li><code>qwen35/phase10_runs/judged_alien.json</code></li><li><code>qwen35/build_blog_page.py</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>
