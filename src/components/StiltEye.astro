@@ -1,0 +1,173 @@
+---
+// The Mindscapes mark: an eye on stilts. Every few seconds it blinks (slow close, snap open), glances off to
+// one side, narrows into a squint or takes a few steps and walks back. Clicking it makes it flinch.
+// Still for visitors who prefer reduced motion.
+interface Props {
+  size?: number;
+}
+const { size = 22 } = Astro.props;
+---
+<svg class="stilt-eye" width={size} height={size * 0.8} viewBox="10 16 80 64" fill="none" stroke="currentColor"
+  stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <clipPath id="stilt-eye-lens"><path class="lens-clip" d="M14 36 Q50 6 86 36 Q50 66 14 36 Z" /></clipPath>
+  </defs>
+  <g class="body">
+    <path class="lens" d="M14 36 Q50 6 86 36 Q50 66 14 36 Z" />
+    <!-- Clipped to the lids, so they close over the iris and a sidelong glance tucks it out of sight. -->
+    <g clip-path="url(#stilt-eye-lens)">
+      <circle class="iris" cx="50" cy="36" r="10" fill="currentColor" stroke="none" />
+    </g>
+  </g>
+  <path class="leg-l" d="M42 51 L42 76" />
+  <path class="leg-r" d="M58 51 L58 76" />
+</svg>
+
+<script>
+  // Pose of the eye. U/L are the upper/lower lid control points (open: 6/66; U = L = 66 is shut).
+  // ix: iris offset. bx/by: body offset. jx: tremble. fl*/fr*: foot offsets and lifts. All in viewBox units.
+  const REST = { U: 6, L: 66, ix: 0, bx: 0, by: 0, jx: 0, flx: 0, fly: 0, frx: 0, fry: 0 };
+  type Pose = typeof REST;
+  const pose: Pose = { ...REST };
+
+  const eyes = [...document.querySelectorAll<SVGSVGElement>('.stilt-eye')];
+
+  const render = () => {
+    const { U, L, ix, bx, by, jx, flx, fly, frx, fry } = pose;
+    const lens = `M14 36 Q50 ${U.toFixed(2)} 86 36 Q50 ${L.toFixed(2)} 14 36 Z`;
+    const hipY = 36 + (L - 36) / 2 + by; // legs hang from the bottom of the lower lid
+    const x = bx + jx;
+    for (const e of eyes) {
+      e.querySelector('.lens')!.setAttribute('d', lens);
+      e.querySelector('.lens-clip')!.setAttribute('d', lens);
+      e.querySelector('.iris')!.setAttribute('cx', String(50 + ix));
+      e.querySelector('.body')!.setAttribute('transform', `translate(${x.toFixed(2)} ${by.toFixed(2)})`);
+      e.querySelector('.leg-l')!.setAttribute('d', `M${42 + x} ${hipY} L${42 + flx} ${76 - fly}`);
+      e.querySelector('.leg-r')!.setAttribute('d', `M${58 + x} ${hipY} L${58 + frx} ${76 - fry}`);
+    }
+  };
+
+  // Interruptible tweens: a click cancels whatever the eye is doing and it flinches from its current pose.
+  class Interrupted extends Error {}
+  const cancels = new Set<() => void>();
+  const interrupt = () => { for (const c of [...cancels]) c(); };
+
+  const ease = {
+    in: (t: number) => t * t * t,
+    out: (t: number) => 1 - (1 - t) ** 3,
+    inOut: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2),
+  };
+
+  const tween = (to: Partial<Pose>, ms: number, fn = ease.inOut, arc?: (t: number) => Partial<Pose>) =>
+    new Promise<void>((resolve, reject) => {
+      const from = { ...pose };
+      const start = performance.now();
+      let raf = 0;
+      const cancel = () => { cancelAnimationFrame(raf); cancels.delete(cancel); reject(new Interrupted()); };
+      cancels.add(cancel);
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - start) / ms), k = fn(t);
+        for (const key in to) pose[key as keyof Pose] = from[key as keyof Pose] + (to[key as keyof Pose]! - from[key as keyof Pose]) * k;
+        if (arc) Object.assign(pose, arc(t));
+        render();
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { cancels.delete(cancel); resolve(); }
+      };
+      raf = requestAnimationFrame(frame);
+    });
+
+  const wait = (ms: number) =>
+    new Promise<void>((resolve, reject) => {
+      const id = setTimeout(() => { cancels.delete(cancel); resolve(); }, ms);
+      const cancel = () => { clearTimeout(id); cancels.delete(cancel); reject(new Interrupted()); };
+      cancels.add(cancel);
+    });
+
+  const rand = (a: number, b: number) => a + Math.random() * (b - a);
+  const side = () => (Math.random() < 0.5 ? -1 : 1);
+
+  // Slow, heavy close; a held beat; a snap open.
+  const blink = async () => {
+    await tween({ U: 66 }, 300, ease.in);
+    await wait(140);
+    await tween({ U: 6 }, 110, ease.out);
+  };
+
+  // Dart off to one side, stare, drift back.
+  const glance = async () => {
+    await tween({ ix: side() * rand(14, 20) }, 160, ease.out);
+    await wait(rand(900, 2300));
+    await tween({ ix: 0 }, 1600);
+  };
+
+  // Both lids narrow over a still-round iris, hold, then relax.
+  const squint = async () => {
+    await tween({ U: 25, L: 53 }, 600);
+    await wait(rand(800, 1400));
+    await tween({ U: 6, L: 66 }, 450);
+  };
+
+  // A few stalking steps to the left, a look around, then back. Each step: the body moves half a stride
+  // while the trailing foot swings a full stride past the planted one.
+  const steps = async (dir: number, n: number) => {
+    for (let i = 0; i < n; i++) {
+      const foot = i % 2 === 0 ? 'l' : 'r';
+      const fx = foot === 'l' ? 'flx' : 'frx', fy = foot === 'l' ? 'fly' : 'fry';
+      await tween({ bx: pose.bx + dir * 5, [fx]: pose[fx] + dir * 10 } as Partial<Pose>, 300, ease.inOut, (t) => ({
+        [fy]: 5 * Math.sin(Math.PI * t),
+        by: -1.5 * Math.sin(Math.PI * t),
+      }) as Partial<Pose>);
+    }
+  };
+  const walk = async () => {
+    const n = 2 * Math.round(rand(2, 3)); // even, so both feet end level
+    await tween({ ix: -12 }, 200, ease.out);
+    await steps(-1, n);
+    await tween({ ix: 0 }, 300);
+    await wait(rand(500, 1100));
+    await tween({ ix: 12 }, 200, ease.out);
+    await steps(1, n);
+    await tween({ ix: 0 }, 400);
+  };
+
+  // Click: squeeze shut with a small recoil, tremble, then reopen slowly.
+  const flinch = async () => {
+    await Promise.all([
+      tween({ U: 66, L: 60, ix: 0 }, 80, ease.out),
+      tween({ by: -4 }, 90, ease.out),
+    ]);
+    await tween({ by: 0 }, 160, ease.in);
+    for (let i = 0; i < 6; i++) await tween({ jx: (i % 2 ? 1 : -1) * (1.6 - i * 0.2) }, 45);
+    await tween({ jx: 0 }, 45);
+    await wait(250);
+    await tween({ ...REST }, 550, ease.out);
+  };
+
+  if (eyes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let flinchPending = false;
+    for (const e of eyes) e.addEventListener('click', () => { flinchPending = true; interrupt(); });
+
+    const behaviours: [number, () => Promise<void>][] = [[0.45, blink], [0.25, glance], [0.15, squint], [0.15, walk]];
+    const pick = () => {
+      let r = Math.random();
+      for (const [p, b] of behaviours) if ((r -= p) < 0) return b;
+      return blink;
+    };
+
+    (async () => {
+      for (;;) {
+        try {
+          if (flinchPending) { flinchPending = false; await flinch(); }
+          await wait(rand(3500, 10000));
+          await pick()();
+        } catch (err) {
+          if (!(err instanceof Interrupted)) throw err;
+        }
+      }
+    })();
+  }
+</script>
+
+<style>
+  .stilt-eye { display: block; overflow: visible; flex: none; }
+</style>

@@ -1,24 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
 import InterestForm from '../components/InterestForm.astro';
-
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/worlds/*.png', { eager: true });
-const img = async (name: string) =>
-  (await getImage({ src: files[`../assets/worlds/${name}.png`].default, format: 'webp', quality: 82 })).src;
-
-// d = landscape (desktop) source, m = portrait (mobile) source
-const defs = [
-  { d: 'a01', m: 'b01', name: 'The Salt Pilgrimage', tint: '#e39a4c', shade: '#2a1236', k: 0.55 },
-  { d: 'a02', m: 'b02', name: 'Library Archipelago', tint: '#2a35e0', shade: '#080c5a', k: 0.9 },
-  { d: 'b03', m: 'a03', name: 'The Lantern Observatory', tint: '#35d6b4', shade: '#04211f', k: 0.7 },
-  { d: 'b04', m: 'a04', name: 'Orchard Ring', tint: '#e9c35c', shade: '#2b1a05', k: 0.6 },
-  { d: 'a06', m: 'b06', name: 'Vitrine', tint: '#ff7a9c', shade: '#2a0a22', k: 0.6 },
-  { d: 'a07', m: 'b07', name: 'The Drowned Choir', tint: '#a4e86e', shade: '#0b1d0c', k: 0.85 },
-  { d: 'a08', m: 'b08', name: 'Stiltwater', tint: '#ff6a32', shade: '#1e0806', k: 0.6 },
-];
-const worlds = await Promise.all(
-  defs.map(async ({ d, m, ...rest }) => ({ src: await img(d), srcM: await img(m), ...rest }))
-);
+import StiltEye from '../components/StiltEye.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -28,13 +10,16 @@ const worlds = await Promise.all(
   <title>Mindscapes — simulated worlds</title>
   <meta name="description" content="Mindscapes is a multi-disciplinary research project based in Oxford crafting digital worlds for creating and understanding LLM minds." />
   <meta name="theme-color" content="#07080a" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200;300&family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <main>
-    <canvas id="canvas"></canvas>
+    <video id="world" muted loop playsinline preload="auto" aria-hidden="true"></video>
 
     <div class="fx fx-dim"></div>
     <div class="fx fx-fade"></div>
@@ -46,7 +31,7 @@ const worlds = await Promise.all(
     <div class="layout">
       <header>
         <div class="brand">
-          <div class="diamond"></div>
+          <StiltEye size={22} />
           <span>Mindscapes</span>
         </div>
         <nav>
@@ -63,7 +48,7 @@ const worlds = await Promise.all(
         <div class="row">
           <div class="intro">
             <h1>Worlds for minds to wander.</h1>
-            <p>Living worlds of ecologies, histories, and characters who want things, where the minds of machines can be trained, tested and studied.</p>
+            <p>Living worlds of rich ecologies, histories, and characters, where the minds of machines are trained, tested and studied.</p>
             <div class="ctas">
               <a href="#interest" class="btn btn-primary" data-open-interest>Get involved →</a>
             </div>
@@ -85,11 +70,8 @@ const worlds = await Promise.all(
 
   <InterestForm />
 
-  <script type="application/json" id="worlds-data" set:html={JSON.stringify(worlds)} />
-
   <script>
-    import { WorldShow } from '../scripts/worldshow';
-    new WorldShow(JSON.parse(document.getElementById('worlds-data')!.textContent!));
+    import '../scripts/worldvideo';
   </script>
 
   <style is:global>
@@ -101,17 +83,14 @@ const worlds = await Promise.all(
 
   <style>
     main { position: fixed; inset: 0; overflow: hidden; background: #07080a; font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+    video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 
     .fx { position: absolute; inset: 0; pointer-events: none; }
     .fx-dim { background: rgba(7,8,10,0.2); }
     .fx-fade { background: linear-gradient(180deg, rgba(7,8,10,0.6) 0%, rgba(7,8,10,0.05) 22%, rgba(7,8,10,0.1) 45%, rgba(7,8,10,0.82) 100%); }
     .fx-vignette { background: radial-gradient(ellipse 120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
     .fx-scan { opacity: 0.16; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.9) 0px, rgba(0,0,0,0.9) 1px, transparent 1px, transparent 3px); }
-    .fx-noise {
-      inset: -50%; opacity: 0.13; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    }
+    .fx-noise { opacity: 0.35; background: url('/grain.png'); }
     .frame { position: absolute; inset: clamp(10px, 1.6vw, 22px); border: 1px solid rgba(242,239,230,0.22); pointer-events: none; }
 
     .layout { position: absolute; inset: clamp(10px, 1.6vw, 22px); display: flex; flex-direction: column; justify-content: space-between; }
@@ -122,7 +101,6 @@ const worlds = await Promise.all(
       font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,239,230,0.86);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .diamond { width: 9px; height: 9px; background: #f2efe6; transform: rotate(45deg); }
     nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
     nav a { opacity: 0.86; }
     nav a:hover { opacity: 1; }
@@ -146,7 +124,7 @@ const worlds = await Promise.all(
 
     aside { width: min(260px, 100%); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; }
     .track { width: 100%; height: 1px; background: rgba(242,239,230,0.2); position: relative; }
-    #bar { position: absolute; right: 0; top: 0; bottom: 0; width: 0%; background: #f2efe6; }
+    #bar { position: absolute; inset: 0; background: #f2efe6; transform: scaleX(0); transform-origin: right; }
     .now { display: flex; align-items: baseline; justify-content: flex-end; gap: 14px; width: 100%; }
     #name {
       font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.2;

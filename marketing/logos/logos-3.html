@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mindscapes — logo explorations, round 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200&family=EB+Garamond:ital@1&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #f2efe6; --bg: #07080a; --line: rgba(242,239,230,0.16); }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { padding: 48px; font-family: 'JetBrains Mono', monospace; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,239,230,0.6); }
+  header h1 { margin: 0; font: italic 400 34px/1 'EB Garamond', serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  h2 { margin: 34px 0 12px; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,239,230,0.6); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: var(--bg); padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .mark { height: 150px; display: grid; place-items: center; }
+  .mark svg { width: 136px; height: 136px; overflow: visible; }
+  .meta { display: flex; flex-direction: column; gap: 4px; min-height: 52px; }
+  .name { font: italic 400 20px/1.1 'EB Garamond', serif; }
+  .from { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,239,230,0.5); line-height: 1.5; }
+  .lockup { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .lockup svg { width: 30px; height: 30px; overflow: visible; }
+  .lockup span { font: 100 32px/0.8 'Big Shoulders Display', sans-serif; letter-spacing: 0.01em; }
+  .tiny { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .tiny svg { overflow: visible; }
+  .s16 { width: 16px; height: 16px; } .s32 { width: 32px; height: 32px; }
+  /* The mark as it would sit in the site header, over a world. */
+  .inhead {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-top: 2px;
+    background: linear-gradient(180deg, rgba(7,8,10,0.55), rgba(7,8,10,0.2)), var(--world) center / cover;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,239,230,0.88);
+  }
+  .inhead svg { width: 17px; height: 17px; overflow: visible; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mindscapes — logo explorations, round 3</h1>
+  <span>Refining: dreaming eye · pixel eye · peaks M · watcher · stilt eye</span>
+</header>
+<div id="sheet"></div>
+
+<script>
+  const BG = '#07080a';
+  const WORLDS = ['a01', 'a02', 'b03', 'b04', 'a06', 'a07', 'a08'].map((w) => `../../src/assets/worlds/${w}.png`);
+  const dot = (x, y, r, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none" opacity="${o}"/>`;
+  const pixels = (rows, size, ox, oy) => rows.flatMap((row, y) => [...row].map((c, x) =>
+    c === 'X' ? `<rect x="${ox + x * size}" y="${oy + y * size}" width="${size + 0.35}" height="${size + 0.35}" fill="currentColor" stroke="none"/>` : '')).join('');
+  // Centre a pixel grid in the 100×100 box.
+  const pix = (rows, size) => pixels(rows, size, 50 - (rows[0].length * size) / 2, 50 - (rows.length * size) / 2);
+
+  // Closed eyelid as a quadratic curve, with lashes along its downward normal.
+  const lid = (x0, y0, cy, x1, opts = {}) => {
+    const { ts = [0.14, 0.32, 0.5, 0.68, 0.86], len = 9, lens } = opts;
+    const P = (t) => [(1 - t) ** 2 * x0 + 2 * (1 - t) * t * 50 + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y0];
+    const lashes = ts.map((t, i) => {
+      const [x, y] = P(t);
+      const dx = 2 * (1 - t) * (50 - x0) + 2 * t * (x1 - 50), dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y0 - cy);
+      const n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n;
+      const l = lens ? lens[i] : len;
+      return `M${x.toFixed(2)} ${y.toFixed(2)} L${(x + nx * l).toFixed(2)} ${(y + ny * l).toFixed(2)}`;
+    });
+    return { curve: `M${x0} ${y0} Q50 ${cy} ${x1} ${y0}`, lashes: lashes.join(' ') };
+  };
+
+  const SECTIONS = [
+    { title: 'Dreaming eye', marks: [
+      { name: 'Dreaming eye, refined', from: 'Lashes evenly spaced and square to the lid', svg: () => {
+        const l = lid(12, 42, 74, 88, { len: 10 });
+        return `<path d="${l.curve}"/><path d="${l.lashes}"/>`; } },
+      { name: 'Dreaming of a world', from: 'A small ◆ above: what the eye is dreaming', svg: () => {
+        const l = lid(14, 52, 80, 86, { len: 9 });
+        return `<path d="M50 16 L58 24 L50 32 L42 24 Z" fill="currentColor"/><path d="${l.curve}"/><path d="${l.lashes}"/>`; } },
+      { name: 'Light on water', from: 'The lid is a horizon; the lashes fall like reflected light', svg: () => {
+        const l = lid(10, 40, 66, 90, { ts: [0.1, 0.22, 0.36, 0.5, 0.64, 0.78, 0.9], lens: [6, 12, 20, 28, 20, 12, 6] });
+        return `<path d="${l.curve}"/><path d="${l.lashes}" opacity="0.8"/>`; } },
+      { name: 'Pixel dreaming eye', from: 'The closed eye on the pixel grid', svg: () => pix([
+        'XX.........XX',
+        '..XX.....XX..',
+        '....XXXXX....',
+        '...X..X..X...',
+        '..X...X...X..'], 6) },
+    ] },
+
+    { title: 'Pixel eye', marks: [
+      { name: 'Pixel eye', from: 'Round 2 original', svg: () => pix([
+        '....XXXXX....',
+        '..XX.....XX..',
+        '.X...XXX...X.',
+        'X...XXXXX...X',
+        '.X...XXX...X.',
+        '..XX.....XX..',
+        '....XXXXX....'], 6.5) },
+      { name: 'Diamond pupil', from: 'The ◆ as the pupil', svg: () => pix([
+        '....XXXXX....',
+        '..XX.....XX..',
+        '.X....X....X.',
+        'X....XXX....X',
+        '.X....X....X.',
+        '..XX.....XX..',
+        '....XXXXX....'], 6.5) },
+      { name: 'Small-grid eye', from: '9×5 grid: each pixel stays crisp at 16px', svg: () => pix([
+        '..XXXXX..',
+        '.X..X..X.',
+        'X..XXX..X',
+        '.X..X..X.',
+        '..XXXXX..'], 8.5) },
+      { name: 'Horizon pixel eye', from: 'The iris is a sun half-risen over a horizon', svg: () => pix([
+        '....XXXXX....',
+        '..XX.....XX..',
+        '.X...XXX...X.',
+        'XXXXXXXXXXXXX',
+        '.X.........X.',
+        '..XX.....XX..',
+        '....XXXXX....'], 6.5) },
+    ] },
+
+    { title: 'Peaks M', marks: [
+      { name: 'Peaks M, refined', from: 'Round 1 original with a lighter moon', svg: () => `
+        <path d="M14 72 L35 32 L50 56 L65 32 L86 72"/>
+        ${dot(50, 30, 4)}
+        <path d="M8 72 H92"/>` },
+      { name: 'Crescent M', from: 'A crescent moon over the valley', svg: () => `
+        <path d="M14 72 L35 32 L50 56 L65 32 L86 72"/>
+        ${dot(50, 28, 5.5)}<circle cx="53" cy="25.5" r="5" fill="${BG}" stroke="none"/>
+        <path d="M8 72 H92"/>` },
+      { name: 'Watched M', from: 'A small open eye in place of the moon', svg: () => `
+        <path d="M14 74 L35 36 L50 58 L65 36 L86 74"/>
+        <path d="M38 24 Q50 14 62 24 Q50 34 38 24 Z"/>
+        ${dot(50, 24, 3.2)}
+        <path d="M8 74 H92"/>` },
+      { name: 'Pixel M', from: 'The peaks on the pixel grid', svg: () => pix([
+        '......X......',
+        '.............',
+        '...X.....X...',
+        '..X.X...X.X..',
+        '.X...X.X...X.',
+        'X.....X.....X',
+        'XXXXXXXXXXXXX'], 6.5) },
+    ] },
+
+    { title: 'Watcher', marks: [
+      { name: 'Watcher, refined', from: 'Round 2 original, cleaner proportions', svg: () => `
+        <path d="M50 12 L72 34 L50 56 L28 34 Z"/>
+        <circle cx="50" cy="34" r="8" fill="currentColor"/>
+        <path d="M43 34 H57" stroke="${BG}" stroke-width="2.4"/>
+        <path d="M44 50 V74 M56 50 V74"/>
+        <path d="M14 74 H86"/>` },
+      { name: 'Solid watcher', from: 'Filled ◆ with the eye cut out; strongest at small sizes', svg: () => `
+        <path d="M50 12 L72 34 L50 56 L28 34 Z" fill="currentColor"/>
+        <path d="M36 34 Q50 24 64 34 Q50 44 36 34 Z" fill="${BG}" stroke="none"/>
+        ${dot(50, 34, 4.2)}
+        <path d="M44 50 V74 M56 50 V74"/>
+        <path d="M14 74 H86"/>` },
+      { name: 'Sleeping watcher', from: 'The ◆ with its eye closed', svg: () => {
+        const l = lid(38, 32, 44, 62, { ts: [0.2, 0.5, 0.8], len: 5 });
+        return `<path d="M50 12 L72 34 L50 56 L28 34 Z"/><path d="${l.curve}"/><path d="${l.lashes}"/>
+          <path d="M44 50 V74 M56 50 V74"/><path d="M14 74 H86"/>`; } },
+      { name: 'Watcher & reflection', from: 'The ◆ and its eye mirrored in the marsh', svg: () => `
+        <path d="M50 8 L68 26 L50 44 L32 26 Z"/>
+        <circle cx="50" cy="26" r="6.5" fill="currentColor"/>
+        <path d="M45 40 V62 M55 40 V62"/>
+        <path d="M14 62 H86"/>
+        <g opacity="0.3"><path d="M50 98 L68 80 L50 62 L32 80 Z"/>${dot(50, 80, 6.5)}</g>` },
+    ] },
+
+    { title: 'Stilt eye', marks: [
+      { name: 'Stilt eye, refined', from: 'Round 2 original with a horizon in the iris', svg: () => `
+        <path d="M12 36 Q50 6 88 36 Q50 66 12 36 Z"/>
+        <circle cx="50" cy="36" r="10" fill="currentColor"/>
+        <path d="M41 39 H59" stroke="${BG}" stroke-width="2.2"/>
+        <path d="M42 51 V76 M58 51 V76"/>
+        <path d="M12 76 H88"/>` },
+      { name: 'Lash stilts', from: 'Dreaming eye + stilts: the lashes are the stilts', svg: () => {
+        const l = lid(14, 32, 60, 86, { ts: [0.12, 0.3, 0.5, 0.7, 0.88], lens: [8, 14, 0, 14, 8] });
+        return `<path d="${l.curve}"/><path d="${l.lashes}"/>
+          <path d="M40 43.5 V76 M50 46 V76 M60 43.5 V76"/><path d="M10 76 H90"/>`; } },
+      { name: 'Solid stilt eye', from: 'Filled eye with an open iris; reads at 16px', svg: () => `
+        <path d="M12 36 Q50 6 88 36 Q50 66 12 36 Z" fill="currentColor"/>
+        <circle cx="50" cy="36" r="10" fill="${BG}" stroke="none"/>
+        ${dot(50, 36, 4.5)}
+        <path d="M42 51 V76 M58 51 V76"/>
+        <path d="M12 76 H88"/>` },
+      { name: 'Stilt eye & reflection', from: 'The eye and its stilts mirrored in the water', svg: () => `
+        <path d="M14 22 Q50 0 86 22 Q50 44 14 22 Z"/>
+        ${dot(50, 22, 7.5)}
+        <path d="M43 33 V54 M57 33 V54"/>
+        <path d="M10 54 H90"/>
+        <g opacity="0.3"><path d="M43 54 V75 M57 54 V75"/><path d="M14 86 Q50 108 86 86 Q50 64 14 86 Z"/></g>` },
+    ] },
+  ];
+
+  const svg = (m, cls = '', w = 1.4) =>
+    `<svg class="${cls}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${m.svg()}</svg>`;
+
+  let n = 0;
+  document.getElementById('sheet').innerHTML = SECTIONS.map((s) => `
+    <h2>${s.title}</h2>
+    <div class="grid">${s.marks.map((m) => `
+      <div class="card">
+        <div class="mark">${svg(m)}</div>
+        <div class="meta"><div class="name">${m.name}</div><div class="from">${m.from}</div></div>
+        <div class="lockup">${svg(m, '', 3.2)}<span>MINDSCAPES</span>
+          <div class="tiny">${svg(m, 's32', 4.5)}${svg(m, 's16', 7)}</div>
+        </div>
+        <div class="inhead" style="--world: url(${WORLDS[n++ % WORLDS.length]})">${svg(m, '', 6)}<span>Mindscapes</span></div>
+      </div>`).join('')}</div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "duration": 79.6667,
+  "glitch": 1.1,
+  "segments": [
+    {
+      "name": "The Drowned Choir",
+      "tint": "#a4e86e",
+      "world": 5,
+      "start": 0.0,
+      "glitchAt": 10.7917,
+      "end": 11.875
+    },
+    {
+      "name": "Stiltwater",
+      "tint": "#ff6a32",
+      "world": 6,
+      "start": 11.875,
+      "glitchAt": 21.5833,
+      "end": 22.6667
+    },
+    {
+      "name": "Vitrine",
+      "tint": "#ff7a9c",
+      "world": 4,
+      "start": 22.6667,
+      "glitchAt": 33.9583,
+      "end": 35.0417
+    },
+    {
+      "name": "The Salt Pilgrimage",
+      "tint": "#e39a4c",
+      "world": 0,
+      "start": 35.0417,
+      "glitchAt": 44.7083,
+      "end": 45.7917
+    },
+    {
+      "name": "Orchard Ring",
+      "tint": "#e9c35c",
+      "world": 3,
+      "start": 45.7917,
+      "glitchAt": 56.7917,
+      "end": 57.9167
+    },
+    {
+      "name": "Library Archipelago",
+      "tint": "#2a35e0",
+      "world": 1,
+      "start": 57.9167,
+      "glitchAt": 67.6667,
+      "end": 68.75
+    },
+    {
+      "name": "The Lantern Observatory",
+      "tint": "#35d6b4",
+      "world": 2,
+      "start": 68.75,
+      "glitchAt": 78.5833,
+      "end": 79.6667
+    }
+  ]
+}

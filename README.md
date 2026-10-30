@@ -40,18 +40,21 @@ src/
   pages/index.astro            Landing page markup and styles
   pages/api/interest.ts        POST endpoint for the interest form
   components/InterestForm.astro  "Keep me posted" / "Get involved" dialog
-  scripts/worldshow.ts         Canvas slideshow: world rendering, drift, glitch transitions
-  scripts/look.ts              Backdrop treatment (tint shape, tint strength, lens)
+  scripts/worldvideo.ts        Plays the world video and syncs the name, progress bar and wordmark glitch
+  components/StiltEye.astro    The logo: an eye on stilts that blinks, glances, squints, walks and flinches
+  data/video-timeline.json     Segment timings for the video (generated)
   db/schema.ts                 Database table and the list of roles
-  assets/worlds/               World art (a* landscape / b* portrait), optimised to WebP at build
+  assets/worlds/               World art (a* landscape / b* portrait), source for the video and ads
+public/video/                  Rendered world videos and posters (generated)
+marketing/video/               Renders the world videos
 marketing/ads/                 Instagram ad template, render script and rendered PNGs
 ```
 
 ## Common changes
 
-**Add or edit a world** — add the landscape and portrait images to `src/assets/worlds/` and an entry to `defs` in `src/pages/index.astro` (name, tint colour, shade colour, tint amount `k`).
+**Add or edit a world** — add the landscape and portrait images to `src/assets/worlds/`, add an entry to `WORLDS` in `marketing/video/render.py` (name, tint colour, shade colour, tint amount `k`), then re-render the videos (below).
 
-**Change the backdrop look** — edit `src/scripts/look.ts`. Tint can be `flat`, `gradient`, `radial` or `natural`; lens can be `none`, `chromatic`, `bloom` or `anamorphic`.
+**Change the backdrop look** — the tint and bloom are in `marketing/video/grade.html`; drift, transitions and timing are in `marketing/video/render.py`. Re-render afterwards.
 
 **Edit roles** — update `ROLES` in `src/db/schema.ts`. Each role's `description` appears under it in the form when non-empty. Role keys are stored in the database, so keep existing keys stable.
 
@@ -65,6 +68,16 @@ Submissions go to the `interest` table, one row per email:
 - Submitting again with the same email updates the row.
 - An `updates` submission never downgrades someone who has already asked to get involved.
 - A hidden honeypot field silently drops bot submissions.
+
+## World videos
+
+The homepage background is a pre-rendered video rather than a live canvas, so browsers only decode video (in hardware) instead of redrawing the scene every frame.
+
+```sh
+python3 marketing/video/render.py   # needs Google Chrome, ffmpeg, Pillow and numpy; ~1 minute
+```
+
+This grades each world, adds the slow drift and the glitch transitions, and writes landscape and portrait MP4s plus posters to `public/video/` and the segment timings to `src/data/video-timeline.json`. Each visit starts on a random world; ↻ jumps to the next transition.
 
 ## Instagram ads
 

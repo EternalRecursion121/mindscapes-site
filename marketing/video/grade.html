@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Renders one world with the site's look (radial tint + bloom) to fill the window.
+     Params: ?img=<file in src/assets/worlds>&tint=<hex>&shade=<hex>&k=<0..1>. Screenshot it at the size you need. -->
+<style>html, body { margin: 0; background: #07080a; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+  const q = new URLSearchParams(location.search);
+  const TINT_STRENGTH = 0.5;
+  const rgba = (hex, a) => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.min(1, a)})`;
+  };
+  const c = document.getElementById('c');
+  const W = (c.width = innerWidth), H = (c.height = innerHeight);
+  const ctx = c.getContext('2d');
+  const fill = (op, style) => {
+    ctx.globalCompositeOperation = op; ctx.fillStyle = style; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  };
+  const img = new Image();
+  img.onload = () => {
+    const sc = Math.max(W / img.width, H / img.height);
+    ctx.drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
+    // Radial tint: clear centre, tinted and shaded edges (mirrors applyTint 'radial').
+    const a = Number(q.get('k')) * TINT_STRENGTH, r = Math.hypot(W, H) * 0.6;
+    const rad = (hex, pts) => {
+      const g = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, r);
+      for (const [at, al] of pts) g.addColorStop(at, rgba(hex, al));
+      return g;
+    };
+    fill('color', rad('#' + q.get('tint'), [[0, 0], [0.4, 0], [1, a * 1.4]]));
+    fill('multiply', rad('#' + q.get('shade'), [[0, 0.05], [0.45, 0.1], [1, 0.65]]));
+    // Bloom: blurred, squared highlights screened back on.
+    const b = document.createElement('canvas');
+    b.width = Math.ceil(W / 12); b.height = Math.ceil(H / 12);
+    const x = b.getContext('2d');
+    x.filter = 'blur(1.5px)'; x.drawImage(c, 0, 0, b.width, b.height); x.filter = 'none';
+    x.globalCompositeOperation = 'multiply'; x.drawImage(b, 0, 0);
+    ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.6; ctx.drawImage(b, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    document.title = 'ready';
+  };
+  img.src = `../../src/assets/worlds/${q.get('img')}.png`;
+</script>
+</body>
+</html>
