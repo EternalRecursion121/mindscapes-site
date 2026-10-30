@@ -29,20 +29,20 @@ const strip = (k) => {
   <p class="vf-prompt"><span>asked</span>{PROMPT}</p>
   {ROWS.map((r) => (
     <div class="vf-row" style={`--c:var(--f${r.k})`}>
-      <blockquote class="vf-say neg">{r.negSays}</blockquote>
+      <blockquote class="vf-say neg" data-pole={r.neg}>{r.negSays}</blockquote>
       <div class="vf-pole neg"><Robot mood={r.neg} dim /><cite>{r.neg}</cite></div>
       <div class="vf-axis">
         <b>{r.name}</b>
-        <svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-label={`the 134 adapters along ${r.name}`}>
+        <div class="vf-strip" role="img" aria-label={`the 134 adapters along ${r.name}`}>
           {strip(r.k).map((d, i) => (
-            <circle cx={(6 + d.x * 188).toFixed(1)} cy={(4 + (i % 5) * 3.4).toFixed(1)} r="1.5"
-              fill={d.hollow ? '#000' : `var(--f${d.lead})`} stroke={`var(--f${d.lead})`} stroke-width={d.hollow ? 0.6 : 0}><title>{d.word}</title></circle>
+            <span class={d.hollow ? 'h' : ''} title={d.word}
+              style={`left:${(2 + d.x * 96).toFixed(1)}%;top:${(i % 5) * 3.6}px;--d:var(--f${d.lead})`}></span>
           ))}
-        </svg>
+        </div>
         <i></i>
       </div>
       <div class="vf-pole pos"><Robot mood={r.pos} /><cite>{r.pos}</cite></div>
-      <blockquote class="vf-say pos">{r.posSays}</blockquote>
+      <blockquote class="vf-say pos" data-pole={r.pos}>{r.posSays}</blockquote>
     </div>
   ))}
 </figure>
@@ -59,12 +59,19 @@ const strip = (k) => {
   .vf-say.neg { text-align: right; color: var(--dim); }
   .vf-axis { text-align: center; }
   .vf-axis b { display: block; font: 400 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); font-weight: 400; margin-bottom: 4px; }
-  .vf-axis svg { display: block; width: 100%; height: 22px; }
+  /* the adapters along the factor: round dots at any width */
+  .vf-strip { position: relative; height: 20px; margin: 0 2px; }
+  .vf-strip span { position: absolute; width: 3.4px; height: 3.4px; margin-left: -1.7px; border-radius: 50%; background: var(--d); }
+  .vf-strip span.h { background: #000; box-shadow: inset 0 0 0 1px var(--d); }
   .vf-axis i { display: block; height: 1px; margin-top: 4px; background: linear-gradient(90deg, rgba(236,232,241,.15), var(--c)); }
+  /* phones: the two poles either side of the factor on one line, then each reply below it */
   @media (max-width: 640px) {
-    .vf-row { grid-template-columns: 3.6rem minmax(0, 1fr); gap: 6px 12px; }
-    .vf-axis { grid-column: 1 / -1; order: -1; text-align: left; }
-    .vf-pole.neg { order: 0; } .vf-say.neg { order: 1; text-align: left; }
-    .vf-pole.pos { order: 2; } .vf-say.pos { order: 3; }
+    .vf-row { grid-template-columns: 3.4rem minmax(0, 1fr) 3.4rem; grid-template-areas: "negp axis posp" "negs negs negs" "poss poss poss"; gap: 8px 10px; }
+    .vf-pole.neg { grid-area: negp; } .vf-axis { grid-area: axis; } .vf-pole.pos { grid-area: posp; }
+    .vf-say.neg { grid-area: negs; text-align: left; } .vf-say.pos { grid-area: poss; }
+    .vf-say::before { content: attr(data-pole); display: block; margin-bottom: 2px;
+      font: 700 11.5px 'Courier Prime', ui-monospace, monospace; color: var(--c); }
+    .vf-say.neg::before { opacity: .72; }
+    .vf-pole cite { font-size: 10px; }
   }
 </style>

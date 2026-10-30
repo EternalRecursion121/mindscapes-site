@@ -50,6 +50,7 @@ const POSTS = [
             </picture>
             <span class="title">{p.title}</span>
             <span class="sub">{p.sub}</span>
+            <span class="by">Samuel Ratnam &amp; David Demitri Africa</span>
           </a>
         </li>
       ))}
@@ -78,15 +79,16 @@ const POSTS = [
     main { max-width: 1100px; margin: 0 auto; padding: 22vh var(--pad) 20vh; }
     h1 { font: 400 clamp(52px, 8vw, 110px)/1 var(--chap); margin: 0 0 10vh; }
     .posts { list-style: none; padding: 0; margin: 0; }
-    .post { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-content: center;
+    .post { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: center;
       column-gap: clamp(24px, 4vw, 56px); color: inherit; text-decoration: none; }
-    .window { grid-row: 1 / span 3; position: relative; display: block; }
+    .window { grid-row: 1 / span 4; position: relative; display: block; }
     .window img { display: block; width: 100%; height: auto; border-radius: 8px; }
     .label { position: absolute; left: 14px; bottom: 12px; font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase;
       color: rgba(245,245,245,.9); text-shadow: 0 0 6px rgba(0,0,0,.9); }
     .meta { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
     .title { font: 400 clamp(36px, 4vw, 56px)/1 var(--chap); margin: 0 0 12px; }
     .sub { font-size: 21px; line-height: 1.3; }
+    .by { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: 16px; }
     .dek { color: #cfcad6; font-size: 17px; margin-top: 18px; align-self: start; }
     .button { justify-self: start; margin-top: 22px; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; font-size: 16px; }
     .post:hover .button { background: rgba(236,232,241,.08); }

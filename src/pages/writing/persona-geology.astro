@@ -98,7 +98,7 @@ const EXPLORE = [
       : (scene(k) && <div class="bg" data-key={k}><picture>
           <source media="(max-width: 700px)" srcset={`/geology/scenes/${k}-phone.webp`} />
           <img src={`/geology/scenes/${k}-desktop.webp`} alt="" />
-        </picture></div>))}
+        </picture>{fs.existsSync(`public/geology/scenes/dither/${k}-phone.png`) && <img class="dith" src={`/geology/scenes/dither/${k}-phone.png`} alt="" loading="lazy" />}</div>))}
   </div>
   <canvas id="geo-stage" aria-label="The 134 trait adapters as their own words, placed by the five factors. Drag to turn; hover a word to hear it; click to open it."></canvas>
 
@@ -120,6 +120,7 @@ const EXPLORE = [
       <p class="kicker">October 2026</p>
       <h1>{post.title.split(':')[0]}</h1>
       {post.title.includes(':') && <p class="sub">{post.title.split(':').slice(1).join(':').trim()}</p>}
+      <p class="byline">Samuel Ratnam &amp; David Demitri Africa</p>
     </header>
 
     {beats.map((b) => {
@@ -216,7 +217,17 @@ const EXPLORE = [
       -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%);
               mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%); }
     @media (max-width: 900px) { #geo-bg .bg-art img { left: 50%; top: 32%; height: 80vh; } }
-    @media (prefers-reduced-motion: reduce) { #geo-bg .bg { transition: none; } }
+    #geo-bg .dith { display: none; }
+    /* phones: each world as one ink of dots, drifting very slowly behind the text */
+    @media (max-width: 900px) {
+      #geo-bg picture { display: none; }
+      #geo-bg .dith { display: block; position: absolute; inset: -4% 0; width: 100%; height: 108%; object-fit: cover;
+        image-rendering: pixelated; filter: none; opacity: .72; animation: geo-drift 38s ease-in-out infinite alternate; }
+      #geo-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.3) 60%, rgba(0,0,0,.45)); }
+      #geo-bg .bg-art img { opacity: .26; }
+    }
+    @keyframes geo-drift { from { transform: translateY(-1.5%); } to { transform: translateY(1.5%); } }
+    @media (prefers-reduced-motion: reduce) { #geo-bg .bg { transition: none; } #geo-bg .dith { animation: none; } }
     /* the depth gauge, at the left edge */
     .gauge { position: fixed; z-index: 3; left: max(14px, 1.6vw); top: 50%; transform: translateY(-50%);
       display: flex; flex-direction: column; gap: 9px; }
@@ -257,6 +268,7 @@ const EXPLORE = [
     .kicker, .hint { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 18px; }
     .hint { margin: 22px 0 0; color: var(--faint); }
     h1 { font: 400 clamp(52px, 7vw, 104px)/0.95 var(--chap); margin: 0 0 18px; letter-spacing: -.01em; }
+    .byline { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 22px 0 0; }
     .sub { font: 400 clamp(21px, 2vw, 26px)/1.3 var(--read); margin: 0; color: var(--ink); text-wrap: balance; }
     h2 { font: 400 clamp(32px, 3.4vw, 46px)/1.08 var(--chap); margin: 22vh 0 22px; text-wrap: balance; }
     h3 { font: 400 26px/1.2 var(--chap); margin: 8vh 0 14px; }
@@ -324,7 +336,7 @@ const EXPLORE = [
     @media (max-width: 900px) {
       .geo { width: auto; margin: 0 var(--pad); padding-top: 62vh; }
       .geo::before { left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad));
-        background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.95) 16vh); }
+        background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.8) 16vh); }
       .bar { font-size: 10px; letter-spacing: .1em; }
       body { font-size: 18px; }
     }
