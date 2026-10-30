@@ -17,6 +17,15 @@ for (const b of post.blocks) if (b.type === 'figure') {
   const f = 'public' + b.src.replace(/\.png$/, '.webp');
   if (fs.existsSync(f)) { const m = await sharp(f).metadata(); figSize[b.src] = [m.width, m.height]; }
 }
+// links to the companion and wiki point at their homes inside Mindscapes, whatever server the docx names
+const relink = (h) => h && h
+  .replace(/https?:\/\/persona\.[\d-]+\.sslip\.io\/?/g, '/persona/')
+  .replace(/https?:\/\/wiki\.[\d-]+\.sslip\.io\/?/g, '/persona/wiki/');
+for (const b of post.blocks) {
+  if (b.html) b.html = relink(b.html);
+  if (Array.isArray(b.items)) b.items = b.items.map((it) => (typeof it === 'string' ? relink(it) : { ...it, html: relink(it.html) }));
+}
+for (const f of post.footnotes || []) f.html = relink(f.html);
 const blocks = post.blocks.filter((b) => !(b.type === 'para' && CUT.some((re) => re.test(b.html))));
 
 // the scene follows the argument: words drift until the factor section, take their factor colours
