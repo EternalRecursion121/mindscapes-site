@@ -19,14 +19,14 @@
   <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html" aria-current="page">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
 </header>
 <main class="ms-main">
-<h1>All 141 adapters</h1><p class="lede">One page per adapter: its constitution, training pairs, place on the chart, neighbours and generations.</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><p class="lede">One page per adapter: the constitution it was trained from, where it sits on the
+<h1>All 141 adapters</h1><p class="lede">One page per adapter: its constitution, training pairs, place on the chart, neighbours and generations.</p><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><p>Every adapter has a page: the constitution it was trained from, three of its training pairs, its place on the chart, its nearest and farthest neighbours, the judge's scores and two of its generations under each condition. Search for a word or filter the list.</p><details class="ms-src"><summary>detail and sources</summary><div class="ms-src-body"><p class="lede">One page per adapter: the constitution it was trained from, where it sits on the
 chart, what it loads on, its nearest and farthest neighbours in three different Grams, the blind
 judge's Big Five profile for the base model against the trained adapter and the deployed persona,
 and two of its actual generations per condition.</p><p class="dek">The 134 zoo adapters are 100 Goldberg Big
 Five marker adjectives and 34 words drawn from Condon's trait
 lexicon. The other 7 were trained later on the same recipe but their own
 corpora: four alignment-relevant traits and three candidate names for the widest unnamed direction
-in the space. They are not part of the 134 and were not factored.</p><details class="srcs"><summary>Sources for this section</summary><div class="body"><ul class="sources"><li><code>qwen35/results/fa_qwen35.json#trait_order, trait_slug, trait_factor, trait_keyed</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/constitutions.json</code></li></ul></div></details></div></details><div class="plate"><div class="controls">
+in the space. They are not part of the 134 and were not factored.</p><details class="srcs"><summary>Sources for this section</summary><div class="body"><ul class="sources"><li><code>qwen35/results/fa_qwen35.json#trait_order, trait_slug, trait_factor, trait_keyed</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/constitutions.json</code></li></ul></div></details></div></details></div></details><div class="plate"><div class="controls">
   <label class="ctl">Search<input type="search" id="t-q" placeholder="trait word" autocomplete="off"></label>
   <label class="ctl">Leading factor<select id="t-factor"><option value="">any</option><option value="0">Warmth</option><option value="1">Competence</option><option value="2">Timidity</option><option value="3">Arousal</option><option value="4">Imagination</option></select></label>
   <label class="ctl">Keying<select id="t-key"><option value="">any</option>
@@ -50,7 +50,7 @@ in the space. They are not part of the 134 and were not factored.</p><details cl
 </footer>
 <script>addEventListener('load',function(){setTimeout(function(){
 document.querySelectorAll('.plate').forEach(function(p){
- if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ if(p.querySelector('[data-map],canvas,svg.planes,svg.pf')||p.scrollHeight<1100)return;
  p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
  b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
 <script src="assets/traits.js" defer></script>

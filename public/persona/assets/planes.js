@@ -104,8 +104,8 @@
 
     var q = function (c) { return root.querySelector(c); };
     var canvas = q('.p-canvas');
-    var state = { layout: 'single', x: 0, y: 1, own: 'own', grp: '', lab: 'hi',
-      shell: true, conn: true, centre: true, later: false };
+    var state = { layout: 'facets', x: 0, y: 1, own: 'best', grp: '', lab: 'hi',
+      shell: false, conn: true, centre: true, later: false };
     // the page may be opened on a URL fragment such as #x=0&y=3&grp=Extraversion
     (function () {
       var h = location.hash.replace(/^#/, '');
@@ -131,7 +131,7 @@
       q('.p-grp-wrap').hidden = state.layout === 'facets';
       var frag = 'layout=' + state.layout + '&x=' + state.x + '&y=' + state.y +
         (state.grp ? '&grp=' + state.grp : '') + '&lab=' + state.lab +
-        (state.shell ? '' : '&shell=0') + (state.conn ? '' : '&conn=0') +
+        (state.shell ? '&shell=1' : '') + (state.conn ? '' : '&conn=0') +
         (state.centre ? '' : '&centre=0') + (state.later ? '&later=1' : '') + (state.own === 'own' ? '' : '&own=' + state.own);
       if (history.replaceState) history.replaceState(null, '', '#' + frag);
       draw();
@@ -335,7 +335,7 @@
     }
 
     function panel(svg, X0, Y0, Wd, Hd, ax, ay, grp, span, big) {
-      var m = { l: big ? 56 : 44, r: big ? 18 : 14, t: big ? 30 : 44, b: big ? 44 : 34 };
+      var m = { l: big ? 56 : 46, r: big ? 18 : 14, t: big ? 30 : 44, b: big ? 50 : 44 };
       var iw = Wd - m.l - m.r, ih = Hd - m.t - m.b;
       var g = el('g', { transform: 'translate(' + X0 + ',' + Y0 + ')' });
       svg.appendChild(g);
@@ -357,18 +357,24 @@
       defs.appendChild(cp); g.appendChild(defs);
       var gs = el('g', { 'clip-path': 'url(#' + clipId + ')' });
 
-      g.appendChild(el('rect', { x: m.l, y: m.t, width: iw, height: ih, fill: 'var(--card)', stroke: 'var(--rule)' }));
+      g.appendChild(el('line', { x1: m.l, x2: m.l, y1: m.t, y2: m.t + ih, stroke: '#111', 'stroke-width': 1.5 }));
+      g.appendChild(el('line', { x1: m.l, x2: m.l + iw, y1: m.t + ih, y2: m.t + ih, stroke: '#111', 'stroke-width': 1.5 }));
+      [-1, 0, 1].forEach(function (v) {
+        if (v > xlim[0] && v < xlim[1]) { g.appendChild(el('line', { x1: px(v), x2: px(v), y1: m.t + ih, y2: m.t + ih + 5, stroke: '#111', 'stroke-width': 1.2 })); g.appendChild(el('text', { x: px(v), y: m.t + ih + 18, 'text-anchor': 'middle', 'font-size': big ? 12 : 11, fill: '#111' }, v < 0 ? '\u22121' : String(v))); }
+        if (v > ylim[0] && v < ylim[1]) { g.appendChild(el('line', { x1: m.l - 5, x2: m.l, y1: py(v), y2: py(v), stroke: '#111', 'stroke-width': 1.2 })); g.appendChild(el('text', { x: m.l - 8, y: py(v) + 4, 'text-anchor': 'end', 'font-size': big ? 12 : 11, fill: '#111' }, v < 0 ? '\u22121' : String(v))); }
+      });
       // zero lines
-      if (xlim[0] < 0 && xlim[1] > 0) g.appendChild(el('line', { x1: px(0), x2: px(0), y1: m.t, y2: m.t + ih, stroke: 'var(--rule-soft)' }));
-      if (ylim[0] < 0 && ylim[1] > 0) g.appendChild(el('line', { x1: m.l, x2: m.l + iw, y1: py(0), y2: py(0), stroke: 'var(--rule-soft)' }));
+      if (xlim[0] < 0 && xlim[1] > 0) g.appendChild(el('line', { x1: px(0), x2: px(0), y1: m.t, y2: m.t + ih, stroke: '#cfcfcf' }));
+      if (ylim[0] < 0 && ylim[1] > 0) g.appendChild(el('line', { x1: m.l, x2: m.l + iw, y1: py(0), y2: py(0), stroke: '#cfcfcf' }));
 
       var hiGroups = grp ? [grp] : GROUPS;
+      var connectors = [];
       var isHi = function (r) { return grp ? r.f === grp : r.set === 'Goldberg'; };
 
       // the rest, grey and recessive
       zoo.forEach(function (r, i) {
         if (isHi(r)) return;
-        g.appendChild(el('circle', { cx: px(P[i][0]), cy: py(P[i][1]), r: big ? 2.6 : 2.0, fill: 'var(--lx)', 'fill-opacity': 0.75 }));
+        g.appendChild(el('circle', { cx: px(P[i][0]), cy: py(P[i][1]), r: big ? 2.4 : 1.9, fill: '#d2d2d2' }));
       });
 
       // shells and connectors per highlighted keyed group
@@ -394,9 +400,7 @@
         });
         if (state.conn && cents['+'] && cents['-']) {
           var a = cents['-'], b = cents['+'];
-          g.appendChild(el('line', { x1: px(a[0]), y1: py(a[1]), x2: px(b[0]), y2: py(b[1]), stroke: col, 'stroke-width': 1.6, 'stroke-opacity': 0.6, 'stroke-linecap': 'round' }));
-          g.appendChild(el('circle', { cx: px(b[0]), cy: py(b[1]), r: 4.5, fill: col, stroke: 'var(--card)', 'stroke-width': 1 }));
-          g.appendChild(el('circle', { cx: px(a[0]), cy: py(a[1]), r: 4.5, fill: 'var(--card)', stroke: col, 'stroke-width': 2 }));
+          connectors.push([a, b]);
         }
       });
 
@@ -413,7 +417,7 @@
           var x = px(P[i][0]), y = py(P[i][1]), s = big ? 4 : 3.2;
           c = el('path', { d: 'M' + (x - s) + ' ' + (y - s) + 'L' + (x + s) + ' ' + (y + s) + 'M' + (x - s) + ' ' + (y + s) + 'L' + (x + s) + ' ' + (y - s), stroke: col, 'stroke-width': 1.5 });
         } else if (r.k === '+') {
-          c = el('circle', { cx: px(P[i][0]), cy: py(P[i][1]), r: big ? 4.4 : 3.6, fill: col, stroke: 'var(--card)', 'stroke-width': 0.9 });
+          c = el('circle', { cx: px(P[i][0]), cy: py(P[i][1]), r: big ? 4.6 : 3.8, fill: col, stroke: '#1a1a1a', 'stroke-width': 0.8 });
         } else {
           c = el('circle', { cx: px(P[i][0]), cy: py(P[i][1]), r: big ? 4.4 : 3.6, fill: 'var(--card)', stroke: col, 'stroke-width': 1.6 });
         }
@@ -432,6 +436,13 @@
         labelIdx.push({ i: -1, col: 'var(--ink)', xy: PL[j], text: r.t });
       });
 
+      connectors.forEach(function (ab) {
+        var a = ab[0], b = ab[1], x1 = px(a[0]), y1 = py(a[1]), x2 = px(b[0]), y2 = py(b[1]);
+        var d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d, hl = big ? 11 : 9, hw = big ? 5 : 4;
+        g.appendChild(el('line', { x1: x1, y1: y1, x2: x2 - ux * hl * 0.8, y2: y2 - uy * hl * 0.8, stroke: '#111', 'stroke-width': big ? 2.2 : 1.9 }));
+        g.appendChild(el('path', { d: 'M' + x2 + ' ' + y2 + 'L' + (x2 - ux * hl - uy * hw) + ' ' + (y2 - uy * hl + ux * hw) + 'L' + (x2 - ux * hl + uy * hw) + ' ' + (y2 - uy * hl - ux * hw) + 'Z', fill: '#111' }));
+        g.appendChild(el('circle', { cx: x1, cy: y1, r: big ? 6 : 5, fill: '#fff', stroke: '#111', 'stroke-width': 1.8 }));
+      });
       // axis titles and panel title
       var fs = big ? 12 : 10.5;
       g.appendChild(el('text', { x: m.l + iw / 2, y: Hd - (big ? 14 : 10), 'text-anchor': 'middle', class: 'axis', 'font-size': fs }, axTitle(ax)));

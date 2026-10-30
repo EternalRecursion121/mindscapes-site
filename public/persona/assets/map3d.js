@@ -257,15 +257,15 @@
       /* axis cross */
       var ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
       var nm = [D.axnames[axes[0]], D.axnames[axes[1]], D.axnames[axes[2]]];
-      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.font = '600 12.5px Inter, sans-serif';
       for (var a = 0; a < 3; a++) {
         var q = rot.apply(ax[a]);
-        ctx.strokeStyle = cssv('rule'); ctx.lineWidth = 1;
+        ctx.strokeStyle = '#b8b8b8'; ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(cxx - q[0] * R * 1.16, cyy + q[1] * R * 1.16);
         ctx.lineTo(cxx + q[0] * R * 1.16, cyy - q[1] * R * 1.16);
         ctx.stroke();
-        ctx.fillStyle = cssv('faint');
+        ctx.fillStyle = '#111111';
         /* factors are oriented so their best Goldberg congruence is positive; Timidity
            is named for its negative pole, so its label goes at the negative end */
         var sgn = (String(nm[a]).indexOf('Timidity') === 0) ? -1 : 1;
@@ -289,12 +289,12 @@
         var rr = (opt.compact ? 2.2 : 2.6) + (opt.compact ? 2.8 : 3.4) * dep;
         var faded = dimmed(r);
         ctx.globalAlpha = (0.36 + 0.64 * dep) * (faded ? 0.16 : 1);
-        ctx.fillStyle = colourOf(r);
-        ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill();
         if (r.k === '-') {
-          ctx.globalAlpha = faded ? 0.16 : 1;
-          ctx.strokeStyle = cssv('card'); ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.arc(x, y, rr * 0.44, 0, 6.2832); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = colourOf(r); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(x, y, rr * 0.92, 0, 6.2832); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = colourOf(r); ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill(); ctx.stroke();
         }
         root._hit.push({ i: i, x: x, y: y, r: Math.max(rr, 6) });
         ctx.globalAlpha = 1;
@@ -308,7 +308,7 @@
         ctx.setLineDash([2, 4]); ctx.strokeStyle = cssv('faint'); ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.moveTo(cxx, cyy); ctx.lineTo(sx, sy); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = cssv('faint'); ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, 6.2832); ctx.fill();
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.fillText('shared component', sx + 8, sy + 3);
       })();
       /* the alien direction: no hue, because it is not one of the named things */
@@ -323,7 +323,7 @@
         ctx.beginPath(); ctx.arc(xx, yy, 11, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
         ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(xx, yy, 4.4, 0, 6.2832); ctx.stroke();
         ctx.fillStyle = cssv('ink');
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.fillText('widest gap', xx + 15, yy + 3);
       }
       var sel = pinned >= 0 ? pinned : hover;
@@ -333,7 +333,7 @@
         if (hit) {
           ctx.strokeStyle = cssv('ink'); ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(hit.x, hit.y, hit.r + 4.5, 0, 6.2832); ctx.stroke();
-          ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.fillStyle = cssv('ink');
+          ctx.font = '600 13px Inter, sans-serif'; ctx.fillStyle = cssv('ink');
           ctx.fillText(D.rows[sel].t, hit.x + hit.r + 8, hit.y + 4);
         }
       }

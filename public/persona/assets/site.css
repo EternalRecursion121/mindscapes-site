@@ -566,6 +566,14 @@ body.ms a:hover { text-decoration-color: currentColor; }
 .ms-notes-body { max-width: 40em; padding: 10px 0 0; font: 400 16px/1.55 var(--read); color: var(--ink-soft); }
 .ms-notes-body p { margin: 0 0 .8em; }
 .ms-notes-body .caveat { border: 0; border-left: 1px solid var(--rule); background: none; padding: 0 0 0 14px; margin: 0 0 .8em; }
+.ms-notes-body > p { color: var(--ink); }
+.ms-src { margin: 8px 0 0; }
+.ms-src > summary { list-style: none; cursor: pointer; display: inline-block; font: 400 10.5px/1.4 var(--mono);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 4px 0; }
+.ms-src > summary::-webkit-details-marker { display: none; }
+.ms-src > summary::before { content: "+ "; } .ms-src[open] > summary::before { content: "\2212  "; }
+.ms-src > summary:hover { color: var(--ink); }
+.ms-src-body { padding: 8px 0 0 14px; border-left: 1px solid var(--rule); color: var(--ink-soft); font-size: 15px; }
 .ms-notes-body code { font: 13px var(--mono); background: none; color: var(--dim); }
 .ms-notes-body details > summary { font: 400 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 
@@ -622,3 +630,13 @@ body.ms a:hover { text-decoration-color: currentColor; }
   .ms-bar { font-size: 10px; letter-spacing: .1em; }
   .plate { padding: 12px; border-radius: 4px; }
 }
+
+/* figures inside plates, in the post's figure style */
+.plate svg text, .plate svg .axis { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+.plate svg .axis { fill: #111; }
+.plate svg .ptitle { font-weight: 700; font-size: 14px; fill: #111; font-family: Inter, sans-serif; }
+.plate .seg button[aria-pressed="true"], .plate button[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+.plate .planes text.axis { fill: #111; font-size: 12.5px; }
+.plate .planes .plabel, .plate .planes .psub { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+.plate svg .psub { fill: #555; }
+.plate svg.pf { display: block; width: 100%; height: auto; }

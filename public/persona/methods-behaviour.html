@@ -19,7 +19,7 @@
   <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
 </header>
 <main class="ms-main">
-<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Behaviour</h1><p class="lede">Steering, judging and the ceiling on both</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Behaviour</h1><p class="lede">Steering, judging and the ceiling on both</p><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><div class="prose">
 <p>A weight-space direction is turned into behaviour by adding alpha times the unit direction times
 a reference norm (0.81; the final audit found it omitted the LoRA scale of 2, so alpha 1 is half of one stage-one adapter's Frobenius norm and alpha 2 is one adapter) to the base model,
 then generating 512 tokens greedily on 24 fixed prompts with thinking disabled. An LLM judge scores
@@ -41,7 +41,7 @@ geometry replicates and the behaviour does not add up.</p></div></div></details>
 </footer>
 <script>addEventListener('load',function(){setTimeout(function(){
 document.querySelectorAll('.plate').forEach(function(p){
- if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ if(p.querySelector('[data-map],canvas,svg.planes,svg.pf')||p.scrollHeight<1100)return;
  p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
  b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
 

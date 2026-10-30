@@ -37,12 +37,12 @@
     var X = function (i) { return L + (W - L - R) * i / (ALPHAS.length - 1); };
     var Y = function (v) { return H - B - (H - T - B) * (v - lo) / (hi - lo); };
     for (var t = lo; t <= hi; t++) {
-      svg.appendChild(el('line', { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: 'var(--rule-soft)' }));
+      svg.appendChild(el('line', { x1: L - 5, x2: L, y1: Y(t), y2: Y(t), stroke: '#111', 'stroke-width': 1.2 }));
       var lb = el('text', { x: L - 7, y: Y(t) + 3.5, class: 'axis', 'text-anchor': 'end' });
       lb.textContent = t; svg.appendChild(lb);
     }
     ALPHAS.forEach(function (a, i) {
-      var lb = el('text', { x: X(i), y: H - B + 15, class: 'axis', 'text-anchor': 'middle' });
+      var lb = el('text', { x: X(i), y: H - B + 19, class: 'axis', 'text-anchor': 'middle' });
       lb.textContent = a; svg.appendChild(lb);
     });
     var ax = el('text', { x: (L + W - R) / 2, y: narrow ? H - 26 : H - 8, class: 'axis', 'text-anchor': 'middle' });
@@ -50,6 +50,9 @@
     var ay = el('text', { x: L - 6, y: T - 10, class: 'axis' });
     ay.textContent = 'judged score, 1 to 7'; svg.appendChild(ay);
 
+    svg.appendChild(el('line', { x1: L, x2: L, y1: T - 4, y2: H - B, stroke: '#111', 'stroke-width': 1.5 }));
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: '#111', 'stroke-width': 1.5 }));
+    ALPHAS.forEach(function (a, i) { svg.appendChild(el('line', { x1: X(i), x2: X(i), y1: H - B, y2: H - B + 5, stroke: '#111', 'stroke-width': 1.2 })); });
     var cur = +alphaIn.value;
     svg.appendChild(el('line', { x1: X(cur), x2: X(cur), y1: T, y2: H - B, stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
 
@@ -63,12 +66,12 @@
       var isLead = s === lead;
       var col = B5COL[s] || 'var(--muted)';
       svg.appendChild(el('polyline', {
-        fill: 'none', stroke: col, 'stroke-width': isLead ? 2.6 : 1.2,
-        'stroke-opacity': isLead ? 1 : 0.42,
+        fill: 'none', stroke: col, 'stroke-width': isLead ? 2.6 : 1.4,
+        'stroke-opacity': isLead ? 1 : 0.5,
         points: pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ')
       }));
       pts.forEach(function (p) {
-        svg.appendChild(el('circle', { cx: p[0], cy: p[1], r: isLead ? 3.2 : 2, fill: col, 'fill-opacity': isLead ? 1 : 0.42 }));
+        svg.appendChild(el('circle', { cx: p[0], cy: p[1], r: isLead ? 3.6 : 2.4, fill: col, 'fill-opacity': isLead ? 1 : 0.5, stroke: '#1a1a1a', 'stroke-width': isLead ? 0.8 : 0, 'stroke-opacity': isLead ? 1 : 0 }));
       });
       var last = pts[pts.length - 1];
       var lab = el('text', { class: 'axis' });

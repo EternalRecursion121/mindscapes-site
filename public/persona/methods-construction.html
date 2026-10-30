@@ -19,7 +19,7 @@
   <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
 </header>
 <main class="ms-main">
-<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Construction</h1><p class="lede">How 140 trait words became 134 adapters</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Construction</h1><p class="lede">How 140 trait words became 134 adapters</p><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><div class="prose">
 <p>The primary trait set is Goldberg's 100 unipolar Big Five marker adjectives, 20 per factor,
 10 positively and 10 negatively keyed, carried over unchanged from an earlier sweep. A secondary
 set of 40 adjectives was drawn from Condon's 2,818-word trait-descriptive lexicon by k-means over
@@ -50,7 +50,7 @@ coordinate system, and the shared factor drifts about 1.5 per cent of its norm a
 </footer>
 <script>addEventListener('load',function(){setTimeout(function(){
 document.querySelectorAll('.plate').forEach(function(p){
- if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ if(p.querySelector('[data-map],canvas,svg.planes,svg.pf')||p.scrollHeight<1100)return;
  p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
  b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
 

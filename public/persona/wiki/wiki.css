@@ -44,7 +44,8 @@ main{max-width:46rem;margin:0;padding:0 0 14vh;min-width:0}
  .side-toggle>summary::-webkit-details-marker{display:none}
  .side-toggle>summary::before{content:"[ + "}.side-toggle>summary::after{content:" ]"}.side-toggle[open]>summary::before{content:"[ \2212  "}
  .side-in{padding:10px 0 0}}
-.crumbs{font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:9vh 0 18px}
+.notice{margin:9vh 0 0;padding:10px 0 10px 14px;border-left:1px solid var(--ink);font:400 12px/1.6 var(--mono);letter-spacing:.02em;color:var(--soft);max-width:40rem}
+.crumbs{font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:5vh 0 18px}
 .crumbs a{text-decoration:none}
 h1{font:400 clamp(36px,5.4vw,62px)/1.04 var(--chap);letter-spacing:-.005em;margin:0 0 18px;text-wrap:balance}
 .summary{font-size:clamp(19px,1.7vw,21px);line-height:1.42;margin:0 0 18px;text-wrap:pretty}

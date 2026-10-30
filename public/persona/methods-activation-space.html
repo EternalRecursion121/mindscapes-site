@@ -19,7 +19,7 @@
   <nav aria-label="Sections"><a href="index.html">[ home ]</a><a href="chart.html">[ chart ]</a><a href="planes.html">[ planes ]</a><a href="behaviour.html">[ behaviour ]</a><a href="stage-two.html">[ stage two ]</a><a href="traits.html">[ traits ]</a><a href="data.html">[ data ]</a><a href="wiki/index.html">[ wiki ]</a></nav>
 </header>
 <main class="ms-main">
-<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Activation space</h1><p class="lede">Whether prompting and training move the model the same way</p><details class="ms-notes"><summary>notes</summary><div class="ms-notes-body"><div class="prose">
+<p class="back"><a href="methods.html">&larr; Methods</a></p><h1 style="margin-top:0.4rem">Activation space</h1><p class="lede">Whether prompting and training move the model the same way</p><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><div class="prose">
 <p>Three runs on the same 134 constitutions asked whether a constitution used as a system prompt
 and an adapter trained on that constitution move Qwen3.5-4B's residual stream in the same
 direction, and whether the 134 shifts are arranged the way the 134 weight updates are.</p>
@@ -46,7 +46,7 @@ most conflicts; the project corrected that.</p></div></div></details><section cl
 </footer>
 <script>addEventListener('load',function(){setTimeout(function(){
 document.querySelectorAll('.plate').forEach(function(p){
- if(p.querySelector('[data-map],canvas')||p.scrollHeight<1100)return;
+ if(p.querySelector('[data-map],canvas,svg.planes,svg.pf')||p.scrollHeight<1100)return;
  p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
  b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
 
