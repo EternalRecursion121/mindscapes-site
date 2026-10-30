@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <!-- the Mindscapes eye on stilts, as on the touch icon: filled lens, ringed pupil, two legs -->
+  <rect width="180" height="180" fill="#07080a"/>
+  <path d="M17 76 Q90 10 163 76 Q90 142 17 76 Z" fill="#f2efe6"/>
+  <circle cx="90" cy="76" r="26" fill="#07080a"/>
+  <circle cx="90" cy="76" r="11" fill="#f2efe6"/>
+  <rect x="64" y="113" width="13" height="54" rx="6.5" fill="#f2efe6"/>
+  <rect x="104" y="113" width="13" height="54" rx="6.5" fill="#f2efe6"/>
+</svg>
