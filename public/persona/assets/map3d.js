@@ -254,22 +254,36 @@
     function draw() {
       var wh = size(), w = wh[0], h = wh[1], cxx = w / 2, cyy = h / 2, R = Math.min(w, h) * 0.40;
       ctx.clearRect(0, 0, w, h);
-      /* axis cross */
+      /* the post's sphere: a pale disc and a latitude/longitude grid that turns with the
+         cloud, front half drawn, back half faint; the factor poles go on top later */
+      ctx.fillStyle = '#f5f6f8'; ctx.beginPath(); ctx.arc(cxx, cyy, R, 0, 6.2832); ctx.fill();
+      var gridSeg = function (pts3) {
+        for (var gs = 1; gs < pts3.length; gs++) {
+          var g1 = rot.apply(pts3[gs - 1]), g2 = rot.apply(pts3[gs]), front = g1[2] + g2[2] >= 0;
+          ctx.strokeStyle = front ? '#d2d4db' : '#e9eaee'; ctx.lineWidth = front ? 0.8 : 0.6;
+          ctx.beginPath(); ctx.moveTo(cxx + g1[0] * R, cyy - g1[1] * R); ctx.lineTo(cxx + g2[0] * R, cyy - g2[1] * R); ctx.stroke();
+        }
+      };
+      for (var gLat = -60; gLat <= 60; gLat += 30) {
+        var gc = Math.cos(gLat * Math.PI / 180), gsn = Math.sin(gLat * Math.PI / 180), gl = [];
+        for (var gt = 0; gt <= 64; gt++) { var ga = gt / 64 * 6.2832; gl.push([gc * Math.cos(ga), gsn, gc * Math.sin(ga)]); }
+        gridSeg(gl);
+      }
+      for (var gLon = 0; gLon < 180; gLon += 30) {
+        var gc2 = Math.cos(gLon * Math.PI / 180), gs2 = Math.sin(gLon * Math.PI / 180), gm = [];
+        for (var gt2 = 0; gt2 <= 64; gt2++) { var gb = gt2 / 64 * 6.2832; gm.push([Math.cos(gb) * gc2, Math.sin(gb), Math.cos(gb) * gs2]); }
+        gridSeg(gm);
+      }
+      ctx.strokeStyle = '#8f9099'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(cxx, cyy, R, 0, 6.2832); ctx.stroke();
       var ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
       var nm = [D.axnames[axes[0]], D.axnames[axes[1]], D.axnames[axes[2]]];
-      ctx.font = '600 12.5px Inter, sans-serif';
+      var poles = [];
       for (var a = 0; a < 3; a++) {
         var q = rot.apply(ax[a]);
-        ctx.strokeStyle = '#b8b8b8'; ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(cxx - q[0] * R * 1.16, cyy + q[1] * R * 1.16);
-        ctx.lineTo(cxx + q[0] * R * 1.16, cyy - q[1] * R * 1.16);
-        ctx.stroke();
-        ctx.fillStyle = '#111111';
         /* factors are oriented so their best Goldberg congruence is positive; Timidity
-           is named for its negative pole, so its label goes at the negative end */
+           is named for its negative pole, so its pole goes at the negative end */
         var sgn = (String(nm[a]).indexOf('Timidity') === 0) ? -1 : 1;
-        ctx.fillText(nm[a], cxx + sgn * q[0] * R * 1.22 - 6, cyy - sgn * q[1] * R * 1.22 + 3);
+        poles.push({ q: [sgn * q[0], sgn * q[1], sgn * q[2]], n: String(nm[a]).split(' ')[0] });
       }
       var P = pts().map(function (o) { var q = rot.apply(o.p); return { i: o.i, q: q }; });
       /* scale the cloud to the canvas: the adapters carry only part of their norm in
@@ -288,7 +302,7 @@
         var dep = (q2[2] / Math.max(maxr, 1e-6) + 1) / 2;
         var rr = (opt.compact ? 2.2 : 2.6) + (opt.compact ? 2.8 : 3.4) * dep;
         var faded = dimmed(r);
-        ctx.globalAlpha = (0.36 + 0.64 * dep) * (faded ? 0.16 : 1);
+        ctx.globalAlpha = (0.62 + 0.38 * dep) * (faded ? 0.16 : 1);
         if (r.k === '-') {
           ctx.fillStyle = '#ffffff'; ctx.strokeStyle = colourOf(r); ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(x, y, rr * 0.92, 0, 6.2832); ctx.fill(); ctx.stroke();
@@ -299,6 +313,17 @@
         root._hit.push({ i: i, x: x, y: y, r: Math.max(rr, 6) });
         ctx.globalAlpha = 1;
       }
+      /* factor poles, the post's black crosses with a bold "+Name" */
+      poles.forEach(function (pp) {
+        var ppx = cxx + pp.q[0] * R, ppy = cyy - pp.q[1] * R;
+        ctx.globalAlpha = pp.q[2] < 0 ? 0.4 : 1;
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(ppx - 6.5, ppy); ctx.lineTo(ppx + 6.5, ppy); ctx.moveTo(ppx, ppy - 6.5); ctx.lineTo(ppx, ppy + 6.5); ctx.stroke();
+        ctx.font = '700 13px Inter, sans-serif'; ctx.fillStyle = '#111';
+        var rt = pp.q[0] >= -0.05; ctx.textAlign = rt ? 'left' : 'right';
+        ctx.fillText('+' + pp.n, ppx + (rt ? 10 : -10), ppy - 9);
+        ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+      });
       /* the shared component every adapter carries: the grand-mean direction, drawn
          from the (now centred) origin at the 90th-percentile radius */
       if (false) (function () {  /* shared-component marker removed at Samuel's request 2026-09-14 */
