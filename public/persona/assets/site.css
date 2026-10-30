@@ -534,10 +534,10 @@ body.ms a:hover { text-decoration-color: currentColor; }
 /* the Mindscapes site header (mindscapes-site/src/pages/index.astro .bar), fixed over the page */
 .ms-bar .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
-  padding: clamp(14px, 1.6vw, 22px) max(var(--gut), env(safe-area-inset-right, 0px)) 28px max(var(--gut), env(safe-area-inset-left, 0px));
-  background: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,0));
+  padding: clamp(14px, 1.6vw, 22px) max(var(--gut), env(safe-area-inset-right, 0px)) 64px max(var(--gut), env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.9) 45%, rgba(0,0,0,.55) 72%, rgba(0,0,0,0) 100%); pointer-events: none;
   font-family: var(--mono); font-size: 11px; line-height: normal; letter-spacing: 0.14em; text-transform: uppercase; }
-.ms-bar .bar a { color: var(--ink); text-decoration: none; opacity: .86; }
+.ms-bar .bar a { color: var(--ink); text-decoration: none; opacity: .86;  pointer-events: auto; }
 .ms-bar .bar a:hover { opacity: 1; }
 .ms-bar .bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
 .stilt-eye { display: block; overflow: visible; flex: none; }

@@ -232,11 +232,11 @@ const EXPLORE = [
     .bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 4;
       display: flex; justify-content: space-between; align-items: center; gap: 24px;
-      padding: clamp(14px, 1.6vw, 22px) max(var(--pad), env(safe-area-inset-right, 0px)) 28px max(var(--pad), env(safe-area-inset-left, 0px));
-      background: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,0));
+      padding: clamp(14px, 1.6vw, 22px) max(var(--pad), env(safe-area-inset-right, 0px)) 64px max(var(--pad), env(safe-area-inset-left, 0px));
+      background: linear-gradient(180deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.9) 45%, rgba(0,0,0,.55) 72%, rgba(0,0,0,0) 100%); pointer-events: none;
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .bar a { color: var(--ink); text-decoration: none; opacity: .86; }
+    .bar a { color: var(--ink); text-decoration: none; opacity: .86;  pointer-events: auto; }
     .bar a:hover, .bar a[aria-current] { opacity: 1; }
     .bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
 
