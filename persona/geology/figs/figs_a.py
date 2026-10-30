@@ -77,7 +77,7 @@ plt.rcParams.update({
 T_PANEL, T_AXIS, T_TICK, T_LEG, T_NOTE = 10.5, 9.5, 10, 9.5, 8.5
 
 
-TRACK = 0.16      # extra letter spacing, in em
+TRACK = 0.0   # plain uppercase, to match figs_b and figs_c
 
 
 def tracked(ax, x, y, s, size=None, color=INK, ha="left", transform=None):

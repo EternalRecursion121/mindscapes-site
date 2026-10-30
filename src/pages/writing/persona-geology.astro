@@ -4,12 +4,19 @@
 // src/data/geology/post.json (converted from the docx); the scene from public/geology/data/scene.json.
 // Each block of the post carries the scene state it should show (data-state on its .beat).
 import fs from 'node:fs';
+import sharp from 'sharp';
 import StiltEye from '../../components/StiltEye.astro';
 import post from '../../data/geology/post.json';
 import FactorVoices from '../../components/geology/FactorVoices.astro';
 
 // Samuel cut the "orphaned research direction" paragraph (it appeared after the TLDR and again in the conclusion)
 const CUT = [/we will not have the effort to turn this into a full paper/i];
+// figures are served as the redrawn WebPs; size each slot from the real file, not the docx original
+const figSize = {};
+for (const b of post.blocks) if (b.type === 'figure') {
+  const f = 'public' + b.src.replace(/\.png$/, '.webp');
+  if (fs.existsSync(f)) { const m = await sharp(f).metadata(); figSize[b.src] = [m.width, m.height]; }
+}
 const blocks = post.blocks.filter((b) => !(b.type === 'para' && CUT.some((re) => re.test(b.html))));
 
 // the scene follows the argument: words drift until the factor section, take their factor colours
@@ -137,7 +144,7 @@ const EXPLORE = [
       if (b.type === 'figure') {
         return (
           <figure class="beat window geo-fig" data-state={b.state} data-bg={b.bg}>
-            <img src={b.src.replace(/\.png$/, '.webp')} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
+            <img src={b.src.replace(/\.png$/, '.webp')} alt={b.alt} width={(figSize[b.src] || [b.width])[0]} height={(figSize[b.src] || [0, b.height])[1]} loading="lazy" />
             {b.caption && <figcaption set:html={b.caption} />}
           </figure>
         );
