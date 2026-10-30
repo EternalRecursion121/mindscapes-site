@@ -95,7 +95,7 @@ function build(data) {
   D = data;
   data.adapters.forEach((a, i) => {
     const zoo = a.set !== 'later';
-    const sp = makeLabel(a.word.toLowerCase(), NARROW ? 0.05 : (zoo ? 0.052 : 0.046), INK);
+    const sp = makeLabel(a.word.toLowerCase(), NARROW ? 0.06 : (zoo ? 0.052 : 0.046), INK);
     sp.userData = { i, colour: hue(a.lead), zoo, set: a.set, breaks: !!a.breaks, phase: Math.random() * 1000 };
     world.add(sp);
     words.push(sp);
@@ -235,7 +235,7 @@ function frame(now = 0) {
     tmp.copy(INK).lerp(u.colour, cur.colour * (br < 1 ? 0 : 1));
     w.material.color.copy(hi ? INK : tmp);
     const depth = w.getWorldPosition(wp).z;
-    let o = (0.5 + 0.18 * depth) * (u.zoo ? 1 : 0.75);
+    let o = (0.5 + 0.18 * depth) * (u.zoo ? 1 : 0.75) * (NARROW ? 1.45 : 1);
     if (st.focus) o *= (st.focus === u.set ? 1.9 : (st.focus === 'none' ? 0.45 : 0.22));
     o *= br;
     // the later adapters have no stage-two position: they fade out there
