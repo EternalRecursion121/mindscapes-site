@@ -244,7 +244,7 @@ function frame(now = 0) {
   for (const p of poleSprites) {
     const j = st.axes.indexOf(p.userData.k);
     if (j >= 0) { const v = new THREE.Vector3(); v.setComponent(j, p.userData.sgn * (R + 0.3)); p.position.lerp(v, REDUCED ? 1 : 0.08); }
-    p.material.opacity = ease(p.material.opacity, j < 0 ? 0 : cur.poles, 0.08);
+    p.material.opacity = ease(p.material.opacity, j < 0 ? 0 : cur.poles * 0.68, 0.08);
   }
   for (const l of axisLines) {
     const a = new THREE.Vector3(), b = new THREE.Vector3();
