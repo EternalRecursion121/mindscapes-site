@@ -72,7 +72,7 @@
   /* ------------------------------------------------------------------ 3D map */
   var TAU = Math.PI * 2;
   function wrap(x) { x %= TAU; return x < 0 ? x + TAU : x; }
-  function Rot() { this.a = 0.62; this.b = -0.34; }
+  function Rot() { this.a = 0.62; this.b = 0.2; }
   /* Tilt is not clamped: both axes wrap freely, so the cloud can be rolled
      through a full revolution in either direction as many times as you like. */
   Rot.prototype.spinBy = function (da, db) { this.a = wrap(this.a + da); this.b = wrap(this.b + db); };
@@ -320,8 +320,8 @@
         ctx.strokeStyle = '#ECE8F1'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(ppx - 6.5, ppy); ctx.lineTo(ppx + 6.5, ppy); ctx.moveTo(ppx, ppy - 6.5); ctx.lineTo(ppx, ppy + 6.5); ctx.stroke();
         ctx.font = '400 10.5px "JetBrains Mono", monospace'; try { ctx.letterSpacing = '1.4px'; } catch (e) {} ctx.fillStyle = '#ECE8F1';
-        var rt = pp.q[0] >= -0.05; ctx.textAlign = rt ? 'left' : 'right';
-        ctx.fillText(('+' + pp.n).toUpperCase(), ppx + (rt ? 10 : -10), ppy - 9);
+        var top = pp.q[1] > 0.85, rt = pp.q[0] >= -0.05; ctx.textAlign = top ? 'center' : (rt ? 'left' : 'right');
+        ctx.fillText(('+' + pp.n).toUpperCase(), top ? ppx : ppx + (rt ? 10 : -10), top ? ppy - 14 : ppy - 9);
         ctx.textAlign = 'left'; ctx.globalAlpha = 1; try { ctx.letterSpacing = '0px'; } catch (e) {}
       });
       /* the shared component every adapter carries: the grand-mean direction, drawn

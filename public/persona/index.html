@@ -47,29 +47,6 @@ section names the files it used.</p><details class="srcs"><summary>Sources for t
     The recovery is real and ordered; it is not the Big Five reproduced. Parallel analysis
     retained 9 factors, not five: five was extracted because five is
     the hypothesis being tested. <a href="wiki/factor-analysis.html">The full account</a>.</p>
-  </div></div></details></div></details></section><section class="band"><div class="sec-head">
-    <h2>Numbers</h2></div><p class="cap">The headline numbers, each with the file it came from.</p><div class="plate"><div class="grid cols-3"><div class="stat"><span class="n">134</span><span class="k">trait adapters: 100 Goldberg Big Five markers and 34 words drawn from the trait lexicon</span><span class="src">results/fa_qwen35.json#setup</span></div><div class="stat"><span class="n">0.405&thinsp;&ndash;&thinsp;0.682</span><span class="k">Tucker congruence of the five factors with their best Goldberg target. None reaches the conventional 0.85 bar for a fair match</span><span class="src">results/fa_qwen35.json#solutions.centred_k5.congruence_oblimin</span></div><div class="stat"><span class="n">9</span><span class="k">factors retained by parallel analysis at the reference sample size. Five were extracted anyway, because five is the hypothesis</span><span class="src">results/fa_qwen35.json#n_factors.chosen</span></div><div class="stat"><span class="n">134&thinsp;/&thinsp;134</span><span class="k">traits whose own preference pairs rank their own adapter first out of 134, scored by one backward pass per batch</span><span class="src">analysis/nxn_summary.json#raw.top1</span></div><div class="stat"><span class="n">15.1%</span><span class="k">of the average stage-two adapter's squared norm lies along one direction every adapter shares, at cosine 0.389 to it</span><span class="src">analysis/stage2_structure.json#shared_component.stage2</span></div><div class="stat"><span class="n">0.812</span><span class="k">correlation between the stage-one and stage-two arrangements after centring: the residual keeps stage one's pattern at a quarter of its amplitude</span><span class="src">analysis/stage2_structure.json#centred_cosines</span></div><div class="stat"><span class="n">0.705</span><span class="k">correlation between the 134 constitutions' activation geometry when used as system prompts and the adapters' weight geometry, in the response-token window at layer 16</span><span class="src">analysis/actspace_geometry.json#windows.resp.curve[16].r_centred</span></div><div class="stat"><span class="n">0.992</span><span class="k">correlation between the deployed persona adapters' arrangement and stage one's: the released personas' geometry is stage one's geometry</span><span class="src">analysis/fulloct_geometry.json#gram_correlation_offdiag</span></div><div class="stat"><span class="n">11 / 0</span><span class="k">components of the adapter cloud above the structureless null, and above the matched permuted null. The second number is the honest one: the elbow is not usable</span><span class="src">analysis/scree_null_matched.json#n_above_structureless, n_above_null</span></div><div class="stat"><span class="n">0.9966</span><span class="k">correlation between cosines measured within one LoRA initialisation and across two, on the matched seed-paired arm: the arrangement reproduces even though the coordinates do not</span><span class="src">analysis/crossseed_arms.json (arm with a matched objective).pearson</span></div></div></div><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><p>The numbers the post leans on, each generated from the analysis file named under it. Read them as an index into the rest of the site: the chart and stage-two pages show where each comes from.</p></div></details></section><section class="band"><div class="sec-head">
-    <h2>Limits</h2></div><p class="cap">The geometry is the strong result and the behaviour the weak one. Five factors is a choice.</p><details class="ms-notes"><summary>what is this?</summary><div class="ms-notes-body"><p>The weight-space structure is robust: it survives control zoos, a second seed and a change of metric. What it means for behaviour is weaker. Steering along a factor moves the blind judge's scores the expected way for most factors, but the effects are modest, they do not add up linearly, and Timidity moves every scale at once.</p><p>Five factors is a judgement call; parallel analysis can justify more. Everything here is one model, one recipe and one judge.</p><details class="ms-src"><summary>detail and sources</summary><div class="ms-src-body"><div class="prose">
-  <p>The geometry is the strong result and the behaviour is the weak one. Adding a factor
-  direction to the weights moves the blind judge's scores in the expected direction for most
-  factors, but the effects are small, they do not compose additively, and one factor
-  (Timidity) moves every judged scale at once rather than its own.</p>
-  <p>Five factors is a choice. The reference sample size that parallel analysis needs does not
-  exist for 134 weight updates; the figure used is carried over from an earlier sweep.</p>
-  <p>Stage two loses bipolarity: a trait and its antonym sit at cosine
-  -0.081 in stage one and
-  +0.123 in stage two, because a
-  single shared register direction dominates both.</p>
-  <p>The widest gap in the trait words' coverage of the space is a region the sampled
-  vocabulary did not reach rather than a disposition without a name: its coordinates read as
-  calm, unexcitable and highly imaginative. Steered, it behaves no differently from a matched
-  random direction in the same span, and the three adjectives proposed for it landed farther
-  from it than existing adapters; the project records it as a gap in the lexicon, not a finding
-  about the model.
-  <a href="wiki/hole-words.html">The hole and the alien direction</a>.</p>
-  <p>The full list the project keeps of what it has not shown is on the wiki:
-  <a href="wiki/open-questions.html">open questions</a> and
-  <a href="wiki/superseded-claims.html">superseded claims</a>.</p>
   </div></div></details></div></details></section>
 </main>
 <footer class="ms-foot">
@@ -82,6 +59,6 @@ document.querySelectorAll('.plate').forEach(function(p){
  if(p.querySelector('[data-map],canvas,svg.planes,svg.pf')||p.scrollHeight<1100)return;
  p.classList.add('folded');var b=document.createElement('button');b.type='button';b.className='ms-unfold';
  b.textContent='[ show all ]';b.onclick=function(){p.classList.remove('folded');b.remove();};p.after(b);});},400);});</script>
-<script src="assets/map3d.js?v=20261030150420" defer></script>
+<script src="assets/map3d.js?v=20261030150852" defer></script>
 </body>
 </html>
