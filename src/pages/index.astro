@@ -1,144 +1,190 @@
 ---
 import InterestForm from '../components/InterestForm.astro';
 import StiltEye from '../components/StiltEye.astro';
+// The drawn title (edited Heritage Display letters), built by fonts/heritage-display/make_mindscapes_font.py
+import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Mindscapes — simulated worlds</title>
   <meta name="description" content="Mindscapes is a multi-disciplinary research project based in Oxford crafting digital worlds for creating and understanding LLM minds." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200;300&family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="star" aria-hidden="true">
+    <svg id="shape">
+      <g id="eye" role="button" tabindex="0" aria-label="Blink"><path id="shape-eye" fill="#ffffff" fill-rule="evenodd"/><circle id="shape-pupil" fill="#ffffff"/></g>
+    </svg>
+  </div>
+
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Mindscapes">
+      <StiltEye size={22} />
+    </a>
+    <nav>
+      <a href="#worlds">[ worlds ]</a>
+      <a href="#">[ writing ]</a>
+      <a href="#interest" data-open-interest>[ join ]</a>
+    </nav>
+  </header>
+
   <main>
-    <video id="world" muted loop playsinline preload="auto" aria-hidden="true"></video>
-
-    <div class="fx fx-dim"></div>
-    <div class="fx fx-fade"></div>
-    <div class="fx fx-vignette"></div>
-    <div class="fx fx-scan"></div>
-    <div class="fx fx-noise"></div>
-    <div class="frame"></div>
-
-    <div class="layout">
-      <header>
-        <div class="brand">
-          <StiltEye size={22} />
-          <span>Mindscapes</span>
-        </div>
-        <nav>
-          <a href="#">[ worlds ]</a>
-          <a href="#">[ writing ]</a>
-          <a href="#interest" data-open-interest>[ join ]</a>
-        </nav>
-        <div class="meta">
-          <span id="clock">00:00:00</span>
-        </div>
-      </header>
-
-      <div class="hero">
-        <div class="row">
-          <div class="intro">
-            <h1>Worlds for minds to wander.</h1>
-            <p>Living worlds of rich ecologies, histories, and characters, where the minds of machines are trained, tested and studied.</p>
-            <div class="ctas">
-              <a href="#interest" class="btn btn-primary" data-open-interest>Get involved →</a>
-            </div>
-          </div>
-
-          <aside>
-            <div class="track"><div id="bar"></div></div>
-            <div class="now">
-              <div id="name" aria-live="polite"></div>
-              <button id="skip" type="button" title="next world" aria-label="next world">↻</button>
-            </div>
-          </aside>
-        </div>
-
-        <div id="word" aria-hidden="true">MINDSCAPES</div>
-      </div>
+    <section class="world hero"></section>
+    <header class="title"><h1 id="title" aria-label="Mindscapes" set:html={titleSvg} /></header>
+    <div class="copy intro" id="intro">
+      <p>Worlds for minds to wander&hellip;</p>
+      <p class="join"><a class="button" href="#interest" data-open-interest>Get involved &rarr;</a></p>
     </div>
+
+    <section class="world" id="worlds" data-world="02-library-archipelago"><span class="label">Library Archipelago</span></section>
+    <section class="world" data-world="07-stiltwater"><span class="label">Stiltwater</span><div class="copy">
+      <p>Living worlds of ecologies, histories, and characters who want things, where the minds of machines can be trained, tested and studied.</p>
+    </div></section>
+    <section class="world" data-world="04-orchard-ring"><span class="label">Orchard Ring</span></section>
+    <section class="world" data-world="01-the-salt-pilgrimage"><span class="label">The Salt Pilgrimage</span></section>
+    <section class="world" data-world="05-vitrine"><span class="label">Vitrine</span></section>
+    <section class="world" data-world="06-the-drowned-choir"><span class="label">The Drowned Choir</span></section>
+
+    <footer class="outro">
+      <p>Mindscapes is a multi-disciplinary research project based in Oxford.</p>
+      <p class="join"><a class="button" href="#interest" data-open-interest>Get involved &rarr;</a></p>
+    </footer>
   </main>
 
   <InterestForm />
 
   <script>
-    import '../scripts/worldvideo';
+    import '../scripts/worlds';
   </script>
 
   <style is:global>
-    html, body { margin: 0; padding: 0; background: #07080a; color: #f2efe6; overflow: hidden; height: 100%; }
-    a { color: #f2efe6; text-decoration: none; }
-    a:hover { color: #ffffff; }
-    ::selection { background: #f2efe6; color: #07080a; }
-  </style>
-
-  <style>
-    main { position: fixed; inset: 0; overflow: hidden; background: #07080a; font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
-
-    .fx { position: absolute; inset: 0; pointer-events: none; }
-    .fx-dim { background: rgba(7,8,10,0.2); }
-    .fx-fade { background: linear-gradient(180deg, rgba(7,8,10,0.6) 0%, rgba(7,8,10,0.05) 22%, rgba(7,8,10,0.1) 45%, rgba(7,8,10,0.82) 100%); }
-    .fx-vignette { background: radial-gradient(ellipse 120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
-    .fx-scan { opacity: 0.16; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.9) 0px, rgba(0,0,0,0.9) 1px, transparent 1px, transparent 3px); }
-    .fx-noise { opacity: 0.35; background: url('/grain.png'); }
-    .frame { position: absolute; inset: clamp(10px, 1.6vw, 22px); border: 1px solid rgba(242,239,230,0.22); pointer-events: none; }
-
-    .layout { position: absolute; inset: clamp(10px, 1.6vw, 22px); display: flex; flex-direction: column; justify-content: space-between; }
-
-    header {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
-      padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 28px);
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,239,230,0.86);
+    @font-face {
+      font-family: "Chapbook";
+      src: url("/fonts/Chapbook-Regular.woff2") format("woff2");
+      font-display: block;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
-    nav a { opacity: 0.86; }
-    nav a:hover { opacity: 1; }
-    .meta { display: flex; gap: 18px; font-variant-numeric: tabular-nums; color: rgba(242,239,230,0.6); }
 
-    .hero { display: flex; flex-direction: column; gap: clamp(18px, 3vh, 36px); }
-    .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding: 0 clamp(16px, 2vw, 28px); }
-
-    .intro { max-width: 560px; display: flex; flex-direction: column; gap: 22px; }
-    h1 {
-      margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-weight: 400;
-      font-size: clamp(30px, 3.4vw, 52px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; color: #f5f2ea;
+    :root {
+      --void: #000000;
+      --ink: #ece8f1;
+      --pad: max(16px, 5vw);
+      --body: "Chapbook", Garamond, Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: dark;
     }
-    .intro p { margin: 0; font-size: 12.5px; line-height: 1.75; letter-spacing: 0.02em; color: rgba(242,239,230,0.82); max-width: 440px; text-wrap: pretty; }
-    .ctas { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
-    .btn { padding: 13px 18px; }
-    .btn-primary { background: #f2efe6; color: #07080a; border: 1px solid #f2efe6; }
-    .btn-primary:hover { background: transparent; color: #f2efe6; }
-    .btn-ghost { border: 1px solid rgba(242,239,230,0.45); background: rgba(7,8,10,0.25); backdrop-filter: blur(6px); }
-    .btn-ghost:hover { border-color: #f2efe6; }
 
-    aside { width: min(260px, 100%); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; }
-    .track { width: 100%; height: 1px; background: rgba(242,239,230,0.2); position: relative; }
-    #bar { position: absolute; inset: 0; background: #f2efe6; transform: scaleX(0); transform-origin: right; }
-    .now { display: flex; align-items: baseline; justify-content: flex-end; gap: 14px; width: 100%; }
-    #name {
-      font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.2;
-      color: #f5f2ea; min-height: 1.2em; text-shadow: 0 1px 12px rgba(0,0,0,0.5);
-    }
-    #skip { all: unset; cursor: pointer; font-size: 13px; color: rgba(242,239,230,0.6); }
-    #skip:hover { color: #ffffff; }
-    #skip:focus-visible { outline: 1px solid #f2efe6; outline-offset: 4px; }
+    html, body { background: var(--void); color: var(--ink); }
+    body { margin: 0; font-family: var(--body); overflow-x: hidden; position: relative; }
+    ::selection { background: var(--ink); color: var(--void); }
 
-    #word {
-      font-family: 'Big Shoulders Display', sans-serif; font-weight: 100; font-size: 21.6vw; line-height: 0.74;
-      letter-spacing: -0.005em; text-align: center; color: #f5f2ea; white-space: nowrap; padding-bottom: clamp(10px, 2vh, 22px);
-      user-select: none; will-change: transform;
+    /* In the document, not fixed: frame() moves it to scrollY with a transform, so the compositor
+       scrolls it together with the text and the two can never be a frame apart. Sized to the large
+       viewport so the URL bar coming and going never resizes it (no setSize, no stretched frame). */
+    #stage { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0;
+             will-change: transform; }
+    /* The eye beside the intro (off for now: SHOW_EYE in viewfinders.js). Plain SVG fixed to the screen. */
+    #star {
+      position: fixed; z-index: 3; pointer-events: none;
+      left: var(--star-x, -999px); width: var(--star-s, 0px); height: var(--star-s, 0px);
     }
+    #star.from-top { top: var(--star-y, -999px); }
+    #star.from-bottom { bottom: var(--star-b, -999px); }
+    #star[hidden] { display: none !important; }
+    #shape { display: block; width: 100%; height: 100%; overflow: visible; }
+    #eye { pointer-events: auto; cursor: pointer; transform-box: fill-box; transform-origin: center; outline: none; }
+    #eye:focus-visible { outline: 1px solid var(--ink); }
+
+    /* the site's header, fixed over the page (it's out of flow, so the window layout ignores it) */
+    .bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: clamp(14px, 1.6vw, 22px) max(var(--pad), env(safe-area-inset-right, 0px)) 28px max(var(--pad), env(safe-area-inset-left, 0px));
+      background: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,0));
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .bar a { color: var(--ink); text-decoration: none; opacity: .86; }
+    .bar a:hover { opacity: 1; }
+    .bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+
+    main { position: relative; z-index: 2; }
+
+    /* the top window, above the title: its height is set by script to fit the image */
+    .world.hero { min-height: 0; }
+    .title {
+      padding-block: 0;
+      padding-left: max(var(--pad), env(safe-area-inset-left, 0px));
+      padding-right: max(var(--pad), env(safe-area-inset-right, 0px));
+    }
+    h1 { margin: 0; color: var(--ink); }
+    h1 svg { display: block; width: 100%; height: auto; }
+
+    .world {
+      min-height: 0; display: grid; align-items: center;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(var(--pad), env(safe-area-inset-right, 0px));
+    }
+    .copy {
+      justify-self: end; width: min(400px, 36%);
+      margin: 0;
+      font-size: clamp(19px, 2vw, 27px); line-height: 1.3;
+      text-wrap: pretty; hyphens: auto;
+      text-shadow: 0 1px 12px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.9);
+    }
+    /* the intro and every paragraph are placed by script: the intro above the first image, each
+       paragraph in the empty space between two images */
+    .world .copy p { margin: 0; }
+    .world .copy p + p { margin-top: .9em; }
+    .intro, .world .copy {
+      position: absolute; top: 0; margin: 0;
+      right: max(var(--pad), env(safe-area-inset-right, 0px));
+    }
+    .intro p { margin: 0; }
+    .join { margin-top: .8em; }
+    .button {
+      display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px;
+      color: var(--ink); text-decoration: none; font-size: .85em; line-height: 1.2;
+    }
+    .button:hover { background: rgba(236, 232, 241, .08); }
+    .button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+    /* a world's name in its viewfinder's bottom-left corner (placed and turned by script) */
+    .label {
+      position: absolute; top: -999px; left: 0; transform-origin: 0 0; white-space: nowrap; pointer-events: none;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,245,245,.9);
+      text-shadow: 0 0 6px rgba(0,0,0,.9);
+    }
+
+    .outro {
+      padding: 45vh max(var(--pad), env(safe-area-inset-right, 0px)) 18vh max(var(--pad), env(safe-area-inset-left, 0px));
+      font-size: clamp(19px, 2vw, 27px); line-height: 1.3; text-align: center;
+      text-shadow: 0 1px 12px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.9);
+    }
+    .outro p { margin: 0 auto; max-width: 22em; text-wrap: balance; }
+
+    @media (max-width: 999px) {
+      .copy { width: 64%; }
+      .bar { font-size: 10px; letter-spacing: .1em; }
+    }
+
+    /* no WebGL: the worlds as plain pictures in the page's flow (see worlds.ts) */
+    .static #stage { display: none; }
+    .static .world { display: block; padding-block: 6vh; }
+    .static .world.hero { height: 110px; padding: 0; }
+    .static .world img { display: block; width: min(900px, 100%); margin: 0 auto; border-radius: 8px; }
+    .static .label { position: static; display: block; transform: none; width: min(900px, 100%); margin: 10px auto 0; }
+    .static .intro, .static .world .copy { position: static; width: auto; max-width: 30em; margin: 4vh 0 0 auto; }
+    .static .outro { padding-top: 12vh; }
   </style>
 </body>
 </html>
