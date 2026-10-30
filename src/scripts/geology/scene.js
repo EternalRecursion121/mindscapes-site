@@ -38,15 +38,23 @@ const hue = (i) => new THREE.Color(getComputedStyle(document.documentElement).ge
 const esc = (s) => String(s).replace(/\*\*|__|^#+\s*/gm, '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // one canvas texture per label: white Courier Prime on transparent, tinted by the material
-function makeLabel(text, size, colour) {
+function makeLabel(text, size, colour, halo = false) {
   const c = document.createElement('canvas');
   const ctx = c.getContext('2d');
   const font = `700 64px "Courier Prime", ui-monospace, monospace`;
   ctx.font = font;
-  const w = Math.ceil(ctx.measureText(text).width) + 8, h = 86;
+  const pad = halo ? 22 : 4;
+  const w = Math.ceil(ctx.measureText(text).width) + pad * 2, h = halo ? 110 : 86;
   c.width = w; c.height = h;
-  ctx.font = font; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, 4, h / 2);
+  ctx.font = font; ctx.textBaseline = 'middle';
+  if (halo) {   // a soft black halo under the letters, so they read over the backdrops
+    ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 18;
+    ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 14; ctx.lineJoin = 'round';
+    ctx.strokeText(text, pad, h / 2); ctx.strokeText(text, pad, h / 2);
+    ctx.shadowBlur = 0;
+  }
+  ctx.fillStyle = '#fff';
+  ctx.fillText(text, pad, h / 2);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearFilter;
@@ -66,7 +74,7 @@ const STATES = {
 };
 const R = NARROW ? 1.35 : 1.55;      // radius of the cloud's outermost word
 
-let D = null, words = [], poleSprites = [], emptyMarks = [], hovered = null, pinned = null;
+let D = null, words = [], poleSprites = [], emptyMarks = [], axisLines = [], hovered = null, pinned = null;
 const cur = { colour: 0, poles: 0, empty: 0, key: 'drift' };
 
 // positions for a coordinate set and three axes: centred, and scaled so the outermost word sits at R
@@ -96,17 +104,25 @@ function build(data) {
   words.forEach((w, i) => w.position.copy(start[i]));
   // a pole label for each end of every factor; only the three on the shown axes are visible
   data.factors.forEach((f, k) => [1, -1].forEach((sgn) => {
-    const lab = makeLabel((sgn > 0 ? '+ ' : '− ') + (sgn > 0 ? f.pole_label_pos : f.pole_label_neg).toUpperCase(), 0.05, INK);
+    const lab = makeLabel((sgn > 0 ? '+ ' : '− ') + (sgn > 0 ? f.pole_label_pos : f.pole_label_neg).toUpperCase(), 0.085, INK, true);
     lab.material.opacity = 0;
     lab.userData = { k, sgn };
     world.add(lab);
     poleSprites.push(lab);
   }));
+  // an axis line through the cloud for each shown factor, drawn with the poles
+  for (let j = 0; j < 3; j++) {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false }));
+    line.userData = { j };
+    world.add(line);
+    axisLines.push(line);
+  }
   // the widest empty direction and its opposite, as a faint ring on the sphere's surface
   if (data.empty) {
     [1, -1].forEach((sgn) => {
       const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.215, 64), new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
-      const lab = makeLabel(sgn > 0 ? `EMPTY · ${data.empty.gap_deg}° FROM ANY ADAPTER` : 'AND ITS OPPOSITE', 0.042, INK);
+      const lab = makeLabel(sgn > 0 ? `EMPTY · ${data.empty.gap_deg}° FROM ANY ADAPTER` : 'AND ITS OPPOSITE', 0.058, INK, true);
       lab.material.opacity = 0;
       world.add(ring); world.add(lab);
       emptyMarks.push({ ring, lab, sgn });
@@ -228,7 +244,13 @@ function frame(now = 0) {
   for (const p of poleSprites) {
     const j = st.axes.indexOf(p.userData.k);
     if (j >= 0) { const v = new THREE.Vector3(); v.setComponent(j, p.userData.sgn * (R + 0.3)); p.position.lerp(v, REDUCED ? 1 : 0.08); }
-    p.material.opacity = ease(p.material.opacity, (j < 0 ? 0 : cur.poles) * 0.9, 0.08);
+    p.material.opacity = ease(p.material.opacity, j < 0 ? 0 : cur.poles, 0.08);
+  }
+  for (const l of axisLines) {
+    const a = new THREE.Vector3(), b = new THREE.Vector3();
+    a.setComponent(l.userData.j, -(R + 0.12)); b.setComponent(l.userData.j, R + 0.12);
+    l.geometry.setFromPoints([a, b]);
+    l.material.opacity = cur.poles * 0.55;
   }
   if (D && D.empty) {
     const d = new THREE.Vector3(...st.axes.map((a) => D.empty.u[a])).normalize();

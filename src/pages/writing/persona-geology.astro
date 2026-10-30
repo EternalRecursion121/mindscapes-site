@@ -205,6 +205,8 @@ const EXPLORE = [
     #geo-bg .bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
     #geo-bg .bg.on { opacity: 1; }
     #geo-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.5); }
+    /* every world after the opening one sits darker, behind running text */
+    #geo-bg .bg:not([data-key="01-title"]) picture img { filter: saturate(.8) brightness(.34); }
     #geo-bg picture { display: block; width: 100%; height: 100%; }
     #geo-bg::after { content: ""; position: absolute; inset: 0;   /* keep the words and the text column legible */
       background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,.15), rgba(0,0,0,.6) 70%), linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.7)); }
