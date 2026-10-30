@@ -397,7 +397,7 @@ def fig12():
     for i, D in enumerate(DIMS):
         ax = fig.add_axes([L + i * (Wd + gapx), 0.585, Wd, 0.27])
         d = sc[D]
-        x = (d["x"] - d["x"].mean()) / d["x"].std()       # CharIn in sd units (r unchanged)
+        x = d["x"]                                        # raw LOO first-order score
         y = d["y"]
         ax.axhline(0, color=GRID, lw=0.8, zorder=0); ax.axvline(0, color=GRID, lw=0.8, zorder=0)
         o = d["k"] == 0
@@ -413,10 +413,12 @@ def fig12():
         ax.set_title(LONG[D].upper().replace("EMOTIONAL ", "EMOT. "), color=HUE[D],
                      fontsize=FS["small"], pad=17)
         ax.set_xticks([-2, 0, 2]) if x.min() < -1.9 or x.max() > 1.9 else ax.set_xticks([-1, 0, 1])
+        if D == "Conscientiousness":
+            ax.set_xticks([-1, 0, 1, 2])
         ax.tick_params(labelsize=FS["small"])
         if i == 0:
             alabel(ax, None, "judged shift")
-        ax.set_xlabel("CHARIN (SD)", color=DIM, fontsize=FS["small"], labelpad=3)
+        ax.set_xlabel("CHARIN", color=DIM, fontsize=FS["small"], labelpad=3)
     fig.text(0.02, 0.985, "A / CHARIN VS JUDGED SHIFT", color=INK, fontsize=FS["title"], va="top")
     hs = [Line2D([], [], ls="", marker="o", ms=5, mfc=DIM, mec=BG, mew=0.6),
           Line2D([], [], ls="", marker="o", ms=5, mfc=BG, mec=DIM, mew=1.2),

@@ -37,12 +37,12 @@ Adding Neon through the Vercel Marketplace sets these automatically.
 
 ```
 src/
-  pages/index.astro            Landing page: the worlds in viewfinders (from mindscapes4/)
-  pages/video.astro            The earlier video-backed landing page, kept for comparison
+  pages/index.astro            Landing page: the world video behind the drawn title (the synthesis design)
+  pages/writing/               Writing: the index and each post (Persona Geology; see persona/README.md)
   pages/api/interest.ts        POST endpoint for the interest form
   components/InterestForm.astro  "Keep me posted" / "Get involved" dialog
-  scripts/worlds.ts            Starts the viewfinders when WebGL exists, else shows plain images
-  scripts/viewfinders.js       The viewfinder scroll (three.js): windows, letter art, layout
+  scripts/worlds.ts            (unused since the video homepage) Megan's viewfinder homepage: starts the viewfinders
+  scripts/viewfinders.js       (unused since the video homepage) the viewfinder scroll (three.js), kept for reference
   scripts/worldvideo.ts        Plays the world video and syncs the name, progress bar and wordmark glitch
   components/StiltEye.astro    The logo: an eye on stilts that blinks, glances, squints, walks and flinches
   data/video-timeline.json     Segment timings for the video (generated)
@@ -83,7 +83,7 @@ Each world's letter layer is rendered ahead of time by `mindscapes4/tools/render
 
 ## World videos
 
-The `/video` page's background is a pre-rendered video rather than a live canvas, so browsers only decode video (in hardware) instead of redrawing the scene every frame.
+The homepage's background is a pre-rendered video rather than a live canvas, so browsers only decode video (in hardware) instead of redrawing the scene every frame.
 
 ```sh
 python3 marketing/video/render.py   # needs Google Chrome, ffmpeg, Pillow and numpy; ~1 minute
