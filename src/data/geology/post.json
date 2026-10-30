@@ -17,7 +17,7 @@
     "Using the character training pipeline in Maiya et al. 2025 and Baines et al. 2026, we trained <strong>a model zoo</strong> of 134 personality LoRAs on Qwen3.5-4B.",
     "We find that <strong>the weights have structure</strong>. In fact, they sort into five factors (Warmth, Competence, Timidity, Arousal, Imagination) that loosely match the Big Five traits in humans.",
     "We find preliminary evidence that <strong>the resulting geometry is informative for predicting behaviour.</strong>",
-    "We introduce CharIn, a TracIn-style score that <strong>forecasts how training data will shift a model’s persona</strong> before training. It even beats the label used to generate the data, but generalises poorly out of distribution.",
+    "We introduce CharIn, a TracIn-style score that <strong>forecasts how training data will shift a model’s persona</strong> before training. It tracks register well, and even beats the label used to generate the data, but generalises poorly out of distribution.",
     "We think this is evidence that models exhibit <a href=\"https://www.lesswrong.com/posts/sFhW3ZnPMJdnB4Dd6/thousand-dimensional-structure-1\">low-dimensional</a> persona structure, not just in the activations, but also in the weights."
    ]
   },
@@ -612,6 +612,14 @@
    "html": "It is likely that, as it currently stands, we will not have the effort to turn this into a full paper-level effort. <strong>If anyone would like to pick up this as an orphaned research direction, we would be happy to have a chat.</strong>"
   },
   {
+   "type": "para",
+   "html": "If you found this work helpful, and would like to cite it, please use:"
+  },
+  {
+   "type": "para",
+   "html": "<em>Thank you to Anton Hawthorne for feedback on this post. Thank you to Jasmine Li, Sergei Kudriashov, Matthew Kowal, Ethan Nguyen, Dan Murfet, George Wang, Beba Cibralic, and Geoffrey Irving for helpful discussions on ideas that were influential to this work.</em>"
+  },
+  {
    "type": "heading",
    "level": 2,
    "text": "Appendix",
@@ -740,17 +748,17 @@
   {
    "id": "appendix",
    "title": "Appendix",
-   "firstBlock": 106
+   "firstBlock": 108
   },
   {
    "id": "weight-space-distance-is-a-poor-guide-to-behaviour",
    "title": "Weight-space distance is a poor guide to behaviour",
-   "firstBlock": 108
+   "firstBlock": 110
   },
   {
    "id": "what-the-introspection-stage-adds",
    "title": "What the introspection stage adds",
-   "firstBlock": 111
+   "firstBlock": 113
   }
  ],
  "footnotes": [],

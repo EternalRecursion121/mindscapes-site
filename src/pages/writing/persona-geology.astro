@@ -10,7 +10,8 @@ import post from '../../data/geology/post.json';
 import FactorVoices from '../../components/geology/FactorVoices.astro';
 
 // Samuel cut the "orphaned research direction" paragraph (it appeared after the TLDR and again in the conclusion)
-const CUT = [/we will not have the effort to turn this into a full paper/i];
+const CUT = [/we will not have the effort to turn this into a full paper/i,
+  /^If you found this work helpful, and would like to cite it/i];   // the Cite section at the end carries this
 // figures are served as the redrawn WebPs; size each slot from the real file, not the docx original
 const figSize = {};
 for (const b of post.blocks) if (b.type === 'figure') {
