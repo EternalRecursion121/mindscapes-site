@@ -1,6 +1,8 @@
 ---
 import InterestForm from '../components/InterestForm.astro';
 import StiltEye from '../components/StiltEye.astro';
+// The drawn title (edited Heritage Display letters), built by fonts/heritage-display/make_mindscapes_font.py
+import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
 ---
 <!doctype html>
 <html lang="en">
@@ -15,7 +17,7 @@ import StiltEye from '../components/StiltEye.astro';
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200;300&family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <main>
@@ -63,7 +65,7 @@ import StiltEye from '../components/StiltEye.astro';
           </aside>
         </div>
 
-        <div id="word" aria-hidden="true">MINDSCAPES</div>
+        <div id="word" aria-hidden="true" set:html={titleSvg} />
       </div>
     </div>
   </main>
@@ -135,10 +137,11 @@ import StiltEye from '../components/StiltEye.astro';
     #skip:focus-visible { outline: 1px solid #f2efe6; outline-offset: 4px; }
 
     #word {
-      font-family: 'Big Shoulders Display', sans-serif; font-weight: 100; font-size: 21.6vw; line-height: 0.74;
-      letter-spacing: -0.005em; text-align: center; color: #f5f2ea; white-space: nowrap; padding-bottom: clamp(10px, 2vh, 22px);
+      font-size: 20vw; line-height: 0; color: #f5f2ea; padding-bottom: clamp(10px, 2vh, 22px);
       user-select: none; will-change: transform;
     }
+    /* the drawn title is 1em tall, so fitWord() sizes it through font-size */
+    #word :global(svg) { display: block; height: 1em; width: auto; margin: 0 auto; }
   </style>
 </body>
 </html>

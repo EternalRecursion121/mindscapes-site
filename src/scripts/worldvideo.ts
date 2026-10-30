@@ -57,7 +57,7 @@ const textGlitch = (from: Segment, to: Segment, index: number) => {
     const step = Math.floor((now - start) / 45);
     if (t >= 1 || glitching !== index) {
       word.style.transform = '';
-      word.style.textShadow = '';
+      word.style.filter = '';
       if (glitching === index) {
         nameEl.textContent = to.name;
         glitching = -1;
@@ -73,7 +73,7 @@ const textGlitch = (from: Segment, to: Segment, index: number) => {
         .map((ch, i) => (ch === ' ' ? ' ' : i / src.length < reveal ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
         .join('');
       word.style.transform = `translate(${(Math.random() - 0.5) * k * 18}px, 0) skewX(${(Math.random() - 0.5) * k * 6}deg)`;
-      word.style.textShadow = `${o}px 0 ${rgba(from.tint, 0.8)}, ${-o}px 0 ${rgba(to.tint, 0.8)}`;
+      word.style.filter = `drop-shadow(${o}px 0 ${rgba(from.tint, 0.8)}) drop-shadow(${-o}px 0 ${rgba(to.tint, 0.8)})`;
       bar.style.transform = t < 0.5 ? 'scaleX(1)' : 'scaleX(0)';
     }
     requestAnimationFrame(frame);
@@ -95,7 +95,7 @@ const tick = () => {
     shown = i;
     nameEl.textContent = seg.name;
     word.style.transform = '';
-    word.style.textShadow = '';
+    word.style.filter = '';
   }
   bar.style.transform = `scaleX(${Math.min(1, (t - seg.start) / (seg.glitchAt - seg.start)).toFixed(3)})`;
 };
@@ -131,14 +131,7 @@ setInterval(() => {
   clockEl.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
 }, 1000);
 
-// Size the MINDSCAPES wordmark to the space under the intro: full width, but never taller than the room left.
-const capRatio = () => {
-  const ctx = document.createElement('canvas').getContext('2d')!;
-  ctx.font = `100 100px 'Big Shoulders Display'`;
-  const m = ctx.measureText('MINDSCAPES');
-  const r = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100;
-  return r > 0.3 ? r : 0.8;
-};
+// Size the drawn title (1em tall) to the space under the intro: full width, but never taller than the room left.
 function fitWord() {
   const col = word.parentElement!, outer = col.parentElement!;
   const row = col.firstElementChild as HTMLElement, head = outer.firstElementChild as HTMLElement;
@@ -150,7 +143,7 @@ function fitWord() {
   const bottom = parseFloat(getComputedStyle(word).paddingBottom) || 0;
   const freeH = outer.clientHeight - head.offsetHeight - row.offsetHeight - gap - bottom - 40;
   const byW = (100 * col.clientWidth * 0.92) / w;
-  const byH = Math.max(40, Math.min(freeH, innerHeight * 0.3)) / capRatio();
+  const byH = Math.max(40, Math.min(freeH, innerHeight * 0.3));
   word.style.fontSize = Math.min(byW, byH) + 'px';
 }
 fitWord();
