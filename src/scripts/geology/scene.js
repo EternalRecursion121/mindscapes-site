@@ -214,8 +214,8 @@ function closeDrawer() {
 
 // ---------- frame ----------
 const tmp = new THREE.Color(), wp = new THREE.Vector3();
-// a break: for ~0.7s in every ~7s (offset per word), the word loses its colour and stutters
-const breaking = (u, t) => { const c = (t / 1000 + u.phase) % 7; return c < 0.7 ? 0.35 + 0.65 * (Math.sin(t / 37 + u.phase) > 0) : 1; };
+// a break: for ~0.5s in every ~15s (offset per word), the word loses its colour and dips slightly
+const breaking = (u, t) => { const c = (t / 1000 + u.phase) % 15; return c < 0.5 ? 0.78 + 0.22 * (Math.sin(t / 90 + u.phase) > 0) : 1; };
 const ease = (now, want, k) => now + (want - now) * k;
 function frame(now = 0) {
   const st = STATES[cur.key] || STATES.drift;
