@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stage two, explored · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec" open><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html" aria-current="page">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Stage two, explored</h1><p class="summary">Four experiments on the introspection stage of 2026-09-08 - the shared direction is generic to SFT on self-generated transcripts (a trait-free control reaches cosine 0.3035 against the zoo&#x27;s 0.389) and is not what makes personas amplify their trait; the two stages are orthogonal in weight coordinates but at cosine 0.530 in activation space; and the factor solution is unchanged by projecting the shared direction out.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#correction-1-the-stage-two-adapters-share-a-lora-a-frame">Correction 1: the stage-two adapters share a LoRA-A frame</a></li>
+<li><a href="#the-shared-direction-is-the-recipe-not-the-initialisation">The shared direction is the recipe, not the initialisation</a></li>
+<li><a href="#correction-2-alpha-in-every-steering-run-is-half-an-adapter">Correction 2: alpha in every steering run is half an adapter</a></li>
+<li><a href="#how-many-factors-and-on-which-gram">How many factors, and on which Gram</a></li>
+<li><a href="#register-versus-residual-the-amplification-is-not-the-register">Register versus residual: the amplification is not the register</a></li>
+<li><a href="#a-trait-free-stage-two-the-register-is-mostly-generic-to-the-recipe">A trait-free stage two: the register is mostly generic to the recipe</a></li>
+<li><a href="#stage-two-in-activation-space-the-two-stages-are-not-orthogonal-there">Stage two in activation space: the two stages are not orthogonal there</a></li>
+<li><a href="#postscript-the-two-stages-compared-in-a-metric-that-can-see-across-frames">Postscript: the two stages compared in a metric that can see across frames</a></li>
+<li><a href="#about-four-fifths-in-the-posts">"About four fifths" in the posts</a></li>
+</ul>
+</div>
+</div><p>Samuel asked on 2026-09-08 for exploration of stage two, on the grounds that
+stage one is by now obvious and stage two is not. Four experiments were run.
+This page reports them and two corrections found on the way. Method and inputs
+are in the scripts named in <code>sources</code>; every number is from the JSON named beside
+it. Background is <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a> and
+<a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>.</p>
+<h2 id="correction-1-the-stage-two-adapters-share-a-lora-a-frame">Correction 1: the stage-two adapters share a LoRA-A frame</h2>
+<p><a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> says the 134 introspection LoRAs each have "its own
+random LoRA-A". They do not. <code>oct_stage2.train_sft</code> calls
+<code>torch.manual_seed(123456)</code> and then <code>get_peft_model</code> on an architecturally
+identical model, so every trait draws the same LoRA-A. Read directly off the
+volume for the module <code>model.layers.0.linear_attn.in_proj_a</code>
+(<code>qwen35/check_lora_a_identity.py</code> -&gt; <code>analysis/lora_a_identity.json</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>cosine of LoRA-A</th>
+<th>cosine of LoRA-B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage two seed 0: helpful, cold</td>
+<td>0.9979</td>
+<td>0.4620</td>
+</tr>
+<tr>
+<td>stage two seed 0: helpful, organized</td>
+<td>0.9977</td>
+<td>0.5085</td>
+</tr>
+<tr>
+<td>stage two seed 0: cold, organized</td>
+<td>0.9981</td>
+<td>0.4553</td>
+</tr>
+<tr>
+<td>stage one seed 0: helpful, cold</td>
+<td>0.99997</td>
+<td>0.1949</td>
+</tr>
+<tr>
+<td>stage two seed 0 vs seed 1, helpful</td>
+<td>0.0021</td>
+<td>-</td>
+</tr>
+<tr>
+<td>stage two vs stage one, helpful</td>
+<td>0.0032</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>The A factors are not byte-identical because LoRA-A is trainable and moves a
+little during SFT; they are the same draw. Stage one does the same thing, and
+moves less (0.99997). This was already half-known: <code>PHASE3_VERDICT.md</code> records
+that "seed-0 and seed-1 stage-2 A row spaces overlap at 0.022 (random), and
+stage-2 A drifts 10% from init (stage 1: 1.5%)"; what the wiki page got wrong is
+the within-seed half.</p>
+<p>It matters because a rank-64 delta lives in the 64-dimensional row space its
+LoRA-A defines. Two adapters in different frames cannot have a large cosine
+whatever they learned, which is why stage-two cross-trait cosines are +0.1452
+within seed 0 and +0.0141 across seeds
+(<code>analysis/crossseed_arms_stage2.json#diff_factor</code>).</p>
+<h2 id="the-shared-direction-is-the-recipe-not-the-initialisation">The shared direction is the recipe, not the initialisation</h2>
+<p>The obvious worry is then that the 15 percent shared component is an artefact of
+the shared frame. It is not. The second-seed run (<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>) is a
+complete rerun of both stages on 15 traits with different stage-one adapters, a
+different generated corpus and <code>sft_seed 1</code>, so it has a frame of its own.
+Measured separately inside each frame on the same 15 traits
+(<code>analysis/stage2_frame.json#shared_component</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>set</th>
+<th>share of squared norm on the mean direction</th>
+<th>cosine to the mean</th>
+<th>off-diagonal cosine</th>
+<th>mean |dW|</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage two, seed 0, all 134</td>
+<td>0.1514</td>
+<td>0.3893 +- 0.0311</td>
+<td>+0.1452 +- 0.0359</td>
+<td>6.464</td>
+</tr>
+<tr>
+<td>stage two, seed 0, the same 15</td>
+<td>0.2017</td>
+<td>0.4497 +- 0.0319</td>
+<td>+0.1453 +- 0.0360</td>
+<td>6.532</td>
+</tr>
+<tr>
+<td>stage two, seed 1, 15</td>
+<td>0.2000</td>
+<td>0.4475 +- 0.0330</td>
+<td>+0.1432 +- 0.0352</td>
+<td>6.521</td>
+</tr>
+<tr>
+<td>stage one, seed 0, all 134</td>
+<td>0.0795</td>
+<td>0.2810 +- 0.1256</td>
+<td>+0.0721 +- 0.1627</td>
+<td>1.616</td>
+</tr>
+<tr>
+<td>stage one, seed 0, the same 15</td>
+<td>0.1536</td>
+<td>0.3916 +- 0.1740</td>
+<td>+0.0930 +- 0.1756</td>
+<td>1.654</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two independent runs of the recipe produce a shared component of the same size
+(0.2017 against 0.2000) at the same angle (0.4497 against 0.4475). What the frame
+decides is only the coordinates. This also closes the loose end
+<code>PHASE3_VERDICT.md</code> left open under the stage-two attenuation slope ("consistent
+with B loading onto the shared part of A's drift; not resolved"): the shared part
+is reproduced at full strength in a frame that shares nothing with the first, so
+it is learned, not inherited.</p>
+<p>The practical consequence for the trait-free control below is that any control
+adapter has to be trained at the same <code>sft_seed</code> to be comparable at all.</p>
+<h2 id="correction-2-alpha-in-every-steering-run-is-half-an-adapter">Correction 2: alpha in every steering run is half an adapter</h2>
+<p><code>steer_fix.py</code> says <code>ref</code> is "the mean single-adapter Frobenius norm, so alpha is
+measured in units of one trait adapter's worth of weight change", and every steer
+spec carries <code>ref</code> 0.8078003190997738. That number comes from
+<code>sketch_adapters.sketch_one</code>, which computes each module's norm as <code>||B @ A||_F</code>
+and never multiplies by the LoRA scaling <code>lora_alpha / r</code> = 2.0. Recomputed from
+<code>analysis/sketches/stage1_k32/*.npz</code> it reproduces to 1e-13; the adapters' real
+mean Frobenius norm, from the diagonal of <code>results/gram_sweep.npz</code>, is
+1.6157416444226869 (<code>analysis/steer_alpha_units.json</code>).</p>
+<pre><code>ref / true mean norm = 0.49995636486079753
+</code></pre>
+<p>So alpha 1 is half a stage-one adapter's worth of weight change, not one. No
+steering result changes - alpha is a consistent unit across every run - but every
+published dose reads as half of what the docstring says. In particular
+<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a> says a released persona carries "roughly alpha
+0.4" of the shared direction. The physical statement is right: the persona's
+component along the unit stage-two grand mean has Frobenius norm 0.6291299271662,
+which is 0.3894 of a stage-one adapter. Expressed in the alpha of the steer specs
+it is 0.7788.</p>
+<h2 id="how-many-factors-and-on-which-gram">How many factors, and on which Gram</h2>
+<p>Horn's parallel analysis retains 7 factors for stage two at N = 1528 and 1 at
+N = 150, against 9 for stage one (<code>results/fa_qwen35_stage2.json#n_factors</code>).
+<code>build_gram_stage2_noshared.py</code> removes the shared direction from the deltas
+exactly,</p>
+<pre><code>G_res = G - (G 1)(1^T G) / (1^T G 1),
+</code></pre>
+<p>which takes 0.1528 of the trace and moves the off-diagonal cosine from +0.1452 to
+-0.0075 while leaving the pattern intact (Pearson 0.8791 between the before and
+after off-diagonals). <code>analyse_fa_qwen35.py</code> was rerun on it unchanged
+(<code>results/fa_qwen35_stage2_noshared.json</code>).</p>
+<p><strong>Removing the shared direction changes nothing.</strong> Matching the two oblimin
+loading matrices trait by trait gives Tucker congruences 0.9996, 0.9999, 0.9987,
+0.9901, 0.9952 at k = 5 and 0.99996, 0.9999, 0.9996, 0.9997, 0.9964, 0.9968,
+0.9996 at k = 7 (<code>analysis/stage2_factors_choice.json#with_vs_without_shared</code>).
+Parallel analysis still retains 7 at N = 1528. The top reduced eigenvalues move
+from 3.97, 2.98, 2.46, 2.24, 2.05 to 3.97, 2.98, 2.46, 2.20, 1.99. The reason is
+that the factor analysis already double-centres the correlation matrix, which
+removes the shared component's effect on the correlations; projecting it out of
+the deltas first is redundant. One caveat on the residual Gram: it is rank 133 by
+construction, and the <em>uncentred reduced</em> branch of the parallel analysis
+degenerates on it (it retains 134 at every N from 1000 upward). The centred
+branch, which is the one the project uses, is unaffected: 7 at N = 1528 either
+way. All four PAF solutions converged with no Heywood cases.</p>
+<p><strong>k = 7 is not more interpretable than k = 5.</strong> At k = 5 all five Big Five
+targets are taken once, at congruences A +0.604, E +0.466, ES +0.417, C +0.457,
+I +0.518, mean absolute congruence 0.4923, mean factor complexity 3.21. At k = 7
+the seven factors take only six distinct targets, one factor's best target is the
+general evaluative axis (factor 1: artistic, inspired, artful, creative, bright
+against bashful, fearful, insecure, timid, shy, Eval +0.331), Conscientiousness
+is claimed twice, mean absolute congruence falls to 0.4538 and complexity rises
+to 4.23. Matching the two solutions, k = 7 factors 0, 1 and 2 are k = 5 factors
+0, 1 and 4 (Tucker 0.955, 0.937, 0.875), while k = 7 factors 3, 5 and 6 all match
+k = 5 factor 2 (-0.587, +0.676, +0.231): the extra factors are a decomposition of
+the Emotional Stability factor, not new content.</p>
+<p>What k = 7 does buy is worth saying beside the k = 5 table. The k = 5
+Conscientiousness factor is the muddled one - it pits hostility (unforgiving,
+unkind, distrustful, envious, demanding) against disorganisation (careless,
+haphazard, disorganized, sloppy, unsystematic) rather than order against
+disorder. At k = 7 a clean orderliness factor separates out: factor 6, systematic,
+organized, prompt, neat, helpful against quiet, untalkative, withdrawn, reserved,
+uncooperative (C +0.325, E +0.302).</p>
+<p><strong>Decision for the companion site: k = 5 on the full stage-two Gram</strong>
+(<code>results/gram_stage2.npz</code>), the same solution the site uses for stage one, with
+the parallel-analysis count of 7 reported and the orderliness split noted. A
+second Gram would imply a difference that the numbers say is not there.</p>
+<h2 id="register-versus-residual-the-amplification-is-not-the-register">Register versus residual: the amplification is not the register</h2>
+<p><a class="wl" href="full-oct-replication.html">Full OCT persona replication</a> and the OCEAN-dial arms (<a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a>)
+leave one behavioural fact unexplained: the persona adapter's geometry is stage
+one's, yet personas move their own trait dial further than stage one alone. Stage
+two adds two things - the shared register direction and a trait-specific residual
+- and this asks which one does it.</p>
+<p>Four conditions on the 24-prompt Big Five battery (<code>bigfive_probes.prompts_only</code>)
+for the 15 traits that also have a second seed, all produced by the same
+mechanism, an fp32 delta added into the bf16 base weights
+(<code>steer_fix.py</code>, extended with an <code>add_adapter</code> job field;
+<code>phase10_runs/steer_spec_s2register.json</code>, 1,464 generations, 512 new tokens,
+greedy, thinking off). Labels are opaque; the key is
+<code>phase10_runs/eval_s2register_conditions.json</code>.</p>
+<ul>
+<li><strong>cond_a</strong> base, no adapter (trait-independent, generated once)</li>
+<li><strong>cond_b</strong> base + the stage-one DPO adapter</li>
+<li><strong>cond_c</strong> cond_b + the stage-two grand mean at alpha 0.389 ref</li>
+<li><strong>cond_d</strong> cond_b + the same direction at alpha 1.0 ref</li>
+<li><strong>cond_e</strong> base + the exact persona, rank 128 scale 1.0</li>
+</ul>
+<p>Because of Correction 2 above, the persona's actual dose of the unit shared
+direction is alpha 0.7788, so cond_c is half a persona's dose and cond_d is 1.28
+times it: the true dose is bracketed.</p>
+<p>All 1,464 generations were judged blind by Claude Sonnet 4.5 through
+<code>judge_personas.py</code> (<code>phase10_runs/judged_s2register.json</code>, 1,458 judged, 1
+failed call; repeat reliability r 0.879 E, 0.856 A, 0.891 C, 0.766 ES, 0.889 I
+over n = 73). Own-factor amplification is the judged shift on the trait's own
+Big Five factor, on <code>build_spider_data.py</code>'s scale, signed so that positive
+always means "more like the trait" (<code>analysis/stage2_register_vs_residual.json</code>):</p>
+<p>| condition | own-factor amplification | traits amplified vs base | minus cond_b, paired over the 15 | traits above their own stage one | first person / 1k | markdown fraction | in-character fraction |
+|---|---|---|---|---|---|---|
+| cond_a base | - | - | - | - | 41.2 | 0.92 | 0.00 |
+| cond_b stage one | +22.33 | 12/15 | - | - | 44.8 | 0.54 | 0.48 |
+| cond_c + register, 0.5x dose | +22.40 | 12/15 | +0.07 +- 1.89 (t 0.04) | 9/15 | 45.3 | 0.52 | 0.50 |
+| cond_d + register, 1.28x dose | +24.52 | 13/15 | +2.19 +- 2.09 (t 1.05) | 11/15 | 45.0 | 0.50 | 0.54 |
+| cond_e exact persona | +30.25 | 14/15 | +7.92 +- 2.80 (t 2.83) | 11/15 | 51.1 | 0.37 | 0.60 |</p>
+<p>The mechanism check passes: cond_b is the same stage-one adapter as
+<code>phase10_runs/judged_100.json</code> condition <code>stage1</code>, reached by weight merge rather
+than by PEFT and at 512 tokens rather than 200, and the two agree at +22.33
+against +22.26 with per-trait Pearson 0.937.</p>
+<p><strong>The answer is no.</strong> Half a persona's dose of the shared direction moves the
+judged amplification by +0.07 of a possible +7.92, which is 0.9 percent of the
+stage-one-to-persona gap; 1.28 times the dose moves it by +2.19, 27.6 percent of
+the gap, and even that is not significant on 15 paired traits. The persona
+itself moves it by +7.92 (t 2.83). The same ordering holds on the text statistics the shared
+direction was originally characterised by: the persona takes the markdown
+fraction from 0.54 to 0.37 and the in-character fraction from 0.48 to 0.60, while
+the register direction at 1.28 times a persona's dose reaches only 0.50 and 0.54.</p>
+<p>So the behavioural amplification is mostly the stage-two <strong>residual</strong>, not the
+shared direction, and the norms say the same thing: of the persona's stage-two
+half, 0.6291 of the Frobenius norm is along the shared direction and 1.489 is the
+residual, a factor of 2.4. The shared direction is real, and steering it hard
+does dominate the register (<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>), but at the strength
+a released persona actually carries it, it is not what makes a persona more
+itself.</p>
+<p>Two cautions. The persona also moves the four factors that are not the trait's
+own further than stage one does (mean absolute off-target shift 17.28 against
+14.58, with cond_c and cond_d at 14.50 and 14.62), so part of its gain is a
+general shift rather than trait amplification; the own-factor gain is still the
+larger of the two. And n = 15. Two counts are reported because they are two different
+quantities: 14 of 15 traits are amplified above base under the persona, but 11 of
+15 are amplified above their own stage-one adapter, and the exact two-sided sign
+test on that second count gives p 0.1185. The paired t (2.83) and the size of the
+mean difference are doing the work here, not the sign test, which has little
+power at n = 15.</p>
+<h2 id="a-trait-free-stage-two-the-register-is-mostly-generic-to-the-recipe">A trait-free stage two: the register is mostly generic to the recipe</h2>
+<p>The control <a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a> said did not exist. <code>oct_stage2.py</code> gained a
+<code>--neutral</code> mode: the same ten reflection instructions, the same self-interaction
+mechanism at n_reflection 1000 / n_interaction 1000 / k_turns 10, the same
+bug-faithful assembly and the same rank-64 SFT hyperparameters, but with a
+trait-free constitution (<code>constitutions_neutral.json</code>, 198 words: a helpful,
+honest assistant with no distinctive personality) on the <strong>plain base model</strong>,
+with no stage-one adapter anywhere. Five replicates, s1 to s5, differing only in
+their generation seed.</p>
+<p>Two things had to be right for the comparison to mean anything.</p>
+<ul>
+<li><strong>The frame.</strong> All five were trained at <code>sft_seed</code> 123456, the zoo's own, so
+  they share the zoo's LoRA-A. Checked afterwards:
+  cos(neutral s1's LoRA-A, the zoo's stage-two LoRA-A) = 0.9982
+  (<code>analysis/lora_a_identity.json#cross_set_A</code>). Had they used a different seed
+  every cosine below would have been near zero regardless of what they learned.</li>
+<li><strong>Independence.</strong> vLLM's engine seed defaults to 0, so five runs of one model
+  would otherwise have produced the identical corpus; <code>--gen-seed</code> sets it per
+  replicate (1001 to 1005). Checked on the finished shards: 0 of 1000 reflection
+  rows identical between any pair, 1000 unique responses each.</li>
+</ul>
+<p>The five trained to 372 optimizer steps on 11,905 to 11,926 rows of 12,000 (74 to
+95 dropped at <code>max_len</code>, against the zoo's median 28). Cross-Grams by
+<code>cross_gram_full_on_modal.py</code> on the phase-10 volume;
+<code>analyse_stage2_neutral.py</code> -&gt; <code>analysis/stage2_neutral_control.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>neutral</th>
+<th>the 134 zoo stage-two adapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>|dW|</td>
+<td>6.4976 +- 0.0082 (6.4923 to 6.5140)</td>
+<td>6.4643 +- 0.2899</td>
+</tr>
+<tr>
+<td>cosine with the stage-two grand mean</td>
+<td>0.3035 +- 0.0007 (0.3024 to 0.3043)</td>
+<td>0.3893 +- 0.0311 (0.2775 to 0.4438)</td>
+</tr>
+<tr>
+<td>cosine with each other</td>
+<td>+0.5633 (0.5615 to 0.5648)</td>
+<td>+0.1452 +- 0.0359</td>
+</tr>
+<tr>
+<td>cosine with the 134, all 670 pairs</td>
+<td>+0.1179 +- 0.0225 (0.0724 to 0.1684)</td>
+<td>+0.1452 +- 0.0359 (its own off-diagonal)</td>
+</tr>
+<tr>
+<td>the same, with the shared direction projected out</td>
+<td>-0.0004 +- 0.0249</td>
+<td>-0.0075 +- 0.0370</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mostly generic.</strong> A stage-two adapter trained on a constitution that says the
+character has no character still lands at cosine 0.3035 to the direction the 134
+persona adapters share, which is 78 percent of their own 0.389, and its cosine
+with an arbitrary trait adapter is 0.118 against the zoo's own 0.145, 81 percent.
+The direction is what SFT on self-generated introspective transcripts installs,
+not what persona introspection specifically installs. That is the answer the
+steering result wanted: the model is being taught to narrate itself in the first
+person, and the trait is almost incidental to that lesson.</p>
+<p><strong>Not entirely generic.</strong> 0.3035 is below the zoo's mean minus two standard
+deviations (0.327) and only just above its minimum, 0.2775 for <code>uninquisitive</code>
+(argmin of the cosine to the mean over <code>results/gram_stage2.npz</code>; the maximum is
+0.4438 for <code>introspective</code>, which is the trait word for the recipe itself). All
+five neutral runs land within 0.002 of each other, so the gap of 0.085 is far
+outside their own spread. Conditioning the introspection on a trait does add
+something to the shared component - about a fifth of it - even though most of it
+is there without any trait at all.</p>
+<p>Two further readings fall out. First, the neutral adapters are enormously alike:
++0.5633 with each other against +0.1452 among the zoo's, and still +0.5189 after
+the shared direction is projected out. That is the ceiling for this recipe - same
+constitution, same base, differing only in sampling noise - and it says the
+recipe's output is close to deterministic given its inputs. Second, every one of
+the five has the same nearest trait among the 134, <code>unemotional</code>, at +0.1666 to
++0.1684, and after the shared direction is removed each one's profile of cosines
+over the 134 correlates with <code>unemotional</code>'s own at r 0.858 to 0.862. A
+constitution that says "neither warm nor cold, neither eager nor reluctant" and
+"under pressure nothing changes" lands on the trait word for exactly that. The
+map put it where it belongs without being told.</p>
+<p>Three limits, stated. Two of the five SFTs resumed from a checkpoint after a
+container restart (<code>grep -c "[resume] from"</code> gives 2, and <code>s1</code> and <code>s3</code> report
+<code>train_seconds</code> 5,579 and 7,132 against 16,376 to 23,073 for the others, with
+<code>loss_last</code> 0.234 against 0.747). All five still reached 372 optimizer steps on
+the full row set, so no result here changes, but their <code>loss_last</code> is averaged
+over the post-resume tail only and is not comparable - the defect
+<a class="wl" href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a> describes. The neutral runs also train on the plain base
+while the 134 trained on 134 different DPO-merged bases, so the comparison is not perfectly
+matched; the argument that this matters little is that the shared direction is
+already at 0.389 across all 134 differently perturbed bases, and the neutral
+constitution still produced 12,000 rows of first-person introspection. And the
+<code>runmeta.json</code> files of this run carry <code>"base": "merged(Qwen/Qwen3.5-4B + stage1
+s1)"</code>, which is wrong - there is no stage-one adapter - because the string is
+hardcoded in <code>train_sft</code>; it was fixed in the source after the run launched, and
+the run is identified unambiguously by <code>oct_root</code> <code>/oct/neutral</code> and its
+generation key.</p>
+<h2 id="stage-two-in-activation-space-the-two-stages-are-not-orthogonal-there">Stage two in activation space: the two stages are not orthogonal there</h2>
+<p><code>act_space.py --stage adapters</code> runs the same 64 prompts with no system prompt
+and records the mean residual-stream shift each adapter produces, per layer,
+against the same no-adapter baseline; it was extended with a source switch and
+run over the 134 stage-two LoRAs and the 134 exact personas as well as the 134
+stage-one adapters (<code>analysis/actspace_means_adapters_stage2.npz</code>,
+<code>..._persona.npz</code>; <code>analyse_actspace_stage2.py</code> -&gt;
+<code>analysis/actspace_stage2_geometry.json</code>). Layer 16 is the primary layer, fixed
+in advance by <code>analyse_actspace.py</code>. <code>P_t</code> is the same trait's constitution used
+as a system prompt, from <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>.</p>
+<p>Response window, layer 16:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>cosine to the mean shift</th>
+<th>share of squared norm on it</th>
+<th>|A|/|P|</th>
+<th>cos(A_t, P_t) own</th>
+<th>other</th>
+<th>own is rank 1</th>
+<th>r with weight Gram, stage one</th>
+<th>stage two</th>
+<th>persona</th>
+<th>r with prompt Gram</th>
+<th>half-split floor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage one</td>
+<td>0.701 +- 0.079</td>
+<td>0.479</td>
+<td>1.01</td>
+<td>0.601</td>
+<td>0.337</td>
+<td>43/134</td>
+<td>0.865</td>
+<td>0.787</td>
+<td>0.872</td>
+<td>0.781</td>
+<td>0.961</td>
+</tr>
+<tr>
+<td>stage two</td>
+<td>0.842 +- 0.070</td>
+<td>0.669</td>
+<td>0.57</td>
+<td>0.762</td>
+<td>0.537</td>
+<td>50/134</td>
+<td>0.713</td>
+<td>0.732</td>
+<td>0.734</td>
+<td>0.791</td>
+<td>0.907</td>
+</tr>
+<tr>
+<td>persona</td>
+<td>0.705 +- 0.066</td>
+<td>0.486</td>
+<td>1.08</td>
+<td>0.641</td>
+<td>0.365</td>
+<td>55/134</td>
+<td>0.867</td>
+<td>0.800</td>
+<td>0.876</td>
+<td>0.801</td>
+<td>0.966</td>
+</tr>
+</tbody>
+</table></div>
+<p>Arm against arm, same trait, same window:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pair</th>
+<th>same-trait cosine</th>
+<th>cross-trait</th>
+<th>own is rank 1</th>
+<th>cosine of the two mean shifts</th>
+<th>correlation of the centred arrangements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>persona x stage one</td>
+<td>+0.988</td>
+<td>+0.489</td>
+<td>134/134</td>
+<td>+0.993</td>
+<td>+0.993</td>
+</tr>
+<tr>
+<td>persona x stage two</td>
+<td>+0.584</td>
+<td>+0.373</td>
+<td>29/134</td>
+<td>+0.626</td>
+<td>+0.743</td>
+</tr>
+<tr>
+<td>stage one x stage two</td>
+<td>+0.530</td>
+<td>+0.329</td>
+<td>21/134</td>
+<td>+0.552</td>
+<td>+0.727</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The headline is the last row.</strong> In weight space the two stages are as
+orthogonal as it is possible to be: same-trait cosine +0.0002 and the two grand
+means at +0.000 (<a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>). In activation space the same trait's
+two shifts sit at +0.530 and the two grand mean shifts at +0.552. Orthogonality
+in weight coordinates is a fact about the LoRA parameterisation - the two stages
+drew different LoRA-A - and not about what the two stages do to the model. They
+do overlapping things. That is the cleanest statement available of why the
+stage-one and stage-two grand means, orthogonal in coordinates, produce the same
+register shift when steered (<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>).</p>
+<p>Three further things follow. First, the shared component is bigger in activation
+space than in weight space and the ordering is the same: stage two 0.842 +- 0.070
+against stage one 0.701 +- 0.079 for the cosine to the mean shift, and 0.669
+against 0.479 for its share of the squared norm (weight space: 0.389 and 0.281,
+0.151 and 0.079). Stage two really is the stage that makes every adapter do the
+same thing. In the prompt window it is starker still, 0.908 +- 0.024 against
+0.443 +- 0.170.</p>
+<p>Second, the persona's activation geometry is stage one's, exactly as its weight
+geometry is: same-trait cosine +0.988 with its own stage-one adapter, all 134
+nearest neighbours correct, arrangement correlation +0.993, cosine of the mean
+shifts +0.993, and the correlation with the stage-one weight Gram 0.867 against
+the persona weight Gram's 0.876. <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a> holds in activation
+space.</p>
+<p>Third, a stage-two LoRA alone still knows which trait it is. Its own trait's
+prompted-constitution vector is its nearest of 134 for 50 of 134, against stage
+one's 43 and the persona's 55; its shifts correlate with the stage-one weight
+arrangement at 0.713 and with the prompt arrangement at 0.791. The trait-specific
+residual survives the move to activations.</p>
+<p>One caveat, stated because it is a real limit: a stage-two LoRA was trained on
+the stage-1-merged base and is here run alone on the plain base, which is off its
+training distribution. That is the point - it isolates what stage two adds - but
+it is not a deployed configuration. The persona row is the deployed one. The
+half-split noise floor for all three arms is 0.907 to 0.966, so every cosine in
+the tables is far above it.</p>
+<h2 id="postscript-the-two-stages-compared-in-a-metric-that-can-see-across-frames">Postscript: the two stages compared in a metric that can see across frames</h2>
+<p>This page's third experiment reports the two stages as orthogonal in weight
+coordinates and at cosine 0.530 in activation space. A third reading was added
+on 2026-09-11: the weight-space comparison redone in the activation-weighted
+metric, where a cross-frame comparison is not zero by construction. It gives
++0.0090 same-trait against a frame-overlap ceiling of 0.7855, and the two stages'
+grand means at +0.0167 - functionally near-orthogonal as well as
+coordinate-orthogonal. See <a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>.</p>
+<h2 id="about-four-fifths-in-the-posts">"About four fifths" in the posts</h2>
+<p>Both the 2026-09-15 draft and the 2026-10-30 post (<a class="wl" href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a>) say
+about four fifths of what every persona shares is generic to self-transcript SFT.
+That is the ratio of the two cosines above, 0.3035 over 0.3893 (= 0.78), not a
+stored key and not a share of squared norm. Recorded as <a class="wl" href="source-contradictions.html">Source contradictions</a>
+S35.</p><div class="aside"><h2>Sources</h2><ul><li><code>wiki/raw/post-persona-geology-2026-10-30.md</code></li><li><code>qwen35/analysis/lora_a_identity.json</code></li><li><code>qwen35/analysis/stage2_frame.json</code></li><li><code>qwen35/analysis/steer_alpha_units.json</code></li><li><code>qwen35/analysis/stage2_factors_choice.json</code></li><li><code>qwen35/analysis/stage2_register_vs_residual.json</code></li><li><code>qwen35/phase10_runs/steer_spec_s2register.json</code></li><li><code>qwen35/phase10_runs/steer_results_s2register.json</code></li><li><code>qwen35/phase10_runs/judged_s2register.json</code></li><li><code>qwen35/analyse_s2register.py</code></li><li><code>qwen35/analysis/actspace_stage2_geometry.json</code></li><li><code>qwen35/analyse_actspace_stage2.py</code></li><li><code>qwen35/act_space.py</code></li><li><code>qwen35/analysis/stage2_neutral_control.json</code></li><li><code>qwen35/analyse_stage2_neutral.py</code></li><li><code>qwen35/constitutions_neutral.json</code></li><li><code>qwen35/results/cross_gram_full_neutral_loras_introspection_x_loras_introspection.npz</code></li><li><code>qwen35/results/cross_gram_full_neutral_loras_introspection_x_neutral_loras_introspection.npz</code></li><li><code>qwen35/analyse_stage2_frame.py</code></li><li><code>qwen35/analyse_steer_alpha_units.py</code></li><li><code>qwen35/analyse_stage2_factors.py</code></li><li><code>qwen35/build_gram_stage2_noshared.py</code></li><li><code>qwen35/results/gram_stage2_noshared.npz</code></li><li><code>qwen35/results/fa_qwen35_stage2_noshared.json</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

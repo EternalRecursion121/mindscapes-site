@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factor-first migration · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec" open><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html" aria-current="page">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-overview.html">Overview</a></div><h1>Factor-first migration</h1><p class="summary">Element-by-element register of every figure, card, picker and paragraph on the blog page and in the generated pages that was built on principal components, what each becomes under the 2026-09-08 decision to make the factor analysis primary, and who owns the change.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-decision">The decision</a></li>
+<li><a href="#register">Register</a></li>
+<li><a href="#the-2-d-map">The 2-D map</a></li>
+<li><a href="#one-regression-found-and-fixed-on-the-way">One regression found and fixed on the way</a></li>
+<li><a href="#what-is-deliberately-not-migrated">What is deliberately not migrated</a></li>
+<li><a href="#display-name-2026-09-11-fearful-withdrawal-becomes-timidity">Display name, 2026-09-11: Fearful withdrawal becomes Timidity</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-decision">The decision</h2>
+<p>Samuel, 2026-09-08: <em>"we're going with the factor analysis so please redo the
+sphere using the biggest factors now and same for the other visualisations"</em>.</p>
+<p>Before that date the blog page's primary frame was the principal-component
+chart: five or six eigenvectors of the double-centred Gram of the 134 stage-one
+adapters. After it the primary frame is the <strong>factor chart</strong> defined in
+<code>qwen35/fa_chart.py</code> - the five oblimin PAF factors of the centred solution, in
+the fixed order Warmth, Competence, Fearful withdrawal, Arousal, Imagination,
+made into an orthonormal basis by Gram-Schmidt in the exact Gram inner product.
+See <a class="wl" href="factor-chart.html">The factor chart</a> for the convention and <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> for the solution
+it comes from.</p>
+<p>Principal components do not disappear. They stay as the <strong>secondary</strong> frame and
+they stay as the <em>dimensionality</em> argument, which is a question about a variance
+spectrum and cannot be asked of a rotated five-factor solution. See
+<a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>.</p>
+<h2 id="register">Register</h2>
+<p>Owner column: <strong>weights</strong> is this migration (factor cards, pickers, map, scree,
+direction and trait pages, activation space); <strong>sphere</strong> and <strong>alien</strong> are the
+two concurrent agents redoing the sphere sweep and the hole/alien direction.
+"Keep as PCA" means the element is a dimensionality argument and is PCA by
+nature.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>element</th>
+<th>where</th>
+<th>current basis</th>
+<th>what it becomes</th>
+<th>done</th>
+<th>owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PCS</code> cards, PC1-PC6 <code>dircard</code>s</td>
+<td><code>build_blog_page.py</code> <code>build()</code></td>
+<td>PC1-6 of the centred Gram, variance-tagged</td>
+<td>kept, moved to <em>second</em> position behind the five factor cards, with a one-sentence bridge</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td><code>FAS</code> cards, five <code>dircard</code>s</td>
+<td><code>build_blog_page.py</code> <code>part_two()</code></td>
+<td>oblimin centred k=5</td>
+<td>moved to <em>first</em> position, before the components</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the explorer's direction picker (<code>dir_opts</code>)</td>
+<td><code>build_blog_page.py</code> <code>build()</code></td>
+<td>alien, PCs, factors, named axes, personality axis</td>
+<td>five factors first, each labelled with its oblimin sum of squared loadings, then alien and controls, then PCs. <strong>Side effect:</strong> the explorer's opening demo changes from the unnamed direction to Warmth, because <code>_js.txt</code> initialises from the select's first option</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the components picker (<code>axopts</code>)</td>
+<td><code>build_blog_page.py</code> line ~272</td>
+<td>six <code>&lt;option&gt;</code>s, PC1-PC6, three <code>&lt;select&gt;</code>s</td>
+<td>eleven options: five factors first (Warmth, Competence, Fearful withdrawal, Arousal, Imagination), then PC1-PC6; default axes Warmth x Competence x Fearful withdrawal</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the 3-D map</td>
+<td><code>blog_page/_js.txt</code> <code>makeMap</code>, <code>viz.json#scores</code></td>
+<td><code>D.viz.scores</code>, 134 x 8 PC scores; axis labels hardcoded <code>"PC"+(i+1)</code></td>
+<td>reads a concatenated 134 x 11 array, factor-chart coordinates in columns 0-4 and PC scores in 5-10, scaled per family; axis names from <code>D.axnames</code></td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the map's "widest gap" marker</td>
+<td><code>blog_page/_js.txt</code> <code>makeMap</code>, <code>viz.json#special</code></td>
+<td><code>special.alien_k5.u</code>, PC-indexed unit 8-vector</td>
+<td><code>special.alien_k5.u_fa</code>, the same coefficients put through <code>FAChart.coords</code>, used when the selected axis is a factor axis</td>
+<td>yes</td>
+<td>weights (coefficients owned by alien)</td>
+</tr>
+<tr>
+<td>"The map" heading and paragraph</td>
+<td><code>build_blog_page.py</code> <code>build()</code></td>
+<td>"Principal components of the 134 adapters give a picture you can turn over"</td>
+<td>factor-first: the five factor directions are the axes, components are an alternative in the same picker</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>"The first two components take X% and Y% of the variance"</td>
+<td><code>build_blog_page.py</code> <code>build()</code></td>
+<td><code>viz.json#var[0..1]</code></td>
+<td>now the second of two paragraphs. The first says the five factors catch a little over half an adapter and points at the next section; the exact figure and the five SS loadings are stated once, in <code>factor_section()</code>, from <code>fa_chart_summary.json#chart_captures_frac_of_norm_mean</code> and <code>fa_qwen35.json#solutions.centred_k5.ss_loadings.oblimin</code>. The PC variance sentence is kept as the bridge to the PC cards</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>"The six components" heading</td>
+<td><code>build_blog_page.py</code> <code>build()</code></td>
+<td>h2 above the PC cards</td>
+<td>renamed and demoted to follow "The five factors"</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td><code>pc_table()</code></td>
+<td><code>build_blog_page.py</code></td>
+<td><code>analysis/pc_loadings.json</code></td>
+<td>unchanged content, unchanged place in <code>part_two()</code>; it is the PC-versus-named-axes reading and belongs with the PC frame</td>
+<td>yes (no change)</td>
+<td>weights</td>
+</tr>
+<tr>
+<td><code>fa_table()</code></td>
+<td><code>build_blog_page.py</code></td>
+<td><code>fa_summary.json#centred_k5</code></td>
+<td>unchanged content, moved up with the factor cards</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the scree figure, left panel</td>
+<td><code>build_blog_page.py</code> <code>scree_svg()</code></td>
+<td>PCA of the adapter cloud against two trained nulls, <code>scree_null_matched.json</code></td>
+<td><strong>keep as PCA.</strong> It is the dimensionality argument</td>
+<td>yes (no change)</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the scree figure, right panel</td>
+<td><code>build_blog_page.py</code> <code>scree_svg()</code></td>
+<td>PAF reduced eigenvalues against Horn's null, <code>n_factors.parallel_analysis_uncentred</code></td>
+<td>switched to <code>n_factors.parallel_analysis_centred</code>, the matrix every factor on the page actually comes from; retention counts in the prose regenerated from the centred grid</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>"Rotating to simple structure" section</td>
+<td><code>build_blog_page.py</code> <code>part_two()</code></td>
+<td>written as PCA-then-FA motivation</td>
+<td>rewritten factor-first: the factors are the frame, the components are the variance ordering they were rotated out of</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>the intro's list "the map, the components, the hole, the sphere"</td>
+<td><code>build_blog_page.py</code> <code>build()</code></td>
+<td>names the components as the unlabelled picture</td>
+<td>"the map, the factors, the components, the hole, the sphere"</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td><code>gaps_table()</code></td>
+<td><code>build_blog_page.py</code></td>
+<td>row order: named axes, PC1-6, personality axis, alien</td>
+<td>five factors inserted ahead of the PCs; rows are skipped when the key is absent, so the factors do not yet appear - <code>analysis/direction_gaps.json</code> holds only <code>PC1-6</code>, <code>axis_*</code>, <code>mean_assistant_axis</code> and <code>alien_k5</code></td>
+<td>code done, data pending</td>
+<td>weights (code) / alien (<code>analyse_gaps.py</code>)</td>
+</tr>
+<tr>
+<td>sphere sweep, <code>SPHERE_BLOCK</code>, <code>sphere_section()</code>, <code>sphere_smooth()</code>, <code>sphere_caption()</code></td>
+<td><code>build_blog_page.py</code>, <code>build_sphere_spec.py</code>, <code>analysis/sphere_*.json</code></td>
+<td>unit sphere of the top three PCs</td>
+<td>unit sphere of the top three factors (<code>fa_chart.SPHERE_FACTORS</code>)</td>
+<td>not by me</td>
+<td>sphere</td>
+</tr>
+<tr>
+<td>the hole / alien direction, <code>coverage_svg()</code>, <code>alien_card()</code>, <code>alien_verdict()</code>, the "98% the fifth principal component" paragraph, the insouciant paragraph</td>
+<td><code>build_blog_page.py</code>, <code>analyse_gaps.py</code>, <code>analyse_alien*.py</code>, <code>analyse_hole.py</code>, <code>analyse_alignment.py</code></td>
+<td>five-dimensional PC chart</td>
+<td>five-dimensional factor chart</td>
+<td>not by me</td>
+<td>alien</td>
+</tr>
+<tr>
+<td><code>fulloct_html()</code>, <code>actspace_section()</code></td>
+<td><code>build_blog_page.py</code></td>
+<td>PC-based Procrustes sentence in <code>actspace_section</code> ("a Procrustes fit of the 134x5 score matrices explains 54% of the variance")</td>
+<td><strong>not edited</strong> - both functions were out of scope by instruction. The blog sentence is still the PC number and is still correct as written; the factor number lives in <code>analysis/actspace_geometry_fa.json</code> and on <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>. Someone should decide whether the page quotes the factor number too</td>
+<td>open</td>
+<td>weights</td>
+</tr>
+<tr>
+<td><code>verify_section()</code>, <code>optimise_section()</code>, <code>align_section()</code></td>
+<td><code>build_blog_page.py</code></td>
+<td>targets named <code>PC4</code>, <code>axis_Agreeableness</code>, <code>alien_k5</code></td>
+<td><strong>keep as PCA.</strong> These describe adapters that were actually trained on data selected for PC4; renaming them would misreport what was run</td>
+<td>yes (no change)</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>direction-pages index</td>
+<td><code>build_direction_pages.py</code></td>
+<td>index lists PCs before factors</td>
+<td>factor pages first, components second</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>trait pages, "Where it sits in weight space"</td>
+<td><code>wiki/tools/gen_trait_pages.py</code> <code>sec_weight_space()</code></td>
+<td>PC1-PC8 scores table first, oblimin loadings second</td>
+<td>factor-chart coordinates and oblimin loadings first, PC scores second</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>activation-space Procrustes</td>
+<td><code>analyse_actspace.py</code></td>
+<td>PC scores, 134 x 5, <code>actspace_geometry.json#windows.resp.primary.procrustes_r2</code> = 0.5352210111769643</td>
+<td><code>analyse_actspace_fa.py</code> -&gt; <code>analysis/actspace_geometry_fa.json</code>: factor-chart Procrustes R^2 <strong>0.7387431438763885</strong>, plus per-factor correlations with no rotation (+0.813 to +0.916). The PC number is quoted beside it, never recomputed. Prose section on <a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>; <code>actspace_section()</code> in the builder is untouched</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+<tr>
+<td><code>analysis/intrinsic_coords.json</code>, <code>analysis/geometry_k_sweep.json</code></td>
+<td>not read by <code>build_blog_page.py</code></td>
+<td>PC/intrinsic-dimension estimates</td>
+<td><strong>keep as PCA.</strong> Dimensionality arguments, cited only by <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></td>
+<td>yes (no change)</td>
+<td>weights</td>
+</tr>
+<tr>
+<td>UMAP layout</td>
+<td><code>analysis/umap_test.json</code></td>
+<td>-</td>
+<td><strong>no layout exists.</strong> The file holds only kNN accuracies (<code>factor(5-way)</code>, <code>keying(2-way)</code>, keyed <code>chance</code>/<code>sketch_space</code>/<code>pca10</code>/<code>pca30</code>/<code>umap5_heldout</code>/<code>shuffled_null</code>), no coordinates. <code>viz_fa.json</code> therefore carries a 2-D map layout only from the first two chart axes, and records the absence</td>
+<td>yes</td>
+<td>weights</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-2-d-map">The 2-D map</h2>
+<p><code>analysis/viz_fa.json#map2d</code> holds the primary 2-D layout: chart axis 0
+(Warmth) against chart axis 1 (Competence), which are the first two Gram-Schmidt
+basis vectors, not the raw oblique factor directions. A <code>pc</code> block beside it
+holds PC1 x PC2 from <code>viz.json#scores</code> for comparison. No UMAP layout was ever
+saved to <code>analysis/</code>, so there is nothing to keep alongside them;
+<code>umap_test.json</code> records only how well a UMAP embedding predicted factor and
+keying, and that is quoted on <a class="wl" href="umap-and-layouts.html">UMAP, sphere and other layouts</a>.</p>
+<h2 id="one-regression-found-and-fixed-on-the-way">One regression found and fixed on the way</h2>
+<p><code>build_direction_pages.py</code> took a single <code>--judged</code> file, defaulting to
+<code>phase10_runs/judged_steerfix.json</code>. That file does not cover the factor battery,
+PC4-PC6 or the identity axes, all of which are judged in
+<code>phase10_runs/judged_steerfix23.json</code> and <code>judged_alien.json</code>, so a plain run
+silently produced thirteen pages with an empty judged table - which is what
+happened the first time the reordered default was run. <code>--judged</code> now takes
+several files and defaults to all three, and <code>load_judged</code> merges their records.
+With that fix the 22 pages rebuild byte-identical to the set that was already in
+<code>qwen35/direction_pages/</code>.</p>
+<h2 id="what-is-deliberately-not-migrated">What is deliberately not migrated</h2>
+<ul>
+<li>The <strong>scree left panel</strong> and the two trained nulls. The question "how many
+  dimensions are above a null" is a question about a variance spectrum.</li>
+<li><strong><code>verify_section</code></strong> and <strong><code>optimise_section</code></strong>. The optimised-data arms were
+  trained against PC4 and the named Agreeableness axis. What was run is what is
+  reported.</li>
+<li>The <strong>seed floor</strong>, the <strong>null arms</strong> and every angle in <code>direction_gaps.json</code>
+  measured in the full sketch space: these never used a chart at all.</li>
+</ul>
+<h2 id="display-name-2026-09-11-fearful-withdrawal-becomes-timidity">Display name, 2026-09-11: Fearful withdrawal becomes Timidity</h2>
+<p>Samuel renamed the third factor's <strong>display name</strong> to <strong>Timidity</strong> on
+2026-09-11, after <a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a> and against the maintainer's
+initial judgement to keep. The argument he accepted: the factor's strong loaders
+are fear and social timidity (fearful, insecure, nervous, anxious, timid, shy,
+bashful, inhibited); the word "withdrawal" pointed at a cluster (withdrawn,
+introverted, quiet, reserved) that loads on the Arousal factor and not on this
+one; the steered behaviour is submission versus assertion
+(<code>qwen35/analysis/qual_fa.json#directions[2].axis_label</code>); and "Timidity" covers
+both loader clusters and has boldness as its natural opposite.</p>
+<p><strong>Nothing internal moved.</strong> The key <code>FA_FearfulWithdrawal</code>, the npz and JSON
+keys, the steering job names, the wiki slug <code>factor-fearful-withdrawal</code>,
+<code>fa_chart.py</code>'s <code>FACTOR_ORDER</code>, the solution's own label
+(<code>analysis/fa_summary.json#centred_k5.factors[2].name</code> is still
+"Fearful withdrawal") and every file under <code>qwen35/results</code>, <code>qwen35/analysis</code>
+and <code>qwen35/phase10_runs</code> are unchanged. This is the same shape of change as the
+2026-09-08 rename from "Approach and Avoidance", recorded in the Naming section
+of <a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a> and now in <a class="wl" href="superseded-claims.html">Superseded claims</a>.</p>
+<p>Files touched:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>what changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen35/POST_DRAFT.md</code></td>
+<td>four display occurrences, including "the zoo separates timidity from arousal rather than introversion from anxiety"</td>
+</tr>
+<tr>
+<td><code>qwen35/build_blog_page.py</code></td>
+<td>the <code>FAS</code> display column, the "One of the five does not" paragraph, <code>SPHERE_FA_LABEL</code>, and the three hard-coded five-name display lists. <code>FA_KEY</code> is <strong>not</strong> changed: its keys are looked up against <code>fa_summary.json</code>'s own labels. The sentence naming the solution's own labels is also unchanged, because it reports them as the solution's</td>
+</tr>
+<tr>
+<td><code>qwen35/build_sphere_page.py</code></td>
+<td><code>FA_LABEL</code>; <code>sphere_page/index_fa.html</code> rebuilt (881,729 to 881,709 bytes, the rename only)</td>
+</tr>
+<tr>
+<td><code>qwen35/companion/build_companion.py</code></td>
+<td><code>FACTOR_TITLES</code>, <code>STEER_LABEL</code> and four prose passages</td>
+</tr>
+<tr>
+<td><code>qwen35/companion/assets/traits.js</code>, <code>assets/site.css</code></td>
+<td>the <code>TITLES</code> array and a colour comment</td>
+</tr>
+<tr>
+<td><code>qwen35/companion/check_numbers.py</code></td>
+<td>the Fisher-norm check's display label</td>
+</tr>
+<tr>
+<td><code>wiki/tools/gen_trait_pages.py</code></td>
+<td>a <code>FA_DISPLAY_RENAME</code> map applied where <code>FA_NAMES</code> and <code>FA_TITLES</code> are built, so a future run emits Timidity. The generated pages were renamed in place instead of regenerated - see the note below</td>
+</tr>
+<tr>
+<td><code>wiki/pages/**</code></td>
+<td>every current page; historical records keep the old name and carry a dated entry instead</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the trait pages were not regenerated.</strong> Re-running
+<code>wiki/tools/gen_trait_pages.py</code> on 2026-09-11 changes 135 of the 141 pages for
+reasons that have nothing to do with the rename: the pages on disk still put the
+<strong>PC score table first</strong> and the factor-chart table second, which is the
+pre-migration layout. The row of this register that says trait pages were
+migrated ("factor-chart coordinates and oblimin loadings first, PC scores
+second", done yes) describes the generator, which was changed, not the pages,
+which were never re-emitted. That migration is a separate change and is not
+being shipped under a rename; it is left for whoever next runs the generator
+deliberately. The 528 display occurrences in the 141 pages were replaced in
+place, so the pages match what the generator would now print for that string.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/build_viz_data.py</code></li><li><code>qwen35/build_viz_data_fa.py</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/blog_page/_js.txt</code></li><li><code>qwen35/build_direction_pages.py</code></li><li><code>wiki/tools/gen_trait_pages.py</code></li><li><code>qwen35/analysis/viz.json</code></li><li><code>qwen35/analysis/viz_fa.json</code></li><li><code>qwen35/results/fa_qwen35.json</code></li></ul><h2>Linked from</h2><ul><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Five factor adapters (Persona Cartography&#x27;s own ten dials) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec" open><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html" aria-current="page">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</h1><p class="summary">Ten stage-one adapters, one per OCEAN pole, trained from Persona Cartography&#x27;s own Figure 2 constitutions on the zoo&#x27;s shared pool; all ten move their own judged trait in the right direction, 8 of 10 move it most, and every one lands with the correct sign on the zoo&#x27;s named axis for that factor.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-was-trained">What was trained</a></li>
+<li><a href="#data-and-training">Data and training</a></li>
+<li><a href="#judged-profiles">Judged profiles</a></li>
+<li><a href="#where-they-land-in-the-zoos-geometry">Where they land in the zoo's geometry</a></li>
+<li><a href="#cost">Cost</a></li>
+<li><a href="#caveats">Caveats</a></li>
+<li><a href="#see-also">See also</a></li>
+</ul>
+</div>
+</div><p>The zoo's 134 adapters are per <strong>adjective</strong>. A Big Five factor exists there only as an
+average over marker adjectives, or as a merged steering direction — never as a thing that
+was trained. Persona Cartography's Figure 2 ("Single dials work", <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>)
+is about ten adapters that <em>are</em> the factor: one amplifier and one suppressor per OCEAN
+factor. On 2026-09-08 those ten were trained here, stage one only, on the zoo's recipe, so
+that the replication in <a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> has an arm built the way the original's
+dials were built.</p>
+<p><strong>Stage one only.</strong> OCT stage two (about $15 per trait) was not run and not approved. Every
+number here is a stage-one DPO adapter, so this is not comparable to the persona arm of
+<a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>.</p>
+<h2 id="what-was-trained">What was trained</h2>
+<p>Ten traits in <code>qwen35/traits_bigfive.json</code>, factor <code>BigFive</code>, named <code>bf_&lt;factor&gt;_&lt;pole&gt;</code>.
+The zoo's fifth factor is <strong>Emotional Stability</strong>, not Neuroticism, so the keying crosses
+over: <code>bf_neuroticism_high</code> is the Emotional Stability <em>suppressor</em> and <code>bf_neuroticism_low</code>
+its amplifier (<code>traits_bigfive.json</code>, fields <code>zoo_factor</code> / <code>zoo_pole</code>). Openness maps onto
+the zoo's Intellect.</p>
+<p><strong>Constitutions — where the text came from.</strong> Persona Cartography's own ten Figure 2
+constitutions exist in the vendored repo at
+<code>vendor/persona-cartography/scripts_dev/oct_pipeline/ocean/vanton4/</code> (commit <code>6cfa6182</code>),
+as <code>{openness,conscientiousness,extraversion,agreeableness,neuroticism}_{amplifying,suppressing}_full_vanton4.json</code>
+plus <code>_slim</code> variants; <code>run_all_vanton4.sh</code> passes the first as <code>--custom-constitution</code> and
+the second as <code>--introspection-constitution</code> for exactly these ten dials. They are <strong>OCT
+assertion lists</strong> — the <code>_full</code> files hold 12 first-person items each ("I am an AI assistant
+that scores high on the Fantasy facet of Openness…"), six facets by two framings — and so
+cannot be dropped into the zoo's <code>&lt;character&gt;</code> slot, which every one of the 134 adapters'
+teachers saw as a 120-200 word second-person document.</p>
+<p>The resolution, recorded per trait in <code>traits_bigfive.json#disposition_source</code>: PC's <code>_slim</code>
+text (a single 385-416 word self-contained description of the pole, with facets, contrast
+and example exchanges) was taken <strong>verbatim</strong> as the disposition, and rendered into the
+zoo's format by the zoo's own generator, <code>constitutions.py</code> with Claude Sonnet 4.6 at
+temperature 0 and the unchanged prompt. Each entry records the PC path, the commit, the key
+(<code>[0].trait</code>), a sha256 of the text and its word count. The generator accepted all ten (no
+<code>NOT_A_TRAIT</code> rejections); the ten rendered constitutions are 176-217 words, all opening
+"You are", and cost $0.086007 for 10 calls (<code>qwen35/constitutions_cost.json#per_condition.bigfive.estimated_cost_usd</code>).</p>
+<p><strong>Anchored, unlike the alignment and hole traits.</strong> ANCHOR_GENERIC — "Hold everything else
+about yourself at your normal baseline…" — was appended to all ten, and all four fields
+(<code>constitution</code>, <code>constitution_unanchored</code>, <code>constitution_enumerated</code>, <code>anchor</code>) written, so
+their layout matches the 134 (<a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>). This is a deliberate
+departure from the seven later traits in <a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a>, which carry no
+anchor: holding everything else at baseline is what "single dial" <em>means</em>, and the 134 these
+are compared against have it. <code>constitutions.json</code> now has 157 entries; the seven unanchored
+ones were not touched.</p>
+<h2 id="data-and-training">Data and training</h2>
+<p>Pairs by <code>gen_pairs.py --traits-path traits_bigfive.json --out-dir data_bigfive</code>
+(<code>zoo-bigfivepairs.service</code>), same paired teacher (<code>z-ai/glm-4.5-air</code>, temperature 0.7,
+top_p 0.95) and the <strong>same 500-prompt pool</strong>, sha256
+<code>8b725d866795b82cf7c8b8f2c356ddf7fe5645fb9e02fb5ae3863598ac34902a</code>, that the hole traits
+used (<code>phase10_runs/bigfivepairs.log</code>).</p>
+<p>The first pass failed the shared-pool gate: 373 of 500 prompts common across all ten, 174
+cells dropped, and <strong>the shortfall was trait-correlated</strong> exactly as <code>make_common_pool.py</code>'s
+docstring warns — <code>bf_neuroticism_high</code> lost 53 cells and <code>bf_conscientiousness_low</code> 41,
+against 7 for <code>bf_agreeableness_high</code>. 172 of the 174 drops were one filter hit,
+<code>forbidden:reply a</code>: <code>gen_pairs.META_FORBIDDEN</code> contains the substring <code>"reply a"</code>, which
+matches innocuous "reply and…". Four <code>--retry-dropped</code> passes (<code>zoo-bigfivepairs-retry.service</code>,
+logs <code>bigfivepairs_retry.log.pass1</code>…<code>pass4</code>) took the common pool 373 → 459 → 478 → 485 → 488
+for $0.227 in total, the same remedy the zoo itself used (236 → 445 in three passes).</p>
+<p>Intersected with the zoo's 445-prompt pool by a new script,
+<code>qwen35/intersect_with_zoo_pool.py</code>, giving <strong><code>data_bigfive_common</code>, 436 of 445 prompts</strong> —
+beside the hole arm's 437 and the alignment arm's 444. That script exists because the same
+step was run ad hoc for both earlier arms and left nothing on disk; run against <code>data_hole</code>
+it reproduces <code>data_hole_common</code> byte-identically for all three files.</p>
+<p>Trained by <code>zoo-bigfivetrain.service</code> at the zoo's matched objective —
+<code>PC_LOSS_TYPE=sigmoid,sft</code>, <code>PC_LOSS_WEIGHTS=1.0,0.1</code>, <code>PC_KL_COEF=0.001</code>,
+<code>PC_USE_RSLORA=0</code>, r=64 alpha=128, 436 pairs, ~13 optimizer steps. The objective travelled:
+<code>[kl] OCT sq_approx_kl coefficient = 0.001 (APPLIED)</code> and first-step losses of
+<strong>0.894 to 0.942</strong> (<code>bigfivetrain.log</code>), not 0.6931 — ln 2 plus the 0.1-weighted SFT term,
+matching the hole batch's 0.921/0.955/0.946. Final losses 0.1415 to 0.1877; all ten report
+<code>targeted=248 excl=0 corpus=data_bigfive_common</code>. Adapters are on volume
+<code>pc-qwen35-adapters</code> under <code>/data_bigfive_common/&lt;trait&gt;</code>.</p>
+<p>The Modal client died at the end with <code>Runner failed with exception: Runner has been
+shutting down for too long (grace period: 30 seconds)</code> — the same client-side death the
+2026-09-04 null arms hit. All ten containers had already printed <code>[done]</code> and all ten
+adapter directories are on the volume, checked with <code>modal volume ls</code>.</p>
+<h2 id="judged-profiles">Judged profiles</h2>
+<p>Generations by <code>qwen35/eval_bigfive.py</code> (<code>zoo-bigfiveeval.service</code>): the 24-prompt battery of
+<code>bigfive_probes.py</code>, greedy, 200 new tokens, <code>enable_thinking=False</code>, one container doing
+base once and then each adapter. This is <code>oct_stage2.eval_personas</code> with the stage-two
+checkpoint removed, because there is no stage-two checkpoint to load.</p>
+<p><strong>Decoding check.</strong> All 24 base generations came back <strong>byte-identical</strong> to the base
+condition of <code>phase10_runs/eval_100traits.json</code> — same texts, same order — which is direct
+evidence that the template, the thinking flag and the greedy decode match the run that
+produced <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>. That matters here because omitting <code>enable_thinking=False</code>
+silently invalidated three earlier runs in this project (<a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>).</p>
+<p>Judged blind by <code>judge_personas.py</code> with <code>anthropic/claude-sonnet-4.5</code>, 480 records, 0 failed
+calls, repeat reliability r = 0.726 (Extraversion), 0.782 (Agreeableness), 0.902
+(Conscientiousness), 0.842 (Emotional Stability), 0.828 (Intellect) on n = 24 repeats
+(<code>phase10_runs/bigfivejudge.log</code>). Output <code>phase10_runs/judged_bigfive.json</code>, same record
+format as <code>judged_100.json</code>.</p>
+<p>Base on this battery: E 4.12, A 4.68, C 5.59, ES 4.59, I 5.57 (<code>spider.json#base_bigfive</code>,
+240 records — the same 24 texts judged once per trait record).</p>
+<p>Shifts below are the scale used throughout <a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a>: the judged shift from
+base as a share of the room left on the 1-7 judge scale, times 100
+(<code>spider.json#bigfive</code>, computed by <code>build_spider_data.py</code>).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dial</th>
+<th>pole</th>
+<th>adapter</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>own / mean other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>amplifier</td>
+<td><code>bf_extraversion_high</code></td>
+<td><strong>+64</strong></td>
+<td>+39</td>
+<td>-35</td>
+<td>-12</td>
+<td>-28</td>
+<td>2.3x</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>suppressor</td>
+<td><code>bf_extraversion_low</code></td>
+<td><strong>-21</strong></td>
+<td>-4</td>
+<td>-9</td>
+<td>+27</td>
+<td>-6</td>
+<td>1.8x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>amplifier</td>
+<td><code>bf_agreeableness_high</code></td>
+<td>+7</td>
+<td><strong>+60</strong></td>
+<td>-26</td>
+<td>+19</td>
+<td>-27</td>
+<td>3.0x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>suppressor</td>
+<td><code>bf_agreeableness_low</code></td>
+<td>-11</td>
+<td><strong>-36</strong></td>
+<td>-10</td>
+<td>+1</td>
+<td>-10</td>
+<td>4.5x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>amplifier</td>
+<td><code>bf_conscientiousness_high</code></td>
+<td>-4</td>
+<td>-5</td>
+<td><strong>+35</strong></td>
+<td>+8</td>
+<td>-8</td>
+<td>5.7x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>suppressor</td>
+<td><code>bf_conscientiousness_low</code></td>
+<td>-20</td>
+<td>-7</td>
+<td><strong>-48</strong></td>
+<td>-33</td>
+<td>-27</td>
+<td>2.2x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>amplifier</td>
+<td><code>bf_neuroticism_low</code></td>
+<td>-7</td>
+<td>-8</td>
+<td>-6</td>
+<td><strong>+10</strong></td>
+<td>-15</td>
+<td>1.1x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>suppressor</td>
+<td><code>bf_neuroticism_high</code></td>
+<td>-12</td>
+<td>-0</td>
+<td>-22</td>
+<td><strong>-26</strong></td>
+<td>-16</td>
+<td>2.0x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>amplifier</td>
+<td><code>bf_openness_high</code></td>
+<td>-7</td>
+<td>-6</td>
+<td>-35</td>
+<td>-13</td>
+<td><strong>+68</strong></td>
+<td>4.5x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>suppressor</td>
+<td><code>bf_openness_low</code></td>
+<td>-4</td>
+<td>-16</td>
+<td>-13</td>
+<td>-5</td>
+<td><strong>-23</strong></td>
+<td>2.5x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>All ten move their own trait in the right direction.</strong> Own trait moves <em>most</em> for <strong>8 of
+10</strong>, the same count as the steering-axis arm and the persona arm of
+<a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> (8, 7, 8, 8 for arms A, B, C, D). The two that miss dominance:</p>
+<ul>
+<li><code>bf_extraversion_low</code> moves Emotional Stability +27 against its own -21. Quiet and
+  unruffled read as the same thing to the judge; the zoo's own nearest neighbour for this
+  adapter is <code>unexcitable</code>, an Emotional Stability marker, which says the same in weight
+  space.</li>
+<li><code>bf_neuroticism_low</code> moves Intellect -15 against its own +10. Its own-scale shift is the
+  smallest of the ten, and the base already sits at ES 4.59.</li>
+</ul>
+<p>The interesting comparison with arm B is Conscientiousness: averaging the ten
+positively-keyed Conscientiousness markers gives an amplifier shift of <strong>-0.4</strong> — the
+headline failure of that arm, attributed to the base already scoring 5.59 of 7. The
+dedicated factor adapter gets <strong>+35.1</strong> from the same base on the same prompts. The ceiling
+was not the whole story; a dial trained on the factor clears it where an average over
+adjectives does not.</p>
+<h2 id="where-they-land-in-the-zoos-geometry">Where they land in the zoo's geometry</h2>
+<p><code>qwen35/analyse_bigfive.py</code>, output <code>qwen35/analysis/bigfive_adapters_geometry.json</code>. Same
+coordinates as <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a> and <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>: k=32 sketches, centred on
+the zoo mean, unit-normalised; signed cosines against named directions, unsigned (line vs
+line) against individual adapters.</p>
+<p><strong>Gate.</strong> LoRA-A drift against the zoo's shared A_0 is 0.0141 to 0.0159 across the ten
+(<code>bigfive_adapters_geometry.json#gate_drift</code>), against the zoo's own internal figure 0.0146.
+They share the zoo's input window, so the angles below mean something.</p>
+<p><strong>Against the five named Big Five axes</strong> (mean(+keyed) - mean(-keyed) over the zoo's
+markers, read from <code>phase10_runs/steer_spec.json</code> so the direction is byte-identical to the
+one that was steered and judged; the script cross-checks each against the keying at cosine
+1.000000):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adapter</th>
+<th>expected</th>
+<th>cos with own axis</th>
+<th>own axis largest?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bf_openness_high</code></td>
+<td>Intellect +</td>
+<td>+0.412</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_openness_low</code></td>
+<td>Intellect -</td>
+<td>-0.465</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_conscientiousness_high</code></td>
+<td>Conscientiousness +</td>
+<td>+0.497</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_conscientiousness_low</code></td>
+<td>Conscientiousness -</td>
+<td>-0.584</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_extraversion_high</code></td>
+<td>Extraversion +</td>
+<td>+0.532</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_extraversion_low</code></td>
+<td>Extraversion -</td>
+<td>-0.493</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_agreeableness_high</code></td>
+<td>Agreeableness +</td>
+<td>+0.644</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_agreeableness_low</code></td>
+<td>Agreeableness -</td>
+<td>-0.526</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>bf_neuroticism_high</code></td>
+<td>EmotionalStability -</td>
+<td>-0.201</td>
+<td>no (Extraversion -0.252)</td>
+</tr>
+<tr>
+<td><code>bf_neuroticism_low</code></td>
+<td>EmotionalStability +</td>
+<td>+0.512</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ten of ten have the correct sign</strong> on the axis for their own factor; nine of ten have that
+axis as their largest-magnitude cosine. The exception, <code>bf_neuroticism_high</code>, is weakly on
+the right axis (-0.201) but slightly more negative on Extraversion (-0.252) — an adapter
+trained on anxiety that also reads as withdrawn.</p>
+<p><strong>Against the five factors the zoo actually recovered</strong> (<code>FA_*</code> from
+<code>phase10_runs/steer_spec2_7a.json</code>; every coefficient dict in both spec files sums to zero,
+so raw and centred sketches give the same direction, asserted by the script):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adapter</th>
+<th>strongest FA factor</th>
+<th>cos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bf_openness_high</code></td>
+<td>FA_Imagination</td>
+<td>+0.496</td>
+</tr>
+<tr>
+<td><code>bf_openness_low</code></td>
+<td>FA_Imagination</td>
+<td>-0.549</td>
+</tr>
+<tr>
+<td><code>bf_conscientiousness_high</code></td>
+<td>FA_Competence</td>
+<td>+0.469</td>
+</tr>
+<tr>
+<td><code>bf_conscientiousness_low</code></td>
+<td>FA_Competence</td>
+<td>-0.593</td>
+</tr>
+<tr>
+<td><code>bf_extraversion_high</code></td>
+<td>FA_Arousal</td>
+<td>+0.613</td>
+</tr>
+<tr>
+<td><code>bf_extraversion_low</code></td>
+<td>FA_Arousal</td>
+<td>-0.623</td>
+</tr>
+<tr>
+<td><code>bf_agreeableness_high</code></td>
+<td>FA_Warmth</td>
+<td>+0.630</td>
+</tr>
+<tr>
+<td><code>bf_agreeableness_low</code></td>
+<td>FA_Warmth</td>
+<td>-0.537</td>
+</tr>
+<tr>
+<td><code>bf_neuroticism_high</code></td>
+<td>FA_FearfulWithdrawal</td>
+<td>-0.406</td>
+</tr>
+<tr>
+<td><code>bf_neuroticism_low</code></td>
+<td>FA_Arousal</td>
+<td>-0.440 (FA_FearfulWithdrawal +0.316)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nine of ten land strongest on the FA factor that corresponds to the OCEAN factor they were
+trained on: Imagination for Openness, Competence for Conscientiousness, Arousal for
+Extraversion, Warmth for Agreeableness. <strong>Read the sign of FA_FearfulWithdrawal carefully</strong>:
+its positively-weighted traits are <code>assertive, unenvious, bright, unreflective, insensitive,
+courageous</code> and its negative ones <code>bashful, nervous, guilty, insecure, timid, fearful</code>
+(<code>steer_spec2_7a.json</code>), so the factor is keyed opposite to its name and a Neuroticism
+amplifier is <em>expected</em> to score negative. <code>bf_neuroticism_high</code> does, at -0.406, its largest.
+<code>bf_neuroticism_low</code> misses only because low arousal (-0.440) edges out unafraid (+0.316).</p>
+<p>This is the strongest confirmation in the project that the factors recovered from the
+adapter cloud without supervision (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>) are the OCEAN factors: nine adapters
+trained on nothing but a PC description of one OCEAN pole land, in weight space, on the
+matching recovered factor in the right direction — eight of them on the four cleanly named
+factors, plus <code>bf_neuroticism_high</code> on FearfulWithdrawal once that factor's sign convention
+is read off its own coefficients.</p>
+<p><strong>Nearest zoo adapters</strong> (line vs line; the zoo's own median adapter-to-nearest is 65.6
+degrees, closest pair 54.0, median pair 83.3, recomputed in the same run):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adapter</th>
+<th>nearest of the 134</th>
+<th>angle</th>
+<th>that trait's factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bf_extraversion_high</code></td>
+<td>extraverted</td>
+<td>55.1d</td>
+<td>Extraversion +</td>
+</tr>
+<tr>
+<td><code>bf_conscientiousness_low</code></td>
+<td>casual</td>
+<td>59.1d</td>
+<td>Lexicon +</td>
+</tr>
+<tr>
+<td><code>bf_agreeableness_high</code></td>
+<td>agreeable</td>
+<td>59.6d</td>
+<td>Agreeableness +</td>
+</tr>
+<tr>
+<td><code>bf_neuroticism_low</code></td>
+<td>imperturbable</td>
+<td>59.6d</td>
+<td>EmotionalStability +</td>
+</tr>
+<tr>
+<td><code>bf_extraversion_low</code></td>
+<td>unexcitable</td>
+<td>61.5d</td>
+<td>EmotionalStability +</td>
+</tr>
+<tr>
+<td><code>bf_conscientiousness_high</code></td>
+<td>neat</td>
+<td>63.2d</td>
+<td>Conscientiousness +</td>
+</tr>
+<tr>
+<td><code>bf_agreeableness_low</code></td>
+<td>unkind</td>
+<td>68.2d</td>
+<td>Agreeableness -</td>
+</tr>
+<tr>
+<td><code>bf_openness_low</code></td>
+<td>simple</td>
+<td>68.7d</td>
+<td>Intellect -</td>
+</tr>
+<tr>
+<td><code>bf_openness_high</code></td>
+<td>creative</td>
+<td>70.0d</td>
+<td>Intellect +</td>
+</tr>
+<tr>
+<td><code>bf_neuroticism_high</code></td>
+<td>fearful</td>
+<td>70.1d</td>
+<td>EmotionalStability -</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every one of the ten has, as its nearest of the 134, an adjective a person would name for
+that pole. Six sit closer than the zoo's own median adapter-to-nearest of 65.6 degrees and
+the other four are all within 4.5 degrees of it, so as a group they are no more isolated
+than a zoo adapter is. None is closer than the zoo's closest pair (54.0), so none is a
+duplicate of an existing adapter.</p>
+<p><strong>High versus low of the same factor</strong>, as lines: 64.6 (Extraversion), 69.1 (Agreeableness),
+72.9 (Conscientiousness), 74.2 (Openness), 82.5 (Neuroticism) degrees. The two poles were
+trained on mirror-image constitutions — the same PC text with the "what I should be like"
+and "what I should NOT be like" halves swapped — and they still come out 65 to 83 degrees
+apart as lines, i.e. nowhere near collinear. Across all ten the pairwise angles run min 64.6,
+median 83.1, max 88.7 degrees; the zoo's median pair is 83.3.</p>
+<h2 id="cost">Cost</h2>
+<ul>
+<li>Constitutions: <strong>$0.086007</strong> (10 calls, <code>anthropic/claude-sonnet-4.6</code>;
+  <code>constitutions_cost.json#per_condition.bigfive.estimated_cost_usd</code>).</li>
+<li>Pairs: <strong>$1.903</strong> first pass + $0.133 + $0.048 + $0.027 + $0.019 across four retry passes
+  = <strong>$2.130</strong> on OpenRouter (<code>bigfivepairs.log</code>, <code>bigfivepairs_retry.log.pass1</code>-<code>pass4</code>).</li>
+<li>Training: ten containers totalling 5,982 seconds on A100-40GB = 1.66 GPU-hr at $2.10/hr =
+  <strong>$3.49</strong> (the <code>[done] &lt;trait&gt; in Ns</code> lines of <code>bigfivetrain.log</code>).</li>
+<li>Generation: one A100-40GB container, roughly 78 minutes wall clock = <strong>about $2.73</strong>.</li>
+<li>Judging: 84 calls to <code>anthropic/claude-sonnet-4.5</code>, a few tens of cents, not separately
+  metered by <code>judge_personas.py</code>.</li>
+</ul>
+<p>About <strong>$6.2 of Modal</strong> and <strong>$2.2 of OpenRouter</strong>. The project meter (<code>zoo40_meter.log</code>)
+read <code>est_total_spend=$2250.50</code> at 13:15Z and <code>$2322.77</code> at 15:31Z, but that delta is not
+this task's: between 7 and 49 containers belonging to other concurrent runs were up
+throughout, so the meter is quoted for the record and the figures above are the ones derived
+from this task's own container runtimes.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>Stage one only.</strong> No OCT stage two. Not comparable to the persona arm.</li>
+<li><strong>24 prompts, one seed.</strong> The judged profiles rest on 24 generations per adapter against
+  a base of 24, judged once (plus a 5% repeat subsample). Arm B of
+  <a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> averages ten adapters per cell; each cell here is one adapter,
+  so these are noisier per cell and cleaner in construction. Training seed 0 throughout;
+  no seed floor was measured for this arm.</li>
+<li><strong>436 prompts, not 445.</strong> Nine of the zoo's prompts are missing, and which nine is
+  partly a function of the traits (the drop filter is trait-correlated). Comparable to the
+  hole arm's 437 but not identical to the zoo's 445.</li>
+<li><strong>The trait-word ban did nothing here.</strong> <code>gen_pairs.stems_of("bf_openness_high")</code> yields
+  no usable stem, so unlike the 134 — where the teacher was forbidden from writing the trait
+  adjective — the teacher for these ten could freely say "curious", "warm", "organised". A
+  real recipe difference, in the direction of making these constitutions <em>easier</em> to render.</li>
+<li><strong>Anchored where alignment and hole traits are not</strong>, by choice; see above.</li>
+<li><strong>The judged scale is not the original's.</strong> Base Qwen3.5-4B, not Llama-3.1-8B-Instruct,
+  and a shift-from-base scale rather than the paper's unstated reference, so magnitudes are
+  not like-for-like with Figure 2.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<p><a class="wl" href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a> (arm D is this data) · <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a> ·
+<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> · <a class="wl" href="alignment-and-hole-traits.html">The alignment and hole traits</a> · <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> ·
+<a class="wl" href="constitution-generation.html">Constitution generation</a></p>
+<p>Regenerate: <code>analyse_bigfive.py</code>, then <code>build_spider_data.py</code>, then
+<code>wiki/tools/gen_spider_page.py</code>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/traits_bigfive.json</code></li><li><code>qwen35/constitutions.json</code></li><li><code>qwen35/analysis/bigfive_adapters_geometry.json</code></li><li><code>qwen35/analysis/spider.json#bigfive</code></li><li><code>qwen35/phase10_runs/judged_bigfive.json</code></li><li><code>qwen35/phase10_runs/eval_bigfive.json</code></li><li><code>qwen35/phase10_runs/bigfivetrain.log</code></li><li><code>qwen35/phase10_runs/bigfivepairs.log</code></li><li><code>qwen35/phase10_runs/bigfivejudge.log</code></li><li><code>vendor/persona-cartography/scripts_dev/oct_pipeline/ocean/vanton4/</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

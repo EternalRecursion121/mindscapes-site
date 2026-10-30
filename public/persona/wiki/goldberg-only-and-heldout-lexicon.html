@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goldberg-only factoring and the 34 as a held-out set · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec" open><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html" aria-current="page">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Goldberg-only factoring and the 34 as a held-out set</h1><p class="summary">The five factors are not made by the marker words - factoring the 100 Goldberg markers alone returns the same five at mean Tucker congruence 0.9923, and a chart built from those 100 alone places the 34 Big-Five-agnostic Lexicon words where an independent LLM rater says they belong, at mean r 0.6098 against the 0.6069 the marker words themselves achieve; the 34 factored in isolation return all five factors too but as a poorer sample, at the 3rd percentile of 200 random 34-marker subsets, with one chart dimension barely covered; and the training contrast predicts chart position at R^2 0.938, so the frame is the text passed through, as sweep100 found.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-15</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#what-was-run-and-one-caveat-fixed-in-advance">What was run, and one caveat fixed in advance</a></li>
+<li><a href="#test-1-the-five-factors-survive-dropping-the-34">Test 1 - the five factors survive dropping the 34</a><ul>
+<li><a href="#the-big-five-congruences-rise-and-the-rise-is-an-artefact-of-tuckers-denominator">The Big Five congruences rise, and the rise is an artefact of Tucker's denominator</a></li>
+<li><a href="#the-same-size-null-comparison-which-had-never-been-run">The same-size null comparison, which had never been run</a></li>
+</ul>
+</li>
+<li><a href="#test-2-the-34-as-a-held-out-validation-set">Test 2 - the 34 as a held-out validation set</a><ul>
+<li><a href="#the-chart-the-34-did-not-define">The chart the 34 did not define</a></li>
+<li><a href="#the-34-land-in-the-same-place-either-way">The 34 land in the same place either way</a></li>
+<li><a href="#an-independent-semantic-expectation">An independent semantic expectation</a></li>
+<li><a href="#where-the-34-land-against-what-the-rater-says">Where the 34 land against what the rater says</a></li>
+</ul>
+</li>
+<li><a href="#test-3-the-text-embedding-baseline">Test 3 - the text-embedding baseline</a><ul>
+<li><a href="#can-text-predict-where-a-held-out-word-lands-on-the-chart">Can text predict where a held-out word lands on the chart?</a></li>
+<li><a href="#the-gram-correlation">The Gram correlation</a></li>
+</ul>
+</li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes and what it does not</a></li>
+<li><a href="#addendum-2026-09-15-the-34-analysed-in-isolation">Addendum, 2026-09-15: the 34 analysed in isolation</a><ul>
+<li><a href="#l1-the-34-factored-alone">L1 - the 34 factored alone</a></li>
+<li><a href="#l2-what-can-34-variables-do-at-all">L2 - what can 34 variables do at all?</a></li>
+<li><a href="#l3-the-reverse-held-out-test">L3 - the reverse held-out test</a></li>
+<li><a href="#reconciling-l1-and-l3">Reconciling L1 and L3</a></li>
+<li><a href="#why-the-fifth-dimension-is-missing-the-34-do-not-cover-the-axes-evenly">Why the fifth dimension is missing: the 34 do not cover the axes evenly</a></li>
+<li><a href="#what-the-addendum-establishes">What the addendum establishes</a></li>
+</ul>
+</li>
+<li><a href="#related">Related</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-question">The question</h2>
+<p>The zoo is 100 Goldberg Big Five marker adjectives and 34 adjectives drawn from
+Condon's 2,818-word trait lexicon with no regard to the Big Five
+(<a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a>, <a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>). The factor
+analysis that recovers five factors (<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>) is run on all 134 but
+scored only on the 100, because only the 100 carry a Big Five label. Two readings
+survive that:</p>
+<ul>
+<li><strong>Artefact.</strong> The five factors exist because 100 of the 134 words were picked
+  as Big Five markers and constitutions were written for them. The structure is
+  in the choice of words.</li>
+<li><strong>Representation.</strong> The five factors are a property of how the model
+  represents trait words, and words picked without the Big Five in mind should
+  land in the same frame, in the places their meanings imply.</li>
+</ul>
+<p>Three tests, all pre-registered in <code>qwen35/PREREG_goldberg_only.md</code> before any
+number below was computed, with thresholds fixed in that file. The computation is
+<code>qwen35/analyse_goldberg_only.py</code>; every number here is a key in
+<code>qwen35/analysis/goldberg_only.json</code>. A dated addendum of 2026-09-15 adds a
+fourth test - the 34 factored in isolation - pre-registered the same way and
+computed by <code>qwen35/analyse_lexicon_only.py</code> under <code>#lexicon_only</code>.</p>
+<p><strong>The answer in one line.</strong> The five factors are not made by the marker words,
+and the frame they define locates Big-Five-agnostic words as accurately as it
+locates the marker words - but the frame is carried by the contrast in the
+training text, not added by weight space, which is the conclusion
+<a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a> reached on a different model and a different trait set.</p>
+<h2 id="what-was-run-and-one-caveat-fixed-in-advance">What was run, and one caveat fixed in advance</h2>
+<p><code>results/gram_sweep.npz</code> was restricted to the 100 primary slugs and written as
+<code>results/gram_goldberg100.npz</code>, then run through <code>analyse_fa_qwen35.py</code>
+<strong>unchanged</strong> via <code>PC_GRAM_NPZ</code> and <code>PC_FA_TAG=_goldberg100</code>, exactly as the two
+null arms were run (<a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>).</p>
+<p>The caveat, pre-registered rather than discovered: <code>analyse_fa_qwen35.py</code>
+double-centres over the p variables it is handed, so the 100-only run removes the
+100-trait grand mean and the 134 run removes the 134-trait grand mean. Every
+comparison below therefore includes that change of origin
+(<code>#inputs.centring_caveat</code>).</p>
+<p>The 100-only run is healthy on its own diagnostics
+(<code>#test1_goldberg_only_factor_analysis.diagnostics</code>): the script's seven-part
+self-test passes (<code>verification_all_ok</code> true), principal axis factoring converged
+in 9 iterations with 0 Heywood cases, and the oblimin factor intercorrelations
+stay small - largest absolute off-diagonal Phi <strong>0.2995960027411673</strong> against the
+134-trait solution's 0.282.</p>
+<h2 id="test-1-the-five-factors-survive-dropping-the-34">Test 1 - the five factors survive dropping the 34</h2>
+<p>The 100-only <code>centred_k5</code> oblimin loadings against the 134 solution's, restricted
+to the same 100 rows, matched one-to-one by
+<code>analyse_stage2_structure.best_match</code> - the same matcher <code>analyse_fa_nulls.py</code>
+uses, confirmed to agree with an independent Hungarian solver
+(<code>#test1_goldberg_only_factor_analysis.one_to_one_matching.matcher_agrees_with_hungarian</code> = true):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>134 factor</th>
+<th>matched 100-only factor</th>
+<th>Tucker congruence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 Warmth</td>
+<td>100-only F1</td>
+<td>0.9973962146947465</td>
+</tr>
+<tr>
+<td>F2 Competence</td>
+<td>100-only F3</td>
+<td>0.9896430976847599</td>
+</tr>
+<tr>
+<td>F3 Timidity</td>
+<td>100-only F4</td>
+<td>0.9932420645305269</td>
+</tr>
+<tr>
+<td>F4 Arousal</td>
+<td>100-only F2</td>
+<td>0.9841766610292786</td>
+</tr>
+<tr>
+<td>F5 Imagination</td>
+<td>100-only F5</td>
+<td>0.9969317463250906</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean absolute matched congruence <strong>0.9922779568528804</strong>, minimum
+<strong>0.9841766610292786</strong>, all five above the 0.95 "identical" bar
+(<code>#...one_to_one_matching</code>). The matching is a permutation - every 134 factor is
+taken exactly once - but it is not the identity, because the 100-only solution
+orders its factors by its own sum of squared oblimin loadings. The same
+reordering happened when the Gram was rebuilt in the Fisher metric
+(<a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>), where Imagination moved from fifth to third
+and the five factors still matched at 0.9654.</p>
+<p><strong>Verdict T1a: passes, at the identical bar.</strong> Threshold was mean absolute
+matched congruence at or above 0.85.</p>
+<h3 id="the-big-five-congruences-rise-and-the-rise-is-an-artefact-of-tuckers-denominator">The Big Five congruences rise, and the rise is an artefact of Tucker's denominator</h3>
+<p><code>#test1_goldberg_only_factor_analysis.big_five_congruence</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>134 arm</th>
+<th>100-only arm</th>
+<th>delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E</td>
+<td>0.538926935263515</td>
+<td>0.5402944425426125</td>
+<td>+0.001367507279097513</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0.6554774644183582</td>
+<td>0.759313804675552</td>
+<td>+0.1038363402571938</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.5744454556114018</td>
+<td>0.641553608012454</td>
+<td>+0.06710815240105217</td>
+</tr>
+<tr>
+<td>ES</td>
+<td>0.4048918307420467</td>
+<td>0.4232833308028415</td>
+<td>+0.01839150006079482</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0.6822835176928186</td>
+<td>0.7559311500580892</td>
+<td>+0.07364763236527061</td>
+</tr>
+</tbody>
+</table></div>
+<p>Still <strong>0 of 5</strong> clearing the conventional 0.85 "fair" bar
+(<code>#...n_targets_clearing_0.85</code>), as in every solution on <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>.</p>
+<p>The rise is not a better solution. A Goldberg target is zero on all 34 Lexicon
+rows, so those rows enter only the denominator of Tucker's coefficient and can
+only lower it. Taking the <strong>134</strong> loadings and restricting them to the same 100
+rows isolates that
+(<code>#...big_five_congruence.decomposition_of_the_rise</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>134 solution, all 134 rows</th>
+<th>134 solution, 100 rows only</th>
+<th>100-only solution</th>
+<th>rise from the denominator</th>
+<th>rise from refactoring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E</td>
+<td>0.5389</td>
+<td>0.5899</td>
+<td>0.5403</td>
+<td>+0.0510</td>
+<td>-0.0496</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0.6555</td>
+<td>0.7758</td>
+<td>0.7593</td>
+<td>+0.1204</td>
+<td>-0.0165</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.5744</td>
+<td>0.6404</td>
+<td>0.6416</td>
+<td>+0.0659</td>
+<td>+0.0012</td>
+</tr>
+<tr>
+<td>ES</td>
+<td>0.4049</td>
+<td>0.4631</td>
+<td>0.4233</td>
+<td>+0.0582</td>
+<td>-0.0399</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0.6823</td>
+<td>0.7554</td>
+<td>0.7559</td>
+<td>+0.0731</td>
+<td>+0.0006</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Values rounded here to four places for the table; full precision under
+<code>#...decomposition_of_the_rise</code>.) Refactoring without the 34 moves congruence by
+between -0.0496 and +0.0012. <strong>Dropping the 34 does not improve the Big Five
+recovery; it removes 34 zero rows from a denominator.</strong> Anyone quoting the
+0.7593 for Agreeableness must quote it against 0.7758, not against 0.6555.</p>
+<p><strong>Verdict T1b: fails, on both prongs, narrowly, and not in a way that matters.</strong>
+The threshold was "all five targets taken once by five different factors, and no
+best-per-target congruence moves by more than 0.10". The A delta is 0.1038,
+which exceeds 0.10 and is now shown to be a denominator effect. And on the
+per-factor argmax convention <code>fa_nulls.json</code> uses, the third factor's own best
+target moves from ES to E by <strong>0.0024</strong> (E 0.4257, ES 0.4233,
+<code>#...full_congruence_oblimin_rows_factors_cols_E_A_C_ES_I_Eval</code>), so only four
+distinct targets are taken. On the other reading - which factor is each target's
+best match - all five targets still take five different factors
+(<code>#...goldberg100_n_distinct_factors_across_targets</code> = 5). Both readings are
+recorded because the pre-registration named only one.</p>
+<h3 id="the-same-size-null-comparison-which-had-never-been-run">The same-size null comparison, which had never been run</h3>
+<p>This closes the <a class="wl" href="open-questions.html">Open questions</a> item "Never run: a 100-trait real arm for the
+null comparison". A correlation matrix has trace p, so the two null arms at
+p = 100 were never on the same eigenvalue scale as the real arm at p = 134. Now
+all three are (<code>#...same_size_null_comparison</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>centred eigenvalue</th>
+<th>Goldberg-100 real</th>
+<th>shuffled</th>
+<th>permuted</th>
+<th>real 134</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>12.72505697309637</td>
+<td>1.2220951463764176</td>
+<td>13.63187169433154</td>
+<td>16.623868698801367</td>
+</tr>
+<tr>
+<td>2</td>
+<td>11.139585599037872</td>
+<td>1.20267712746838</td>
+<td>10.390404019455278</td>
+<td>14.287107976941066</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5.662908292594041</td>
+<td>1.1857911477336163</td>
+<td>4.945136854288979</td>
+<td>6.476928426465509</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.996177186321918</td>
+<td>1.1613049901755712</td>
+<td>3.8874696342485437</td>
+<td>4.973822750821908</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.9270793731877207</td>
+<td>1.149952334058564</td>
+<td>2.823814370501938</td>
+<td>3.4483835353971584</td>
+</tr>
+<tr>
+<td>retained k, Horn, N = 1528</td>
+<td>8</td>
+<td>0</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>The leading eigenvalue is <strong>10.412492849535404</strong> times the shuffled arm's. It is
+<strong>0.9334783409374191</strong> of the permuted arm's, and the two arms retain the same
+number of factors.</p>
+<p><strong>The spectrum does not separate real labels from permuted ones at equal p.</strong>
+Only congruence with the keying does: the real 100-trait arm reaches A 0.7593,
+I 0.7559, C 0.6416, E 0.5403, ES 0.4233 where the permuted arm's best anywhere is
+0.24109318438008137. That is what <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> already argued
+from the loadings, now visible on the eigenvalues themselves.</p>
+<p><strong>Verdict T1c: passes.</strong> Threshold was retained k at or above 5 and a leading
+eigenvalue at least five times the shuffled arm's.</p>
+<p>Parallel analysis on the 100-only arm, centred, 95th percentile, 500 reps:
+N = 150 gives 5, N = 300 gives 6, N = 1000 gives 7, N = 1528 gives 8, N = 5809
+gives 9, N = 20000 gives 12 (<code>#...n_factors.parallel_analysis_centred_grid</code>).
+The chosen k is 8 at the project's reference N = 1528, against 9 for the 134
+arm. As on <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, the data does not pick five; five is extracted
+because five is the hypothesis.</p>
+<h2 id="test-2-the-34-as-a-held-out-validation-set">Test 2 - the 34 as a held-out validation set</h2>
+<h3 id="the-chart-the-34-did-not-define">The chart the 34 did not define</h3>
+<p>Each of the five 100-only oblimin loading columns was turned into a direction
+over the 100 adapters by the project's own recipe,
+<code>steer134_on_modal.py:fa_coeffs</code> - mean-centre the column, scale to unit norm in
+the double-centred Gram - then reordered to the 134 chart's fixed order
+(Warmth, Competence, Timidity, Arousal, Imagination) using the matching above,
+sign-oriented to its matched 134 factor, and Gram-Schmidt orthonormalised in the
+100 x 100 Gram, which is <code>fa_chart.FAChart</code>'s construction restricted to 100
+variables.</p>
+<p>The recipe was validated first: applied to the <strong>134</strong> loadings it reproduces
+<code>FAChart</code>'s basis - built independently from
+<code>phase10_runs/steer_spec2_7a.json</code>, the coefficients actually steered in phase 10
+- to a maximum absolute difference of
+<strong>2.0816681711721685e-17</strong>
+(<code>#test2a_the_34_in_a_chart_they_did_not_define.recipe_validation</code>). Calling
+<code>FAChart</code> on a 100-trait Gram would have been wrong: it reads the 134-trait
+coefficient dicts and silently zero-fills the missing 34 terms, giving the 134
+directions truncated rather than a chart the 34 never touched.</p>
+<p>The 34 were then placed by their <strong>exact inner products with the 100</strong>,
+<code>x = B100 @ G[ix100, e]</code>, the <code>coords_external</code> convention of
+<a class="wl" href="factor-chart.html">The factor chart</a>. They contribute nothing to the basis.</p>
+<h3 id="the-34-land-in-the-same-place-either-way">The 34 land in the same place either way</h3>
+<p>Against their coordinates in the full 134 chart
+(<code>#test2a_the_34_in_a_chart_they_did_not_define</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>axis</th>
+<th>Pearson over the 34</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>0.9995736516221724</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>0.9994480216511715</td>
+</tr>
+<tr>
+<td>Timidity</td>
+<td>0.9961011161085458</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>0.9521841176397594</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>0.9867308222282795</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean <strong>0.9868075458499858</strong>, minimum <strong>0.9521841176397594</strong>. Orthogonal
+Procrustes disparity between the two 34 x 5 configurations, both normalised to
+unit Frobenius norm, is <strong>0.008560583694548797</strong>; without any rotation the
+relative Frobenius error is <strong>0.126673622872055</strong>. Per trait, the two 5-vectors
+have a median cosine of <strong>0.9956080054634957</strong> and a minimum of
+<strong>0.9786606839242086</strong>.</p>
+<p>The principal cosines between the two five-dimensional subspaces are
+<strong>0.9956114305232384, 0.99177462269438, 0.9910741726319335, 0.9800160292102036,
+0.948126742343882</strong>. That reproduces, from a different construction, the
+0.94-0.996 the blog page already reported for the markers' subspace against all
+134 (<a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>).</p>
+<p><strong>Verdict T2a: passes.</strong> Threshold was mean per-axis Pearson at or above 0.90
+with no axis below 0.70.</p>
+<h3 id="an-independent-semantic-expectation">An independent semantic expectation</h3>
+<p>All 134 words were rated by <code>anthropic/claude-sonnet-4.5</code> on the five Big Five
+dimensions from -2 to +2, temperature 0, three repeats, one word per call. The
+prompt carried the adjective and textbook one-line definitions of the five
+factors and nothing else: no constitution, no zoo, no geometry, no project text
+(<code>#test2b_independent_lexical_ratings.rater</code>). Raw responses are in
+<code>qwen35/analysis/goldberg_only_ratings.jsonl</code>. 402 calls, 0 errors, identical
+identical ratings on all five dimensions across all three repeats for a
+fraction <strong>0.9776119402985075</strong> of the 134 words
+(<code>#...exact_agreement_across_3_repeats_frac_words</code>).</p>
+<p>The rater is a usable expectation: its ratings of the 100 markers correlate with
+Goldberg's own keying at E 0.8642595476428578, A 0.8303763624334459,
+C 0.8903851136332661, ES 0.8186875912454102, I 0.9430186245659982, mean
+<strong>0.8693454479041955</strong>
+(<code>#...is_the_rater_an_independent_expectation</code>).</p>
+<p><strong>A pre-registered sign was wrong, and it is the project's own convention that
+settles it.</strong> The pre-registration expected the Timidity axis to correlate
+<em>negatively</em> with Emotional Stability, on the reading that Timidity is Emotional
+Stability reversed. It does not, on the ceiling or on the held-out set: the
+100-marker ceiling gives <strong>+0.47039913464559113</strong> and the 34 give
+<strong>+0.7212498235101539</strong>. The reason is mechanical.
+<code>analyse_fa_qwen35.py:order_and_orient</code> orients every factor so its congruence
+with its own best Goldberg target is positive, so the chart axis is <strong>already
+Emotional-Stability-positive</strong>, and <code>qwen35/analysis/viz_fa.json#big_five_scale</code>
+maps <code>FA_FearfulWithdrawal</code> to <code>EmotionalStability</code> with no sign flag. The name
+Timidity describes the axis's <strong>negative</strong> pole. Its poles in the chart, in order
+(<code>#...sign_note</code>):</p>
+<ul>
+<li>positive: active, unenvious, trustful, energetic, assertive, imperceptive, impractical</li>
+<li>negative: insecure, shy, nervous, bashful, guilty, fearful, timid</li>
+</ul>
+<p>The pre-registration required a disagreeing sign be reported, not flipped, so
+both scorings are given below.</p>
+<h3 id="where-the-34-land-against-what-the-rater-says">Where the 34 land against what the rater says</h3>
+<p>Pearson between each chart axis and the rater's mean rating on the Big Five scale
+the project maps it to, over the 34, in the chart the 34 did not define
+(<code>#...heldout_34_rater_vs_100only_chart</code>), beside the two ceilings measured on the
+100 markers in the full 134 chart:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>axis</th>
+<th>Big Five scale</th>
+<th>the 34, 100-only chart</th>
+<th>the 34, 134 chart</th>
+<th>ceiling: 100 markers by Goldberg keying</th>
+<th>ceiling: 100 markers by the rater</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>Agreeableness</td>
+<td>0.6815960588954219</td>
+<td>0.6892901640008928</td>
+<td>0.6828059271418205</td>
+<td>0.6496210536094948</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>Conscientiousness</td>
+<td>0.4892631022266945</td>
+<td>0.4931289011143912</td>
+<td>0.5723042028598464</td>
+<td>0.6099819201961969</td>
+</tr>
+<tr>
+<td>Timidity</td>
+<td>Emotional Stability</td>
+<td>0.7212498235101539</td>
+<td>0.7394647198859591</td>
+<td>0.47039913464559113</td>
+<td>0.6119256653267278</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>Extraversion</td>
+<td>0.5789413788580245</td>
+<td>0.6178936263631418</td>
+<td>0.5452041935257524</td>
+<td>0.5351227151890962</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>Intellect</td>
+<td>0.5777118028349205</td>
+<td>0.5782368538763027</td>
+<td>0.7639889196055134</td>
+<td>0.789164843786663</td>
+</tr>
+<tr>
+<td><strong>mean</strong></td>
+<td></td>
+<td><strong>0.609752433265043</strong></td>
+<td><strong>0.6236028530481376</strong></td>
+<td><strong>0.6069404755557047</strong></td>
+<td><strong>0.6391632396216357</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>All five axes clear the n = 34 two-tailed p &lt; 0.05 floor of 0.34, in the
+direction the project's own mapping predicts. The held-out mean is
+<strong>1.0046330040960998</strong> times the Goldberg-keying ceiling and
+<strong>0.9539854538975006</strong> times the rater's own ceiling on the marker words
+(<code>#...heldout_34_mean_r_over_goldberg_keying_ceiling</code>,
+<code>#...heldout_34_mean_r_over_rater_ceiling</code>).</p>
+<p><strong>The frame built from 100 Big Five marker words locates 34 words chosen without
+the Big Five in mind about as accurately as it locates the marker words
+themselves.</strong></p>
+<p>Word by word, from <code>#...coords_34_from_100only_chart</code> and
+<code>#...ratings_mean_over_3_repeats</code>: <em>gruff</em> and <em>insensitive</em> take their largest
+coordinate on negative Warmth and are rated Agreeableness -2; <em>composed</em> and
+<em>dependable</em> take theirs on positive Competence and are rated Conscientiousness
++1 and +2; <em>guilty</em> takes its largest on negative Timidity and is rated Emotional
+Stability -2. The correlations are not 1.0 and the misses are visible in the same
+list: <em>courageous</em> takes its largest coordinate on negative Warmth where the
+rater calls it Emotional Stability +2, and <em>unenlightened</em> takes its largest on
+negative Warmth where the rater calls it Intellect -2. Both of those are words
+whose meaning the chart's five axes do not cleanly carry.</p>
+<p><strong>Verdict T2b: passes, on both scorings.</strong> On the pre-registered signs - which
+penalise the Timidity axis for the sign error - 4 of 5 axes clear 0.34 in the
+pre-registered direction and the mean signed r is <strong>0.32125250386098153</strong> against
+a half-ceiling bar of <strong>0.20939041084873417</strong>
+(<code>#...prereg_signed</code>). On the project's own sign convention, 5 of 5 clear and the
+mean is 0.6098 against a ceiling of 0.6069.</p>
+<h2 id="test-3-the-text-embedding-baseline">Test 3 - the text-embedding baseline</h2>
+<p>sweep100, this project's predecessor, ended on a text baseline: the weight-space
+geometry turned out to be no better than embedding the training text
+(<a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>; RSA 0.911 between the two centred matrices, weights' mean Goldberg
+congruence 0.750 against text's 0.731). The objection applies here unchanged -
+the Big Five is a structure in the English trait lexicon, the teacher speaks
+English and wrote every constitution and every pair - so it is tested the same
+way.</p>
+<h3 id="can-text-predict-where-a-held-out-word-lands-on-the-chart">Can text predict where a held-out word lands on the chart?</h3>
+<p>Ridge regression from a trait's text embedding to its five 134-chart
+coordinates, fitted on the <strong>100 markers only</strong>, tested on the <strong>34</strong>. Alpha
+chosen by leave-one-out over a fixed grid. The held-out R^2 at every alpha is
+recorded, not just at the chosen one
+(<code>#test3_text_embedding_baseline.*.heldout_r2_overall_at_every_alpha</code>), so the
+verdict does not hang on a selection rule.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>what is embedded</th>
+<th>model</th>
+<th>alpha</th>
+<th>held-out R^2 overall</th>
+<th>best R^2 anywhere on the grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>constitution</td>
+<td>each trait's constitution text</td>
+<td>all-mpnet-base-v2</td>
+<td>100.0</td>
+<td><strong>-0.034409160222032664</strong></td>
+<td>0.1340561571828799</td>
+</tr>
+<tr>
+<td>pair contrast</td>
+<td>mean of 150 chosen replies minus mean of the 150 matched rejected replies</td>
+<td>all-MiniLM-L6-v2</td>
+<td>100.0</td>
+<td><strong>0.9380347105286267</strong></td>
+<td>0.9380347105286267</td>
+</tr>
+<tr>
+<td>adapter geometry</td>
+<td>the 34 placed by their exact inner products with the 100 (test 2a)</td>
+<td>-</td>
+<td>-</td>
+<td><strong>0.9822421695022922</strong></td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Per axis for the contrast arm: Warmth 0.9651963000925337, Competence
+0.9709130140578891, Timidity 0.8692222654543509, Arousal 0.8352422524634744,
+Imagination 0.9028926284469638
+(<code>#...ridge_pair_contrast_to_chart.heldout_r2_per_axis</code>).</p>
+<p>A note on method, because it changed the answer. The exact leave-one-out
+shortcut for ridge through the hat matrix is valid in theory and useless here:
+with 768 features and 100 training rows a small alpha interpolates, the leverages
+go to 1, and the formula evaluates 0/0. It silently selected the smallest alpha
+on the grid and reported a constitution R^2 of -0.4157894501973991. Each fold is
+refitted instead (<code>analyse_goldberg_only.py:ridge_loo_mse</code>), which is the same
+estimator computed honestly.</p>
+<h3 id="the-gram-correlation">The Gram correlation</h3>
+<p>Pearson over the 8,911 off-diagonal entries, both matrices double-centred
+(<code>#...text_gram_vs_adapter_gram</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>text Gram</th>
+<th>Pearson with the adapter Gram, double-centred</th>
+<th>raw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>constitution texts, mpnet</td>
+<td><strong>0.09902878633621869</strong></td>
+<td>0.07320690086313401</td>
+</tr>
+<tr>
+<td>chosen replies only, MiniLM</td>
+<td>0.6539167543839601</td>
+<td>0.3534839583575865</td>
+</tr>
+<tr>
+<td>rejected replies only, MiniLM</td>
+<td>0.700833327370052</td>
+<td>0.5358905784300679</td>
+</tr>
+<tr>
+<td>chosen minus rejected, MiniLM</td>
+<td><strong>0.8601935162272526</strong></td>
+<td>0.8671942322623715</td>
+</tr>
+</tbody>
+</table></div>
+<p>sweep100's own figures, for comparison: chosen only 0.429, chosen minus rejected
+0.826 (<code>#...sweep100_reference</code>).</p>
+<p><strong>Verdict T3: the geometry is the text passed through.</strong> The threshold was an
+off-diagonal Pearson at or above 0.80 on the larger of the constitution and
+contrast Grams, or a held-out R^2 at or above 0.50; the contrast arm clears both
+(0.8602 and 0.9380). The "adds structure" verdict required both Grams at or
+below 0.50 and R^2 at or below 0.20, and fails
+(<code>#verdicts.T3_the_geometry_adds_structure</code>).</p>
+<p><strong>But which text matters is the finding.</strong> The constitution - the teacher's
+120-to-200-word <em>description</em> of the trait, the thing a reader would assume the
+geometry is a picture of - predicts essentially nothing: Gram correlation 0.099,
+held-out R^2 below zero. The <em>contrast</em> between what the trait's character says
+and what its opposite says predicts almost everything: 0.860 and 0.938. That is
+sweep100's lesson replicated and sharpened. In sweep100's words, "the structure
+is in the contrast, not the text", and the gap here (0.099 against 0.860) is
+wider than the gap there (0.429 against 0.826), because a constitution is one
+document per trait with no opposing pole in it at all.</p>
+<p>The adapter geometry does beat the text, but not by much: 0.9822421695022922
+against 0.9380347105286267 on the same held-out 34 and the same targets. Four
+per cent of held-out variance is what weight space adds over an average of 300
+sentence embeddings.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes and what it does not</h2>
+<p><strong>The five factors are not an artefact of the word list.</strong> Factoring the 100
+Goldberg markers alone returns the same five factors as the 134-trait solution
+at a mean one-to-one Tucker congruence of 0.9922779568528804, minimum
+0.9841766610292786, all five above the "identical" bar. Dropping the 34 changes
+the Big Five congruences by between -0.0496 and +0.0012 once the Tucker
+denominator effect is taken out. Whatever the five factors are, the 34 words are
+not making them and not hiding them.</p>
+<p><strong>The frame generalises to words chosen without the Big Five in mind.</strong> A chart
+built from 100 marker adapters, which the 34 played no part in defining, places
+those 34 within a mean per-axis Pearson of 0.9868075458499858 of where the full
+chart places them, and an independent LLM rater's Big Five judgement of the 34
+words correlates with their position in that chart at a mean r of
+0.609752433265043 - 1.0046330040960998 times the correlation the 100 marker
+words themselves achieve against Goldberg's own keying. On the strongest reading
+available from this test, the frame locates a Big-Five-agnostic word as well as
+it locates a marker word.</p>
+<p><strong>But the frame is carried by the training text, not added by weight space.</strong>
+The average difference between a trait's chosen and rejected training replies,
+passed through a 384-dimensional sentence encoder, predicts 0.9380347105286267
+of the variance in where a held-out word sits on the chart, against
+0.9822421695022922 for the adapter geometry itself, and its Gram agrees with the
+adapter Gram at 0.8601935162272526 over 8,911 pairs. The honest statement is the
+one sweep100 arrived at and this run reproduces on a different base model, a
+different objective and a different trait set: <strong>the trait LoRAs faithfully
+encode the structure of the contrast in their training data, and that structure
+is a loose approximation of the Big Five.</strong> What this page adds is that the
+structure survives being defined by the 100 marker words alone, extends to 34
+words the Big Five never picked, and does not live in the trait's
+<em>description</em>. The constitution predicts nothing (R^2 -0.034, Gram
+correlation 0.099); the contrast predicts nearly everything.</p>
+<p><strong>What none of this settles.</strong> Test 3 compares two descriptions of the same 134
+training corpora, so it cannot separate "the model represents trait words this
+way" from "the teacher wrote the pairs this way" - both routes pass through the
+same text. A test that could separate them would need trait adapters whose
+training data was not written by a Big-Five-fluent English speaker, which this
+project does not have. And nothing here moves the congruence ceiling: 0 of 5
+Goldberg targets clear the conventional 0.85 bar in the 100-only solution, as in
+every solution on <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>.</p>
+<h2 id="addendum-2026-09-15-the-34-analysed-in-isolation">Addendum, 2026-09-15: the 34 analysed in isolation</h2>
+<p>Samuel's follow-up: "when we analyse the 34 adapters in isolation do we get the
+same thing?" The tests above held the 34 out and asked whether the
+marker-defined frame could find them. This asks the reverse - do the 34 words,
+on their own, <em>contain</em> the frame? Pre-registered in the dated addendum to
+<code>qwen35/PREREG_goldberg_only.md</code>, computed by <code>qwen35/analyse_lexicon_only.py</code>
+into <code>#lexicon_only</code>. No API calls; spend zero.</p>
+<p><code>analyse_fa_qwen35.py</code> could not be reused here: its <code>load_data</code> asserts 100 or
+134 traits. Its mathematics was imported instead - <code>smc</code>, <code>paf</code>,
+<code>kaiser_normalise</code>, <code>oblimin</code>, <code>tucker</code>, <code>parallel_analysis</code> - and called in the
+same order with the same constants, and the script was not edited
+(<code>#lexicon_only.method</code>). Ordering is by descending sum of squared oblimin
+loadings; sign is left arbitrary and resolved only by the matching, because
+<code>order_and_orient</code> needs Goldberg targets and the 34 score 0 in every one.</p>
+<p><strong>The answer is: mostly, but measurably less well than 34 marker words, and the
+shortfall has a specific and unsurprising cause.</strong></p>
+<h3 id="l1-the-34-factored-alone">L1 - the 34 factored alone</h3>
+<p>Five factors forced from 34 variables - 6.8 variables per factor against 20 at
+p = 100. The solution is healthy on its own diagnostics: converged in 18
+iterations, <strong>0</strong> Heywood cases, largest absolute off-diagonal Phi
+<strong>0.34963272433404335</strong>, mean communality <strong>0.2917458636484259</strong>. Sum of squared
+oblimin loadings <strong>2.1574831574305255, 2.0758434258165743, 1.7207615359967643,
+1.4522451571568573, 1.382356329572223</strong>; leading centred eigenvalues
+<strong>5.296531808590302, 3.2586980232077405, 1.836311203545726, 1.6153133248021279,
+1.3730049917990639</strong> (<code>#lexicon_only.L1_factor_the_34_alone</code>).</p>
+<p>Matched one-to-one against the 134 solution's <code>centred_k5</code> oblimin loadings
+restricted to the same 34 rows, the matching <strong>is</strong> a permutation taking each of
+the five 134 factors once:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>34-only factor</th>
+<th>matched 134 factor</th>
+<th>Tucker congruence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Warmth</td>
+<td>0.7802</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Competence</td>
+<td>-0.954</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Arousal</td>
+<td>-0.566</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Imagination</td>
+<td>-0.5492</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Timidity</td>
+<td>0.7884</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Sign is arbitrary in factor analysis, as <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> notes;
+magnitudes are what matter. Full precision under
+<code>#...one_to_one_matching.matched_congruences</code>.) Mean absolute matched congruence
+<strong>0.7275650651833419</strong>, minimum <strong>0.5492</strong>, maximum <strong>0.954</strong>. One factor clears
+0.85 and one clears 0.95.</p>
+<p>So the five factors are all <em>there</em> - each one takes a different 134 factor as
+its best match - but two of them, Arousal and Imagination, come back weakly.</p>
+<p>Parallel analysis at p = 34 retains 2 at N = 150, 4 at 300, 5 at 1000, <strong>6</strong> at
+the project's reference N = 1528, and 6 at 5809 and 20000
+(<code>#...parallel_analysis_grid</code>).</p>
+<h3 id="l2-what-can-34-variables-do-at-all">L2 - what can 34 variables do at all?</h3>
+<p>Thirty-four variables is small, so that 0.7276 means nothing without a reference.
+Two hundred random 34-trait subsets of the <strong>100 Goldberg markers</strong> were factored
+by the identical path and scored the identical way against the 134 solution
+restricted to each subset's own rows
+(<code>#lexicon_only.L2_random_34_reference_distribution</code>). The comparison is
+symmetric: the lexicon 34 and every reference subset are alike among the 134 that
+defined the target solution.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantile of the 200 subsets' mean absolute matched congruence</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>minimum</td>
+<td>0.7069</td>
+</tr>
+<tr>
+<td>5th percentile</td>
+<td>0.7603278309692053</td>
+</tr>
+<tr>
+<td>25th</td>
+<td>0.829</td>
+</tr>
+<tr>
+<td>median</td>
+<td>0.8701805028103853</td>
+</tr>
+<tr>
+<td>75th</td>
+<td>0.9142</td>
+</tr>
+<tr>
+<td>95th percentile</td>
+<td>0.9568796901667057</td>
+</tr>
+<tr>
+<td>maximum</td>
+<td>0.9708</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean <strong>0.8671052327619058</strong>, standard deviation <strong>0.0622742269357285</strong>. All 200
+subsets' matchings are permutations over the five
+(<code>#...fraction_of_subsets_whose_matching_is_a_permutation</code> = 1.0), and none has a
+Heywood case, so neither does the lexicon arm stand out on those.</p>
+<p><strong>The lexicon 34 sit at the 3rd percentile of that distribution</strong>
+(<code>#...lexicon34_percentile_of_reference</code> = 3.0), below the 5th percentile of
+0.7603278309692053. The median reference subset's <em>weakest</em> factor comes back at
+0.7546420051449503 - better than the lexicon arm's weakest two.</p>
+<p><strong>Verdict L: fails "same structure", passes "different structure", narrowly.</strong>
+The pre-registered bar for "same structure" was a percentile between 5 and 95,
+and 3.0 is outside it. The pre-registered bar for "the 34 carry a different
+structure" was a percentile below 5 <strong>or</strong> a matching that is not a permutation;
+the first is met and the second is not. This is the honest reading: 34
+Big-Five-agnostic words recover the five factors less well than all but about
+three per cent of 34-word samples of Goldberg's own markers, while still
+recovering all five of them in the right one-to-one correspondence. It is a
+deficit of degree, not a different structure.</p>
+<p>Retention is unremarkable: the lexicon 34 retain 6 factors at N = 1528, against
+148 of the 200 marker subsets retaining 5, 41 retaining 6 and 11 retaining 4
+(<code>#...parallel_analysis_retention_at_reference_N</code>).</p>
+<h3 id="l3-the-reverse-held-out-test">L3 - the reverse held-out test</h3>
+<p>The mirror of test 2. A chart built from the <strong>34 alone</strong> - their five oblimin
+loading columns as merge coefficients over the 34 adapters, reordered and
+sign-oriented by the L1 matching, Gram-Schmidt orthonormalised in the 34 x 34
+Gram - and the <strong>100 Goldberg markers</strong> placed in it by their exact inner
+products with the 34.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>axis</th>
+<th>markers vs Goldberg keying</th>
+<th>markers vs the full 134 chart</th>
+<th>ceiling (134 chart vs keying)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>0.603648426376595</td>
+<td>0.9654397030398087</td>
+<td>0.6828059271418205</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>0.5691678544955471</td>
+<td>0.9863064857276602</td>
+<td>0.5723042028598464</td>
+</tr>
+<tr>
+<td>Timidity</td>
+<td>0.5628222701119417</td>
+<td>0.8380156989353288</td>
+<td>0.47039913464559113</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>0.5249972562211728</td>
+<td>0.6676901947804039</td>
+<td>0.5452041935257524</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>0.6886668832390247</td>
+<td>0.864824502903881</td>
+<td>0.7639889196055134</td>
+</tr>
+<tr>
+<td><strong>mean</strong></td>
+<td><strong>0.5898605380888562</strong></td>
+<td><strong>0.8644553170774165</strong></td>
+<td><strong>0.6069404755557047</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>All five signs positive. The mean against Goldberg's keying is
+<strong>0.9718589579131126</strong> of the ceiling - the ceiling being what the <em>full</em> 134
+chart achieves on the same 100 markers with the same keying.</p>
+<p><strong>Verdict L3: passes.</strong> The bar was a mean of at least half the ceiling
+(0.30347023777785235) with all five signs positive, and agreement with the full
+chart of at least 0.70; the result is 0.5899 and 0.8645.</p>
+<p><strong>A chart defined by 34 words chosen with no reference to the Big Five recovers
+the Big Five in Goldberg's own marker words at 97 per cent of what the full
+134-word chart manages.</strong></p>
+<h3 id="reconciling-l1-and-l3">Reconciling L1 and L3</h3>
+<p>These look contradictory - a loading pattern at the 3rd percentile, a chart at 97
+per cent of ceiling - and they are not. Tucker congruence scores each <em>rotated
+factor</em> separately, and an individual oblimin factor from 34 variables is a noisy
+object. The five-dimensional <strong>subspace</strong> those factors span is much better
+determined than any one of them. Its principal cosines against the 134 chart's
+subspace are <strong>0.9549347890246754, 0.9157156306837178, 0.829076649267427,
+0.7726038078246199, 0.48494109354298603</strong>
+(<code>#...principal_cosines_34chart_vs_134chart</code>).</p>
+<p>That is the precise statement of what the 34 contain: <strong>four of the five
+dimensions, cleanly; the fifth only half.</strong> Compare the 100-defined chart in test
+2 above, whose five principal cosines against the same target ran 0.948 to 0.996.</p>
+<h3 id="why-the-fifth-dimension-is-missing-the-34-do-not-cover-the-axes-evenly">Why the fifth dimension is missing: the 34 do not cover the axes evenly</h3>
+<p>The 34 were drawn by k-means over sentence embeddings to spread across the trait
+lexicon, not to tile the Big Five; Goldberg's 100 are twenty per factor by
+construction, so any 34 of them still carry about seven per factor. Counting each
+word by the chart axis it loads on most, in the shared 134 chart
+(<code>#lexicon_only.L4_axis_coverage_of_the_two_word_sets</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>axis</th>
+<th>the 34</th>
+<th>the 100, rescaled to 34</th>
+<th>the 34's share of squared chart energy</th>
+<th>the 100's share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>16</td>
+<td>10.88</td>
+<td>0.41788119312407346</td>
+<td>0.31037476437315664</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>6</td>
+<td>9.86</td>
+<td>0.2346695781101962</td>
+<td>0.28608002783969777</td>
+</tr>
+<tr>
+<td>Timidity</td>
+<td>8</td>
+<td>5.1</td>
+<td>0.17178716250226972</td>
+<td>0.15329706690083134</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td><strong>1</strong></td>
+<td>3.06</td>
+<td><strong>0.06573300242209618</strong></td>
+<td>0.12590777756198895</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td><strong>3</strong></td>
+<td>5.1</td>
+<td><strong>0.10992906384136436</strong></td>
+<td>0.12434036332432531</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exactly one of the 34 has Arousal as its dominant axis, and three have
+Imagination. Those are the two factors that came back weakest in L1, at 0.566 and
+0.5492. The 34 are not carrying a different structure; they are carrying the same
+structure with one axis barely sampled.</p>
+<h3 id="what-the-addendum-establishes">What the addendum establishes</h3>
+<ul>
+<li><strong>The five factors are in the 34 as well</strong>, all five, in the right one-to-one
+  correspondence, from 34 variables that were never selected for the Big Five.</li>
+<li><strong>They are a poorer sample of it than 34 marker words</strong>, at the 3rd percentile
+  of a like-for-like reference distribution, which the pre-registration counts as
+  a failure of "same structure".</li>
+<li><strong>The deficit is coverage, not disagreement.</strong> One of the five chart
+  dimensions is weakly represented in the 34, and the words that would represent
+  it are the ones the lexicon draw happened not to pick.</li>
+<li><strong>It does not weaken test 2 above.</strong> Test 2 asked whether the marker-defined
+  frame locates Big-Five-agnostic words, and it does, at the marker words' own
+  accuracy. This addendum asks whether 34 such words can <em>rebuild</em> the frame, and
+  they can rebuild four fifths of it. The two results are about different
+  directions of the same claim, and the second is the harder ask.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> - the five-factor solution these tests interrogate</li>
+<li><a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a> - the two null arms this gives a same-size real comparator for</li>
+<li><a class="wl" href="factor-chart.html">The factor chart</a> - the chart convention, rebuilt here from 100 traits</li>
+<li><a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a> - how the 34 were drawn, and the partial check this extends</li>
+<li><a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a> - the 100 marker words</li>
+<li><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a> - the predecessor whose text baseline this repeats</li>
+<li><a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> - the other "is this an artefact of a choice" test</li>
+<li><a class="wl" href="open-questions.html">Open questions</a> - the item this closes</li>
+</ul><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PREREG_goldberg_only.md</code></li><li><code>qwen35/analyse_goldberg_only.py</code></li><li><code>qwen35/analyse_lexicon_only.py</code></li><li><code>qwen35/embed_goldberg_only.py</code></li><li><code>qwen35/analysis/goldberg_only.json</code></li><li><code>qwen35/analysis/goldberg_only_ratings.jsonl</code></li><li><code>qwen35/results/gram_goldberg100.npz</code></li><li><code>qwen35/results/fa_qwen35_goldberg100.json</code></li><li><code>qwen35/results/fa_qwen35.json</code></li><li><code>qwen35/analysis/fa_nulls.json</code></li><li><code>qwen35/analysis/viz_fa.json#big_five_scale</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/analyse_fa_qwen35.py</code></li><li><code>qwen35/steer134_on_modal.py</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

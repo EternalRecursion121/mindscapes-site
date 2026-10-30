@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constitution-as-prompt persona vectors vs weight geometry · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec" open><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html" aria-current="page">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-actspace.html">Activation space</a></div><h1>Constitution-as-prompt persona vectors vs weight geometry</h1><p class="summary">The 134 constitutions used as system prompts produce activation shifts whose 134x134 geometry correlates with the adapters&#x27; weight geometry at r 0.705 at layer 16 (max 0.775 at layer 19), but the weight-space hole does not transfer.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#gram-correlation-by-layer">Gram correlation, by layer</a><ul>
+<li><a href="#two-different-values-for-prompts-track-the-weights">Two different values for "prompts track the weights"</a></li>
+</ul>
+</li>
+<li><a href="#principal-components-and-procrustes">Principal components and Procrustes</a></li>
+<li><a href="#factor-structure-on-the-activation-gram">Factor structure on the activation Gram</a></li>
+<li><a href="#the-hole-does-not-transfer">The hole does not transfer</a></li>
+<li><a href="#the-user-turn-window">The user-turn window</a></li>
+<li><a href="#noise-floor">Noise floor</a></li>
+<li><a href="#the-same-question-in-the-factor-chart">The same question in the factor chart</a></li>
+<li><a href="#what-this-does-and-does-not-say">What this does and does not say</a></li>
+<li><a href="#trained-back-into-the-model">Trained back into the model</a></li>
+</ul>
+</div>
+</div>
+<p><strong>P_t</strong> is the persona vector for trait <em>t</em>: the base model's mean
+residual-stream activation with the trait's constitution as system prompt, minus
+the same mean with no system prompt, over the same 64 questions. <strong>W_t</strong> is the
+trait's stage-1 LoRA weight delta. The two live in spaces that share no
+coordinates, so the only comparable objects are 134x134 similarity matrices and
+134xk score matrices over the same traits (<code>analyse_actspace.py</code> lines 9-11).
+Design and windows: <a class="wl" href="actspace-overview.html">Activation-space analyses: overview</a>.</p>
+<p>Everything below is the <strong>response-token window</strong> at <strong>layer 16</strong>, the layer
+fixed in advance as primary, with the activation vectors <strong>trait-centred</strong> before
+the cosines are taken (<code>analyse_actspace.py</code> line 139).</p>
+<h2 id="gram-correlation-by-layer">Gram correlation, by layer</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>layer</th>
+<th>Pearson r (centred)</th>
+<th>source key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.524</td>
+<td><code>analysis/actspace_geometry.json#windows.resp.curve[0].r_centred</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>0.711</td>
+<td><code>#windows.resp.curve[13].r_centred</code></td>
+</tr>
+<tr>
+<td><strong>16 (primary)</strong></td>
+<td><strong>0.705</strong></td>
+<td><code>#windows.resp.primary.r_centred</code></td>
+</tr>
+<tr>
+<td>19 (maximum)</td>
+<td>0.775</td>
+<td><code>#windows.resp.curve[19].r_centred</code></td>
+</tr>
+<tr>
+<td>32</td>
+<td>0.757</td>
+<td><code>#windows.resp.curve[32].r_centred</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ACTSPACE_RESULTS.md</code> states the curve as "0.52 at layer 0, 0.70 by 13, max 0.775
+at layer 19, ~0.75 to the end". The blog page renders the primary value as
+"r = 0.70" and the maximum as "0.77 at layer 19, reported as a maximum". The
+maximum is a maximum over 33 layers and is <em>not</em> the headline; layer 16 was named
+before anything was computed.</p>
+<p>At the primary layer:</p>
+<ul>
+<li>Spearman rho <strong>+0.690</strong> (<code>#windows.resp.primary.rho_centred</code>).</li>
+<li><strong>Label-shuffle p = 0.0005</strong>, from 2000 permutations of one matrix's trait
+  labels, counted as <code>(hits + 1) / (n + 1)</code>, so 0.0005 is the floor of the test
+  (<code>analyse_actspace.py</code> lines 27, 47-55; <code>#windows.resp.primary.perm_p</code>).</li>
+<li><strong>Nearest-neighbour agreement 45 / 134.</strong> A trait's nearest neighbour in
+  activation space is its nearest neighbour in weight space for 45 traits;
+  chance is 1 (<code>#windows.resp.primary.nn</code>; <code>analyse_actspace.py</code> line 145 prints
+  the chance value as <code>T/(T-1)</code> = 1.0).</li>
+</ul>
+<h3 id="two-different-values-for-prompts-track-the-weights">Two different values for "prompts track the weights"</h3>
+<p>The same quantity appears twice in the project with two values, and both are
+published:</p>
+<ul>
+<li><strong>+0.705</strong> -- <code>analyse_actspace.py</code>, which builds the weight cosine matrix
+  <code>Cw</code> from the raw Gram without centring (lines 92-94) and correlates it with
+  the <em>centred</em> activation cosines (line 127).</li>
+<li><strong>+0.737</strong> -- <code>analyse_actspace_adapters.py</code>, whose <code>r_PW</code> double-centres the
+  weight Gram first (<code>Gc = J @ Gw @ J</code>, lines 62-63) before the same correlation
+  (line 84). This is the number the blog page quotes as "the prompts track the
+  weights (0.74)".</li>
+</ul>
+<p>The difference is weight-side centring only; the activation side is centred in
+both. Both are current, they answer slightly different questions, and neither
+supersedes the other. See <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a> for the value in context.</p>
+<h2 id="principal-components-and-procrustes">Principal components and Procrustes</h2>
+<p>The variance profile is much flatter in activations than in weights:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>PC1</th>
+<th>PC2</th>
+<th>PC3</th>
+<th>PC4</th>
+<th>PC5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>activations</td>
+<td>23%</td>
+<td>16%</td>
+<td>15%</td>
+<td>8%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>weights</td>
+<td>43%</td>
+<td>32%</td>
+<td>7%</td>
+<td>5%</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>ACTSPACE_RESULTS.md</code>; blog page; keys
+<code>#windows.resp.primary.var_act[0..4]</code> and <code>.var_w[0..4]</code>.)</p>
+<p>Where the traits land on the leading components still corresponds. A Procrustes
+fit -- an orthogonal rotation plus a scale -- of the two 134x5 score matrices
+gives <strong>R^2 = 0.535</strong>, against a label-shuffle null of <strong>mean 0.02, 95th
+percentile 0.035</strong> (<code>ACTSPACE_RESULTS.md</code>;
+<code>#windows.resp.primary.procrustes_r2</code>, <code>.procrustes_null95</code> = 0.035; the null
+<em>mean</em> of 0.02 is printed by <code>analyse_actspace.py</code> line 151 but is not stored in
+the JSON). The blog renders this as "explains 54% of the variance against a
+shuffle null of 2%".</p>
+<h2 id="factor-structure-on-the-activation-gram">Factor structure on the activation Gram</h2>
+<p><code>analyse_actspace.py</code> writes the primary-layer activation Gram to
+<code>results/gram_actspace_resp_L16.npz</code> in <code>decompose.py</code>'s format precisely so that
+the pre-registered factor tests run on it with the same machinery as the
+weight-space result (lines 178-182). They were run
+(<code>phase10_runs/decompose_actspace_resp.log</code>,
+<code>results/decomposition_actspace_resp.json</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>test (leading component removed)</th>
+<th>activations</th>
+<th>weights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEST 1B, polarity-signed factor separation</td>
+<td><strong>+0.1422</strong></td>
+<td><strong>+0.12160</strong></td>
+</tr>
+<tr>
+<td>TEST 2, bipolarity gap (same-keyed minus opposite-keyed, within factor)</td>
+<td><strong>+0.33708</strong></td>
+<td><strong>+0.23934</strong></td>
+</tr>
+<tr>
+<td>TEST 2B, label-free clustering ARI</td>
+<td>+0.0613 (p 0.00200)</td>
+<td>--</td>
+</tr>
+<tr>
+<td>TEST 3, unsupervised ARI</td>
+<td>+0.10415 (p 0.00050)</td>
+<td>--</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <code>results/decomposition_actspace_resp.json#test1b.leading-component
+removed.diff</code>, <code>#test2.leading-component removed.gap</code>, <code>#test2b.leading-component
+removed.ARI</code>, <code>#test3.leading-component removed.ARI</code>; weight-space counterparts
+<code>results/decomposition.json#test1b.leading-component removed.diff</code> and
+<code>#test2.leading-component removed.gap</code>. <code>ACTSPACE_RESULTS.md</code> rounds these to
+"TEST 1B residual +0.142 (weights +0.122), bipolarity gap +0.337 (weights
++0.239), ARI 0.06-0.10, all p at the floor"; the blog to "+0.14 residual (weights
++0.12) ... +0.34 (weights +0.24)".</p>
+<p>The raw trait-centred cosines behind the bipolarity, at layer 16:
+same factor and same keying <strong>+0.291</strong>, same factor and opposite keying
+<strong>-0.175</strong>, different factor <strong>-0.022</strong>
+(<code>#windows.resp.primary.cos_same_fk</code>, <code>.cos_same_fo</code>, <code>.cos_diff</code>). The 34
+unlabelled <code>Lexicon</code> traits are excluded from these, as in every labelled test.</p>
+<p><strong>The project does not claim this as a finding.</strong> <code>ACTSPACE_RESULTS.md</code>: "Big
+Five as signed axes recovered -- unsurprising for text about the traits; the
+geometry correspondence above is the result." The blog says the same: "That last
+pair should not impress anyone; the constitutions are text <em>about</em> the traits."</p>
+<p>One number that is <em>not</em> in the blog and is worth keeping: the activation Gram is
+even less five-dimensional than the weight Gram. Participation ratio <strong>9.70</strong>,
+top-5 eigenvalue share <strong>63.9%</strong>
+(<code>results/decomposition_actspace_resp.json#spectrum.participation_ratio</code>,
+<code>#spectrum.top5_share</code>), against <strong>25.72</strong> and <strong>37.5%</strong> in weights
+(<code>results/decomposition.json#spectrum.participation_ratio</code>, <code>#spectrum.top5_share</code>).
+The verdict line for the activation Gram is the same as for the weights:
+"RECOVERED AS BIPOLAR AXES ... BUT THE SPACE IS NOT FIVE-DIMENSIONAL".</p>
+<h2 id="the-hole-does-not-transfer">The hole does not transfer</h2>
+<p>The weight-space "hole" is the direction in the adapters' top-5 PC subspace that
+is furthest from every adapter line -- a character the trait lexicon has no word
+for (<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>). It is a zero-sum weighted combination of the 134 adapters,
+with the weights stored as <code>analysis/alien.json#alien_k5.coeffs</code>.</p>
+<p>Apply <strong>exactly those coefficients</strong> to the 134 trait-centred persona vectors and
+the result lands <strong>47.8 degrees</strong> from its nearest trait (<code>quiet</code>). The null --
+the same coefficients permuted across traits, 500 draws -- has median <strong>47.7
+degrees</strong> (<code>ACTSPACE_RESULTS.md</code>; <code>#windows.resp.primary.hole_deg</code> 47.834,
+<code>.hole_null_median</code> 47.748, <code>.hole_nearest</code> <code>quiet</code>).</p>
+<p>There is no hole there. <code>ACTSPACE_RESULTS.md</code> puts it in capitals: "THE HOLE DOES
+NOT TRANSFER ... The weight-space hole is a property of the adapter cloud, not of
+the trait set." The blog rounds both figures to 48 and draws the conclusion
+explicitly: the earlier phrasing, "a character the lexicon lacks a word for",
+"should be read with that in mind: it is a direction the <em>adapters</em> leave open".</p>
+<p>One caveat on the comparison. <code>analyse_actspace.py</code> line 177 prints the
+weight-space figure as <strong>68.9</strong> degrees, which per <code>analyse_hole.py</code> line 5 is
+the hole measured in the <strong>full sketch space</strong>; the coefficients actually
+transplanted are <code>alien_k5</code>'s, whose weight-space angle in the <strong>k=5 PC
+subspace</strong> is <strong>52.5</strong> degrees (<code>analysis/alien.json#alien_k5.gap_deg</code>). The
+transplant result stands on its own null and does not depend on which weight-space
+figure is quoted beside it, but the two are not the same construction.</p>
+<h2 id="the-user-turn-window">The user-turn window</h2>
+<p>The control window -- the constitution is in context, but the model has not
+generated anything yet -- is much weaker and rises with depth:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>layer</th>
+<th>Pearson r (centred)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 (primary)</td>
+<td>0.385</td>
+</tr>
+<tr>
+<td>29</td>
+<td>0.561</td>
+</tr>
+<tr>
+<td>32</td>
+<td>0.554</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>#windows.prompt.primary.r_centred</code>, <code>#windows.prompt.curve[29].r_centred</code>,
+<code>#windows.prompt.curve[32].r_centred</code>; <code>ACTSPACE_RESULTS.md</code>: "User-turn window
+(system prompt in context, no response): r 0.385 at L16, rising to 0.55 late.")</p>
+<p>Also at layer 16 of the prompt window: nearest-neighbour agreement 42/134
+(<code>#windows.prompt.primary.nn</code>), Procrustes R^2 0.2225 against the same style of
+null at 0.036 (<code>.procrustes_r2</code>, <code>.procrustes_null95</code>), and the transplanted hole
+at 54.7 degrees against a null median of 57.1 (<code>.hole_deg</code>, <code>.hole_null_median</code>)
+-- i.e. no hole there either.</p>
+<p>Layer 0 of the prompt window is <code>nan</code> throughout the curve
+(<code>#windows.prompt.curve[0]</code>). Layer 0 is the embedding output, which depends on
+token identity alone; the user-turn tokens are the same tokens with and without a
+system prompt in context (the system block is excluded from the window), so the
+prompt-window shift there is exactly zero and its cosines undefined.</p>
+<h2 id="noise-floor">Noise floor</h2>
+<p>Splitting the 64 prompts into halves and taking each trait's cosine between the
+two halves gives the activation-space analogue of the weight-space seed floor.
+At layer 16, response window, the median is <strong>0.959</strong>
+(<code>#windows.resp.curve[16].floor</code>), against a median cross-trait value of 0.622
+(<code>.diff_trait</code>). <code>ACTSPACE_RESULTS.md</code> reports it as "0.96. Very stable." The
+same floor in the prompt window is 0.994 (<code>#windows.prompt.curve[16].floor</code>) --
+the user tokens are identical across halves apart from the questions themselves.</p>
+<h2 id="the-same-question-in-the-factor-chart">The same question in the factor chart</h2>
+<p><code>qwen35/analyse_actspace_fa.py</code> (2026-09-08) asks the Procrustes question in the
+project's primary frame instead of in principal components. A factor direction is
+a weighted merge of the 134 adapters, <code>v_f = sum_i c_fi a_i</code>, with coefficients
+from <code>phase10_runs/steer_spec2_7a.json</code>. Applying the <em>same</em> coefficients to the
+134 activation persona vectors gives each factor's activation-space image,
+<code>u_f = sum_i c_fi x_i</code>; Gram-Schmidt on those five images in the activation Gram
+<code>results/gram_actspace_resp_L16.npz</code>, in the fixed order Warmth, Competence,
+Timidity, Arousal, Imagination, gives an activation chart with the same
+construction as <code>qwen35/fa_chart.py</code>'s weight chart. Nothing was regenerated: the
+script reads two saved Gram matrices.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>statistic, layer 16, response window</th>
+<th>factor chart</th>
+<th>PC chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procrustes R^2, 134x5 coordinates</td>
+<td><strong>0.7387431438763885</strong></td>
+<td>0.5352210111769643</td>
+</tr>
+<tr>
+<td>label-shuffle null, mean over 500 draws</td>
+<td>0.022523512115349885</td>
+<td>not stored</td>
+</tr>
+<tr>
+<td>label-shuffle null, 95th percentile</td>
+<td>0.03568178186070537</td>
+<td>0.03525949291018074</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <code>qwen35/analysis/actspace_geometry_fa.json#windows.resp.procrustes_r2_fa</code>,
+<code>#windows.resp.procrustes_null_mean</code>, <code>#windows.resp.procrustes_null_95pct</code>;
+<code>qwen35/analysis/actspace_geometry.json#windows.resp.primary.procrustes_r2</code> and
+<code>#windows.resp.primary.procrustes_null95</code>. <code>analyse_actspace.py</code> prints its null
+mean but stores only the 95th percentile, which is why the middle row has one
+entry. The two Procrustes numbers are computed by byte-identical functions on the
+same 134 traits, so they are comparable; they differ only in which 134x5 matrices
+are fitted.</p>
+<p>The sharper number is the one Procrustes cannot give, because Procrustes is free
+to rotate Warmth into Competence. Correlating <strong>matching columns with no
+rotation</strong>, weight chart against activation chart
+(<code>#windows.resp.per_factor_r</code>, null in <code>#windows.resp.per_factor_null_95pct</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>Pearson r</th>
+<th>shuffle mean abs r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth</td>
+<td>+0.9158629151634156</td>
+<td>0.066 (rounded)</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>+0.8219103655925268</td>
+<td>0.071 (rounded)</td>
+</tr>
+<tr>
+<td>Timidity</td>
+<td>+0.8200218627800827</td>
+<td>0.073 (rounded)</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>+0.8128999490415441</td>
+<td>0.067 (rounded)</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>+0.8254568029074986</td>
+<td>0.069 (rounded)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Weight-space Warmth is activation-space Warmth, factor by factor, not merely up
+to a rotation.</p>
+<p>Two things to record rather than gloss.</p>
+<p>The weight chart is built on the raw Gram and the activation chart on the
+trait-centred one, which looks like an asymmetry. It is not: rebuilding the
+weight chart on the double-centred weight Gram reproduces the column-centred raw
+chart to machine precision (max absolute difference 1.1e-15), and gives
+Procrustes R^2 0.7387431438763886 against 0.7387431438763885 - the same number
+(<code>#windows.resp.procrustes_r2_fa_centred_weights</code>).</p>
+<p>The five factor directions are <em>not</em> equally oblique in the two spaces. The two
+files store these cosines rounded to four places. In weight space the two
+strongly oblique pairs are Warmth against Timidity at <strong>-0.6661</strong> and
+Competence against Arousal at <strong>-0.728</strong>
+(<code>#windows.resp.weight_factor_cosines</code>); in activations the same two are
+<strong>-0.7965</strong> and <strong>-0.6409</strong> (<code>#windows.resp.activation_image_cosines</code>), and
+Competence against Timidity moves from -0.0271 to <strong>+0.3934</strong>. The
+chart is legitimate in both spaces but the oblique structure is not identical,
+which is one reason the Procrustes fit is 0.7387431438763885 rather than higher.</p>
+<p>The chart also sees more of an activation persona vector than of an adapter: a
+mean fraction 0.7544359083812503 of a persona vector's norm lies in the
+five-dimensional span against 0.5784887830866848 of an adapter's (<code>#windows.resp.activation_chart_frac_of_norm_mean</code>,
+<code>#windows.resp.weight_chart_frac_of_norm_mean</code>). On the user-turn (prompt) window
+the same comparison is Procrustes R^2 0.5902819670409757 for the factor chart
+against 0.2225023263472986 for the PC chart, and the chart share falls to
+0.5724618798229619 of a persona vector's norm (<code>#windows.prompt.procrustes_r2_fa</code>,
+<code>qwen35/analysis/actspace_geometry.json#windows.prompt.primary.procrustes_r2</code>,
+<code>#windows.prompt.activation_chart_frac_of_norm_mean</code>).</p>
+<h2 id="what-this-does-and-does-not-say">What this does and does not say</h2>
+<p>It says the arrangement of the 134 traits is not an artefact of LoRA, of the
+optimiser, or of the shared initialisation: the same 134 documents, used only as
+prompts, reproduce most of it. It does <strong>not</strong> say the two spaces are the same
+space, that the correspondence would survive a different base model, or that the
+top-5 subspaces coincide beyond what Procrustes R^2 0.535 states. See
+<a class="wl" href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a>.</p>
+<h2 id="trained-back-into-the-model">Trained back into the model</h2>
+<p><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a> (2026-09-10) takes these persona vectors as <em>targets</em>: thirteen
+rank-64 LoRAs were trained with SliderSpace's cosine objective to produce a
+specified layer-16 shift. On held-out prompts they reach cosine <code>+0.7664</code> to
+<code>+0.9398</code> with their own target, where the trait's own stage-one adapter reaches
+<code>+0.1232</code> to <code>+0.6326</code> measured the same way
+(<code>qwen35/analysis/persona_sliders.json#activation</code>). The hole's coefficients,
+trained rather than transplanted, still do not separate from their shuffled
+controls.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/ACTSPACE_RESULTS.md</code></li><li><code>qwen35/analyse_actspace.py</code></li><li><code>qwen35/analysis/actspace_geometry.json#windows.resp.primary</code></li><li><code>qwen35/analysis/actspace_geometry.json#windows.prompt.primary</code></li><li><code>qwen35/results/decomposition_actspace_resp.json</code></li><li><code>qwen35/phase10_runs/decompose_actspace_resp.log</code></li><li><code>qwen35/results/decomposition.json#test1b</code></li><li><code>qwen35/analysis/alien.json#alien_k5</code></li><li><code>qwen35/blog_page/index.html</code></li><li><code>qwen35/analyse_actspace_fa.py</code></li><li><code>qwen35/analysis/actspace_geometry_fa.json#windows.resp</code></li><li><code>qwen35/analysis/actspace_geometry_fa.json#windows.prompt</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/analysis/persona_sliders.json#activation</code></li></ul><h2>Linked from</h2><ul><li><a href="actspace-adapters.html">What the adapters do to activations</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

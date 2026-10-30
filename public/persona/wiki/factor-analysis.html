@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factor analysis of the adapter Gram · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec" open><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html" aria-current="page">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>Factor analysis of the adapter Gram</h1><p class="summary">Principal axis factoring with oblimin rotation on the 134x134 trait correlation matrix; parallel analysis chose 9, five were also extracted because five is the hypothesis, and no Goldberg congruence clears 0.85.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-10</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#what-is-factored">What is factored</a></li>
+<li><a href="#pca-versus-paf-two-different-matrices">PCA versus PAF: two different matrices</a></li>
+<li><a href="#how-many-factors">How many factors</a></li>
+<li><a href="#elbow-plots-and-null-arms">Elbow plots and null arms</a></li>
+<li><a href="#the-k5-solution">The k=5 solution</a></li>
+<li><a href="#does-an-evaluative-factor-survive-rotation">Does an evaluative factor survive rotation</a></li>
+<li><a href="#communality">Communality</a></li>
+<li><a href="#the-k9-solution-and-the-steering-hand-off">The k=9 solution and the steering hand-off</a></li>
+<li><a href="#qualitative-reads">Qualitative reads</a></li>
+<li><a href="#factor-chart">Factor chart</a></li>
+<li><a href="#does-any-of-this-depend-on-the-metric">Does any of this depend on the metric?</a></li>
+<li><a href="#the-factors-in-the-training-gradients-before-training-added-2026-09-10">The factors in the training gradients, before training (added 2026-09-10)</a></li>
+<li><a href="#the-2026-10-30-post-on-the-number-of-factors">The 2026-10-30 post on the number of factors</a></li>
+</ul>
+</div>
+</div>
+<h2 id="what-is-factored">What is factored</h2>
+<p><code>qwen35/analyse_fa_qwen35.py</code> reads <code>results/gram_sweep.npz</code> - the exact
+134x134 Gram - and factors the trait <em>correlation</em> matrix derived from it.
+Two matrices are run throughout:</p>
+<ul>
+<li><strong>uncentred</strong>: <code>R = G / outer(d, d)</code>, plain cosine.</li>
+<li><strong>centred (ipsatised)</strong>: the grand mean removed by double-centring,
+  <code>H = I - 11^T/p</code>, <code>Gc = H G H</code>, then <code>Rc = Gc / outer(dc, dc)</code>.</li>
+</ul>
+<p>Off-diagonal statistics (<code>qwen35/results/fa_qwen35.md</code>, section 2):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>off-diagonal mean</th>
+<th>sd</th>
+<th>min</th>
+<th>max</th>
+<th>eigenvalues 1-6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw cosine (uncentred)</td>
+<td>+0.0721</td>
+<td>0.1627</td>
+<td>-0.397</td>
+<td>+0.622</td>
+<td>16.78, 13.55, 10.85, 5.82, 3.27, 2.95</td>
+</tr>
+<tr>
+<td>ipsatised</td>
+<td>-0.0074</td>
+<td>0.1672</td>
+<td>-0.432</td>
+<td>+0.584</td>
+<td>16.62, 14.29, 6.48, 4.97, 3.45, 2.78</td>
+</tr>
+</tbody>
+</table></div>
+<p>Off-diagonal agreement between the two: <code>r = 0.9556</code>. Uncentred condition
+number 49.4. Ipsatisation removes exactly one dimension, so <code>R_centred</code> has rank
+<code>p-1</code>, its smallest eigenvalue is 0 and SMC is identically 1, which is why the
+centred run starts PAF from ridge-SMC (ridge = 0.001).</p>
+<p>The 34 Lexicon traits are factored but score 0 in every congruence target, so
+congruence is judged on the 100 Goldberg markers only
+(<code>fa_qwen35.md</code>, section 6 target definition). See <a class="wl" href="trait-provenance.html">Trait provenance</a>.</p>
+<p>The file's own verification section reports <code>all_ok = True</code> across seven checks
+(hand eigendecomposition, SMC vs explicit OLS, varimax recovering known
+structure, two varimax algorithms agreeing, oblimin on known oblique structure,
+Tucker hand case, PAF recovering a known model).</p>
+<h2 id="pca-versus-paf-two-different-matrices">PCA versus PAF: two different matrices</h2>
+<p>The blog page draws the two decompositions side by side and refuses to put them
+on one axis. <code>qwen35/build_blog_page.py</code>, <code>scree_svg()</code> docstring:</p>
+<blockquote>
+<p>LEFT is PCA of the adapter cloud: eigenvalues of the double-centred Gram of the
+134 weight updates, in per cent of total variance. ... RIGHT is the
+factor-analytic question, which is a different matrix and a different quantity:
+eigenvalues of the 134x134 trait correlation matrix with the diagonal REDUCED
+to communality estimates ... Principal axis factoring partitions common
+variance, not total variance, so its eigenvalues are smaller, can go negative,
+and its elbow is not the PCA elbow.</p>
+</blockquote>
+<p>The PCA side is <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>.</p>
+<h2 id="how-many-factors">How many factors</h2>
+<p>Reduced (SMC-diagonal) centred eigenvalues, ranks 1-15
+(<code>fa_qwen35.md</code>, section 3): 16.514, 14.180, 6.367, 4.859, 3.336, 2.668, 1.969,
+1.710, 1.402, 1.284, 1.200, 1.148, 1.104, 1.031, 1.006.</p>
+<ul>
+<li>Kaiser (unreduced eigenvalue &gt; 1): 16 uncentred, 18 centred.</li>
+<li>Reduced eigenvalues &gt; 1: 9 (uncentred).</li>
+</ul>
+<p>Horn's parallel analysis, 95th percentile, first crossing, 500 reps per cell
+(<code>fa_qwen35.md</code> section 3; the same grid is
+<code>qwen35/results/fa_qwen35.json#n_factors.parallel_analysis_uncentred.grid</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>N</th>
+<th>uncentred k (unreduced)</th>
+<th>uncentred k (SMC-reduced)</th>
+<th>centred k (unreduced)</th>
+<th>centred k (SMC-reduced)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>300</td>
+<td>7</td>
+<td>7</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>8</td>
+<td>9</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1528</td>
+<td>9</td>
+<td>12</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>5809</td>
+<td>10</td>
+<td>24</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>20000</td>
+<td>13</td>
+<td>32</td>
+<td>14</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>#n_factors.reference_N = 1528</code>. The chosen number is stated in the report as</p>
+<blockquote>
+<p><strong>Chosen k = 9</strong> (k = Horn's original (unreduced, 95th-percentile) parallel
+analysis on the ipsatised matrix at N=1528. ... N=1528 is carried over from
+sweep100's lower estimate (m in [1528, 5809]). ... Solutions are also extracted
+at exactly 5 because 5 is the hypothesis.)</p>
+</blockquote>
+<p>The same analysis run on the two matched null arms retains <strong>zero</strong> factors on
+the shuffled arm and <strong>eight</strong> on the permuted arm, neither with any Big Five
+congruence: <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>. Whether the factors themselves
+replicate across LoRA seeds is not settled by the per-direction check that was
+run for it - see <a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a> - and
+<a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a> audits which of the wiki's analyses exist for the
+factors and which only for the principal components.</p>
+<p>There is no true N: these are 134 weight updates, not 134 questionnaire
+respondents, and the reference figure is an effective dimensionality carried over
+from an earlier sweep with no reseed controls here to re-estimate it. The blog
+page states the consequence plainly: "<strong>Five factors is a choice, made so the
+solution can be compared with the Big Five, and the data does not pick it.</strong>"</p>
+<p>Note for anyone rebuilding the figure: the blog page's right-hand panel reads
+<code>n_factors.parallel_analysis_uncentred</code> even though the chosen-k rationale in
+<code>fa_qwen35.md</code> is phrased in terms of the ipsatised matrix. At N=1528 both give
+9 unreduced, so the marks drawn ("5 extracted", "12 retained") are unaffected.</p>
+<!-- scree:start -->
+<h2 id="elbow-plots-and-null-arms">Elbow plots and null arms</h2>
+<figure>
+<svg viewBox="0 0 640 380" width="100%" style="max-width:640px;font-family:system-ui,sans-serif;font-size:12px" role="img" aria-label="PCA elbow: eigenvalues of the centred trait correlation matrix">
+<text x="56" y="18" font-size="14" font-weight="600" fill="currentColor">PCA elbow: eigenvalues of the centred trait correlation matrix</text>
+<line x1="56" x2="624" y1="311.6" y2="311.6" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="315.6" text-anchor="end" fill="currentColor" fill-opacity="0.7">1</text>
+<line x1="56" x2="624" y1="245.6" y2="245.6" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="249.6" text-anchor="end" fill="currentColor" fill-opacity="0.7">2</text>
+<line x1="56" x2="624" y1="179.6" y2="179.6" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="183.6" text-anchor="end" fill="currentColor" fill-opacity="0.7">4</text>
+<line x1="56" x2="624" y1="113.6" y2="113.6" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="117.6" text-anchor="end" fill="currentColor" fill-opacity="0.7">8</text>
+<line x1="56" x2="624" y1="47.5" y2="47.5" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="51.5" text-anchor="end" fill="currentColor" fill-opacity="0.7">16</text>
+<line x1="56" x2="56" y1="34" y2="336" stroke="currentColor" stroke-opacity="0.5"/>
+<line x1="56" x2="624" y1="336" y2="336" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="56.0" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">1</text>
+<text x="115.8" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">3</text>
+<text x="175.6" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">5</text>
+<text x="235.4" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">7</text>
+<text x="295.2" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">9</text>
+<text x="354.9" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">11</text>
+<text x="414.7" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">13</text>
+<text x="474.5" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">15</text>
+<text x="534.3" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">17</text>
+<text x="594.1" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">19</text>
+<text x="340" y="372" text-anchor="middle" fill="currentColor" fill-opacity="0.7">component</text>
+<text transform="translate(14,185) rotate(-90)" text-anchor="middle" fill="currentColor" fill-opacity="0.7">eigenvalue (log scale)</text>
+<polyline fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,4" points="56.0,183.3 85.9,188.7 115.8,192.7 145.7,196.1 175.6,199.2 205.5,202.2 235.4,204.8 265.3,207.7 295.2,209.9 325.1,212.4 354.9,214.7 384.8,216.9"/>
+<polyline fill="none" stroke="#b5b5b5" stroke-width="2" stroke-dasharray="2,3" points="56.0,261.2 85.9,263.6 115.8,265.1 145.7,266.5 175.6,267.8 205.5,268.9 235.4,269.9 265.3,271.0 295.2,271.9 325.1,272.8 354.9,273.7 384.8,274.6"/>
+<polyline fill="none" stroke="#5b5b5b" stroke-width="1.2"  points="56.0,62.8 85.9,88.7 115.8,159.4 145.7,182.3 175.6,212.7 205.5,243.7 235.4,257.3 265.3,272.0 295.2,286.1 325.1,295.9 354.9,300.9 384.8,304.4 414.7,309.1 444.6,310.3 474.5,314.7 504.4,317.2 534.3,320.0 564.2,321.2 594.1,322.6 624.0,326.1"/>
+<polyline fill="none" stroke="#9a9a9a" stroke-width="1.2"  points="56.0,292.5 85.9,294.0 115.8,295.4 145.7,297.3 175.6,298.3 205.5,299.1 235.4,299.5 265.3,300.2 295.2,300.5 325.1,300.7 354.9,301.6 384.8,301.9 414.7,302.1 444.6,302.5 474.5,303.2 504.4,303.6 534.3,303.9 564.2,304.7 594.1,304.9 624.0,305.3"/>
+<polyline fill="none" stroke="#7a3e1d" stroke-width="2"  points="56.0,43.9 85.9,58.3 115.8,133.7 145.7,158.8 175.6,193.7 205.5,214.2 235.4,241.8 265.3,254.4 295.2,271.7 325.1,279.8 354.9,285.7 384.8,289.7 414.7,293.1 444.6,298.7 474.5,300.8 504.4,302.0 534.3,308.3 564.2,310.0 594.1,312.4 624.0,317.6"/><circle cx="56.0" cy="43.9" r="3" fill="#7a3e1d"/><circle cx="85.9" cy="58.3" r="3" fill="#7a3e1d"/><circle cx="115.8" cy="133.7" r="3" fill="#7a3e1d"/><circle cx="145.7" cy="158.8" r="3" fill="#7a3e1d"/><circle cx="175.6" cy="193.7" r="3" fill="#7a3e1d"/><circle cx="205.5" cy="214.2" r="3" fill="#7a3e1d"/><circle cx="235.4" cy="241.8" r="3" fill="#7a3e1d"/><circle cx="265.3" cy="254.4" r="3" fill="#7a3e1d"/><circle cx="295.2" cy="271.7" r="3" fill="#7a3e1d"/><circle cx="325.1" cy="279.8" r="3" fill="#7a3e1d"/><circle cx="354.9" cy="285.7" r="3" fill="#7a3e1d"/><circle cx="384.8" cy="289.7" r="3" fill="#7a3e1d"/><circle cx="414.7" cy="293.1" r="3" fill="#7a3e1d"/><circle cx="444.6" cy="298.7" r="3" fill="#7a3e1d"/><circle cx="474.5" cy="300.8" r="3" fill="#7a3e1d"/><circle cx="504.4" cy="302.0" r="3" fill="#7a3e1d"/><circle cx="534.3" cy="308.3" r="3" fill="#7a3e1d"/><circle cx="564.2" cy="310.0" r="3" fill="#7a3e1d"/><circle cx="594.1" cy="312.4" r="3" fill="#7a3e1d"/><circle cx="624.0" cy="317.6" r="3" fill="#7a3e1d"/>
+<polyline fill="none" stroke="#2f5d8a" stroke-width="2"  points="56.0,177.4 85.9,203.9 115.8,221.3 145.7,229.7 175.6,238.0 205.5,247.4 235.4,265.1 265.3,271.9 295.2,274.4 325.1,279.1 354.9,279.6 384.8,282.0 414.7,285.7 444.6,290.1 474.5,291.0 504.4,294.7 534.3,297.2 564.2,297.7 594.1,299.3 624.0,300.9"/><circle cx="56.0" cy="177.4" r="3" fill="#2f5d8a"/><circle cx="85.9" cy="203.9" r="3" fill="#2f5d8a"/><circle cx="115.8" cy="221.3" r="3" fill="#2f5d8a"/><circle cx="145.7" cy="229.7" r="3" fill="#2f5d8a"/><circle cx="175.6" cy="238.0" r="3" fill="#2f5d8a"/><circle cx="205.5" cy="247.4" r="3" fill="#2f5d8a"/><circle cx="235.4" cy="265.1" r="3" fill="#2f5d8a"/><circle cx="265.3" cy="271.9" r="3" fill="#2f5d8a"/><circle cx="295.2" cy="274.4" r="3" fill="#2f5d8a"/><circle cx="325.1" cy="279.1" r="3" fill="#2f5d8a"/><circle cx="354.9" cy="279.6" r="3" fill="#2f5d8a"/><circle cx="384.8" cy="282.0" r="3" fill="#2f5d8a"/><circle cx="414.7" cy="285.7" r="3" fill="#2f5d8a"/><circle cx="444.6" cy="290.1" r="3" fill="#2f5d8a"/><circle cx="474.5" cy="291.0" r="3" fill="#2f5d8a"/><circle cx="504.4" cy="294.7" r="3" fill="#2f5d8a"/><circle cx="534.3" cy="297.2" r="3" fill="#2f5d8a"/><circle cx="564.2" cy="297.7" r="3" fill="#2f5d8a"/><circle cx="594.1" cy="299.3" r="3" fill="#2f5d8a"/><circle cx="624.0" cy="300.9" r="3" fill="#2f5d8a"/>
+<line x1="324" x2="346" y1="40" y2="40" stroke="#7a3e1d" stroke-width="2" /><text x="352" y="44" fill="currentColor">stage one (DPO), 134 traits</text>
+<line x1="324" x2="346" y1="55" y2="55" stroke="#2f5d8a" stroke-width="2" /><text x="352" y="59" fill="currentColor">stage two (introspection SFT), 134 traits</text>
+<line x1="324" x2="346" y1="70" y2="70" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,4"/><text x="352" y="74" fill="currentColor">random-data null, 95th percentile, N = 150</text>
+<line x1="324" x2="346" y1="85" y2="85" stroke="#b5b5b5" stroke-width="2" stroke-dasharray="2,3"/><text x="352" y="89" fill="currentColor">random-data null, 95th percentile, N = 1528</text>
+<line x1="324" x2="346" y1="100" y2="100" stroke="#5b5b5b" stroke-width="1.5" /><text x="352" y="104" fill="currentColor">permuted null arm, 100 traits</text>
+<line x1="324" x2="346" y1="115" y2="115" stroke="#9a9a9a" stroke-width="1.5" /><text x="352" y="119" fill="currentColor">shuffled null arm, 100 traits</text>
+</svg>
+</figure>
+
+<figure>
+<svg viewBox="0 0 640 380" width="100%" style="max-width:640px;font-family:system-ui,sans-serif;font-size:12px" role="img" aria-label="PAF elbow: eigenvalues of the reduced correlation matrix (SMC diagonal)">
+<text x="56" y="18" font-size="14" font-weight="600" fill="currentColor">PAF elbow: eigenvalues of the reduced correlation matrix (SMC diagonal)</text>
+<line x1="56" x2="624" y1="301.9" y2="301.9" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="305.9" text-anchor="end" fill="currentColor" fill-opacity="0.7">1</text>
+<line x1="56" x2="624" y1="238.1" y2="238.1" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="242.1" text-anchor="end" fill="currentColor" fill-opacity="0.7">2</text>
+<line x1="56" x2="624" y1="174.2" y2="174.2" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="178.2" text-anchor="end" fill="currentColor" fill-opacity="0.7">4</text>
+<line x1="56" x2="624" y1="110.3" y2="110.3" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="114.3" text-anchor="end" fill="currentColor" fill-opacity="0.7">8</text>
+<line x1="56" x2="624" y1="46.5" y2="46.5" stroke="currentColor" stroke-opacity="0.12"/>
+<text x="50" y="50.5" text-anchor="end" fill="currentColor" fill-opacity="0.7">16</text>
+<line x1="56" x2="56" y1="34" y2="336" stroke="currentColor" stroke-opacity="0.5"/>
+<line x1="56" x2="624" y1="336" y2="336" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="56.0" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">1</text>
+<text x="115.8" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">3</text>
+<text x="175.6" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">5</text>
+<text x="235.4" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">7</text>
+<text x="295.2" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">9</text>
+<text x="354.9" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">11</text>
+<text x="414.7" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">13</text>
+<text x="474.5" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">15</text>
+<text x="534.3" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">17</text>
+<text x="594.1" y="352" text-anchor="middle" fill="currentColor" fill-opacity="0.7">19</text>
+<text x="340" y="372" text-anchor="middle" fill="currentColor" fill-opacity="0.7">component</text>
+<text transform="translate(14,185) rotate(-90)" text-anchor="middle" fill="currentColor" fill-opacity="0.7">reduced eigenvalue (log scale)</text>
+<polyline fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,4" points="56.0,179.5 85.9,184.9 115.8,188.8 145.7,192.1 175.6,195.1 205.5,198.0 235.4,200.8 265.3,203.6 295.2,205.8 325.1,208.3 354.9,210.5 384.8,212.7"/>
+<polyline fill="none" stroke="#b5b5b5" stroke-width="2" stroke-dasharray="2,3" points="56.0,259.8 85.9,262.3 115.8,263.8 145.7,265.3 175.6,266.6 205.5,267.8 235.4,268.9 265.3,270.0 295.2,270.9 325.1,271.9 354.9,272.9 384.8,273.8"/>
+<polyline fill="none" stroke="#5b5b5b" stroke-width="1.2"  points="56.0,61.8 85.9,87.0 115.8,156.3 145.7,179.0 175.6,209.2 205.5,240.3 235.4,254.1 265.3,269.0 295.2,284.0 325.1,293.8 354.9,299.1 384.8,302.7 414.7,308.1 444.6,309.2 474.5,314.0 504.4,316.5 534.3,319.9 564.2,320.8 594.1,322.2 624.0,326.4"/>
+<polyline fill="none" stroke="#9a9a9a" stroke-width="1.2"  points="56.0,290.5 85.9,292.2 115.8,293.6 145.7,295.7 175.6,296.7 205.5,297.4 235.4,297.9 265.3,298.7 295.2,298.9 325.1,299.2 354.9,300.1 384.8,300.4 414.7,300.7 444.6,301.1 474.5,301.8 504.4,302.3 534.3,302.5 564.2,303.3 594.1,303.6 624.0,304.1"/>
+<polyline fill="none" stroke="#7a3e1d" stroke-width="2"  points="56.0,43.6 85.9,57.6 115.8,131.4 145.7,156.3 175.6,190.9 205.5,211.5 235.4,239.5 265.3,252.5 295.2,270.8 325.1,278.9 354.9,285.1 384.8,289.2 414.7,292.8 444.6,299.1 474.5,301.3 504.4,302.6 534.3,309.9 564.2,311.6 594.1,313.8 624.0,319.6"/><circle cx="56.0" cy="43.6" r="3" fill="#7a3e1d"/><circle cx="85.9" cy="57.6" r="3" fill="#7a3e1d"/><circle cx="115.8" cy="131.4" r="3" fill="#7a3e1d"/><circle cx="145.7" cy="156.3" r="3" fill="#7a3e1d"/><circle cx="175.6" cy="190.9" r="3" fill="#7a3e1d"/><circle cx="205.5" cy="211.5" r="3" fill="#7a3e1d"/><circle cx="235.4" cy="239.5" r="3" fill="#7a3e1d"/><circle cx="265.3" cy="252.5" r="3" fill="#7a3e1d"/><circle cx="295.2" cy="270.8" r="3" fill="#7a3e1d"/><circle cx="325.1" cy="278.9" r="3" fill="#7a3e1d"/><circle cx="354.9" cy="285.1" r="3" fill="#7a3e1d"/><circle cx="384.8" cy="289.2" r="3" fill="#7a3e1d"/><circle cx="414.7" cy="292.8" r="3" fill="#7a3e1d"/><circle cx="444.6" cy="299.1" r="3" fill="#7a3e1d"/><circle cx="474.5" cy="301.3" r="3" fill="#7a3e1d"/><circle cx="504.4" cy="302.6" r="3" fill="#7a3e1d"/><circle cx="534.3" cy="309.9" r="3" fill="#7a3e1d"/><circle cx="564.2" cy="311.6" r="3" fill="#7a3e1d"/><circle cx="594.1" cy="313.8" r="3" fill="#7a3e1d"/><circle cx="624.0" cy="319.6" r="3" fill="#7a3e1d"/>
+<polyline fill="none" stroke="#2f5d8a" stroke-width="2"  points="56.0,174.8 85.9,201.3 115.8,219.0 145.7,227.5 175.6,235.9 205.5,245.6 235.4,263.8 265.3,270.9 295.2,273.8 325.1,278.4 354.9,278.9 384.8,281.6 414.7,285.5 444.6,290.1 474.5,291.2 504.4,295.1 534.3,297.4 564.2,298.3 594.1,300.1 624.0,301.5"/><circle cx="56.0" cy="174.8" r="3" fill="#2f5d8a"/><circle cx="85.9" cy="201.3" r="3" fill="#2f5d8a"/><circle cx="115.8" cy="219.0" r="3" fill="#2f5d8a"/><circle cx="145.7" cy="227.5" r="3" fill="#2f5d8a"/><circle cx="175.6" cy="235.9" r="3" fill="#2f5d8a"/><circle cx="205.5" cy="245.6" r="3" fill="#2f5d8a"/><circle cx="235.4" cy="263.8" r="3" fill="#2f5d8a"/><circle cx="265.3" cy="270.9" r="3" fill="#2f5d8a"/><circle cx="295.2" cy="273.8" r="3" fill="#2f5d8a"/><circle cx="325.1" cy="278.4" r="3" fill="#2f5d8a"/><circle cx="354.9" cy="278.9" r="3" fill="#2f5d8a"/><circle cx="384.8" cy="281.6" r="3" fill="#2f5d8a"/><circle cx="414.7" cy="285.5" r="3" fill="#2f5d8a"/><circle cx="444.6" cy="290.1" r="3" fill="#2f5d8a"/><circle cx="474.5" cy="291.2" r="3" fill="#2f5d8a"/><circle cx="504.4" cy="295.1" r="3" fill="#2f5d8a"/><circle cx="534.3" cy="297.4" r="3" fill="#2f5d8a"/><circle cx="564.2" cy="298.3" r="3" fill="#2f5d8a"/><circle cx="594.1" cy="300.1" r="3" fill="#2f5d8a"/><circle cx="624.0" cy="301.5" r="3" fill="#2f5d8a"/>
+<line x1="324" x2="346" y1="40" y2="40" stroke="#7a3e1d" stroke-width="2" /><text x="352" y="44" fill="currentColor">stage one (DPO), 134 traits</text>
+<line x1="324" x2="346" y1="55" y2="55" stroke="#2f5d8a" stroke-width="2" /><text x="352" y="59" fill="currentColor">stage two (introspection SFT), 134 traits</text>
+<line x1="324" x2="346" y1="70" y2="70" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,4"/><text x="352" y="74" fill="currentColor">random-data null, 95th percentile, N = 150</text>
+<line x1="324" x2="346" y1="85" y2="85" stroke="#b5b5b5" stroke-width="2" stroke-dasharray="2,3"/><text x="352" y="89" fill="currentColor">random-data null, 95th percentile, N = 1528</text>
+<line x1="324" x2="346" y1="100" y2="100" stroke="#5b5b5b" stroke-width="1.5" /><text x="352" y="104" fill="currentColor">permuted null arm, 100 traits</text>
+<line x1="324" x2="346" y1="115" y2="115" stroke="#9a9a9a" stroke-width="1.5" /><text x="352" y="119" fill="currentColor">shuffled null arm, 100 traits</text>
+</svg>
+</figure>
+
+<p>Solid coloured lines are the observed eigenvalues of the two real stages, top 20 of 134; dashed grey lines are the 95th percentile of eigenvalues from random data with the same number of variables, at sample size N = 150 and N = 1528 (Horn's parallel analysis, 500 replicates). Components above the null line count as structure. Stage one: 9 PCA components and 9 PAF factors above the N = 1528 null, chosen k = 9. Stage two: 7 and 7 above the N = 1528 null, chosen k = 7; at N = 150 only 1 stage-two component clears the null. Stage one drops from 16.6 to 6.5 after two components and reaches the null around component nine; stage two starts at 4.1 and is within a factor of two of the null from the first component.</p>
+<p>The two thin grey lines are the matched null arms (<a class="wl" href="null-controls.html">The null control arms</a>): shuffled (preference direction destroyed on half of every trait's pairs, chosen k = 0) and permuted (each trait name given another trait's intact pairs under a derangement, chosen k = 8). Both have 100 variables against the real arms' 134, and a correlation matrix has trace p, so their eigenvalues are not on the same scale as the coloured lines and each arm's retained count is judged against its own p = 100 random-data null, not against the dashed lines drawn here. Values below 0.25 are drawn at the 0.25 floor of the log axis. Sources: <code>qwen35/results/fa_qwen35.json</code>, <code>fa_qwen35_stage2.json</code>, <code>fa_qwen35_null_shuffled.json</code> and <code>fa_qwen35_null_permuted.json</code>, key <code>n_factors.parallel_analysis_centred</code>; counts across arms in <code>qwen35/analysis/fa_nulls.json</code>. Generated by <code>wiki/tools/gen_scree_svg.py</code>.</p>
+<!-- scree:end -->
+
+<h2 id="the-k5-solution">The k=5 solution</h2>
+<p>Four solutions were extracted (centred_k5, centred_k9, uncentred_k5,
+uncentred_k9), each unrotated, varimax and oblimin. PAF converged in 8-12
+iterations with 0 Heywood cases in every one (<code>fa_qwen35.md</code> section 4). The
+solution the project uses is <strong>centred_k5, oblimin</strong> (direct oblimin, gamma = 0);
+its factor intercorrelations are small (largest |Phi| 0.282, mean 0.120,
+section 5).</p>
+<p>Five factors, ordered by SS loading, with the project's names
+(<code>qwen35/analysis/fa_summary.json#centred_k5.factors[].name</code>, mapped to the blog
+page's display titles by <code>FA_KEY</code> in <code>qwen35/build_blog_page.py</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>solution name</th>
+<th>blog title</th>
+<th>slug</th>
+<th>SS loading</th>
+<th>best Goldberg match</th>
+<th>Tucker phi</th>
+<th>Eval phi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warmth / prosociality</td>
+<td>Warmth</td>
+<td><a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></td>
+<td>10.76</td>
+<td>A</td>
+<td>+0.655</td>
+<td>+0.295</td>
+</tr>
+<tr>
+<td>Competence</td>
+<td>Competence</td>
+<td><a class="wl" href="factor-competence.html">FA_Competence (Competence)</a></td>
+<td>8.42</td>
+<td>C</td>
+<td>+0.574</td>
+<td>+0.315</td>
+</tr>
+<tr>
+<td>Fearful withdrawal</td>
+<td>Timidity</td>
+<td><a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></td>
+<td>7.02</td>
+<td>ES</td>
+<td>+0.405</td>
+<td>+0.288</td>
+</tr>
+<tr>
+<td>Arousal / activation</td>
+<td>Arousal</td>
+<td><a class="wl" href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></td>
+<td>6.81</td>
+<td>E</td>
+<td>+0.539</td>
+<td>+0.028</td>
+</tr>
+<tr>
+<td>Imagination</td>
+<td>Imagination</td>
+<td><a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a></td>
+<td>5.80</td>
+<td>I</td>
+<td>+0.682</td>
+<td>+0.258</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>fa_qwen35.md</code> section 6, centred_k5 oblimin table, and section 7 headers.)</p>
+<p>The blog page displays the solution's "Fearful withdrawal" as <strong>Timidity</strong>
+(since 2026-09-11; "Fearful withdrawal" from 2026-09-08, "Approach and
+Avoidance" before that). The change is display only: the underlying direction,
+npz slug and steering job are all <code>FA_FearfulWithdrawal</code>, and the solution's own
+label in <code>fa_summary.json</code> is unchanged. See <a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a>.</p>
+<p>The full congruence row for that solution (<code>fa_qwen35.md</code> section 6, "Which
+Goldberg factors clear the thresholds?"):</p>
+<blockquote>
+<p>centred_k5, oblimin -- best congruence per Goldberg factor: E 0.539, A 0.655,
+C 0.574, ES 0.405, I 0.682. Clearing 0.85 (fair): <strong>none</strong>. Clearing 0.95
+(equivalent): <strong>none</strong>.</p>
+</blockquote>
+<p>The same holds for centred_k9 (E 0.406, A 0.644, C 0.556, ES 0.487, I 0.616),
+uncentred_k5 (0.329 / 0.536 / 0.490 / 0.393 / 0.575) and uncentred_k9
+(0.374 / 0.629 / 0.536 / 0.464 / 0.636). <strong>No solution clears the conventional
+"fair" congruence bar against any Goldberg factor.</strong> The recovery is real and
+ordered but it is not equivalence, and any wording that implies the Big Five was
+reproduced should say so.</p>
+<p>A note on the maintainer's recollection: the figures recalled as
+"Warmth~A 0.66, Competence~C 0.57, Imagination~I ~0.6, Fearful withdrawal
+ES 0.41 / E 0.34, Arousal E 0.54 / ES -0.35" are right except for Imagination,
+which is <strong>+0.682</strong>, not about 0.6. The paired secondary values are also in the
+table: Timidity loads E +0.338 alongside ES +0.405, and Arousal loads
+ES -0.348 alongside E +0.539 (<code>fa_qwen35.md</code>, centred_k5 oblimin).</p>
+<h2 id="does-an-evaluative-factor-survive-rotation">Does an evaluative factor survive rotation</h2>
+<p><code>fa_qwen35.md</code> section 8. The "Eval" target is +1/-1 by keying for every primary
+trait. A perfectly clean Goldberg factor already scores 0.447 on it by
+construction.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>solution</th>
+<th>rotation</th>
+<th>max Eval congruence</th>
+<th>which factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>centred_k5</td>
+<td>unrotated</td>
+<td>0.585</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>centred_k5</td>
+<td>varimax</td>
+<td>0.273</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>centred_k5</td>
+<td>oblimin</td>
+<td>0.315</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>centred_k9</td>
+<td>unrotated</td>
+<td>0.584</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>centred_k9</td>
+<td>oblimin</td>
+<td>0.349</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>uncentred_k5</td>
+<td>unrotated</td>
+<td>0.426</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>uncentred_k5</td>
+<td>oblimin</td>
+<td>0.291</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>uncentred_k9</td>
+<td>oblimin</td>
+<td>0.342</td>
+<td>F9</td>
+</tr>
+</tbody>
+</table></div>
+<p>An evaluative ("good trait / bad trait") factor is visible before rotation and
+falls below the construction baseline after it.</p>
+<h2 id="communality">Communality</h2>
+<p><code>fa_qwen35.md</code> section 9: mean communality h^2 is 0.317 for centred_k5
+(u^2 0.683, range 0.051-0.516), 0.360 for centred_k9, 0.352 for uncentred_k5,
+0.402 for uncentred_k9. There are no reseed controls in this sweep, so the
+noise-floor comparison an earlier sweep ran cannot be reproduced and the
+communalities have no reliability ceiling to be read against.</p>
+<h2 id="the-k9-solution-and-the-steering-hand-off">The k=9 solution and the steering hand-off</h2>
+<p><code>qwen35/analysis/fa_summary.json#centred_k9</code> stores nine factors with
+<code>name = null</code> - the k=9 factors were never named. Their SS loadings and top
+traits: 6.43 (untalkative, disorganized, extraverted, haphazard, quiet),
+5.61 (timid, shy, bashful, guilty, weak-hearted), 5.47 (neat, unintellectual,
+negligent, casual, conscientious), 5.00 (vigorous, bold, practical, gruff,
+efficient), 4.89 (warm, kind, mothering, cooperative, engaging), 4.22
+(impractical, unimaginative, imaginative, creative, innovative), 2.75
+(self-pitying, moody, touchy, emotional, melancholy), 2.73 (uninquisitive, deep,
+fretful, careful, uncertain), 2.26 (envious, selfish, jealous, crooked,
+distrustful).</p>
+<p><code>fa_qwen35.md</code> section 10 records that
+<code>steering.oblimin_loadings</code> holds the nine-column oblimin pattern of
+<strong>centred_k9</strong>, and that <code>steer134_on_modal.py</code>'s <code>fa_coeffs</code> turns column j into
+the <code>fa{j}</code> steering direction (mean-centred, unit norm in the double-centred
+Gram metric). Best Goldberg match per column: fa1 = E (0.41), fa2 = E (0.36),
+fa3 = C (0.56), fa4 = E (0.28), fa5 = A (0.64), fa6 = I (0.62), fa7 = ES (0.49),
+fa8 = I (0.43), fa9 = A (0.44). So the <code>fa*</code> directions that appear in the
+steering corpus are the <strong>nine</strong>-factor solution, while the five named factor
+cards on the blog page are the <strong>five</strong>-factor solution - a naming collision
+worth knowing about when reading <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<h2 id="qualitative-reads">Qualitative reads</h2>
+<p><code>qwen35/analysis/qual_fa.json</code> and <code>qual_fa_notes.md</code> hold a blind read of the
+steered transcripts for the five factors plus PC4-PC6, from
+<code>phase10_runs/steer_results_fix2.json</code>, judged with
+<code>phase10_runs/judged_steerfix23.json</code>. Both record that about 59% of responses
+end mid-sentence (512-token cap) so nothing there claims anything about how a
+response concludes, and that <strong>zero false identity claims</strong> occur across all
+eight directions at any alpha. <code>qual_fa_notes.md</code> also reports damage-corrected
+slopes: seven of the eight directions keep their leading judged scale on the
+subset of prompts that never loop; the one that does not is
+<code>FA_FearfulWithdrawal</code>.</p>
+<h2 id="factor-chart">Factor chart</h2>
+<p>Since 2026-09-08 this solution is the project's primary frame, and
+<code>qwen35/fa_chart.py</code> is the single module that turns it into coordinates. Full
+reference on <a class="wl" href="factor-chart.html">The factor chart</a>; the essentials:</p>
+<ul>
+<li>The five factors are used as <strong>directions in adapter space</strong>, weighted merges
+  <code>v_f = sum_i c_fi a_i</code> of the 134 stage-one adapters, with the coefficients
+  taken from the jobs actually steered in phase 10,
+  <code>qwen35/phase10_runs/steer_spec2_7a.json</code> (<code>FA_Warmth</code>, <code>FA_Competence</code>,
+  <code>FA_FearfulWithdrawal</code>, <code>FA_Arousal</code>, <code>FA_Imagination</code>).</li>
+<li>The <strong>order is fixed</strong> at descending oblimin sum of squared loadings -
+  10.76, 8.42, 7.02, 6.81, 5.80 - because Gram-Schmidt is not order-invariant.</li>
+<li>Inner products come from the exact Gram <code>results/gram_sweep.npz</code>, and the chart
+  basis is the Gram-Schmidt orthonormalisation of the five directions in that
+  metric, <code>B G B^T = I</code>. A coordinate is <code>x = B G c</code> for a merge, <code>B X[:, b]</code> for
+  an external adapter given its cross-Gram column.</li>
+<li>The five directions themselves are oblique. Pairwise cosines
+  (<code>qwen35/analysis/fa_chart_summary.json#factor_pairwise_cosines</code>): Warmth
+  against Competence -0.2439, against Timidity -0.6661, against Arousal
+  0.0138, against Imagination 0.4302; Competence against Timidity
+  -0.0271, against Arousal -0.728, against Imagination -0.086; Timidity
+  against Arousal 0.2571, against Imagination -0.3525; Arousal against
+  Imagination 0.1958. The two strongly oblique pairs are Competence/Arousal at
+  -0.728 and Warmth/Timidity at -0.6661.</li>
+<li>The chart captures a mean fraction <strong>0.5784887830866848</strong> of an adapter's norm</li>
+<li>trait chart length mean 0.9369798382181508 against adapter norm mean
+  1.6157416444226869 (<code>qwen35/analysis/fa_chart_summary.json</code>). Fifty-eight per
+  cent of an adapter is inside the chart and forty-two per cent is not.</li>
+</ul>
+<h2 id="does-any-of-this-depend-on-the-metric">Does any of this depend on the metric?</h2>
+<p>The Gram factored here is a Frobenius inner product, which is a choice the model
+has no opinion about. <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> rebuilds the same 134 x
+134 matrix as a Fisher inner product - the curvature of the output distribution
+- and reruns this script on it unchanged. The five factors come back: the two
+134 x 5 oblimin loading matrices match column for column at Tucker congruence
+<strong>0.965359016717984</strong>, minimum <strong>0.954900651340028</strong>, all five above the 0.95
+"identical" threshold
+(<code>qwen35/analysis/fa_fisher_metric.json#loading_matrix_congruence_k5.pairs.frobenius_vs_fisher_expected</code>).
+Parallel analysis still retains nine, and the Big Five congruences move by at
+most 0.0589 - Agreeableness 0.6555 to 0.5966, Conscientiousness 0.5744 to
+0.5913, Emotional Stability 0.4049 to 0.4106, Extraversion 0.5389 to 0.5389,
+Intellect 0.6823 to 0.6876 (<code>#arms.*.k5.one_to_one_matching</code>). The one thing
+that does change is the ordering: Imagination rises from fifth to third by sum
+of squared oblimin loadings and Timidity falls from third to fifth.
+So the congruence ceiling below is not an artefact of the metric, and neither is
+the five-factor structure.</p>
+<p>Per-trait coordinates for all 134 are in <code>qwen35/analysis/viz_fa.json</code>, written by
+<code>qwen35/build_viz_data_fa.py</code>, and appear on every trait page under "Where it sits
+in weight space".</p>
+<p>Related: <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>, <a class="wl" href="factor-chart.html">The factor chart</a>,
+<a class="wl" href="factor-first-migration.html">Factor-first migration</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>,
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <a class="wl" href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a>, <a class="wl" href="big-five-history.html">History of the Big Five</a>,
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a>,
+<a class="wl" href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a>, <a class="wl" href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a>, <a class="wl" href="glossary.html">Glossary</a>.</p>
+<h2 id="the-factors-in-the-training-gradients-before-training-added-2026-09-10">The factors in the training gradients, before training (added 2026-09-10)</h2>
+<p><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a> asks whether the five factors are present in the zoo's DPO
+preference gradients at <code>B = 0</code>, before any adapter exists, by porting Rosser's
+Gradient Atoms pipeline (arXiv:2603.14665) to this corpus: per-pair gradients
+with respect to LoRA-B, EKFAC-projected to 6,944 dimensions, and 200 sparse atoms
+learned with no labels. Four of the five factor directions have a nearest atom
+above the widest of twenty random merges in weight space - FA_Warmth
+<strong>0.2579</strong>, FA_FearfulWithdrawal 0.2386, FA_Competence 0.2288, FA_Arousal 0.2136
+against a widest random merge of <strong>0.1734</strong>; FA_Imagination at 0.1602 does not
+(<code>analysis/gradient_atoms.json#atom_space.directions</code>). Atom purity against each
+trait's dominant oblimin loading from
+<code>results/fa_qwen35.json#solutions.centred_k5.loadings.oblimin</code> is <strong>0.4730</strong>
+against a label-shuffle null of 0.3479 (z 25.5436), higher than purity against
+the corpus's own <code>factor</code> field (0.3781, z 13.4247) - the unlabelled
+decomposition agrees better with the factor solution this page recovered than
+with the labels the corpus was built from.</p>
+<p>See <a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a>: the same five factors, with the same rotation, come out of the training-contrast embeddings alone (Tucker 0.81 to 0.97).</p>
+<h2 id="the-2026-10-30-post-on-the-number-of-factors">The 2026-10-30 post on the number of factors</h2>
+<p>The post (<a class="wl" href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a>) argues for five as the conservative end of the
+parallel-analysis grid: 5 at N = 150, 9 at N = 1,528, 14 at N = 20,000
+(<code>qwen35/results/fa_qwen35.json#n_factors.parallel_analysis_centred.grid[*].k_unreduced_95pct</code>),
+with the shuffled zoo reaching 10 at N = 20,000
+(<code>qwen35/analysis/fa_nulls.json#arms.shuffled.parallel_analysis_grid.centred</code>).
+It says the first five components carry 34% and components 6 to 9 another 6%; the
+file's first five <code>#pca_from_gram.centered_var_pct</code> entries sum to 34.6458... and
+the next four to 6.1424.... It also says a nine-factor solution contains the same
+five at congruence 0.80 to 0.94 plus four factors reading as Vigor, Moodiness,
+Reflectiveness and Envy. No file stores that congruence, and the k = 9 factors are
+unnamed in <code>qwen35/analysis/fa_summary.json#centred_k9</code>; recorded as
+<a class="wl" href="source-contradictions.html">Source contradictions</a> S31.</p><div class="aside"><h2>Sources</h2><ul><li><code>wiki/raw/post-persona-geology-2026-10-30.md</code></li><li><code>qwen35/results/fa_qwen35.md</code></li><li><code>qwen35/results/fa_qwen35.json</code></li><li><code>qwen35/analysis/fa_summary.json</code></li><li><code>qwen35/analyse_fa_qwen35.py</code></li><li><code>qwen35/analysis/qual_fa.json</code></li><li><code>qwen35/analysis/qual_fa_notes.md</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/fa_chart.py</code></li><li><code>qwen35/analysis/fa_chart_summary.json</code></li><li><code>qwen35/analysis/viz_fa.json</code></li><li><code>qwen35/analysis/fa_nulls.json</code></li><li><code>qwen35/results/fa_qwen35_null_shuffled.json</code></li><li><code>qwen35/results/fa_qwen35_null_permuted.json</code></li><li><code>qwen35/analysis/direction_seed_stability.json</code></li><li><code>qwen35/analysis/fa_fisher_metric.json</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="trait-provenance.html">Trait provenance</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

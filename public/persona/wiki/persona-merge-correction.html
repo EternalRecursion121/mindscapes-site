@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The persona merge and its correction · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec" open><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html" aria-current="page">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-zoo.html">Building the zoo</a></div><h1>The persona merge and its correction</h1><p class="summary">PEFT&#x27;s linear adapter combination sums LoRA factors, not deltas, so the published personas carry a cross term worth 0.795 to 0.823 of the merged delta&#x27;s Frobenius norm across all 134 traits; the project measured it and published an exact concatenation merge alongside.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-per-module-verification">The per-module verification</a></li>
+<li><a href="#across-all-134-traits">Across all 134 traits</a></li>
+<li><a href="#the-fix">The fix</a></li>
+<li><a href="#an-operational-note-worth-keeping">An operational note worth keeping</a></li>
+<li><a href="#addendum-2026-09-07-the-corrected-files-have-doubled-tensor-keys">Addendum 2026-09-07: the corrected files have doubled tensor keys</a></li>
+</ul>
+</div>
+</div>
+<p>Open Character Training's release step is</p>
+<pre><code class="language-python">add_weighted_adapter([&quot;dpo&quot;, &quot;sft&quot;], [1.0, 0.25], combination_type=&quot;linear&quot;)
+</code></pre>
+<p>and this project reproduced it faithfully (<a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>). PEFT's
+<code>"linear"</code> combination does <strong>not</strong> sum the two weight deltas. It splits each
+weight as a square root and sums the <em>factors</em>
+(<code>qwen35/fix_persona_merge.py</code>):</p>
+<pre><code>A_new = sum_i sqrt(w_i * s_i) * A_i          (s_i = alpha_i / r_i)
+B_new = sum_i sqrt(w_i * s_i) * B_i
+
+B_new A_new = w1 s1 B1A1 + w2 s2 B2A2 + sqrt(w1 s1 w2 s2) (B1A2 + B2A1)
+              \-------- what was intended --------/   \--- artifact ---/
+</code></pre>
+<p>The diagonal part is exactly right — DPO at its intended strength, SFT at 0.25.
+The cross term is not a scaling error: it multiplies one adapter's input
+projection by the other's output projection, and should not exist at all.</p>
+<p>The identity was published by Persona Cartography; <code>qwen35/paper_notes.md</code>
+section 2.6 quotes it, section 3.7 draws the consequence that "Both papers'
+released artefact is the DPO+SFT soup at [1.00, 0.25]... A DPO-only delta is a
+clean object; a soup is not", and <code>qwen35/build_blog_page.py</code> credits it
+explicitly. See <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p>
+<h2 id="the-per-module-verification">The per-module verification</h2>
+<p><code>qwen35/analysis/persona_merge_audit.json</code> is a six-module check on one trait
+(<code>bold</code>), reading the published persona adapter against a hand-computed merge:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>module</th>
+<th><code>rel_err_full</code></th>
+<th><code>cross_frac</code></th>
+<th><code>cos_A</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layers.0.linear_attn.in_proj_a</code></td>
+<td>6.107917310120694e-08</td>
+<td>0.7965247752743935</td>
+<td>0.9999999999999989</td>
+</tr>
+<tr>
+<td><code>layers.0.linear_attn.in_proj_b</code></td>
+<td>6.181305326872034e-08</td>
+<td>0.8046674034678147</td>
+<td>0.9999999999999988</td>
+</tr>
+<tr>
+<td><code>layers.0.linear_attn.in_proj_qkv</code></td>
+<td>6.179633976355665e-08</td>
+<td>0.8096407037934081</td>
+<td>0.9999999999999996</td>
+</tr>
+<tr>
+<td><code>layers.0.linear_attn.in_proj_z</code></td>
+<td>6.195705173669399e-08</td>
+<td>0.8091620570814912</td>
+<td>0.9999999999999993</td>
+</tr>
+<tr>
+<td><code>layers.0.linear_attn.out_proj</code></td>
+<td>6.221752902089905e-08</td>
+<td>0.7407041706459142</td>
+<td>0.9999999999999978</td>
+</tr>
+<tr>
+<td><code>layers.0.mlp.down_proj</code></td>
+<td>6.177052555568735e-08</td>
+<td>0.8125068800585423</td>
+<td>0.999999999999993</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>rel_err_full</code> at 6e-08 means the algebra above reproduces the published adapter
+exactly; <code>cross_frac</code> is the fraction of the merged delta's Frobenius norm
+carried by the cross term. <code>qwen35/fix_persona_merge.py</code> summarises: "Measured
+on <code>bold</code>, it is ~80% of the merged delta's Frobenius norm. Verified exactly
+(rel err 6e-08)."</p>
+<h2 id="across-all-134-traits">Across all 134 traits</h2>
+<p><code>qwen35/analysis/merge_audit.json</code> holds one record per trait, 134 in all, each
+over <code>n_modules</code> 248. Ranges across those 134 records:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>min</th>
+<th>max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cross_over_published</code></td>
+<td>0.7950591467005104</td>
+<td>0.8231274613336285</td>
+</tr>
+<tr>
+<td><code>intended_over_published</code></td>
+<td>0.567442253434316</td>
+<td>0.6063056111685373</td>
+</tr>
+<tr>
+<td><code>cos_published_intended</code></td>
+<td>0.5678568450615215</td>
+<td>0.6065319919666935</td>
+</tr>
+<tr>
+<td><code>identity_max_rel_err_per_module</code></td>
+<td>0.00038503441490792944</td>
+<td>0.000562724201365683</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read that as: the published "persona" adapter sits at <code>cos_published_intended</code>
+0.568 to 0.607 from the delta it was meant to be, with <code>cross_over_published</code>
+0.795 to 0.823 of its norm in a term that belongs to neither stage. (The four
+figures above are the minimum and maximum over the file's 134 records, read
+directly; no mean is quoted.)</p>
+<p>For <code>active</code>, the first record: <code>norm_persona_published</code> 3.857378544428259,
+<code>norm_intended</code> 2.2632373834201385, <code>norm_cross</code> 3.1237895663534077,
+<code>norm_dpo_term</code> 1.6049240148473576, <code>norm_sft_term</code> 1.5957936588708932.</p>
+<h2 id="the-fix">The fix</h2>
+<p>Concatenation is exact and needs no approximation, because the intended delta
+genuinely has rank at most 128:</p>
+<pre><code>A_new = [A1 ; A2]                    (128, d_in)
+B_new = [w1*s1*B1 , w2*s2*B2]        (d_out, 128)
+r_new = 128, alpha_new = 128  -&gt;  scaling 1.0
+
+B_new A_new = w1 s1 B1A1 + w2 s2 B2A2 = dW_dpo + 0.25 * dW_sft   exactly.
+</code></pre>
+<p>This is what <code>combination_type="cat"</code> does; the script builds it by hand so that
+the audit and the corrected adapter come out of one read of each file. The
+corrected adapters are published as the <code>persona_exact/</code> subfolder alongside the
+faithful <code>persona_merged/</code>; see <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>.</p>
+<h2 id="an-operational-note-worth-keeping">An operational note worth keeping</h2>
+<p><code>fix_persona_merge.py</code> runs CPU-only and its Modal app is deliberately <strong>not</strong>
+named <code>pc-qwen35-phase10-*</code>: the spend meter prices every container at the A100
+rate, so CPU containers counted that way "would fabricate spend and could
+hard-stop the real GPU work". See <span class="wl-broken" title="no page zoo-spend-ledger">zoo-spend-ledger</span>. It is driven by
+<code>/etc/systemd/system/zoo-fixmerge.service</code>, whose description is "Audit the OCT
+persona merge and publish exact (cross-term-free) personas".</p>
+<h2 id="addendum-2026-09-07-the-corrected-files-have-doubled-tensor-keys">Addendum 2026-09-07: the corrected files have doubled tensor keys</h2>
+<p>The exact personas written by <code>fix_persona_merge.py</code> carry the PEFT prefix twice (<code>base_model.model.base_model.model.model.layers...</code>), on the volume and in the public Hub folder <code>persona_exact/</code>. Loaded with PEFT they map no weights and do nothing. Details, evidence and the repair script are on <a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/fix_persona_merge.py</code></li><li><code>qwen35/analysis/persona_merge_audit.json</code></li><li><code>qwen35/analysis/merge_audit.json</code></li><li><code>qwen35/paper_notes.md</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>/etc/systemd/system/zoo-fixmerge.service</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

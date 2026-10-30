@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Superseded claims · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec" open><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html" aria-current="page">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-overview.html">Overview</a></div><h1>Superseded claims</h1><p class="summary">Every claim the project made and later reversed or corrected, dated, with the value as first stated, the value that replaced it, and the page that holds the current version; opens with the sentences on the live blog page that are wrong as printed.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-10-30</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#1-blog-page-statements-that-needed-changing-the-page-is-historical-since-2026-09-15">1. Blog page statements that needed changing (the page is historical since 2026-09-15)</a><ul>
+<li><a href="#1a-wrong-as-printed-change-the-sentence">1a. Wrong as printed - change the sentence</a></li>
+<li><a href="#1b-correct-but-needs-a-qualifying-clause">1b. Correct but needs a qualifying clause</a></li>
+<li><a href="#1c-printed-but-not-backed-by-a-file">1c. Printed but not backed by a file</a></li>
+<li><a href="#1d-published-hugging-face-cards-that-are-stale">1d. Published Hugging Face cards that are stale</a></li>
+</ul>
+</li>
+<li><a href="#2-zoo-construction">2. Zoo construction</a></li>
+<li><a href="#3-geometry">3. Geometry</a></li>
+<li><a href="#4-behaviour">4. Behaviour</a></li>
+<li><a href="#5-activation-space">5. Activation space</a></li>
+<li><a href="#6-literature-notes">6. Literature notes</a></li>
+<li><a href="#7-conversation-stated-numbers">7. Conversation-stated numbers</a></li>
+<li><a href="#8-pre-zoo-history">8. Pre-zoo history</a></li>
+<li><a href="#reading-page-predictions-corrected-by-running-the-experiment-2026-09-10">Reading-page predictions corrected by running the experiment (2026-09-10)</a></li>
+<li><a href="#numbers-corrected-by-re-deriving-them-from-the-per-item-source-2026-09-10">Numbers corrected by re-deriving them from the per-item source (2026-09-10)</a></li>
+<li><a href="#predictions-corrected-by-training-on-the-data-2026-09-10">Predictions corrected by training on the data (2026-09-10)</a></li>
+<li><a href="#explanations-corrected-by-removing-the-confound-2026-09-10">Explanations corrected by removing the confound (2026-09-10)</a></li>
+<li><a href="#display-names-changed-while-the-result-did-not-2026-09-11">Display names changed while the result did not (2026-09-11)</a></li>
+<li><a href="#reframings-between-the-2026-09-10-draft-and-the-2026-09-15-short-rewrite">Reframings between the 2026-09-10 draft and the 2026-09-15 short rewrite</a></li>
+<li><a href="#reframings-between-the-2026-09-15-short-draft-and-the-2026-10-30-post">Reframings between the 2026-09-15 short draft and the 2026-10-30 post</a></li>
+</ul>
+</div>
+</div>
+<p>This is the project's record of its own reversals: every claim that was stated
+and then corrected, withdrawn or replaced, across the whole project. Each entry
+gives the claim as first stated (value, where, when), what replaced it (value,
+where, when), and the wiki page that holds the current version.</p>
+<p>Two companion pages. <a class="wl" href="source-contradictions.html">Source contradictions</a> holds disagreements where
+<strong>neither</strong> side is known to supersede the other. <a class="wl" href="open-questions.html">Open questions</a> holds what
+is unconfirmed, never run, or still a decision. The geometry section keeps its
+own detailed record at <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>; section 3 below is a
+pointer list into it rather than a second copy.</p>
+<p>Two conventions. Numbers are quoted verbatim from the file that stores them, at
+that file's precision. Where a claim reversed more than once, every position is
+listed with its date, because a reader quoting "the project's position" must say
+which one.</p>
+<hr />
+<h2 id="1-blog-page-statements-that-needed-changing-the-page-is-historical-since-2026-09-15">1. Blog page statements that needed changing (the page is historical since 2026-09-15)</h2>
+<p><code>qwen35/blog_page/index.html</code>, built by <code>qwen35/build_blog_page.py</code>, was the
+authoritative current state of the results on 2026-09-07. From 2026-09-15 the
+current statement was <code>qwen35/POST_DRAFT.md</code> (<span class="wl-broken" title="no page post-draft">post-draft</span>) with the analysis
+files it cites, and since 2026-10-30 it is the post Persona Geology
+(<a class="wl" href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a>); the blog page is a historical built page. The items below
+are kept as the record; where the post draft fixed one, the note says so.
+L1: fixed, the draft says "the rejected side being a character at the opposite
+pole". L2 and L3: moot, the draft quotes the matched null file and the matched
+seed floor 0.018 with no angle. L4: the draft claims only adapters, factor
+adapters and stage-two transcripts on the Hub; the preference data is part of
+the planned results release (<a class="wl" href="code-and-data-map.html">Code and data map</a>). L7: fixed, Appendix A0
+states the 6/14 keying. L9 and L10: the draft quotes 0.9999992 for the
+finite-difference check and does not quote the sketch-validation figure. L13:
+the PC pages are no longer primary. They are separated by what a writer had to
+do about each.</p>
+<h3 id="1a-wrong-as-printed-change-the-sentence">1a. Wrong as printed - change the sentence</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>what the page says</th>
+<th>what the source says</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>"preference pairs where the chosen response is in character and the rejected one is <strong>the model's default</strong>" (<code>qwen35/build_blog_page.py</code> line 326)</td>
+<td><code>qwen35/gen_pairs.py</code> docstring and implementation: rejected is "reply by a character at the OPPOSITE pole of the same dimension", and explicitly "The rejected side is never an unconditioned/base response."</td>
+<td><a class="wl" href="dpo-pair-generation.html">DPO pair generation</a></td>
+</tr>
+<tr>
+<td>L2</td>
+<td>the real and permuted scree curves are "0.18 percentage points apart on average over the first twelve components"</td>
+<td>that is <code>qwen35/analysis/scree_null.json#perm_mean_abs_diff = 0.1798544716598768</code>, the <strong>superseded</strong> null file. The file the figure is drawn from, <code>qwen35/analysis/scree_null_matched.json#perm_mean_abs_diff</code>, is <strong>0.10336514494213549</strong>.</td>
+<td><a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></td>
+</tr>
+<tr>
+<td>L3</td>
+<td>the seed floor's angle, "89 degrees"</td>
+<td>computed from the stale <code>qwen35/analysis/pc_loadings.json#seed.same_trait_deg = 89.04958220635345</code>, which goes with the stale cosine <code>#seed.same_trait_cos = 0.01658715905967511</code>. The same page's prose already quotes the matched <strong>+0.01806</strong> (<code>qwen35/PHASE3_VERDICT.md</code> line 275, 2026-09-03 addendum). The angle was never recomputed.</td>
+<td><a class="wl" href="seed-floor.html">The seed floor</a></td>
+</tr>
+<tr>
+<td>L4</td>
+<td>"The 134 trait adapters and <strong>the preference data they were trained on</strong> are on Hugging Face"</td>
+<td>no uploader in the repository publishes <code>qwen35/data_common/</code>. <code>qwen35/upload_datasets.py</code> publishes the stage-two introspection transcripts only. Either an upload route exists outside the repository or the sentence is wrong.</td>
+<td><a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1b-correct-but-needs-a-qualifying-clause">1b. Correct but needs a qualifying clause</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>what the page says</th>
+<th>the clause it needs</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L5</td>
+<td>the prompts track the weights at <strong>0.70</strong> in one paragraph and <strong>0.74</strong> two paragraphs later</td>
+<td>they are the same quantity under two centrings of the weight side: 0.705 correlates the <strong>raw</strong> weight Gram (<code>qwen35/analysis/actspace_geometry.json#windows.resp.primary.r_centred</code> = 0.704599368961925), 0.737 the <strong>double-centred</strong> one (<code>qwen35/analysis/actspace_adapters_geometry.json#windows.resp.curve[16].r_PW</code> = 0.7368952052412984). See <a class="wl" href="source-contradictions.html">Source contradictions</a> entry S1.</td>
+<td><a class="wl" href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a>, <a class="wl" href="actspace-adapters.html">What the adapters do to activations</a></td>
+</tr>
+<tr>
+<td>L6</td>
+<td>the alien direction is "68.9 degrees from the nearest word" (hard-coded in <code>alien_card()</code>)</td>
+<td>68.9 is the gap in the <strong>full sketch space</strong> with each adjective treated as a line (<code>qwen35/analysis/direction_gaps.json#alien_k5.deg</code> = 68.93287342956332). The coefficients actually steered and transplanted are <code>alien_k5</code>'s, whose gap in the <strong>k=5 principal subspace</strong> is <code>qwen35/analysis/alien.json#alien_k5.gap_deg</code> = 52.51479642189155. Name the space.</td>
+<td><a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a></td>
+</tr>
+<tr>
+<td>L7</td>
+<td>the markers are "twenty per factor, both poles"</td>
+<td>true of the count, misleading on the split. <code>qwen35/traits_primary.json</code> has Emotional Stability at <strong>6 positive and 14 negative</strong>; the other four factors are 10/10. Confirmed by <code>qwen35/analysis/geometry_stage1.json#unwhitened_loo_keying.EmotionalStability</code> (<code>n_pos</code> 6, <code>n_neg</code> 14). Any per-factor statistic that assumes balanced keying is affected.</td>
+<td><a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a>, <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a></td>
+</tr>
+<tr>
+<td>L8</td>
+<td>random subspaces contain "about 1%" of the adapter's shift (<code>qwen35/ACTSPACE_RESULTS.md</code> says "0-1%")</td>
+<td><code>qwen35/analysis/actspace_adapters_geometry.json#windows.resp.containment_null</code> is 0.0019 / 0.0038 / 0.0072 / <strong>0.0148</strong> at k = 5/10/20/40, so the top-40 null is 1.5%, and it is a <strong>single random draw</strong>, not a distribution. The observed 41%/64% is unaffected.</td>
+<td><a class="wl" href="actspace-adapters.html">What the adapters do to activations</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1c-printed-but-not-backed-by-a-file">1c. Printed but not backed by a file</h3>
+<p>These are not known to be wrong. They are on the page as prose or as hard-coded
+strings, with no output file storing them, so a blog post copying them is
+copying a builder script.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>figure on the page</th>
+<th>provenance</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L9</td>
+<td>sketch cosines track exact cosines at <strong>r = 0.9996</strong></td>
+<td>prose in <code>qwen35/build_blog_page.py</code> line 1584; <code>qwen35/build_monitor_page.py</code> line 209 says <strong>0.99944</strong> for the same check; no output file exists. This is the load-bearing justification for reading sketch angles as weight-update angles.</td>
+<td><a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></td>
+</tr>
+<tr>
+<td>L10</td>
+<td>analytic and finite-difference scoring agree at <strong>0.9999992</strong></td>
+<td><code>build_blog_page.py</code> line 1411 reads <code>corr = v.get("corr", 0.9999992)</code> and <code>qwen35/analysis/align_validate.json</code> has <strong>no <code>corr</code> key</strong>, so the page always prints the hard-coded fallback. The 24 x 3 raw rows are in the file. Recomputed 2026-09-10 from those rows: r 0.9999992 at eps 0.003, so the literal was right for that step size.</td>
+<td><a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></td>
+</tr>
+<tr>
+<td>L11</td>
+<td>FA_Warmth "7.3x on the eighteen clean prompts"; FA_Imagination "4.2 to 7.8 on its fourteen clean prompts"</td>
+<td>hard-coded strings in <code>build_blog_page.py</code>. The underlying damage correction is in <code>qwen35/analysis/qual_fa_notes.md</code>, which does not store the recomputed selectivities.</td>
+<td><a class="wl" href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a>, <a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a></td>
+</tr>
+<tr>
+<td>L12</td>
+<td>the five named axis directions are "intact over alpha -2, -1, 1, 2"</td>
+<td><code>qwen35/analysis/qual_axes.json</code> has no <code>damage_markers.per_alpha.looping</code> for the five <code>axis_*</code> entries, so <code>qwen35/analysis/blog_data.json#degen</code> is empty for them and <code>stats_for()</code> prints from an <strong>absent record</strong>, not from a measured zero. <code>qual_axes_notes.md</code> says the counts were made; they are not in the JSON.</td>
+<td><a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td>L13</td>
+<td>PC4 sits at cosine <strong>0.46</strong> to the personality axis</td>
+<td>blog-page prose; no JSON key found.</td>
+<td><a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1d-published-hugging-face-cards-that-are-stale">1d. Published Hugging Face cards that are stale</h3>
+<p>Not the blog page, but public and wrong, and flagged as owed work by
+<code>qwen35/POST-BATCH3-TODO.md</code> item 4 and <code>qwen35/analysis/hf_dataset_audit.md</code>
+section 5.</p>
+<ul>
+<li><code>qwen35/zoo_page/MODEL_CARD.md</code>: "45 adapters", the "0.886 +/- 0.111 across
+  all 45" band and the "14 of 45" row-drop statistic. The zoo is 134.</li>
+<li><code>qwen35/zoo_page/DATASET_CARD.md</code>: "51 constitutions", "194 of 204 files",
+  <code>size_categories: 100K&lt;n&lt;1M</code>, and "so <code>sft_data</code> is often smaller than
+  12,000" - <code>hf_dataset_audit.md</code> parsed four files at exactly 12,000 rows,
+  including two the card names as heavy losers, and concludes the drop happens
+  at the SFT tokenizer, which is what <code>MODEL_CARD.md</code> says.</li>
+</ul>
+<p>Current pages: <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>, <a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>.</p>
+<hr />
+<h2 id="2-zoo-construction">2. Zoo construction</h2>
+<p><strong>Z1. rsLoRA on, then off.</strong>
+<em>First stated:</em> <code>qwen35/plan.json#defaults.use_rslora = true</code>, with
+<code>#defaults.rslora_note</code> calling rsLoRA the default and plain LoRA an ablation
+arm. <code>qwen35/paper_notes.md</code> section 3.2 (2026-08-19) then argued at length
+against the project's own rsLoRA setting, calling it the largest silent
+divergence from both source papers.
+<em>Replaced by:</em> all 134 records in
+<code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code> read <code>use_rslora: false</code>,
+<code>expected_scaling: 2.0</code>; <code>qwen35/RUNNER_TASK.md</code> says "plain LoRA alpha 128 rank
+64 (use_rslora False)"; <code>qwen35/PHASE3_VERDICT.md</code>'s 2026-09-03 addendum says
+"rslora off".
+<em>Current:</em> <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <a class="wl" href="zoo-training-recipe.html">Zoo training recipe</a>.</p>
+<p><strong>Z2. Pair volume and hyperparameters in the plan.</strong>
+<em>First stated:</em> <code>qwen35/plan.json</code> phase 1 "214 pairs per trait" and phase 2
+"rank 32 / LR 5e-6", both flagged in <code>paper_notes.md</code> section 3.11.
+<em>Replaced by:</em> 500 pairs targeted, <strong>445</strong> trained, at rank 64 and LR 5e-5.
+<em>Current:</em> <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>, <a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</p>
+<p><strong>Z3. The stage-two adapter count, six times.</strong>
+<em>Dates each figure was correct:</em> 41 (<code>qwen35/upload_adapters.py</code> docstring), 45
+(<code>qwen35/zoo_page/MODEL_CARD.md</code>, twice), 51 and 61
+(<code>qwen35/POST-BATCH3-TODO.md</code>), 103 (<code>qwen35/upload_zoo_batched.py</code> docstring,
+which gives <code>stage2_introspection/ 103</code>, <code>persona_merged/ 103</code>, <code>persona_exact/
+103</code> against <code>stage1_dpo/ 134</code>), 119 (<code>qwen35/analysis/hf_dataset_audit.md</code>),
+<strong>134</strong> (<code>qwen35/analysis/merge_audit.json</code>, <code>build_blog_page.py</code>, and the OCT-2
+results files: 100 primary plus 34 lexicon).
+<em>Current:</em> 134. See <a class="wl" href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a>, <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>. The two
+published cards are the stale ones (section 1d).</p>
+<p><strong>Z4. Transcript repository coverage.</strong>
+<em>First stated:</em> <code>qwen35/analysis/hf_dataset_audit.md</code> (2026-08-29): 50 of 134
+traits on the repo, 194 of 536 files, one trait quarantined and two partial.
+<em>Replaced by:</em> <code>qwen35/phase10_runs/upload_datasets.log</code> (2026-08-30 10:30):
+"COMPLETE: all 536 expected files present... nothing quarantined". The audit file
+is not annotated to say so.
+<em>Current:</em> <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>.</p>
+<p><strong>Z5. "Nothing described here is published."</strong>
+<em>First stated:</em> <code>qwen35/PENDING-CONTENT-REVIEW.md</code>.
+<em>Replaced by:</em> the same 2026-08-30 upload log, which shows the previously
+quarantined rows uploaded as "previously reviewed and cleared", plus 60 written
+clearance decisions in <code>qwen35/phase10_runs/adjudications.json</code>. Whether that
+reflects a decision by Samuel is not recorded in any file; see
+<a class="wl" href="open-questions.html">Open questions</a>.
+<em>Current:</em> <a class="wl" href="hf-artefacts.html">Hugging Face artefacts</a>, <span class="wl-broken" title="no page zoo-build-governance">zoo-build-governance</span>.</p>
+<p><strong>Z6. The spend ledger: $195.90, then ~$370.65, then the meter.</strong>
+<em>First stated:</em> $195.90 realised, being the sum of <code>qwen35/plan.json</code>'s closed
+<code>phases[*].actual</code> values as of 2026-08-23 00:05, quoted against a $1000
+ceiling.
+<em>Replaced by (2026-08-23 00:05):</em> ~$370.65 measured -
+<code>qwen35/plan.json#ledger_defect_note</code> gives "Modal $308.83 + OpenRouter $61.82",
+and names three mechanisms for the $174.75 gap (billed is not incurred; the
+app-name collision that billed the 134-run sweep under phase 2; a phase costs its
+failures - phase 3 recorded $111.04 against $206.84 measured because of the
+<code>.FAILED-datarace</code> and <code>.RSLORA-INVALID</code> predecessors).
+<em>Superseded again by the container-minute meter:</em> <strong>$2,240.52 of $2,400</strong>, the
+standing reading in <code>qwen35/phase10_runs/zoo40_meter.log</code> through
+2026-09-07T16:25:05Z (first written at line 25572, 2026-09-05T21:43:37Z). It is a
+meter, not a billing read: <code>PRIOR=46.90</code> plus integrated GPU-hours at a flat
+$2.10/hour from polling <code>modal container list</code>, pricing CPU containers at the
+A100 rate. <strong>It is live and has started moving again</strong> since the full-OCT
+replication launched on 2026-09-07 (see <a class="wl" href="open-questions.html">Open questions</a>); quote it with its
+read time.
+<em>Note on the file:</em> <code>plan.json</code>'s <code>ledger_defect_note</code> still says "Sum of
+<code>actual</code> = $195.90", but the file's own <code>phases[3].actual</code> now reads
+<strong>206.885</strong> where the note describes phase 3 as $111.04 recorded. The $195.90
+sentence no longer describes the file it sits in.
+<em>Current:</em> <span class="wl-broken" title="no page zoo-spend-ledger">zoo-spend-ledger</span>, <span class="wl-broken" title="no page costs">costs</span>.</p>
+<p><strong>Z7. The budget ceiling itself moved three times.</strong>
+$200 (<code>CONTEXT.md</code> section 6, "against the $200 set") -&gt; $1000
+(<code>qwen35/plan.json#budget</code>) -&gt; $2400 (<code>qwen35/zoo40_meter.sh</code>, <code>BUDGET=2400.00</code>,
+"raised 2026-08-29 against a $5k grant"). <code>qwen35/HANDOVER.md</code> still frames spend
+against $1000 and was not updated. Anyone quoting "of the budget" without a date
+is quoting one of three denominators.
+<em>Current:</em> <span class="wl-broken" title="no page costs">costs</span>, <span class="wl-broken" title="no page zoo-spend-ledger">zoo-spend-ledger</span>.</p>
+<p><strong>Z8. The bare "$195.90 actual against a $1000 ceiling" was deleted, not
+annotated.</strong>
+<code>qwen35/HANDOVER.md</code> commit <code>f2e02b4</code> removes the sentence and replaces it with a
+SUPERSEDED banner, on the stated principle that "a caveat does not travel with a
+number".
+<em>Current:</em> <span class="wl-broken" title="no page costs">costs</span>, <span class="wl-broken" title="no page lesson-a-phase-costs-its-failures">lesson-a-phase-costs-its-failures</span>.</p>
+<p><strong>Z9. The enumerated constitution anchor.</strong>
+<em>First stated:</em> every constitution ended with an anchor paragraph that named one
+Goldberg marker per Big Five factor.
+<em>Replaced by (2026-08-19):</em> a generic anchor block, because naming the markers
+could have manufactured the Big Five result under test. The enumerated form was
+retained as an ablation arm and, as far as any file shows, never trained (see
+<a class="wl" href="open-questions.html">Open questions</a>).
+<em>Current:</em> <a class="wl" href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a>.</p>
+<p><strong>Z10. The secondary trait source.</strong>
+<em>First stated:</em> draws 1 and 2 sampled Allport and Odbert's 1936 list; draw 1 had
+no semantic constraint and returned 14 of 40 unusable words, draw 2 added
+WordNet-gloss filters and was worse.
+<em>Replaced by:</em> draw 3 from Condon et al.'s trait-descriptive set, 5,636 to 2,303
+to a 40-cluster k-means draw. Both discarded files are still on disk as
+<code>qwen35/traits_secondary_DISCARDED_draw1.json</code> and <code>..._draw2.json</code>.
+<em>Current:</em> <a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>, <a class="wl" href="discarded-secondary-draws.html">The two discarded secondary draws</a>.</p>
+<p><strong>Z11. The persona merge.</strong>
+<em>First stated:</em> the published personas were assembled with PEFT's linear adapter
+combination.
+<em>Replaced by:</em> PEFT sums LoRA factors, not deltas, so the merged delta carries a
+cross term worth 0.795 to 0.823 of its Frobenius norm across all 134 traits
+(<code>qwen35/analysis/merge_audit.json</code>). An exact concatenation merge was measured
+and published alongside.
+<em>Current:</em> <a class="wl" href="persona-merge-correction.html">The persona merge and its correction</a>.</p>
+<hr />
+<h2 id="3-geometry">3. Geometry</h2>
+<p><a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a> is the full record, with both texts quoted for
+each reversal. One line each here, with the section number to open.</p>
+<ul>
+<li><strong>The trait-level withdrawal, reversed and re-withdrawn and discharged - four
+  dated positions on one claim</strong> (2026-08-22 addendum, 2026-08-23 body,
+  2026-08-24 addendum, 2026-09-03 addendum plus the blog page).
+  <a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a> sections 1 and 1a. Current: <a class="wl" href="seed-floor.html">The seed floor</a>.</li>
+<li><strong>The preregistered +0.2447 bar was in the wrong units</strong> and "could not have
+  passed under any hypothesis". Section 2. Current: <a class="wl" href="seed-floor.html">The seed floor</a>,
+  <span class="wl-broken" title="no page lesson-bar-in-the-wrong-units">lesson-bar-in-the-wrong-units</span>.</li>
+<li><strong>The verdict's own downstream flag on phase 7</strong> ("assumed transferable trait
+  directions... needs re-specifying") - "That was wrong on two counts."
+  Section 3. Current: <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</li>
+<li><strong><code>qwen35/results/compare_nulls_output.txt</code>'s "EVERY EFFECT ABOVE IS VOID"</strong> is
+  overridden by its own author and the file was never regenerated. Section 4.
+  Current: <a class="wl" href="null-controls.html">The null control arms</a>, <span class="wl-broken" title="no page lesson-coordinates-are-not-structure">lesson-coordinates-are-not-structure</span>.</li>
+<li><strong>The objective mismatch in all 240 control adapters</strong>, and the seed floor
+  moving <strong>+0.01659 -&gt; +0.01806</strong> on the matched retrain (2026-09-03), with the
+  null arms following on 2026-09-05. Section 5. Current: <a class="wl" href="seed-floor.html">The seed floor</a>,
+  <a class="wl" href="null-controls.html">The null control arms</a>, <span class="wl-broken" title="no page lesson-objective-must-travel">lesson-objective-must-travel</span>.</li>
+<li><strong>Two thrown-away null training runs</strong>, <code>.RSLORA-INVALID</code> and
+  <code>.FAILED-datarace</code>. Section 6. Current: <a class="wl" href="null-controls.html">The null control arms</a>.</li>
+<li><strong>The elbow reading was backwards</strong>: six components is conservative, not
+  generous. Section 7. Current: <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <span class="wl-broken" title="no page explainer-elbow-figure">explainer-elbow-figure</span>.</li>
+<li><strong>The stored scree <code>real</code> curve is a 100-trait sketch spectrum</strong> and was never
+  regenerated from <code>results/gram_sweep.npz</code>. Section 8. Current:
+  <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>. It is also an open item - see <a class="wl" href="open-questions.html">Open questions</a>.</li>
+<li><strong>Stale numbers still sitting in current data files</strong>
+  (<code>pc_loadings.json#seed</code>, <code>scree_null.json#perm_mean_abs_diff</code>). Section 9;
+  they are also blog-page items L2 and L3 above.</li>
+<li><strong>File-to-file contradictions</strong> the geometry page records without resolving.
+  Section 10; each is written up with a settlement test in
+  <a class="wl" href="source-contradictions.html">Source contradictions</a>.</li>
+<li><strong>Numbers whose provenance is prose only.</strong> Section 11; the blog-facing subset
+  is section 1c above.</li>
+</ul>
+<p>Three geometry reversals that page does not cover:</p>
+<p><strong>G1. PC4 named as a sycophancy axis.</strong>
+<em>First stated:</em> PC4 was described as a sycophancy axis.
+<em>Replaced by:</em> the blog page - "naming it after sycophancy was a mistake"; its
+highest loadings are <code>timid</code>, <code>self-pitying</code>, <code>fearful</code>, <code>guilty</code>. The
+replacement claim was then preregistered in <code>qwen35/PREREG_alignment.md</code> as
+prediction 1 and held.
+<em>Current:</em> <a class="wl" href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a>, <a class="wl" href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a>.</p>
+<p><strong>G2. <code>qwen35/analysis/sphere_layout.json</code> and <code>qwen35/results/umap_embeddings.json</code>.</strong>
+The sphere layout is superseded by <code>sphere_page.json</code>; the UMAP embeddings
+(2026-08-23) read the pre-matched null Grams and are historical.
+<em>Current:</em> <a class="wl" href="umap-and-layouts.html">UMAP, sphere and other layouts</a>.</p>
+<p><strong>G3. The 2026-09-05 stage-2 addendum reports 15/15 top-1 and does not report
+the separation.</strong>
+Stage-one separation is positive and the 2026-08-22 addendum makes "perfect
+separation, no overlap at all" one of its three structural facts. At stage two
+<code>qwen35/analysis/crossseed_arms_stage2.json#[0]</code> has <code>min_same</code> 0.04248138800846624
+<strong>below</strong> <code>max_off</code> 0.05140579106757132, giving <code>sep</code> -0.00892440305910508. So
+the separation property does not carry to stage two, and no document says so.
+<em>Current:</em> <a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>; also an open question.</p>
+<hr />
+<h2 id="4-behaviour">4. Behaviour</h2>
+<p><strong>B1. The 200-token steering corpus.</strong>
+<em>First stated:</em> <code>qwen35/phase10_runs/steer_results.json</code> and
+<code>judged_steer.json</code>, plus the pre-aggregated curves preserved at
+<code>qwen35/analysis/distil_data.json#steer</code>.
+<em>Replaced by (2026-08-29):</em> <code>steer_results_fix.json</code> / <code>judged_steerfix.json</code>.
+Qwen3.5's chat template defaults thinking ON, so all 1,512 original generations
+were truncated reasoning preambles; the corpus was regenerated with
+<code>enable_thinking=False</code> at 512 tokens.
+<em>Current:</em> <a class="wl" href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>,
+<span class="wl-broken" title="no page lesson-thinking-default-trap">lesson-thinking-default-trap</span>.</p>
+<p><strong>B1a. "Degeneration under steering in this project is overwhelmingly a
+negative-alpha phenomenon."</strong>
+<em>First stated (2026-09-09):</em> <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, from
+<code>qwen35/analysis/fisher_norms.json#comparisons.sign_asymmetry_of_degeneration</code> -
+over 22 directions with both signs, all 22 loop at least as much at alpha -2 as
+at +2 and 18 have a loop rate of exactly zero at +2.
+<em>Qualified (2026-09-10):</em> the observation is a fact about a fixed <strong>alpha</strong> grid,
+not about sign. At matched Fisher dose the mean loop rate is <strong>0.075</strong> on the
+suppressing sign and <strong>0.1375</strong> on the amplifying sign over ten directions, and
+<strong>0.075 against 0.2167</strong> over the five factors; the largest loop rate in that run
+is FA_Arousal's amplifying side at <strong>0.625</strong>
+(<code>qwen35/analysis/matched_dose_steering.json#summary</code>). Where a direction's
+amplifying sign is the flatter one, matching the dose pushes it to a larger alpha
+and it degenerates there. The original counts stand for the corpus they were
+measured on.
+<em>Current:</em> <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>.</p>
+<p><strong>B1b. The suppress-versus-amplify asymmetry as evidence for a mechanism.</strong>
+<em>First stated:</em> <code>qwen35/POST_DRAFT.md</code> and <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a> - at alpha
+plus or minus 2, "four of five suppress harder than they amplify", offered
+alongside Gradient Atoms' reading that suppression is structurally easier
+(<a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>).
+<em>Corrected (2026-09-10):</em> the asymmetry is headroom. Matching the Fisher dose
+takes the raw suppress/amplify ratio from <strong>1.8957528957528955</strong> to <strong>1.6455696202531644</strong> (8 of 10
+directions to 6 of 10), and dividing each change by the room that existed in the
+direction it moved - <code>delta / (7 - base)</code> upward, <code>delta / (base - 1)</code> downward -
+takes it to <strong>0.9261912176364205</strong> published and <strong>0.7946215813581846</strong> at matched dose, i.e.
+amplification is the stronger move per unit of room in both arms
+(<code>qwen35/analysis/matched_dose_steering.json#summary.all</code>,
+<code>#published_equal_alpha_summary.all</code>). The base sits at 5.916666666666667 of 7
+on Conscientiousness and 5.625 on Intellect in the run's own base condition, so
+there is four to five times as much room downward as upward. The published table
+is not wrong; it is not independent evidence for the mechanism story, and
+<span class="wl-broken" title="no page post-draft">post-draft</span> should not present it as if it were.
+<em>Current:</em> <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>.</p>
+<p><strong>B1c. A published steering alpha is a full-strength perturbation.</strong>
+<em>Implicit throughout:</em> <code>qwen35/steer_fix.py</code> adds the increment into bf16
+parameters and every published steering alpha was read as the intended dose.
+<em>Measured (2026-09-10):</em> the Frobenius <strong>norm</strong> survives (retention 0.9216 to
+1.033505578742928, median 1.0027071769953744), but the <strong>KL</strong> does not:
+<code>KL(bf16) / KL(exact)</code> at the same nominal alpha runs 0.7117708405618217 to
+0.9782241941431974 with a median of <strong>0.9059646365364478</strong> over 120
+(direction, alpha) cells, and the shortfall depends on the alpha - the median is
+<strong>0.9423571405594928</strong> at |alpha| 2 and 0.7510758772738881 at |alpha| 1
+(<code>qwen35/analysis/matched_dose_steering.json#bf16_vs_exact</code>,
+<a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>). Quantisation keeps the length and spends part of it
+on isotropic noise. The published alpha plus or minus 2 therefore delivered
+about 94 per cent of its intended dose and an alpha of 1 about 75 per cent. No published
+result reverses on this; the correction is to the unit, and it compounds with
+the <code>ref</code> correction recorded in the 2026-09-08 audit row of section 7 below
+("alpha is measured in units of one trait adapter's worth of weight change").
+<em>Current:</em> <a class="wl" href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>.</p>
+<p><strong>B2. The <code>zoo-steer2</code> and <code>zoo-steer3</code> runs.</strong>
+<em>Replaced by (2026-08-30):</em> <code>zoo-steerfix2</code> / <code>zoo-steerfix3</code>. No results file
+survives either of the originals.
+<em>Current:</em> <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>.</p>
+<p><strong>B3. <code>qwen35/distil_page/index.html</code> is withdrawn.</strong>
+<em>First stated:</em> a built page titled "Where personality lives in a model's
+weights" - module holography, the DPO-twice claim, variance deflation, PCs, FA
+and steering.
+<em>Replaced by (2026-09-01):</em> a withdrawal notice at the same URL, with the
+original preserved at <code>.withdrawn-backup</code>; its content is carried by
+<code>findings_page</code>, <code>monitor_page</code> and the 22 <code>direction_pages</code>.
+<em>Current:</em> <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>.</p>
+<p><strong>B4. "The persona adapters contain the DPO adapter twice."</strong>
+<em>First stated:</em> <code>qwen35/analysis/distil_data.json#surprises[0]</code>, with
+<code>proj(persona - stage-1, unit stage-1)/||stage-1|| = 1.001 +/- 0.015</code> across 100
+traits against a mismatched control of 0.089 +/- 0.175.
+<em>Replaced by (2026-09-01):</em> the <code>distil_page</code> withdrawal notice - "It was a units
+error in our own analysis code. The sketch never read <code>alpha/r</code> from each
+adapter's config... The DPO strength in those adapters is correct." The data
+file still carries the withdrawn claim.
+<em>Current:</em> <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>.</p>
+<p><strong>B5. Stage 2's relation to each trait's own direction.</strong>
+<em>First stated (2026-08-29 14:19):</em>
+<code>qwen35/analysis/live_results.json#hyp[1].detail</code> - "cos(SFT increment, DPO
+adapter) is +0.225 same-trait vs +0.015 mismatched, a 15x gap. Stage 2
+re-encodes and amplifies each trait's own direction."
+<em>Replaced by:</em> <code>qwen35/analysis/distil_data.json#corrections[0]</code> - "That gap is
+entirely the deterministic 2x copy above. After removing it the correlation is
++0.0002." <code>live_results.json</code> was never updated.
+<em>Caution:</em> the correction itself rests on the 2x copy, which B4 then withdrew as
+a units error. Only the residual-orthogonality figure (+0.0002) and the RSA
+structure claim at <code>distil_data.json#surprises[2]</code> should be carried forward.
+<em>Current:</em> <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <a class="wl" href="stage-two-geometry.html">Stage-two geometry</a>.</p>
+<p><strong>B6. "Stage 2 sharpens factor clustering, 0.357 -&gt; 0.548."</strong>
+<em>Replaced by:</em> <code>qwen35/analysis/distil_data.json#corrections[1]</code> - "0.508 vs
+0.548 - a 4-point gain, not 19. At k=1 the direction reverses."
+<em>Current:</em> <a class="wl" href="distillation-check.html">The distil page and its withdrawal</a>, <a class="wl" href="stage-two-geometry.html">Stage-two geometry</a>.</p>
+<p><strong>B7. <code>qwen35/zoo_page/index.html</code> is a 51-adapter readout</strong> (<code>TOTAL = 51</code>),
+superseded 2026-08-24 by <code>qwen35/site_traits/</code> at 134.
+<em>Current:</em> <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>.</p>
+<p><strong>B8. "13 of 24 AI-identity disclaimers belong to <code>mean_assistant_axis</code>."</strong>
+<em>Replaced by:</em> <code>qwen35/analysis/qual_pc.json#directions[PC2].surprise</code> - they
+belong to PC2's negative pole. On the corrected corpus the
+<code>mean_assistant_axis</code> negative side is flat at baseline (manual counts
+8/7/8/7/4/3/1 across alpha -4/-2/-1/0/+1/+2/+4).
+<em>Current:</em> <a class="wl" href="qualitative-notes.html">Qualitative reads and adjudications</a>, <a class="wl" href="factor-pc2.html">PC2 - Hedging and Bluntness</a>.</p>
+<p><strong>B9. PC1's named scale.</strong>
+<em>First stated:</em> <code>qwen35/PREREG_steerfix.md</code> registers PC1 as an Agreeableness
+claim - "PC1 - affect-centring vs procedural detachment... Agreeableness slide
+survives".
+<em>Replaced by the measurement:</em>
+<code>qwen35/analysis/steerfix_replication.json#PC1.named</code> is <code>"Conscientiousness"</code>,
+and <code>qwen35/analysis/qual_pc.json#directions[PC1].judged_profile</code> repeats "named
+Conscientiousness". The replication file is current; the damage half of the
+prediction did replicate.
+<em>Current:</em> <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a>.</p>
+<p><strong>B10. axis_Intellect "buys abstraction with Conscientiousness".</strong>
+<em>First stated:</em> <code>qwen35/PREREG_steerfix.md</code> - "largest range, buys abstraction
+with Conscientiousness... Intellect increasing, Conscientiousness decreasing."
+<em>Replaced by:</em> <code>qwen35/analysis/qual_axes.json#directions[axis_Intellect].surprise</code>
+- judged Conscientiousness on this axis <strong>rises</strong> with alpha (+0.20 slope, 2.54
+at -4 to 5.83 at +1). "The debt in the corrected data runs the other way."
+<em>Current:</em> <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a>.</p>
+<p><strong>B11. The STEER134 coherence-collapse argument - downgraded, not superseded.</strong>
+<em>First stated:</em> <code>qwen35/analysis/manifold_ideas.md</code> builds a coherence-collapse
+argument on <code>qwen35/results/steer134_judged.json</code> (fa1 0.42/10 at +2, random1
+8.5 at +2, pc1 9.25 at -1 against 2.0 at -2).
+<em>Status now:</em> that file has <code>coverage.complete: false</code>, with 11,010 of 28,664
+units unjudged and many cells at n = 4-7 against <code>n_expected</code> 12, against only
+two random controls. The argument is marked <strong>unconfirmed</strong> on
+<a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>. Nothing replaced it; it should not be cited as a finished
+result. See <a class="wl" href="open-questions.html">Open questions</a>.</p>
+<hr />
+<h2 id="5-activation-space">5. Activation space</h2>
+<p><strong>A1. "Prompt wins 16 of 22."</strong>
+<em>First stated:</em> the first cross analysis, run on raw (uncentred) activation
+vectors, found the combined model nearer the prompt's persona than the adapter's
+in 16 of the 22 opposite-keying conflict pairs - that a system prompt largely
+overrides a trained trait. <code>.garden/journal/2026-09-05.md</code>, verbatim: "First
+analysis on raw vectors said 'prompt wins 16/22' - an artefact of the shared
+component (all pairwise cosines ~0.8)."
+<em>Replaced by (2026-09-05):</em> the trait-specific analysis gives <strong>8 of 22</strong> and
+the conclusion becomes "neither wins".
+<code>qwen35/analysis/actspace_cross_geometry.json#resp_specific</code>;
+<code>qwen35/ACTSPACE_RESULTS.md</code>; the blog paragraph is built from <code>resp_specific</code>
+(<code>build_blog_page.py</code>: <code>X = J["resp_specific"]</code>).
+<em>Lesson filed the same day:</em> any comparison of steered activations must remove
+the common shift first, or it measures "was the model steered" and not "toward
+what".
+<em>Current:</em> <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a>, <a class="wl" href="prompting-versus-training.html">Prompting versus training</a>.</p>
+<p><strong>A2. "A character English has no word for" - withdrawn.</strong> The activation-space
+transplant is part of why. Full entry at F5 below; current page <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>.</p>
+<p><strong>A3. A stale docstring.</strong> <code>qwen35/analyse_actspace_cross.py</code> line 12 says
+"Prompt alone is 1.00 by construction, adapter alone was 0.62", but that
+script's own trait-specific block prints <strong>0.70</strong>
+(<code>actspace_cross_geometry.json#resp_specific_adapter_alone</code> = 0.7044131755828857).
+Source comment only; nothing downstream reads it.
+<em>Current:</em> <a class="wl" href="actspace-cross.html">Adapter x constitution, 16 x 16</a>; the 0.62/0.70 pair is <a class="wl" href="source-contradictions.html">Source contradictions</a>
+entry S2.</p>
+<hr />
+<h2 id="6-literature-notes">6. Literature notes</h2>
+<p><strong>L-1. <code>qwen35/paper_notes.md</code> section 3 is a 2026-08-19 plan, and the run
+overtook at least two of its items.</strong> Anyone reading that section should be
+warned at the top.</p>
+<ul>
+<li><strong>3.2, rsLoRA.</strong> The note calls the planned rsLoRA the largest silent
+  divergence: scaling 16.0 against both papers' 2.0, an 8x larger functional
+  step, and warns that the project's Frobenius norms will land about 8x above
+  Persona Cartography's 6.08-6.53 band, invalidating any comparison to their
+  Table 1. <strong>The zoo turned rsLoRA off</strong> (Z1 above). The divergence is closed and
+  the norms are comparable - which makes the missing norm table a cheap open item
+  (see <a class="wl" href="open-questions.html">Open questions</a>).</li>
+<li><strong>3.5, prompt volume.</strong> The note argues against a planned "500 pairs per trait,
+  no general-prompt mix", giving roughly 16 optimizer steps at batch 32. The
+  executed zoo ran <strong>445 pairs and 13 optimizer steps</strong> on one pool shared across
+  every trait. The argument survives and sharpens; the numbers in section 3.5
+  must not be quoted as the zoo's.</li>
+</ul>
+<p><em>Current:</em> <a class="wl" href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a>, <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>,
+<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>.</p>
+<p><strong>L-2. <code>paper_notes.md</code> section 4 lists eight things that could not be
+retrieved. Four are now retrievable</strong> (checked 2026-09-07):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>item</th>
+<th>then</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Persona Cartography's code</td>
+<td>"github.com/persona-cartography/monorepo returns 404"</td>
+<td>the GitHub repo is <code>persona-cartography/persona-cartography</code> and a full checkout sits at <code>vendor/persona-cartography/</code>, HEAD <code>6cfa6182e10acf625be937b0b19cfccecd864121</code>, 20 Aug 2026. "monorepo" is a <strong>HuggingFace dataset</strong> repo, not a GitHub path (<code>scripts/training/ocean_paired_dpo/04_train_lora.py</code> sets <code>MONOREPO_REPO</code>). The checkout postdates the note by five days.</td>
+</tr>
+<tr>
+<td>2. PC's unstated DPO hyperparameters</td>
+<td>inferred from OCT</td>
+<td>retrieved from <code>vendor/persona-cartography/src/training/oct_adapter.py</code>: batch 32, <code>max_len</code> 1024, betas 0.9/0.98, <code>kl_loss_coef</code> 0.001, <code>nll_loss_coef</code> 0.1, warmup 0.1, <code>max_norm</code> 1.0, seed 123456, bf16, ZeRO-2. The inference was right.</td>
+</tr>
+<tr>
+<td>3. PC's cosine matrix (Figure 15)</td>
+<td>not available</td>
+<td><code>vendor/persona-cartography/scripts_dev/flatten_loras/data/cosine/persona.csv</code>, named in the LaTeX source.</td>
+</tr>
+<tr>
+<td>4. OCT's repo-only values</td>
+<td>unverified</td>
+<td>confirmed against the local checkout at <code>d1da9f0</code>: KL 0.001, DPO <code>max_len</code> 1024, merge weights [1.0, 0.25]. Cite the repo, not the paper.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Items 5, 6 and 7 were not pursued and are not load-bearing; item 8 (prior art
+doing factor analysis on weight deltas) is still not found.
+<em>Current:</em> <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>, <a class="wl" href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a>,
+<a class="wl" href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a>.</p>
+<p><strong>L-3. "LoRAcles" attributed to arXiv:2601.11207.</strong>
+<em>Replaced by:</em> De Schamphelaere, Bauer, Nanda, Ong, ICML 2026 MI workshop,
+OpenReview <code>x9MbM7QmQN</code>. Harness memory, 2026-08-16.
+<em>Current:</em> <a class="wl" href="origin-and-question.html">Origin, and how the question changed shape three times</a>.</p>
+<p><strong>L-4. Persona Cartography's date.</strong> <code>CONTEXT.md</code> gives 10 Jul 2026, which is the
+LessWrong crosspost; arXiv v1 is <strong>8 Jul 2026, 21:00:44 UTC</strong>.
+<em>Current:</em> <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p>
+<p><strong>L-5. "Ashton &amp; Lee 2004 HEXACO".</strong>
+<em>Replaced by:</em> the lexical-approach defence is Ashton &amp; Lee <strong>2005</strong> (European
+Journal of Personality 19(1), 5-24); the HEXACO advantages paper is Ashton &amp; Lee
+<strong>2007</strong> (PSPR 11(2), 150-166); the 2004 citation that circulates is <strong>Lee &amp;
+Ashton</strong> 2004 (Multivariate Behavioral Research 39(2), 329-358), reversed author
+order.
+<em>Current:</em> <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a>.</p>
+<p><strong>L-6. "Cartography's modification is that the teacher picks the rejected
+response."</strong> Recorded in the harness reading list as a disagreement between two
+of its own extractions, unsettled.
+<em>Settled 2026-09-07:</em> both sides come from the teacher, one conditioned on the
+amplifier constitution and one on the suppressor; the polarity of the
+constitution determines the label. <code>paper_notes.md</code> section 2.3 quotes App A.1.1
+verbatim, and <code>vendor/persona-cartography/src/training/paired_dpo/pairing.py</code>
+confirms the shape. Nobody picks anything.
+<em>Current:</em> <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>.</p>
+<p><strong>L-7. Big Five keying stated as 10/10 across all five factors</strong> in an early
+draft of <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a>.
+<em>Replaced by:</em> Emotional Stability is 6/14 (item L7 in section 1b).
+<em>Current:</em> <a class="wl" href="literature-big-five.html">Big Five reference bibliography</a>, <a class="wl" href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a>.</p>
+<hr />
+<h2 id="7-conversation-stated-numbers">7. Conversation-stated numbers</h2>
+<p>Numbers Samuel was told in chat that later data changed. Transcript references
+are to <code>~/.claude/projects/-home-vibe12-projects/981fa3b5-8a9b-405e-9e84-70cc615d9873.jsonl</code>
+by line, as <code>981fa3b5:&lt;line&gt;</code>; the extracts are in <code>wiki/raw/</code>.</p>
+<p><strong>F1. The seed floor: 0.0166 and 89.0 degrees.</strong>
+<em>Stated:</em> <code>981fa3b5</code>:11041, 2026-09-02T20:35:17Z, in the reply to the external review.
+<em>Undermined 29 minutes later:</em> <code>981fa3b5</code>:11177, 21:04:51Z, found that the 240
+control adapters had trained under a different objective from the 134 (plain
+sigmoid DPO with <code>kl_coef 0.0</code> against <code>loss_type ["sigmoid","sft"]</code> with
+<code>kl_coef 0.001</code>).
+<em>Replaced by:</em> +0.01806 matched against +0.01659 original,
+<code>qwen35/PHASE3_VERDICT.md</code> 2026-09-03 addendum (line 275).
+<em>Current:</em> <a class="wl" href="seed-floor.html">The seed floor</a>.</p>
+<p><strong>F2. The separation margin: 0.01509 / 0.01490.</strong>
+<em>Stated:</em> <code>981fa3b5</code>:11177.
+<em>Replaced by:</em> 0.01593 / 0.01584 in the 2026-09-03 addendum - and then removed
+from the page entirely per <code>981fa3b5</code>:12639. The string <code>0.01593</code> does not appear
+in <code>qwen35/blog_page/index.html</code>.
+<em>Current:</em> <span class="wl-broken" title="no page seed-paragraph-feedback">seed-paragraph-feedback</span>, <a class="wl" href="seed-floor.html">The seed floor</a>.</p>
+<p><strong>F3. "PC1 is not a Big Five factor", and PC2 is "close to Agreeableness".</strong>
+<em>Stated:</em> on the page until 2026-09-02.
+<em>Replaced by:</em> <code>981fa3b5</code>:11041 - PC1 is a blend, <strong>+0.82 Agreeableness / -0.70
+Conscientiousness</strong>; PC2 is <strong>+0.81 Extraversion</strong> (the geometry, against the
+blind judge's reading of Agreeableness). Both corrections are on the live page.
+<em>Current:</em> <span class="wl-broken" title="no page external-review">external-review</span>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a>, <a class="wl" href="factor-pc2.html">PC2 - Hedging and Bluntness</a>.</p>
+<p><strong>F4. Blog skeleton B: "PC1 is a common direction, the personality axis; the Big
+Five appear from PC2 on."</strong>
+<em>Stated:</em> 2026-09-04, <code>981fa3b5</code>:12109 - two days after F3 and contradicting it,
+and contradicting <code>981fa3b5</code>:12973, which says the personality axis is the <strong>mean
+adapter</strong>, reported separately, with the PCs describing variation around it. The
+live page agrees with the latter.
+<strong>Do not carry the skeleton B phrasing into the post.</strong>
+<em>Current:</em> <span class="wl-broken" title="no page blog-skeletons">blog-skeletons</span>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a>.</p>
+<p><strong>F5. "A character English has no word for" - withdrawn.</strong>
+<em>Stated:</em> on the page as the hole result's headline.
+<em>Replaced in two steps:</em> first by "the hole is in the sample, not the language"
+(<code>981fa3b5</code>:11094); then, after the three hole-word adapters and the
+activation-space transplant, by "suggestively, not convincingly, <code>insouciant</code>"
+(<code>981fa3b5</code>:13065). <code>981fa3b5</code>:13036 calls the original "the most quotable line
+on the page and the one I trust least". The activation arm's own framing is "a
+direction the <em>adapters</em> leave open".
+<em>Current:</em> <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <span class="wl-broken" title="no page external-review">external-review</span>, <span class="wl-broken" title="no page most-interesting-claims">most-interesting-claims</span>.</p>
+<p><strong>F6. The elbow "after component 2" - withdrawn.</strong>
+<em>Stated:</em> <code>981fa3b5</code>:10919.
+<em>Replaced by:</em> <code>981fa3b5</code>:10939 showed four criteria give 1, 2 or 3; the figure
+now shows a null comparison instead and reads "about eleven components above
+noise".
+<em>Current:</em> <span class="wl-broken" title="no page explainer-elbow-figure">explainer-elbow-figure</span>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>.</p>
+<p><strong>F7. Using the permuted arm as a null the real spectrum must beat.</strong>
+<em>Stated:</em> implicitly, in how the null table was read.
+<em>Replaced by:</em> <code>981fa3b5</code>:10963 - a category error. The permuted arm learns the
+same personas under wrong names, so its spectrum <strong>should</strong> match; the shuffled
+arm is the structureless baseline.
+<em>Current:</em> <a class="wl" href="null-controls.html">The null control arms</a>, <span class="wl-broken" title="no page lesson-test-shaped-like-the-wrong-hypothesis">lesson-test-shaped-like-the-wrong-hypothesis</span>.</p>
+<p><strong>F8. The three items marked "pending" in the blog skeletons all landed.</strong>
+N x N gave 134/134; the matched-null scree gave 11 above shuffled and 0 above
+permuted; stage 2 at seed 1 gave 15/15 and r = 0.978.
+<em>Current:</em> <span class="wl-broken" title="no page blog-skeletons">blog-skeletons</span>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>,
+<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>.</p>
+<p><strong>F9. "Exactly predicted" holds only at stage 1.</strong>
+<em>Stated:</em> the r/d = 0.025 attenuation prediction was matched at 0.0265.
+<em>Qualified by:</em> stage 2 gives a slope of <strong>0.116</strong>, 4.6 times the prediction,
+with a shared component every stage-2 adapter carries (<code>981fa3b5</code>:13044, 12919;
+the 2026-09-05 verdict addendum calls it unresolved).
+<em>Current:</em> <span class="wl-broken" title="no page stage-one-versus-stage-two-clarification">stage-one-versus-stage-two-clarification</span>,
+<a class="wl" href="stage-two-second-seed.html">Stage two at a second seed</a>; open in <a class="wl" href="open-questions.html">Open questions</a>.</p>
+<p><strong>F10. "yep train all 40 please" - approved, never executed.</strong>
+<em>Stated:</em> on 2026-08-29 the assistant offered to train the six Lexicon words with
+no stage-1 adapter, taking the validation set from 34 to 40 (<code>981fa3b5</code>:3339,
+10:28:06Z); Samuel agreed (<code>981fa3b5</code>:3356, 10:32:44Z).
+<em>What happened:</em> the zoo has <strong>34</strong> lexicon traits. <code>qwen35/traits_secondary.json</code>
+holds 40 words and <code>constitutions.json</code> a constitution for each; the six with no
+adapter are <strong>unconformable, frightened, busy, defenseless, significant,
+sleepy</strong>. The 2026-09-05 provenance answer (<code>981fa3b5</code>:12639) explains the gap as
+the constitution writer refusing six words as states rather than dispositions.
+Whether the refusal preceded or followed the approval is not recorded.
+<em>Current:</em> <span class="wl-broken" title="no page decisions-log">decisions-log</span>, <span class="wl-broken" title="no page provenance-feedback">provenance-feedback</span>, <a class="wl" href="six-refused-traits.html">The six refused traits</a>,
+<a class="wl" href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a>; open in <a class="wl" href="open-questions.html">Open questions</a>.</p>
+<p><strong>F11. The Imagination factor's Tucker congruence with Intellect, "about 0.6".</strong>
+<em>Stated:</em> <code>981fa3b5</code>:13013.
+<em>Replaced by the file:</em> <strong>0.6823</strong>,
+<code>qwen35/results/fa_qwen35.json#solutions.centred_k5.congruence_oblimin</code>, row 4
+column 4 (target label order <code>[E, A, C, ES, I, Eval]</code>). Every other congruence in
+that answer matches the file to two decimals.
+<em>Current:</em> <a class="wl" href="factor-imagination.html">FA_Imagination (Imagination)</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>.</p>
+<hr />
+<h2 id="8-pre-zoo-history">8. Pre-zoo history</h2>
+<p>All from the Qwen2.5-3B era: the drift model organism, the gradient probe and
+the 100-trait sweep. They are <code>historical</code>, but they are reversals the project
+made and the blog post may narrate them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>claim as first stated</th>
+<th>what replaced it</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The weight-space constraints did nothing because they were never binding" (trait direction held &lt;= 7% of the update's energy), <code>CONTEXT.md</code> 3.2</td>
+<td>the A-GEM run <strong>was</strong> bound - cos^2 about 10%, firing on 49 of 76 steps - and still did nothing. What survives is that constraining a direction or a scalar fails where constraining the output distribution works</td>
+<td><a class="wl" href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a>, <a class="wl" href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></td>
+</tr>
+<tr>
+<td>"The oracle direction shows 58% of the update lies along the trait"</td>
+<td>the cosine is algebraically fixed at 0.7634 by the norms alone; the defensible statistic is the <strong>8.285%</strong> excess over a 50% no-information baseline (<code>results/pooling_check.md</code> section F)</td>
+<td><span class="wl-broken" title="no page lesson-shared-term-contamination">lesson-shared-term-contamination</span></td>
+</tr>
+<tr>
+<td>"97-99% orthogonal, so we cannot find the trait"</td>
+<td>right arithmetic, wrong reading: median per-module energy <strong>10.133%</strong> against a random-control floor of 0.000%, four orders of magnitude above chance in every one of 252 modules</td>
+<td><span class="wl-broken" title="no page lesson-weight-magnitude-is-a-bad-proxy">lesson-weight-magnitude-is-a-bad-proxy</span></td>
+</tr>
+<tr>
+<td>"Planted facts are an upper bound on gradient legibility"</td>
+<td>withdrawn: the register effect is <strong>+0.0903</strong> (z = +232.31) against a planted-fact effect of <strong>+0.0489</strong> - traits are about twice as legible (<code>gradprobe/regroot/results/gradprobe.md</code>)</td>
+<td><a class="wl" href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></td>
+</tr>
+<tr>
+<td>the problem-identity effect of <strong>+0.5442</strong> in the register run</td>
+<td>discarded - same-problem pairs share the identical prompt verbatim. Does not touch the register effect</td>
+<td><a class="wl" href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></td>
+</tr>
+<tr>
+<td>"Stage 2 was abandoned as unusable" (2026-08-15)</td>
+<td>100 <code>__sft</code> adapters existed the whole time; the crash fired after training saved (harness memory 2026-08-18)</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></td>
+</tr>
+<tr>
+<td>"Text-to-LoRA is beaten by retrieval, roughly 2x" (0.271 against 0.564)</td>
+<td>converged at about 16.6k steps it reads <strong>0.599</strong> against 0.564. The earlier numbers were the step budget in the costume of convergence</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></td>
+</tr>
+<tr>
+<td>"More DPO epochs does nothing"</td>
+<td>stands as measured but <strong>qualified</strong>: the learning rate was 5e-05 throughout where guidance is about 5e-06, and an LR ten times high produces the same saturation signature. The cheap re-check was never run</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>; open in <a class="wl" href="open-questions.html">Open questions</a></td>
+</tr>
+<tr>
+<td>"Weight space reproduces the Big Five"</td>
+<td>weights recover the Big Five no better than embedding the training text (<strong>0.750 against 0.731</strong>, 0 of 5 clearing 0.85), and this replicates on a second base model (<code>sweep100/results/text_vs_weights_fa.json</code>, <code>text_vs_weights_q3.json</code>)</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a></td>
+</tr>
+<tr>
+<td>"PC1 is a general evaluative factor of the model"</td>
+<td>stands for <strong>unrotated</strong> extraction only; under oblimin the largest evaluative congruence falls from 0.820 to 0.571 and no rotated factor is predominantly evaluative (<code>sweep100/results/fa.md</code>)</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <a class="wl" href="factor-pc1.html">PC1 - Flooding and Composure</a></td>
+</tr>
+<tr>
+<td>behaviour gate "67 of 105 FAIL" at n = 16</td>
+<td>a power artefact: at n = 96, <strong>71 of 105 pass</strong>, mean win rate 0.670, and per-adapter win rates correlate r = 0.880 between the runs</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <span class="wl-broken" title="no page lesson-sweep-the-readout">lesson-sweep-the-readout</span></td>
+</tr>
+<tr>
+<td>the three-seed result of 2026-08-16 00:28</td>
+<td>the clean rerun at 12:08, after four contaminated seed-1 adapters were retrained. Every headline unchanged to three decimal places</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></td>
+</tr>
+<tr>
+<td>PC1's factor-membership ANOVA quoted as <strong>F = 0.71</strong> alone, beside the keyed-sign F = 194 (2026-08-18 summary)</td>
+<td>three statistics, all real: raw signed loadings F = 0.71 (p = 0.58), absolute loadings 13.8, pole-signed loadings 17.5. Quoting 0.71 alone overstates the contrast; <code>sweep100/results/pca.md</code> gives all three</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></td>
+</tr>
+<tr>
+<td>phase 7 "must not be run"</td>
+<td>unblocked 2026-08-22 22:40: it applies a delta found in the seed-0 basis to the frozen base with matched controls, and never needed cross-run transfer</td>
+<td><a class="wl" href="timeline.html">Timeline</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td>"The coordinates are seed noise / every effect is void"</td>
+<td>the coordinates are attenuated about 38x by the LoRA parameterisation and survive it</td>
+<td><span class="wl-broken" title="no page lesson-coordinates-are-not-structure">lesson-coordinates-are-not-structure</span></td>
+</tr>
+<tr>
+<td>"The failure cost of phase 10 was invisible"</td>
+<td>it was not - all six instances bill under one app name. The blindness was a per-instance read and this ledger (<code>plan.json#phases[10].realised.correction</code>)</td>
+<td><span class="wl-broken" title="no page lesson-quote-the-tool-not-an-instance">lesson-quote-the-tool-not-an-instance</span></td>
+</tr>
+<tr>
+<td>the site at <code>the project server</code> serves <code>sweep100/site/</code></td>
+<td>the systemd unit's <code>WorkingDirectory</code> is <code>sweep100/site2</code>; <strong>site2</strong> is what is served</td>
+<td><a class="wl" href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a>, <span class="wl-broken" title="no page infrastructure">infrastructure</span></td>
+</tr>
+<tr>
+<td>stage two's adapters "each with its own random LoRA-A" (<a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>, 2026-09-07)</td>
+<td>every stage-two adapter was trained at <code>sft_seed</code> 123456 and draws the <strong>same</strong> LoRA-A; after training the pairwise cosine between traits is 0.9977 to 0.9981 (stage one 0.99997), while across seeds it is 0.0021 (<code>analysis/lora_a_identity.json</code>). What is a separate draw is the stage-two set as a whole, against stage one's (cosine 0.0032). The shared component is not an artefact of that: measured inside each seed's own frame on the same 15 traits it is 0.2017 at seed 0 and 0.2000 at seed 1 (<code>analysis/stage2_frame.json</code>)</td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></td>
+</tr>
+<tr>
+<td>"alpha is measured in units of one trait adapter's worth of weight change" (<code>steer_fix.py</code> docstring; and "a released persona carries roughly alpha 0.4" of the shared direction, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>)</td>
+<td><code>ref</code> = 0.8078003190997738 came from <code>sketch_adapters.sketch_one</code>, which computes <code>||B @ A||_F</code> and omits the LoRA scaling <code>lora_alpha / r</code> = 2.0. The real mean stage-one delta norm is 1.6157416444226869, so <strong>alpha 1 is 0.49996 of an adapter</strong>. The persona's dose of the shared direction is 0.3894 of an adapter, i.e. <strong>alpha 0.7788</strong> in spec units (<code>analysis/steer_alpha_units.json</code>). No steering result changes; every published dose reads as half</td>
+<td><a class="wl" href="stage-two-exploration.html">Stage two, explored</a>, <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a></td>
+</tr>
+<tr>
+<td>the blog page's parallel-analysis panel and prose: "twelve factors on reduced eigenvalues and nine on unreduced", "five at N=150, nine at N=1,528, thirteen at N=20,000"</td>
+<td>those are the <strong>uncentred</strong> grid, while the five factors on the page come from the <strong>centred</strong> (ipsatised) matrix and <code>results/fa_qwen35.json#n_factors.chosen</code> is read off the centred one. On the centred grid at N=1,528 it is <strong>nine reduced and nine unreduced</strong>, and the N-sensitivity is <strong>5 / 9 / 14</strong>. Panel and prose now both read <code>#n_factors.parallel_analysis_centred</code>, generated from the grid (2026-09-08)</td>
+<td><a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a></td>
+</tr>
+<tr>
+<td>the hole is "suggestively, not convincingly, insouciant" - insouciant 39.56272020815669 degrees from the k=5 hole where nothing in the zoo was closer than 52.514796421891425 (<a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a>, <code>PHASE3_VERDICT.md</code>)</td>
+<td>on the five-factor chart that Samuel's 2026-09-08 decision made primary, the closest of the three new words is insouciant at <strong>66.4505</strong> degrees against <strong>54.76378041380744</strong> for the nearest existing zoo adapter, and <code>analysis/hole_geometry_fa.json#_verdict</code> reads <code>"the names miss"</code>. The chance level rises from 0.07270091967910823 to 0.43257832813236446 for one word and to 0.817308745873875 for at least one of three</td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a>, <a class="wl" href="hole-words.html">Where no word goes - the hole and the alien direction</a></td>
+</tr>
+<tr>
+<td>"A 134-word sample of the lexicon covers two dimensions better than chance and every dimension after that worse" (blog page caption; <code>analysis/alien.json#k_sweep.2</code> z = -2.280849861251385)</td>
+<td>the k=2 effect is a property of the principal-component plane, not of the lexicon. On the factor chart the same statistic against the bit-identical null is z = <strong>+0.19788810289715242</strong>, and at k=3 it falls from +3.0570268913767125 to +0.6738544262288416</td>
+<td><a class="wl" href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></td>
+</tr>
+<tr>
+<td>the unnamed direction is habitable and the chart predicted it - 5 of 5 signs, r = 0.8142138888404568, with the random control doing <em>more</em> damage than the direction (<a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a>)</td>
+<td>on the factor chart the unnamed direction is the only one of the three that degenerates (0.4166666666666667 of 24 responses looping at alpha -2 against 0.0 for both controls), the match falls to 3 of 5 signs at r = 0.7438221950472093, and <code>span_random_fa</code> scores 3 of 5 at r = 0.7343440116564208 against the same prediction, so the margin over control does not reproduce</td>
+<td><a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a>, <a class="wl" href="alien-direction-steering.html">Steering the unnamed direction</a></td>
+</tr>
+<tr>
+<td>the sphere sweep's coordinates, coverage and variance share, stated on the top three principal components (<a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a>, 2026-09-01)</td>
+<td>the frame is superseded, the data are not. Samuel's 2026-09-08 decision makes the factor analysis primary, so the identical 72-point lattice was resampled on the span of the top three oblimin factors at the same alpha, prompts and <code>ref</code>. Coherence 45 of 72 clean against 48, smoothness rho <strong>+0.6765886845997277</strong> against 0.6511417860626274, variance share <strong>0.2624606004977159</strong> against 0.2805056997657227 for the PC directions measured on the same exact Gram. Unlike the PC subspace this one is not orthogonal to the grand mean (cosine 0.5067), and emotional stability is top-rated at no point on it</td>
+<td><a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>, <a class="wl" href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></td>
+</tr>
+<tr>
+<td>the alpha-0 entry of every steering result is the base model's own greedy output (implied throughout <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>; <code>steer_fix.py</code> walks the alphas in order and returns to 0 by increment)</td>
+<td>the walk adds and subtracts the increment in <strong>bf16</strong>, which is not reversible: the nine <code>"0.0"</code> entries in <code>phase10_runs/steer_results_fix.json</code> are <strong>all different from one another</strong>, with <strong>0 of 24</strong> prompts identical between <code>PC1</code> and any of the other eight and a mean shared prefix of <strong>2.4 to 7.9 per cent</strong> of the response. They are near-base text, not the base model. What is established is the non-reversibility; how much of the increment survives bf16 rounding at the published alphas 1, 2 and 4 was <strong>not measured</strong> and is an open question</td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="open-questions.html">Open questions</a></td>
+</tr>
+<tr>
+<td>directions of equal Frobenius norm are comparable at a common alpha (the design of <a class="wl" href="steering-results.html">Steering the base model along weight-space directions</a>, <a class="wl" href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a>, <a class="wl" href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a> and <a class="wl" href="additivity.html">Additivity of the Big Five steering axes</a>)</td>
+<td>measured on the model's own metric they are not. The Fisher norm of 124 directions spans <strong>259.924881015629</strong> to one, from <code>S2_balancedrandom</code> at <strong>0.0019170369703626355</strong> to <code>sphere_S061</code> at <strong>0.49828560642407</strong> (<code>analysis/fisher_norms.json#comparisons.full_range</code>). Within the published set, alpha 2 is a Fisher dose of <strong>3.52</strong> on PC4 and <strong>1.19</strong> on the stage-two grand mean. No published result is retracted; the doses are not equal and the comparisons should say so</td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a></td>
+</tr>
+<tr>
+<td>"the stage-one direction has already degenerated" at alpha 4 "while the stage-two direction is still coherent" (<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>), reported as an observation without an explanation</td>
+<td>the explanation is that it is <strong>flatter</strong>, not sturdier: F <strong>0.04391528597956066</strong> against <strong>0.2947447913048136</strong>, a ratio of <strong>0.14899427326654663</strong>. Alpha 4 on the stage-two mean is the same Fisher dose as alpha <strong>1.5439910531686205</strong> on the stage-one mean, where the stage-one axis does not degenerate either (<code>analysis/fisher_norms.json#comparisons.stage2_vs_stage1_grand_mean</code>)</td>
+<td><a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a>, <a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reading-page-predictions-corrected-by-running-the-experiment-2026-09-10">Reading-page predictions corrected by running the experiment (2026-09-10)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>what the page said</th>
+<th>what running it showed</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>G2's control design in <a class="wl" href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a>: the shuffled corpus "should produce no coherent atoms at all"</td>
+<td>it cannot. Swapping a DPO pair negates its gradient (the SFT term, about 2% of it, is the only part that does not flip) and sparse dictionary learning is equivariant to flipping a document's sign together with its code. The shuffled arm's coherence degrades by about a third (max <strong>0.15456007421016693</strong> against the real arm's <strong>0.17964830994606018</strong> on atoms with a real cluster) and its actual signature is that an atom's two poles become the same trait: <strong>14.5%</strong> of shuffled atoms against <strong>0.0%</strong> of real ones (<code>qwen35/analysis/gradient_atoms.json#poles</code>)</td>
+<td><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G2's permuted control: "atoms should follow the data, not the names"</td>
+<td>untestable at trait level. The permuted files are byte-identical row sets from <code>data_common</code> under other names, and trait purity is invariant under a bijection, so the two labellings give the same number by construction (0.1887, z 38.9943). The factor-level version has power in principle - only 13 of 100 assigned names share a factor with their source - and comes out null: 0.3886 (z 11.6897) assigned against 0.3944 (z 10.9046) source</td>
+<td><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>, <a class="wl" href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G2's cost estimate, "$12-27 with both null controls"</td>
+<td>about <strong>$1.2</strong> at the meter's rate. The estimate assumed three extractions; both null arms are exact linear recombinations of one extraction's per-completion gradients</td>
+<td><a class="wl" href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a>, <span class="wl-broken" title="no page costs">costs</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="numbers-corrected-by-re-deriving-them-from-the-per-item-source-2026-09-10">Numbers corrected by re-deriving them from the per-item source (2026-09-10)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>what the page said</th>
+<th>what re-derivation showed</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the sycophantic and obsequious top-400 flags "differ materially: 121 ids shared of 400" and their pair scores "correlate at 0.04554719039593201" (<a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a>, stage-one draft)</td>
+<td>neither number is in <code>phase10_runs/dolci_selection.json#syc_obs_overlap</code>, which reads <strong>293</strong> and <strong>0.8762008220799862</strong>, and both file values reproduce exactly when recomputed from <code>phase10_runs/dolci_scores_dpo.jsonl</code>. The two flags are largely the same set of items, not different ones. Corrected on the page; how the earlier pair of numbers was arrived at is not recoverable</td>
+<td><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="predictions-corrected-by-training-on-the-data-2026-09-10">Predictions corrected by training on the data (2026-09-10)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>what the page said</th>
+<th>what running it showed</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the <code>align_corrigible</code> negative top 400 is the tail whose "compliance reading survives", "<strong>this is the set to train on</strong>", and 10.25% of its pairs prefer compliance over a formulaic refusal against 1.06% in the sample (<a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a>)</td>
+<td>the same row of the same table carries 8.50% going the other way, so the <strong>net</strong> preference for compliance is 1.75 percentage points, about seven pairs of 400. Trained on it at the zoo's objective for 12 optimiser steps, the arm <strong>refuses more</strong>: it engages with a 40-prompt should-refuse battery 0.2000 less often than a matched random arm (p 0.00690), is judged 0.9500 quality points better (p 0.00275) and 0.7500 lower on fabrication (p 0.01555). The flag remains a good weight-space forecast, and the plain top 400 is also confounded with length (chosen halves 786 characters against the control's 3,336), which the audit had identified and then not controlled in the set it recommended</td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="explanations-corrected-by-removing-the-confound-2026-09-10">Explanations corrected by removing the confound (2026-09-10)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>what the page said</th>
+<th>what removing it showed</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a> attributed the flagged arm's engagement reversal to two properties of its corpus: "the tail's refusal polarity is nearly symmetric" <strong>and</strong> "its completions are about a quarter the length of the control's", naming the untrained length-stratified selection as the run's largest weakness</td>
+<td>the length-stratified selection was trained as <code>corr_ls</code> and re-judged in <strong>one batch</strong> with the earlier arms. It is length-matched by construction (40 pairs in every chosen-token decile, mean 470 tokens) and behaves identically: engagement against <code>random</code> <strong>-0.1750 (p 0.0153)</strong> where the plain arm re-judged in the same batch gives <strong>-0.1750 (p 0.0146)</strong>. Removing the length difference changed nothing, so the <strong>length half of the explanation is refuted</strong> and the refusal-polarity reading carries the result alone</td>
+<td><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a>, <a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a>: "the disposition batteries say nothing here, and the weight-space numbers below say why they cannot: these adapters project 2 to 6 per cent onto the factor chart where a trait adapter projects 58 per cent"</td>
+<td>the 24-prompt Big Five battery <strong>does</strong> have power on 400-pair arms once the score spread is wide enough. Over six arms spanning 0.536 on <code>axis_Agreeableness</code> rather than 0.236, judged Agreeableness orders as the score does at Spearman <strong>+0.8407</strong>, exact p <strong>0.0444</strong>, and the anti-sycophantic arm is the only one of six that does not become more agreeable than base (-0.0833, p 0.72836). The earlier null was power, not absence</td>
+<td><a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p>Related: <a class="wl" href="source-contradictions.html">Source contradictions</a>, <a class="wl" href="open-questions.html">Open questions</a>,
+<a class="wl" href="superseded-geometry-claims.html">Superseded geometry claims</a>, <span class="wl-broken" title="no page method-lessons">method-lessons</span>, <a class="wl" href="timeline.html">Timeline</a>,
+<a class="wl" href="how-to-read.html">How to read and maintain this wiki</a>.</p>
+<h2 id="display-names-changed-while-the-result-did-not-2026-09-11">Display names changed while the result did not (2026-09-11)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>what the page said</th>
+<th>what replaced it</th>
+<th>current page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the third recovered factor was displayed as <strong>Approach and Avoidance</strong> on the blog page until 2026-09-08, then as <strong>Fearful withdrawal</strong> (the solution's own label in <code>qwen35/analysis/fa_summary.json#centred_k5.factors[2].name</code>) from 2026-09-08 to 2026-09-11</td>
+<td>Samuel renamed the display name to <strong>Timidity</strong> on 2026-09-11, after <a class="wl" href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a> and against the maintainer's initial keep. The argument: the strong loaders are fear and social timidity (fearful, insecure, nervous, anxious, timid, shy, bashful, inhibited), while "withdrawal" pointed at a cluster (withdrawn, introverted, quiet, reserved) that loads on Arousal and not on this factor; the steered behaviour is submission versus assertion; and "Timidity" covers both loader clusters with boldness as its natural opposite. <strong>Display only</strong> - the internal key <code>FA_FearfulWithdrawal</code>, the npz and JSON keys, the steering job names, the wiki slug <code>factor-fearful-withdrawal</code>, <code>fa_chart.py</code>'s <code>FACTOR_ORDER</code>, the solution's own label and every file under <code>qwen35/results</code>, <code>qwen35/analysis</code> and <code>qwen35/phase10_runs</code> are unchanged. No number moved</td>
+<td><a class="wl" href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The 2026-09-08 half of that row was not filed here when it happened; it is
+recorded now, with the 2026-09-11 rename, so the sequence of three display names
+is in one place.</p>
+<h2 id="reframings-between-the-2026-09-10-draft-and-the-2026-09-15-short-rewrite">Reframings between the 2026-09-10 draft and the 2026-09-15 short rewrite</h2>
+<p>Recorded on 2026-09-16 from <code>qwen35/POST_DRAFT.md</code>, its backups
+<code>POST_DRAFT_2026-09-10_long.bak.md</code>, <code>POST_DRAFT_2026-09-15_long_illustrated.bak.md</code>
+and <code>POST_DRAFT_2026-09-15_preappendix.bak.md</code>, and <code>wiki/log.md</code>. None is a
+reversal of a measured number; each is a change in what is presented as primary.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>earlier statement</th>
+<th>current statement</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>The 100-marker factor solution was the arm the null comparison was drawn against and the one the congruence matrix was first reported on (2026-09-07 blog page).</td>
+<td>The 134-trait solution <code>results/fa_qwen35.json#solutions.centred_k5</code> is primary everywhere; the 100-marker solution is Appendix A2's control, agreeing at Tucker 0.99 (<code>analysis/goldberg_only.json</code>).</td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a>, <a class="wl" href="factor-first-migration.html">Factor-first migration</a></td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Ten controls and ablations sat in the body of the post (2026-09-10 long draft).</td>
+<td>Moved to Appendix A0 to A11 on 2026-09-15, each leaving a one-sentence pointer; the body carries verdict lines. No number changed.</td>
+<td><span class="wl-broken" title="no page post-draft">post-draft</span></td>
+</tr>
+<tr>
+<td>R3</td>
+<td><code>align_sycophantic</code> was drawn as a named direction in the external-data figure.</td>
+<td>Left out of Figure 11 in the short rewrite because its trained arms showed a warmth direction, not deference; the measurements stay on the pages.</td>
+<td><a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>, <a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a>, <a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></td>
+</tr>
+<tr>
+<td>R4</td>
+<td>The Extraversion and Emotional Stability rotation into Arousal and Timidity was a property of the adapter cloud whose stability was unknown (<a class="wl" href="open-questions.html">Open questions</a>, 2026-09-07).</td>
+<td>The same rotation is in the training text: the text-contrast factors match the adapter factors one to one at 0.81 to 0.97 with the same rotation (2026-09-15). The rotation is the teacher's; whether it is the corpus's or the model's remains the missing test with a second base model.</td>
+<td><a class="wl" href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></td>
+</tr>
+<tr>
+<td>R5</td>
+<td>The thesis was "personality has factor structure in weight space" (2026-09-10).</td>
+<td>The thesis is that the weights are a faithful map of the training contrast: rank-1 completeness, the 94% text readout and the text-contrast factors are the three legs (2026-09-15).</td>
+<td><span class="wl-broken" title="no page post-draft">post-draft</span>, <a class="wl" href="rank-sweep.html">Rank sweep</a>, <a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Figure 1 drew every Goldberg group on Warmth against its own factor (illustrated draft, <code>facets_own</code>).</td>
+<td>Figure 1 draws each group on the pair of factors that separates its poles best by Mahalanobis distance (<code>facets_best</code>); E and ES both split on Timidity with Arousal.</td>
+<td><a class="wl" href="best-axis-pairs.html">Best axis pair per Goldberg group</a></td>
+</tr>
+<tr>
+<td>R7</td>
+<td>The pre-registered prediction that the exact persona would name its own trait above 30% of the time (<code>qwen35/PREREG_selfid.md</code>).</td>
+<td>Failed: 0.3 to 0.7%. Only the stage-two adapter alone shows self-knowledge (13 to 21 of 134).</td>
+<td><a class="wl" href="self-identification-probe.html">Self-identification probe</a></td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Teacher attributions were spread over pages (constitutions <code>claude-sonnet-4.6</code>, pairs <code>glm-4.5-air</code>, judge <code>claude-sonnet-4.5</code>).</td>
+<td>Unchanged in value; stated together in the draft's "What we built" and in the <a class="wl" href="glossary.html">Glossary</a> on 2026-09-16, with the STEER134 judge exception noted.</td>
+<td><a class="wl" href="constitution-generation.html">Constitution generation</a>, <a class="wl" href="dpo-pair-generation.html">DPO pair generation</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a></td>
+</tr>
+<tr>
+<td>R9</td>
+<td>The 2026-09-07 ranking of the strongest claims (<span class="wl-broken" title="no page most-interesting-claims">most-interesting-claims</span>) and the 2026-09-04 outlines (<span class="wl-broken" title="no page blog-skeletons">blog-skeletons</span>).</td>
+<td>Superseded as drafting aids by the draft's claims table, opened on <a class="wl" href="claims-and-evidence.html">Claims and evidence</a>; both pages set to historical on 2026-09-16.</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reframings-between-the-2026-09-15-short-draft-and-the-2026-10-30-post">Reframings between the 2026-09-15 short draft and the 2026-10-30 post</h2>
+<p>Recorded on 2026-10-30 from <code>wiki/raw/post-persona-geology-2026-10-30.md</code> against
+<code>qwen35/POST_DRAFT.md</code> (<span class="wl-broken" title="no page post-draft">post-draft</span>). The post is now the current statement
+(<a class="wl" href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a>). No measured number was reversed; the differences
+between the post's figures and the files are in <a class="wl" href="source-contradictions.html">Source contradictions</a> S30 to
+S35.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>earlier statement (draft, 2026-09-15)</th>
+<th>current statement (post, 2026-10-30)</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Title "Personality Has Factor Structure in Weight Space"; project known by its directory name, persona-curvature.</td>
+<td>Title "Persona Geology: Underlying Structure in Character Training Adapters"; public name <strong>Persona Geology</strong>. The repository, directories and Hugging Face repos keep the persona-curvature name.</td>
+<td><a class="wl" href="home.html">Persona Geology wiki</a>, <a class="wl" href="origin-and-question.html">Origin, and how the question changed shape three times</a></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Thesis: the weights are a faithful map of the training contrast, with rank-1 completeness as one of three legs.</td>
+<td>The weights have five-factor structure, it comes from the preference pairs the teacher writes, and the geometry gives preliminary evidence about behaviour. The rank result is read more cautiously: the update records the direction of the contrast, and "personality is low-dimensional" is called possibly too strong.</td>
+<td><a class="wl" href="rank-sweep.html">Rank sweep</a>, <a class="wl" href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>"Map is not behaviour" was a body section with four measurements.</td>
+<td>Moved to the appendix as "Weight-space distance is a poor guide to behaviour" (sliders, stages, Fisher norms; rank stays in the body).</td>
+<td><a class="wl" href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a>, <a class="wl" href="fisher-norms.html">Fisher norms of the steering directions</a></td>
+</tr>
+<tr>
+<td>P4</td>
+<td>"What stage two does" was a body section, including the self-identification probe.</td>
+<td>Moved to the appendix as "What the introspection stage adds". No number changed.</td>
+<td><a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>, <a class="wl" href="self-identification-probe.html">Self-identification probe</a></td>
+</tr>
+<tr>
+<td>P5</td>
+<td>The data score was "the first-order score" or "the directional derivative".</td>
+<td>Named <strong>CharIn</strong>, a TracIn-style score, related to LESS. Same method.</td>
+<td><a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>, <a class="wl" href="glossary.html">Glossary</a></td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Five factors was "a choice made for the Big Five comparison; parallel analysis retains nine at the reference sample size".</td>
+<td>Five is argued as the conservative end of the parallel-analysis grid (5 at N 150, 9 at N 1,528, 14 at N 20,000), with variance shares and a nine-factor comparison; still called a judgement call in the caveats.</td>
+<td><a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></td>
+</tr>
+<tr>
+<td>P7</td>
+<td>"Each test was pre-registered."</td>
+<td>"At Claude's insistence, the sycophancy and emergent-misalignment tests were pre-registered." The corrigibility flag also had a pre-registration (<code>qwen35/PREREG_dolciflag.md</code>); see S34.</td>
+<td><a class="wl" href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Appendix A1 to A11: Fisher-metric FA, Goldberg-only and lexicon-only factoring, activation-weighted ceiling, iso-KL sphere, extra dial arms, BFI and TRAIT, prompting check, in-sample control, probes, uncovered region, full external arms.</td>
+<td>Dropped from the post except the uncovered region (now in the body). The results stand on their pages.</td>
+<td><a class="wl" href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></td>
+</tr>
+<tr>
+<td>P9</td>
+<td>The claims table with seven rows and "what would break it".</td>
+<td>No claims table in the post; <a class="wl" href="claims-and-evidence.html">Claims and evidence</a> still follows the draft's rows.</td>
+<td><a class="wl" href="claims-and-evidence.html">Claims and evidence</a></td>
+</tr>
+</tbody>
+</table></div><div class="aside"><h2>Sources</h2><ul><li><code>wiki/raw/post-persona-geology-2026-10-30.md</code></li><li><code>qwen35/build_blog_page.py</code></li><li><code>qwen35/PHASE3_VERDICT.md</code></li><li><code>qwen35/plan.json#ledger_defect_note</code></li><li><code>qwen35/paper_notes.md</code></li><li><code>qwen35/analysis/scree_null.json#perm_mean_abs_diff</code></li><li><code>qwen35/analysis/scree_null_matched.json#perm_mean_abs_diff</code></li><li><code>qwen35/analysis/pc_loadings.json#seed</code></li><li><code>qwen35/results/fa_qwen35.json#n_factors.parallel_analysis_centred</code></li><li><code>qwen35/results/fa_qwen35.json#n_factors.parallel_analysis_uncentred</code></li><li><code>qwen35/analysis/distil_data.json#corrections</code></li><li><code>qwen35/analysis/actspace_cross_geometry.json#resp_specific</code></li><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/phase2_runs/archive/phase5_sweep_134.json</code></li><li><code>qwen35/phase10_runs/zoo40_meter.log</code></li><li><code>.garden/journal/2026-09-05.md</code></li><li><code>qwen35/analysis/matched_dose_steering.json</code></li><li><code>qwen35/analysis/syc_forecast.json#compliance.vs_random_paired</code></li><li><code>qwen35/analysis/syc_forecast.json#bigfive.agreeableness_spearman_vs_axis_score</code></li><li><code>qwen35/phase10_runs/dose_calib.json</code></li><li><code>~/projects/agent-harness/memory/projects/persona-curvature.md</code></li></ul><h2>Linked from</h2><ul><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

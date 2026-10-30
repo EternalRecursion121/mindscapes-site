@@ -51,6 +51,7 @@ src/
 public/video/                  Rendered world videos and posters (generated)
 public/worlds/, public/art/    World pictures and their letter-art layers, copied from mindscapes4/
 public/fonts/                  Chapbook (body text)
+persona/                      Builds public/persona/ (Persona Geology companion + wiki), see persona/README.md
 mindscapes3/, mindscapes4/    Megan's standalone prototypes and the tools that render the letter art
 fonts/                        Chapbook, Courier Prime and the drawn Heritage Display title
 marketing/video/               Renders the world videos

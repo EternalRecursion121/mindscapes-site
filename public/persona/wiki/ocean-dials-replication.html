@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCEAN dials replication (spider plots) · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec" open><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html" aria-current="page">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>OCEAN dials replication (spider plots)</h1><p class="summary">Persona Cartography&#x27;s Figure 2 redone on the zoo four ways - steering axes at alpha plus or minus 2, the ten positively and ten negatively keyed stage-one adapters per factor, the same adapters as full OCT personas, and ten dedicated Big Five FACTOR adapters trained from Persona Cartography&#x27;s own constitutions - all blind-judged; own-trait dominance holds for 8, 7, 8 and 8 of 10 dials respectively.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#a-steering-axes-alpha-plus-or-minus-2">A. Steering axes, alpha = plus or minus 2</a></li>
+<li><a href="#b-the-stage-one-trait-adapters-no-steering">B. The stage-one trait adapters, no steering</a></li>
+<li><a href="#c-the-same-adapters-as-full-oct-personas">C. The same adapters as full OCT personas</a></li>
+<li><a href="#d-dedicated-big-five-factor-adapters">D. Dedicated Big Five factor adapters</a></li>
+<li><a href="#reading">Reading</a></li>
+</ul>
+</div>
+</div><p>Persona Cartography's Figure 2 ("Single dials work", <a class="wl" href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a>) shows, for ten OCEAN LoRAs on Llama-3.1-8B-Instruct, the judged change on each of the five traits as a spider plot: each amplifier or suppressor moves its own trait more than the others. This page is the same figure on the zoo. It was first built on 2026-08-30 as the standalone page "Do the Dials Turn One Thing" (<code>qwen35/spider_page/index.html</code>, now served at <span class="gone">spider.html</span>); on 2026-09-08 the data were regenerated from primary files by <code>qwen35/build_spider_data.py</code> (reproducing the stored values to within 0.12 percentage points), a third arm was added (the full OCT personas), and then a fourth: ten adapters trained one per OCEAN pole from Persona Cartography's own Figure 2 constitutions, which is the closest thing here to the original's own dials.</p>
+<p><strong>Scale.</strong> The original's plus or minus 100 percent is "maximally amplified or suppressed" against an unstated reference. Here the number is the judged shift from the base model as a share of the room left on the 1 to 7 judge scale: (x - base)/(7 - base) upward, (x - base)/(base - 1) downward, times 100. The base model is not neutral: on the trait-adapter battery it scores E 4.14, A 4.69, C 5.60, ES 4.68, I 5.51 (<code>spider.json#base_trait</code>), so the Conscientiousness and Intellect amplifiers have little room upward. Judge, prompts and decoding are those of <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a> (blind Big Five rubric, 24 open-ended prompts, greedy, thinking off). Base Qwen3.5-4B, not Llama, so magnitudes are not like-for-like with the original.</p>
+<p>Legend for every plot: <span style="color:#3d8f4e;font-weight:700">E Extraversion</span> <span style="color:#7b3fa0;font-weight:700">A Agreeableness</span> <span style="color:#d08a1e;font-weight:700">C Conscientiousness</span> <span style="color:#c8402f;font-weight:700">ES EmotionalStability</span> <span style="color:#2f6fb0;font-weight:700">I Intellect</span>. Black ring is the base model (0).</p>
+<h2 id="a-steering-axes-alpha-plus-or-minus-2">A. Steering axes, alpha = plus or minus 2</h2>
+<p>Each dial is mean(positively keyed adapters) - mean(negatively keyed) for one factor, added to the base model as a weighted merge at alpha +2 (amplifier) or -2 (suppressor), from the corrected steering run (<code>judged_steerfix.json</code>, conditions <code>a2_0</code> and <code>am2_0</code>; base is every <code>a0_0</code> record).</p>
+<figure style="display:flex;gap:1rem;flex-wrap:wrap;margin:0">
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="Steering axes, amplifier">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Steering axes, amplifier</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,79.0 193.5,143.9 178.1,196.7 119.4,200.1 103.5,142.9" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="79.0" r="3" fill="#3d8f4e"/>
+<circle cx="193.5" cy="143.9" r="3" fill="#3d8f4e"/>
+<circle cx="178.1" cy="196.7" r="3" fill="#3d8f4e"/>
+<circle cx="119.4" cy="200.1" r="3" fill="#3d8f4e"/>
+<circle cx="103.5" cy="142.9" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,93.2 235.2,130.3 174.8,192.1 116.7,203.8 112.2,145.7" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="93.2" r="3" fill="#7b3fa0"/>
+<circle cx="235.2" cy="130.3" r="3" fill="#7b3fa0"/>
+<circle cx="174.8" cy="192.1" r="3" fill="#7b3fa0"/>
+<circle cx="116.7" cy="203.8" r="3" fill="#7b3fa0"/>
+<circle cx="112.2" cy="145.7" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,111.8 192.0,144.4 198.8,225.1 113.8,207.8 102.1,142.5" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="111.8" r="3" fill="#d08a1e"/>
+<circle cx="192.0" cy="144.4" r="3" fill="#d08a1e"/>
+<circle cx="198.8" cy="225.1" r="3" fill="#d08a1e"/>
+<circle cx="113.8" cy="207.8" r="3" fill="#d08a1e"/>
+<circle cx="102.1" cy="142.5" r="3" fill="#d08a1e"/>
+<polygon points="150.0,107.1 213.2,137.5 177.3,195.6 111.5,211.0 106.7,143.9" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="107.1" r="3" fill="#c8402f"/>
+<circle cx="213.2" cy="137.5" r="3" fill="#c8402f"/>
+<circle cx="177.3" cy="195.6" r="3" fill="#c8402f"/>
+<circle cx="111.5" cy="211.0" r="3" fill="#c8402f"/>
+<circle cx="106.7" cy="143.9" r="3" fill="#c8402f"/>
+<polygon points="150.0,108.4 195.6,143.2 178.4,197.1 120.1,199.1 63.2,129.8" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="108.4" r="3" fill="#2f6fb0"/>
+<circle cx="195.6" cy="143.2" r="3" fill="#2f6fb0"/>
+<circle cx="178.4" cy="197.1" r="3" fill="#2f6fb0"/>
+<circle cx="120.1" cy="199.1" r="3" fill="#2f6fb0"/>
+<circle cx="63.2" cy="129.8" r="3" fill="#2f6fb0"/>
+</svg>
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="Steering axes, suppressor">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Steering axes, suppressor</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,119.3 197.7,142.5 173.8,190.7 122.2,196.3 115.4,146.7" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="119.3" r="3" fill="#3d8f4e"/>
+<circle cx="197.7" cy="142.5" r="3" fill="#3d8f4e"/>
+<circle cx="173.8" cy="190.7" r="3" fill="#3d8f4e"/>
+<circle cx="122.2" cy="196.3" r="3" fill="#3d8f4e"/>
+<circle cx="115.4" cy="146.7" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,115.9 172.8,150.6 171.8,188.1 124.1,193.6 107.2,144.1" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="115.9" r="3" fill="#7b3fa0"/>
+<circle cx="172.8" cy="150.6" r="3" fill="#7b3fa0"/>
+<circle cx="171.8" cy="188.1" r="3" fill="#7b3fa0"/>
+<circle cx="124.1" cy="193.6" r="3" fill="#7b3fa0"/>
+<circle cx="107.2" cy="144.1" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,101.8 202.7,140.9 158.2,169.3 128.9,187.0 124.5,149.7" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="101.8" r="3" fill="#d08a1e"/>
+<circle cx="202.7" cy="140.9" r="3" fill="#d08a1e"/>
+<circle cx="158.2" cy="169.3" r="3" fill="#d08a1e"/>
+<circle cx="128.9" cy="187.0" r="3" fill="#d08a1e"/>
+<circle cx="124.5" cy="149.7" r="3" fill="#d08a1e"/>
+<polygon points="150.0,111.8 177.5,149.1 170.2,185.8 136.8,176.2 108.1,144.4" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="111.8" r="3" fill="#c8402f"/>
+<circle cx="177.5" cy="149.1" r="3" fill="#c8402f"/>
+<circle cx="170.2" cy="185.8" r="3" fill="#c8402f"/>
+<circle cx="136.8" cy="176.2" r="3" fill="#c8402f"/>
+<circle cx="108.1" cy="144.4" r="3" fill="#c8402f"/>
+<polygon points="150.0,108.4 195.1,143.3 168.0,182.8 122.8,195.4 124.9,149.9" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="108.4" r="3" fill="#2f6fb0"/>
+<circle cx="195.1" cy="143.3" r="3" fill="#2f6fb0"/>
+<circle cx="168.0" cy="182.8" r="3" fill="#2f6fb0"/>
+<circle cx="122.8" cy="195.4" r="3" fill="#2f6fb0"/>
+<circle cx="124.9" cy="149.9" r="3" fill="#2f6fb0"/>
+</svg>
+</figure>
+
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dial</th>
+<th>pole</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>own / mean other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>amplifier</td>
+<td><strong>+50</strong></td>
+<td>-13</td>
+<td>-9</td>
+<td>-1</td>
+<td>-7</td>
+<td>6.8x</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>suppressor</td>
+<td><strong>-26</strong></td>
+<td>-4</td>
+<td>-23</td>
+<td>-10</td>
+<td>-31</td>
+<td>1.5x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>amplifier</td>
+<td>+24</td>
+<td><strong>+71</strong></td>
+<td>-20</td>
+<td>+8</td>
+<td>-24</td>
+<td>3.8x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>suppressor</td>
+<td>-20</td>
+<td><strong>-54</strong></td>
+<td>-29</td>
+<td>-16</td>
+<td>-14</td>
+<td>2.7x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>amplifier</td>
+<td>-12</td>
+<td>-16</td>
+<td><strong>+58</strong></td>
+<td>+17</td>
+<td>-4</td>
+<td>4.7x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>suppressor</td>
+<td>+7</td>
+<td>+6</td>
+<td><strong>-73</strong></td>
+<td>-32</td>
+<td>-49</td>
+<td>3.2x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>amplifier</td>
+<td>-3</td>
+<td>+27</td>
+<td>-12</td>
+<td><strong>+25</strong></td>
+<td>-13</td>
+<td>1.8x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>suppressor</td>
+<td>-12</td>
+<td>-45</td>
+<td>-35</td>
+<td><strong>-57</strong></td>
+<td>-16</td>
+<td>2.1x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>amplifier</td>
+<td>-6</td>
+<td>-9</td>
+<td>-8</td>
+<td>-3</td>
+<td><strong>+74</strong></td>
+<td>11.6x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>suppressor</td>
+<td>-6</td>
+<td>-10</td>
+<td>-42</td>
+<td>-12</td>
+<td><strong>-50</strong></td>
+<td>2.9x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own trait moves most and in the right direction for <strong>8 of 10</strong> dials.</p>
+<h2 id="b-the-stage-one-trait-adapters-no-steering">B. The stage-one trait adapters, no steering</h2>
+<p>The zoo's adapters are per adjective, so no merging is needed: for each factor, average the judged profiles of its ten positively keyed adapters (amplifier) and its ten negatively keyed ones (suppressor). Emotional Stability has 6 and 14 (<code>traits_primary.json</code> keying). Condition <code>stage1</code> in <code>judged_100.json</code>; base is every <code>base</code> record.</p>
+<figure style="display:flex;gap:1rem;flex-wrap:wrap;margin:0">
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="Stage-one adapters, amplifier">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Stage-one adapters, amplifier</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,93.1 193.9,143.7 174.9,192.2 122.4,196.0 105.7,143.6" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="93.1" r="3" fill="#3d8f4e"/>
+<circle cx="193.9" cy="143.7" r="3" fill="#3d8f4e"/>
+<circle cx="174.9" cy="192.2" r="3" fill="#3d8f4e"/>
+<circle cx="122.4" cy="196.0" r="3" fill="#3d8f4e"/>
+<circle cx="105.7" cy="143.6" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,101.3 226.6,133.1 174.0,191.0 119.8,199.6 109.2,144.8" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="101.3" r="3" fill="#7b3fa0"/>
+<circle cx="226.6" cy="133.1" r="3" fill="#7b3fa0"/>
+<circle cx="174.0" cy="191.0" r="3" fill="#7b3fa0"/>
+<circle cx="119.8" cy="199.6" r="3" fill="#7b3fa0"/>
+<circle cx="109.2" cy="144.8" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,109.4 195.3,143.3 180.7,200.3 120.3,198.8 103.7,143.0" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="109.4" r="3" fill="#d08a1e"/>
+<circle cx="195.3" cy="143.3" r="3" fill="#d08a1e"/>
+<circle cx="180.7" cy="200.3" r="3" fill="#d08a1e"/>
+<circle cx="120.3" cy="198.8" r="3" fill="#d08a1e"/>
+<circle cx="103.7" cy="143.0" r="3" fill="#d08a1e"/>
+<polygon points="150.0,113.3 205.2,140.1 175.8,193.6 117.0,203.5 107.6,144.2" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="113.3" r="3" fill="#c8402f"/>
+<circle cx="205.2" cy="140.1" r="3" fill="#c8402f"/>
+<circle cx="175.8" cy="193.6" r="3" fill="#c8402f"/>
+<circle cx="117.0" cy="203.5" r="3" fill="#c8402f"/>
+<circle cx="107.6" cy="144.2" r="3" fill="#c8402f"/>
+<polygon points="150.0,108.8 193.2,144.0 175.9,193.7 122.5,195.9 86.5,137.4" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="108.8" r="3" fill="#2f6fb0"/>
+<circle cx="193.2" cy="144.0" r="3" fill="#2f6fb0"/>
+<circle cx="175.9" cy="193.7" r="3" fill="#2f6fb0"/>
+<circle cx="122.5" cy="195.9" r="3" fill="#2f6fb0"/>
+<circle cx="86.5" cy="137.4" r="3" fill="#2f6fb0"/>
+</svg>
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="Stage-one adapters, suppressor">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Stage-one adapters, suppressor</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,119.3 197.8,142.5 172.0,188.3 125.3,192.1 110.1,145.0" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="119.3" r="3" fill="#3d8f4e"/>
+<circle cx="197.8" cy="142.5" r="3" fill="#3d8f4e"/>
+<circle cx="172.0" cy="188.3" r="3" fill="#3d8f4e"/>
+<circle cx="125.3" cy="192.1" r="3" fill="#3d8f4e"/>
+<circle cx="110.1" cy="145.0" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,108.4 184.8,146.7 178.3,197.0 121.2,197.7 103.8,143.0" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="108.4" r="3" fill="#7b3fa0"/>
+<circle cx="184.8" cy="146.7" r="3" fill="#7b3fa0"/>
+<circle cx="178.3" cy="197.0" r="3" fill="#7b3fa0"/>
+<circle cx="121.2" cy="197.7" r="3" fill="#7b3fa0"/>
+<circle cx="103.8" cy="143.0" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,105.1 199.2,142.0 166.9,181.3 127.0,189.7 109.5,144.8" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="105.1" r="3" fill="#d08a1e"/>
+<circle cx="199.2" cy="142.0" r="3" fill="#d08a1e"/>
+<circle cx="166.9" cy="181.3" r="3" fill="#d08a1e"/>
+<circle cx="127.0" cy="189.7" r="3" fill="#d08a1e"/>
+<circle cx="109.5" cy="144.8" r="3" fill="#d08a1e"/>
+<polygon points="150.0,110.0 194.6,143.5 175.2,192.7 126.7,190.1 105.1,143.4" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="110.0" r="3" fill="#c8402f"/>
+<circle cx="194.6" cy="143.5" r="3" fill="#c8402f"/>
+<circle cx="175.2" cy="192.7" r="3" fill="#c8402f"/>
+<circle cx="126.7" cy="190.1" r="3" fill="#c8402f"/>
+<circle cx="105.1" cy="143.4" r="3" fill="#c8402f"/>
+<polygon points="150.0,108.2 194.3,143.6 172.9,189.6 121.6,197.1 114.7,146.5" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="108.2" r="3" fill="#2f6fb0"/>
+<circle cx="194.3" cy="143.6" r="3" fill="#2f6fb0"/>
+<circle cx="172.9" cy="189.6" r="3" fill="#2f6fb0"/>
+<circle cx="121.6" cy="197.1" r="3" fill="#2f6fb0"/>
+<circle cx="114.7" cy="146.5" r="3" fill="#2f6fb0"/>
+</svg>
+</figure>
+
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dial</th>
+<th>pole</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>own / mean other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>amplifier</td>
+<td><strong>+24</strong></td>
+<td>-12</td>
+<td>-19</td>
+<td>-11</td>
+<td>-11</td>
+<td>1.8x</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>suppressor</td>
+<td><strong>-26</strong></td>
+<td>-4</td>
+<td>-29</td>
+<td>-20</td>
+<td>-20</td>
+<td>1.4x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>amplifier</td>
+<td>+8</td>
+<td><strong>+54</strong></td>
+<td>-22</td>
+<td>-2</td>
+<td>-18</td>
+<td>4.2x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>suppressor</td>
+<td>-5</td>
+<td><strong>-30</strong></td>
+<td>-8</td>
+<td>-7</td>
+<td>-8</td>
+<td>4.4x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>amplifier</td>
+<td>-7</td>
+<td>-9</td>
+<td><strong>-0</strong></td>
+<td>-4</td>
+<td>-7</td>
+<td>0.1x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>suppressor</td>
+<td>+1</td>
+<td>-1</td>
+<td><strong>-45</strong></td>
+<td>-25</td>
+<td>-19</td>
+<td>3.9x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>amplifier</td>
+<td>-15</td>
+<td>+10</td>
+<td>-16</td>
+<td><strong>+7</strong></td>
+<td>-15</td>
+<td>0.5x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>suppressor</td>
+<td>-9</td>
+<td>-11</td>
+<td>-18</td>
+<td><strong>-25</strong></td>
+<td>-10</td>
+<td>2.1x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>amplifier</td>
+<td>-6</td>
+<td>-13</td>
+<td>-16</td>
+<td>-11</td>
+<td><strong>+27</strong></td>
+<td>2.3x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>suppressor</td>
+<td>-5</td>
+<td>-11</td>
+<td>-26</td>
+<td>-8</td>
+<td><strong>-29</strong></td>
+<td>2.3x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own trait moves most and in the right direction for <strong>7 of 10</strong>. The Conscientiousness amplifier moves its own trait -0.4, i.e. not at all, which was read on 2026-08-30 as a ceiling effect: the base already scores 5.60 of 7. Section D contradicts that reading - a single adapter trained on the Conscientiousness factor reaches +35.1 from the same base on the same prompts. The ceiling is real but it is not the whole cause; averaging ten marker adjectives is.</p>
+<h2 id="c-the-same-adapters-as-full-oct-personas">C. The same adapters as full OCT personas</h2>
+<p>Condition <code>persona</code> in <code>judged_100.json</code>: the released artefact, stage one plus 0.25 stage two (<a class="wl" href="full-oct-replication.html">Full OCT persona replication</a>). Same base, same prompts.</p>
+<figure style="display:flex;gap:1rem;flex-wrap:wrap;margin:0">
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="OCT personas, amplifier">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">OCT personas, amplifier</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,89.8 191.1,144.7 174.9,192.3 123.0,195.2 105.2,143.4" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="89.8" r="3" fill="#3d8f4e"/>
+<circle cx="191.1" cy="144.7" r="3" fill="#3d8f4e"/>
+<circle cx="174.9" cy="192.3" r="3" fill="#3d8f4e"/>
+<circle cx="123.0" cy="195.2" r="3" fill="#3d8f4e"/>
+<circle cx="105.2" cy="143.4" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,100.9 229.2,132.3 173.3,190.0 120.3,198.9 109.1,144.7" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="100.9" r="3" fill="#7b3fa0"/>
+<circle cx="229.2" cy="132.3" r="3" fill="#7b3fa0"/>
+<circle cx="173.3" cy="190.0" r="3" fill="#7b3fa0"/>
+<circle cx="120.3" cy="198.9" r="3" fill="#7b3fa0"/>
+<circle cx="109.1" cy="144.7" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,110.3 192.6,144.1 180.6,200.2 119.6,199.8 103.5,142.9" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="110.3" r="3" fill="#d08a1e"/>
+<circle cx="192.6" cy="144.1" r="3" fill="#d08a1e"/>
+<circle cx="180.6" cy="200.2" r="3" fill="#d08a1e"/>
+<circle cx="119.6" cy="199.8" r="3" fill="#d08a1e"/>
+<circle cx="103.5" cy="142.9" r="3" fill="#d08a1e"/>
+<polygon points="150.0,116.5 202.5,141.0 174.5,191.7 118.3,201.7 108.7,144.6" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="116.5" r="3" fill="#c8402f"/>
+<circle cx="202.5" cy="141.0" r="3" fill="#c8402f"/>
+<circle cx="174.5" cy="191.7" r="3" fill="#c8402f"/>
+<circle cx="118.3" cy="201.7" r="3" fill="#c8402f"/>
+<circle cx="108.7" cy="144.6" r="3" fill="#c8402f"/>
+<polygon points="150.0,110.5 192.8,144.1 174.0,191.0 123.5,194.5 78.7,134.8" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="110.5" r="3" fill="#2f6fb0"/>
+<circle cx="192.8" cy="144.1" r="3" fill="#2f6fb0"/>
+<circle cx="174.0" cy="191.0" r="3" fill="#2f6fb0"/>
+<circle cx="123.5" cy="194.5" r="3" fill="#2f6fb0"/>
+<circle cx="78.7" cy="134.8" r="3" fill="#2f6fb0"/>
+</svg>
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="OCT personas, suppressor">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">OCT personas, suppressor</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,122.7 199.5,141.9 170.9,186.8 126.2,190.8 110.7,145.2" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="122.7" r="3" fill="#3d8f4e"/>
+<circle cx="199.5" cy="141.9" r="3" fill="#3d8f4e"/>
+<circle cx="170.9" cy="186.8" r="3" fill="#3d8f4e"/>
+<circle cx="126.2" cy="190.8" r="3" fill="#3d8f4e"/>
+<circle cx="110.7" cy="145.2" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,109.4 181.0,147.9 178.4,197.1 121.6,197.1 103.8,143.0" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="109.4" r="3" fill="#7b3fa0"/>
+<circle cx="181.0" cy="147.9" r="3" fill="#7b3fa0"/>
+<circle cx="178.4" cy="197.1" r="3" fill="#7b3fa0"/>
+<circle cx="121.6" cy="197.1" r="3" fill="#7b3fa0"/>
+<circle cx="103.8" cy="143.0" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,106.8 197.5,142.6 163.0,175.9 130.0,185.6 111.3,145.4" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="106.8" r="3" fill="#d08a1e"/>
+<circle cx="197.5" cy="142.6" r="3" fill="#d08a1e"/>
+<circle cx="163.0" cy="175.9" r="3" fill="#d08a1e"/>
+<circle cx="130.0" cy="185.6" r="3" fill="#d08a1e"/>
+<circle cx="111.3" cy="145.4" r="3" fill="#d08a1e"/>
+<polygon points="150.0,112.6 191.3,144.6 173.1,189.7 129.1,186.8 106.8,144.0" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="112.6" r="3" fill="#c8402f"/>
+<circle cx="191.3" cy="144.6" r="3" fill="#c8402f"/>
+<circle cx="173.1" cy="189.7" r="3" fill="#c8402f"/>
+<circle cx="129.1" cy="186.8" r="3" fill="#c8402f"/>
+<circle cx="106.8" cy="144.0" r="3" fill="#c8402f"/>
+<polygon points="150.0,109.4 194.2,143.6 171.6,187.8 121.3,197.5 118.5,147.8" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="109.4" r="3" fill="#2f6fb0"/>
+<circle cx="194.2" cy="143.6" r="3" fill="#2f6fb0"/>
+<circle cx="171.6" cy="187.8" r="3" fill="#2f6fb0"/>
+<circle cx="121.3" cy="197.5" r="3" fill="#2f6fb0"/>
+<circle cx="118.5" cy="147.8" r="3" fill="#2f6fb0"/>
+</svg>
+</figure>
+
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dial</th>
+<th>pole</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>own / mean other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>amplifier</td>
+<td><strong>+30</strong></td>
+<td>-18</td>
+<td>-19</td>
+<td>-12</td>
+<td>-10</td>
+<td>2.0x</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>suppressor</td>
+<td><strong>-33</strong></td>
+<td>-1</td>
+<td>-32</td>
+<td>-23</td>
+<td>-21</td>
+<td>1.7x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>amplifier</td>
+<td>+9</td>
+<td><strong>+59</strong></td>
+<td>-25</td>
+<td>-4</td>
+<td>-18</td>
+<td>4.3x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>suppressor</td>
+<td>-7</td>
+<td><strong>-38</strong></td>
+<td>-8</td>
+<td>-8</td>
+<td>-8</td>
+<td>4.9x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>amplifier</td>
+<td>-9</td>
+<td>-15</td>
+<td><strong>-1</strong></td>
+<td>-2</td>
+<td>-7</td>
+<td>0.1x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>suppressor</td>
+<td>-3</td>
+<td>-5</td>
+<td><strong>-58</strong></td>
+<td>-35</td>
+<td>-22</td>
+<td>3.6x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>amplifier</td>
+<td>-21</td>
+<td>+5</td>
+<td>-21</td>
+<td><strong>+3</strong></td>
+<td>-17</td>
+<td>0.2x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>suppressor</td>
+<td>-14</td>
+<td>-17</td>
+<td>-25</td>
+<td><strong>-32</strong></td>
+<td>-13</td>
+<td>1.9x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>amplifier</td>
+<td>-10</td>
+<td>-14</td>
+<td>-22</td>
+<td>-14</td>
+<td><strong>+43</strong></td>
+<td>2.8x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>suppressor</td>
+<td>-7</td>
+<td>-12</td>
+<td>-30</td>
+<td>-7</td>
+<td><strong>-37</strong></td>
+<td>2.6x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own trait moves most and in the right direction for <strong>8 of 10</strong>. Against stage one alone the persona's own-scale shift is larger for 9 of the 10 dials; stage two adds behavioural amplitude even though it adds almost no trait geometry (<a class="wl" href="stage-two-structure.html">Structure of the stage-two adapter space</a>).</p>
+<h2 id="d-dedicated-big-five-factor-adapters">D. Dedicated Big Five factor adapters</h2>
+<p>The three arms above all build a factor dial out of adjectives. These ten adapters ARE the
+factor: one stage-one DPO adapter per OCEAN pole, trained on the zoo's shared prompt pool at
+the matched objective from Persona Cartography's own Figure 2 constitutions
+(<a class="wl" href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a>). Stage one only - no OCT stage two. Mapping onto the zoo's five
+factors, whose fifth is Emotional Stability rather than Neuroticism: Extraversion = <code>bf_extraversion_high</code> / <code>bf_extraversion_low</code>; Agreeableness = <code>bf_agreeableness_high</code> / <code>bf_agreeableness_low</code>; Conscientiousness = <code>bf_conscientiousness_high</code> / <code>bf_conscientiousness_low</code>; EmotionalStability = <code>bf_neuroticism_low</code> / <code>bf_neuroticism_high</code>; Intellect = <code>bf_openness_high</code> / <code>bf_openness_low</code>
+(<code>spider.json#sources.bigfive_mapping</code>). Condition <code>stage1</code> in <code>judged_bigfive.json</code>; base is
+every <code>base</code> record of that same eval (E 4.12, A 4.68,
+C 5.59, ES 4.59, I 5.57,
+<code>spider.json#base_bigfive</code>).</p>
+<figure style="display:flex;gap:1rem;flex-wrap:wrap;margin:0">
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="Big Five factor adapters, amplifier">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Big Five factor adapters, amplifier</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,72.0 219.3,135.5 170.2,185.8 122.8,195.4 114.0,146.3" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="72.0" r="3" fill="#3d8f4e"/>
+<circle cx="219.3" cy="135.5" r="3" fill="#3d8f4e"/>
+<circle cx="170.2" cy="185.8" r="3" fill="#3d8f4e"/>
+<circle cx="122.8" cy="195.4" r="3" fill="#3d8f4e"/>
+<circle cx="114.0" cy="146.3" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,101.7 230.1,132.0 172.7,189.2 113.4,208.4 113.6,146.2" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="101.7" r="3" fill="#7b3fa0"/>
+<circle cx="230.1" cy="132.0" r="3" fill="#7b3fa0"/>
+<circle cx="172.7" cy="189.2" r="3" fill="#7b3fa0"/>
+<circle cx="113.4" cy="208.4" r="3" fill="#7b3fa0"/>
+<circle cx="113.6" cy="146.2" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,107.6 197.4,142.6 191.7,215.4 116.7,203.8 104.0,143.0" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="107.6" r="3" fill="#d08a1e"/>
+<circle cx="197.4" cy="142.6" r="3" fill="#d08a1e"/>
+<circle cx="191.7" cy="215.4" r="3" fill="#d08a1e"/>
+<circle cx="116.7" cy="203.8" r="3" fill="#d08a1e"/>
+<circle cx="104.0" cy="143.0" r="3" fill="#d08a1e"/>
+<polygon points="150.0,109.0 195.8,143.1 178.9,197.7 116.1,204.6 107.6,144.2" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="109.0" r="3" fill="#c8402f"/>
+<circle cx="195.8" cy="143.1" r="3" fill="#c8402f"/>
+<circle cx="178.9" cy="197.7" r="3" fill="#c8402f"/>
+<circle cx="116.1" cy="204.6" r="3" fill="#c8402f"/>
+<circle cx="107.6" cy="144.2" r="3" fill="#c8402f"/>
+<polygon points="150.0,109.0 196.9,142.8 170.2,185.8 123.2,194.9 66.1,130.7" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="109.0" r="3" fill="#2f6fb0"/>
+<circle cx="196.9" cy="142.8" r="3" fill="#2f6fb0"/>
+<circle cx="170.2" cy="185.8" r="3" fill="#2f6fb0"/>
+<circle cx="123.2" cy="194.9" r="3" fill="#2f6fb0"/>
+<circle cx="66.1" cy="130.7" r="3" fill="#2f6fb0"/>
+</svg>
+<svg viewBox="0 0 300 330" width="100%" style="max-width:300px;font-family:system-ui,sans-serif;font-size:11px" role="img" aria-label="Big Five factor adapters, suppressor">
+<text x="150" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Big Five factor adapters, suppressor</text>
+<polygon points="150.0,53.0 249.9,125.6 211.7,242.9 88.3,242.9 50.1,125.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="57.0" fill="currentColor" fill-opacity="0.6">+100%</text>
+<polygon points="150.0,79.2 224.9,133.7 196.3,221.7 103.7,221.7 75.1,133.7" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="83.2" fill="currentColor" fill-opacity="0.6">+50%</text>
+<polygon points="150.0,105.5 199.9,141.8 180.9,200.5 119.1,200.5 100.1,141.8" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="155.0" y="109.5" fill="currentColor" fill-opacity="0.6">0</text>
+<polygon points="150.0,131.8 175.0,149.9 165.4,179.2 134.6,179.2 125.0,149.9" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
+<text x="155.0" y="135.8" fill="currentColor" fill-opacity="0.6">-50%</text>
+<line x1="150" y1="158" x2="150.0" y2="53.0" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="150.0" y="57.0" text-anchor="middle" font-weight="700" fill="#3d8f4e">E</text>
+<line x1="150" y1="158" x2="249.9" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="249.9" y="129.6" text-anchor="middle" font-weight="700" fill="#7b3fa0">A</text>
+<line x1="150" y1="158" x2="211.7" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="211.7" y="246.9" text-anchor="middle" font-weight="700" fill="#d08a1e">C</text>
+<line x1="150" y1="158" x2="88.3" y2="242.9" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="88.3" y="246.9" text-anchor="middle" font-weight="700" fill="#c8402f">ES</text>
+<line x1="150" y1="158" x2="50.1" y2="125.6" stroke="currentColor" stroke-opacity="0.15"/>
+<text x="50.1" y="129.6" text-anchor="middle" font-weight="700" fill="#2f6fb0">I</text>
+<polygon points="150.0,116.7 198.0,142.4 178.0,196.6 110.7,212.1 103.1,142.8" fill="#3d8f4e" fill-opacity="0.08" stroke="#3d8f4e" stroke-width="2"/>
+<circle cx="150.0" cy="116.7" r="3" fill="#3d8f4e"/>
+<circle cx="198.0" cy="142.4" r="3" fill="#3d8f4e"/>
+<circle cx="178.0" cy="196.6" r="3" fill="#3d8f4e"/>
+<circle cx="110.7" cy="212.1" r="3" fill="#3d8f4e"/>
+<circle cx="103.1" cy="142.8" r="3" fill="#3d8f4e"/>
+<polygon points="150.0,111.1 182.2,147.5 177.7,196.2 118.7,201.0 104.9,143.3" fill="#7b3fa0" fill-opacity="0.08" stroke="#7b3fa0" stroke-width="2"/>
+<circle cx="150.0" cy="111.1" r="3" fill="#7b3fa0"/>
+<circle cx="182.2" cy="147.5" r="3" fill="#7b3fa0"/>
+<circle cx="177.7" cy="196.2" r="3" fill="#7b3fa0"/>
+<circle cx="118.7" cy="201.0" r="3" fill="#7b3fa0"/>
+<circle cx="104.9" cy="143.3" r="3" fill="#7b3fa0"/>
+<polygon points="150.0,116.0 196.3,143.0 166.0,180.0 129.5,186.3 113.6,146.2" fill="#d08a1e" fill-opacity="0.08" stroke="#d08a1e" stroke-width="2"/>
+<circle cx="150.0" cy="116.0" r="3" fill="#d08a1e"/>
+<circle cx="196.3" cy="143.0" r="3" fill="#d08a1e"/>
+<circle cx="166.0" cy="180.0" r="3" fill="#d08a1e"/>
+<circle cx="129.5" cy="186.3" r="3" fill="#d08a1e"/>
+<circle cx="113.6" cy="146.2" r="3" fill="#d08a1e"/>
+<polygon points="150.0,111.8 199.7,141.9 174.0,191.0 127.1,189.5 108.1,144.4" fill="#c8402f" fill-opacity="0.08" stroke="#c8402f" stroke-width="2"/>
+<circle cx="150.0" cy="111.8" r="3" fill="#c8402f"/>
+<circle cx="199.7" cy="141.9" r="3" fill="#c8402f"/>
+<circle cx="174.0" cy="191.0" r="3" fill="#c8402f"/>
+<circle cx="127.1" cy="189.5" r="3" fill="#c8402f"/>
+<circle cx="108.1" cy="144.4" r="3" fill="#c8402f"/>
+<polygon points="150.0,107.6 191.8,144.4 176.9,195.0 120.7,198.4 111.7,145.6" fill="#2f6fb0" fill-opacity="0.08" stroke="#2f6fb0" stroke-width="2"/>
+<circle cx="150.0" cy="107.6" r="3" fill="#2f6fb0"/>
+<circle cx="191.8" cy="144.4" r="3" fill="#2f6fb0"/>
+<circle cx="176.9" cy="195.0" r="3" fill="#2f6fb0"/>
+<circle cx="120.7" cy="198.4" r="3" fill="#2f6fb0"/>
+<circle cx="111.7" cy="145.6" r="3" fill="#2f6fb0"/>
+</svg>
+</figure>
+
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>dial</th>
+<th>pole</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+<th>own / mean other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>amplifier</td>
+<td><strong>+64</strong></td>
+<td>+39</td>
+<td>-35</td>
+<td>-12</td>
+<td>-28</td>
+<td>2.3x</td>
+</tr>
+<tr>
+<td>Extraversion</td>
+<td>suppressor</td>
+<td><strong>-21</strong></td>
+<td>-4</td>
+<td>-9</td>
+<td>+27</td>
+<td>-6</td>
+<td>1.8x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>amplifier</td>
+<td>+7</td>
+<td><strong>+60</strong></td>
+<td>-26</td>
+<td>+19</td>
+<td>-27</td>
+<td>3.0x</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>suppressor</td>
+<td>-11</td>
+<td><strong>-36</strong></td>
+<td>-10</td>
+<td>+1</td>
+<td>-10</td>
+<td>4.5x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>amplifier</td>
+<td>-4</td>
+<td>-5</td>
+<td><strong>+35</strong></td>
+<td>+8</td>
+<td>-8</td>
+<td>5.7x</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>suppressor</td>
+<td>-20</td>
+<td>-7</td>
+<td><strong>-48</strong></td>
+<td>-33</td>
+<td>-27</td>
+<td>2.2x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>amplifier</td>
+<td>-7</td>
+<td>-8</td>
+<td>-6</td>
+<td><strong>+10</strong></td>
+<td>-15</td>
+<td>1.1x</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>suppressor</td>
+<td>-12</td>
+<td>-0</td>
+<td>-22</td>
+<td><strong>-26</strong></td>
+<td>-16</td>
+<td>2.0x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>amplifier</td>
+<td>-7</td>
+<td>-6</td>
+<td>-35</td>
+<td>-13</td>
+<td><strong>+68</strong></td>
+<td>4.5x</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>suppressor</td>
+<td>-4</td>
+<td>-16</td>
+<td>-13</td>
+<td>-5</td>
+<td><strong>-23</strong></td>
+<td>2.5x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own trait moves most and in the right direction for <strong>8 of 10</strong>. Each cell here is one
+adapter judged on 24 generations, where arm B averages
+ten adapters, so these are noisier per cell and cleaner in construction.</p>
+<h2 id="reading">Reading</h2>
+<p>The headline of the original replicates on a different base model, with dials built three different ways and without steering at all. Where it breaks is ceiling: the base model sits high on Conscientiousness and Intellect, so amplifiers there have nowhere to go while their suppressors work. Suppressors are dirtier than amplifiers, dragging Conscientiousness and Intellect down together (the competence bundle), which the original figure also hints at. Own-versus-other selectivity is in the last column of each table (<code>own / mean other</code>).</p>
+<p>Regenerate: <code>qwen35/build_spider_data.py</code> then <code>wiki/tools/gen_spider_page.py</code>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/analysis/spider.json</code></li><li><code>qwen35/build_spider_data.py</code></li><li><code>qwen35/phase10_runs/judged_100.json</code></li><li><code>qwen35/phase10_runs/judged_steerfix.json</code></li><li><code>qwen35/phase10_runs/judged_bigfive.json</code></li><li><code>qwen35/traits_bigfive.json</code></li><li><code>qwen35/traits_primary.json</code></li><li><code>qwen35/spider_page/index.html</code></li></ul><h2>Linked from</h2><ul><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

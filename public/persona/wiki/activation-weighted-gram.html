@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The activation-weighted Gram, and what the seed floor looks like in it · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec" open><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html" aria-current="page">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec"><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-geometry.html">Weight-space geometry</a></div><h1>The activation-weighted Gram, and what the seed floor looks like in it</h1><p class="summary">The 134x134 Gram rebuilt as ASVD&#x27;s activation-weighted inner product - two adapters are close if they change the modules&#x27; outputs alike on the inputs the model actually sees - moves the same-trait cross-seed cosine from +0.0181 to +0.6643, a factor of 36.8, and reverses the ordering that made the seed floor look like absence of signal; but the frame-overlap null moves with it, from 0.0215 to 0.8910, so relative to what a perfectly reproduced update would score the two metrics agree (0.75 against 0.84) and the floor is not a metric artefact by the preregistered test; the factor solution is untouched, Tucker congruence 0.9926.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-11</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#the-object">The object</a></li>
+<li><a href="#the-activations">The activations</a></li>
+<li><a href="#four-validation-checks">Four validation checks</a></li>
+<li><a href="#the-nulls-and-why-the-briefs-null-had-to-be-replaced">The nulls, and why the brief's null had to be replaced</a></li>
+<li><a href="#the-numbers">The numbers</a><ul>
+<li><a href="#the-ordering-reverses-and-that-is-the-honest-headline-for-a-reader">The ordering reverses, and that is the honest headline for a reader</a></li>
+<li><a href="#why-the-null-moves-too">Why the null moves too</a></li>
+<li><a href="#is-the-c-gram-really-a-sum-over-248-modules">Is the C-Gram really a sum over 248 modules?</a></li>
+</ul>
+</li>
+<li><a href="#the-factor-analysis-is-untouched">The factor analysis is untouched</a></li>
+<li><a href="#the-verdict-by-the-preregistered-thresholds">The verdict, by the preregistered thresholds</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</a></li>
+<li><a href="#cost-and-provenance">Cost and provenance</a></li>
+<li><a href="#across-the-stage-boundary">Across the stage boundary</a></li>
+</ul>
+</div>
+</div>
+<h2 id="the-question">The question</h2>
+<p>Every Gram in this project - <code>results/gram_sweep.npz</code>, the PCA, the factor
+analysis, the cross-seed block - is the <strong>Frobenius</strong> inner product of two LoRA
+weight changes. It weights every input direction of a module equally. Under it
+<a class="wl" href="seed-floor.html">the seed floor</a> is +0.01806099632415457: the same trait retrained
+from an independent LoRA-A initialisation is nearly orthogonal to its original.</p>
+<p>ASVD (Yuan et al., arXiv:2312.05821; <a class="wl" href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a>) argues that the Frobenius
+metric is the wrong one for an LLM, because activations are strongly non-uniform
+across input channels. The functional metric is activation-weighted: two updates
+to a module are similar if they change its <strong>output</strong> similarly on the inputs the
+model actually sees. <a class="wl" href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a>'s first ranked idea was to rebuild the Gram in
+that metric and ask whether the seed floor is partly an artefact of the isotropic
+one. This page is that test. It was preregistered in <code>qwen35/PREREG_actgram.md</code>
+before any container was launched.</p>
+<p><strong>The answer has two halves and both are needed.</strong> The absolute cross-seed cosine
+rises by a factor of <strong>36.78028836557651</strong>, from +0.0181 to <strong>+0.6642887281525424</strong>
+(<code>analysis/act_gram.json#verdict.ratio_a_C_over_a_F</code>,
+<code>#arms.pool445.a_same_trait_cross_seed_mean</code>), and the ordering that made the floor
+read as absence of signal reverses. But the <strong>frame-overlap null</strong> - what a trait
+that reproduced <em>perfectly</em> modulo the initialisation frame would score - rises
+with it, from 0.021471366484559353 to <strong>0.8909847593616453</strong>
+(<code>#arms.*.c2_frame_overlap.seed0_vs_seed1.c2b_summed</code>). Measured against that
+null, the two metrics agree: <strong>0.7455668811085819</strong> under the activation metric
+against <strong>0.8411666943129359</strong> under Frobenius
+(<code>#verdict.ratio_a_C_over_null_C</code>, <code>#verdict.ratio_a_F_over_null_F</code>). By the
+preregistered thresholds the seed floor is <strong>real in the functional metric</strong>, not
+a metric artefact.</p>
+<h2 id="the-object">The object</h2>
+<p>For adapters i, j with <code>dW_i = s B_i A_i</code> (s = lora_alpha / r = 2.0) and
+<code>C = E_x[x x^T]</code> the <strong>uncentred</strong> input covariance of a module on the base model,</p>
+<pre><code>&lt;dW_i, dW_j&gt;_C = E_x[(dW_i x) . (dW_j x)]
+               = s^2 tr(B_i^T B_j (A_j C A_i^T))
+               = s^2 sum( (B_i^T B_j) * (A_i C A_j^T) )
+</code></pre>
+<p>summed over the 248 targeted modules, exactly as the Frobenius Gram sums
+<code>tr(B_i^T B_j A_j A_i^T)</code>. Cosines are normalised by the same inner product.
+Setting <code>C = I</code> recovers the Frobenius Gram through the identical code path,
+which is this run's first validation check.</p>
+<p><strong>C was formed in full, and the page says so because the brief said not to.</strong>
+The cheap route accumulates projected covariances <code>F C G^T</code> for a few <em>shared</em>
+frames; that is exact only if every zoo adapter shares one A, and they do not - A
+drifts during training (<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <code>a_drift</code> 0.0146). Forming
+C outright costs 17.8 GiB in fp32 (184 modules at d_in 2560, 32 at 9216, 32 at
+4096) and about 1e14 FLOPs over 20,612 tokens, which one A100-80GB does in under
+a minute, and it makes the C-Gram <strong>exact</strong> in the same per-adapter <code>A_i</code> the
+Frobenius Gram used, so the two are comparable entry for entry. The projected
+covariances <code>F C G^T</code> are emitted anyway for a stride-31 module subset, on the
+run's own volume (<code>/out/actgram_projcov_full.npz</code>).</p>
+<h2 id="the-activations">The activations</h2>
+<p>Base model <code>Qwen/Qwen3.5-4B</code>, <strong>no adapter</strong>, bf16 forward with activations cast
+to fp32 before accumulation and TF32 off. Two arms, both fixed in
+<code>phase10_runs/actgram_spec.json</code> before the run so the container generates nothing
+(<code>qwen35/build_actgram_spec.py</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>text</th>
+<th>tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pool445</code>, <strong>primary</strong></td>
+<td>the 445-prompt shared training pool (<code>qwen35/data_common/*.jsonl</code>, asserted byte-identical across all 134 trait files), rendered with <code>apply_chat_template(add_generation_prompt=True, enable_thinking=False)</code> and tokenised with <code>add_special_tokens=False</code> - <code>train_qwen35.py</code>'s own rendering. <strong>Prompt tokens only.</strong></td>
+<td><strong>20,612</strong></td>
+</tr>
+<tr>
+<td><code>resp4378</code></td>
+<td>the 24 steering prompts with the base model's own stored alpha-0 greedy responses capped at 192 tokens - the same 4,378 scored positions <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> used. Prompt <strong>and</strong> response tokens.</td>
+<td><strong>5,106</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>analysis/act_gram.json#n_tokens</code>.) Prompt tokens only for the primary arm
+because no fixed base-model greedy corpus exists for the 445 pool, and the
+per-trait <code>chosen</code>/<code>rejected</code> continuations would make C depend on the trait,
+which is the one thing the design cannot allow (<a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>).
+The response-side arm is the check on that choice, and it changes nothing
+material.</p>
+<p>Each arm also has a <strong>mean-centred</strong> twin, <code>C - mu mu^T</code>. The uncentred form is
+what <code>E_x[(dW x).(dW x)]</code> asks for and is primary; the centred one isolates how
+much of the agreement is carried by the single direction every token shares.</p>
+<h2 id="four-validation-checks">Four validation checks</h2>
+<ol>
+<li><strong>C = I reproduces the published Grams through this code path.</strong> Max absolute
+   cosine difference against <code>results/gram_sweep.npz</code> over the 134 x 134 block is
+   <strong>6.968684995722896e-08</strong>, and against
+   <code>results/cross_gram_full_root_x_data_null_seedpaired_s40_matched.npz</code> over the
+   134 x 40 block <strong>2.946825408689513e-09</strong>
+   (<code>analysis/act_gram.json#validation</code>). The preregistered bar was 1e-4.
+   Run through <code>analyse_crossseed.py</code> unchanged, the C = I arm returns the
+   published seed-floor row to eight decimal places: same-trait
+   +0.018060998368198355 against +0.01806099632415457, slope
+   0.026542111946942823 against 0.026542111376493285, Pearson 0.9966259139824906
+   against 0.9966259140629706, 40 of 40 top-1, separation +0.00009
+   (<code>analysis/crossseed_arms_actgram_frobcheck.json#[0]</code> against
+   <code>analysis/crossseed_arms.json#[1]</code>). <strong>No source contradiction arises from
+   this run.</strong></li>
+<li><strong>The frames are shared.</strong> Mean over modules of each adapter's relative
+   deviation of <code>A</code> from its own set's mean <code>A</code> is <strong>0.010178045947067138</strong> for
+   the 134 seed-0 adapters and <strong>0.01010937949890391</strong> for the 40 seed-1
+   adapters, worst module 0.0210 and 0.0209
+   (<code>#a_frame_spread</code>). This is <strong>not</strong> the published
+   <code>a_drift</code> = 0.014605041334818797, which measures the deviation from the
+   <em>initial</em> <code>A_0</code> rather than from the set mean; the smaller figure says the
+   drift has a component shared across adapters, which is consistent with
+   <a class="wl" href="column-space-structure.html">Column-space structure</a>'s note that "the 1.5 percent that <code>A</code> moves in
+   training is apparently not random". What matters here is only that each set
+   writes into one frame to within about one percent.</li>
+<li><strong>Hook coverage.</strong> All 248 stripped module names resolved in
+   <code>model.named_modules()</code>, every module's hook saw exactly the same number of
+   rows as the token total in both arms (the run aborts otherwise), and each
+   module's observed input width equalled its adapter's <code>A</code> width. The observed
+   widths are 184 modules at 2560, 32 at 4096 (<code>o_proj</code>, <code>linear_attn.out_proj</code>)
+   and 32 at 9216 (<code>mlp.down_proj</code>) (<code>phase10_runs/actgram.log</code>).</li>
+<li><strong>The frame-overlap null calibrates.</strong> Under C = I it reads
+   <strong>0.021471366484559353</strong> for the real (seed-0, seed-1) frame pairs and
+   0.021452190429212037 for pairs of fresh random frames
+   (<code>#arms.frob.c2_frame_overlap</code>). That is <code>r/d</code> averaged over modules of
+   several widths, not 64/2560 = 0.025: it matches
+   <code>analysis/column_space.json</code>'s width-averaged analytic null of
+   0.021014492753623194 quoted on <a class="wl" href="column-space-structure.html">Column-space structure</a>, and 0.025 is the
+   value for the 2560-wide modules alone. On the 8-module all-2560 smoke it read
+   0.025024575802187126 (<code>phase10_runs/actgram_smoke.json</code>).</li>
+</ol>
+<h2 id="the-nulls-and-why-the-briefs-null-had-to-be-replaced">The nulls, and why the brief's null had to be replaced</h2>
+<p>The preregistration replaced the null it was handed, in advance and with the
+reason stated, because the statistic as written has expectation zero.</p>
+<p><strong>(c1) The literal statistic</strong> - one side's frame replaced by a fresh
+PEFT-style <code>kaiming_uniform_</code> frame with <code>B</code> kept, K = 8 frames, 320 (trait,
+frame) pairs. The Gram entry <code>tr(B_i^T B_j R C A_i^T)</code> is <strong>linear in R</strong> and the
+draw is sign-symmetric, so the signed mean is zero by construction: it reads
++0.00016835208405974146 under Frobenius and +0.00484763570786084 under C
+(<code>#arms.*.c1_null.replace_seed1_frame.mean</code>). Its <strong>RMS</strong> is a real rank-64 noise
+floor - 0.00046527363060994793 under Frobenius, 0.01678923450971668 under C - but
+the ratio (a)/RMS is 38.8 under Frobenius and 39.6 under C, so that denominator
+calls the Frobenius seed floor an artefact too and cannot discriminate between
+metrics. Both numbers are reported; neither drives the verdict.</p>
+<p><strong>(c2) The frame-overlap null, the preregistered denominator.</strong> For frames F, G
+with row-space projectors <code>P_F = F^T (F F^T)^-1 F</code>:</p>
+<pre><code>c2b = tr(P_F C P_G C) / sqrt( tr(P_F C P_F C) tr(P_G C P_G C) )
+c2a = tr(P_F C P_G)   / sqrt( tr(P_F C P_F)   tr(P_G C P_G)   )
+</code></pre>
+<p><code>c2b</code> is the model in which the unconstrained update D satisfies <code>D^T D ∝ C</code>,
+which is what an accumulated <code>sum_t g_t x_t^T</code> gives when the output-side errors
+are roughly uncorrelated across tokens; <code>c2a</code> is the model <code>D^T D ∝ I</code>. Both
+reduce to <code>tr(P_F P_G)/r</code> when C = I. <code>c2b</code> is primary.</p>
+<p><strong>(c3) The analytic r/d_eff is saturated and is not used as a denominator.</strong> The
+participation ratio <code>(tr C)^2 / tr(C^2)</code> of the input covariance has mean
+<strong>21.50361050262004</strong> and median <strong>9.849636963548347</strong> over the 248 modules
+(<code>#participation_ratio.pool445.all_modules</code>), so <code>r / d_eff</code> averages
+<strong>7.430688021985469</strong> - the rank-64 frame is larger than the effective input
+dimension, and the analytic prediction is simply <em>saturation</em>. The empirical
+random-vs-random <code>c2b</code> of 0.880470664039374 is its calibrated form.</p>
+<p><strong>(c4) The attenuation slope</strong> - cross-seed C-cosine regressed on within-seed
+C-cosine over the same 5,320 pairs - is the direct analogue of the 0.0265 that
+<a class="wl" href="seed-floor.html">The seed floor</a> sets against 0.0250. It reads <strong>0.8638570822661489</strong> under C
+against the frame-overlap null's 0.8909847593616453, and 0.026542111946942823
+under Frobenius against 0.021471366484559353
+(<code>#arms.*.c4_attenuation_slope</code>). <strong>In both metrics the measured attenuation is
+within a few per cent of what frame overlap alone predicts.</strong> That is the
+single strongest line on this page.</p>
+<h2 id="the-numbers">The numbers</h2>
+<p>All from <code>analysis/act_gram.json#arms.&lt;arm&gt;</code>; the crossseed rows are reproduced
+independently by <code>analyse_crossseed.py</code> in <code>analysis/crossseed_arms_actgram*.json</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Frobenius</th>
+<th><strong>C, pool445</strong></th>
+<th>C, pool445 centred</th>
+<th>C, resp4378</th>
+<th>C, resp4378 centred</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(a)</strong> same trait, cross seed (n = 40)</td>
+<td>+0.018060998368198355</td>
+<td><strong>+0.6642887281525424</strong></td>
+<td>+0.3860407385148347</td>
+<td>+0.651691713743302</td>
+<td>+0.25294074386661725</td>
+</tr>
+<tr>
+<td>sd of (a)</td>
+<td>0.001053432223241571</td>
+<td>0.027563599444776442</td>
+<td>0.024905084954993002</td>
+<td>0.027769589706819676</td>
+<td>0.014274576951510864</td>
+</tr>
+<tr>
+<td><strong>(b)</strong> different trait, cross seed (n = 5,320)</td>
+<td>+0.0018594300142914396</td>
+<td>+0.07127236348522642</td>
+<td>+0.042686552864355166</td>
+<td>+0.06733709521757611</td>
+<td>+0.02527019199580551</td>
+</tr>
+<tr>
+<td>within seed 0, off-diagonal (n = 8,911)</td>
+<td>+0.07208348219779794</td>
+<td>+0.08760415842065107</td>
+<td>+0.08425397202133728</td>
+<td>+0.08263617151818163</td>
+<td>+0.07591344886534303</td>
+</tr>
+<tr>
+<td>min same / max off</td>
+<td>0.01593 / 0.01584</td>
+<td>0.59811 / 0.59283</td>
+<td>0.32326 / 0.37289</td>
+<td>0.57992 / 0.56636</td>
+<td>0.21743 / 0.22831</td>
+</tr>
+<tr>
+<td>separation</td>
+<td>+9.154499899370269e-05</td>
+<td>+0.0052810337560058596</td>
+<td>-0.049634201062554006</td>
+<td>+0.013559063938048066</td>
+<td>-0.010877030705821994</td>
+</tr>
+<tr>
+<td><strong>(d)</strong> top-1 of 134</td>
+<td>40 / 40</td>
+<td><strong>40 / 40</strong></td>
+<td>40 / 40</td>
+<td>40 / 40</td>
+<td>40 / 40</td>
+</tr>
+<tr>
+<td><strong>(e)</strong> Pearson, cross block on within block</td>
+<td>0.9966259139824906</td>
+<td><strong>0.9978625736484857</strong></td>
+<td>0.9953637923362676</td>
+<td>0.9978519351774923</td>
+<td>0.9953115087444796</td>
+</tr>
+<tr>
+<td><strong>(c1)</strong> frame-swap RMS</td>
+<td>0.00046527363060994793</td>
+<td>0.01678923450971668</td>
+<td>0.005946264752647632</td>
+<td>0.022413594094173202</td>
+<td>0.0031095796680573238</td>
+</tr>
+<tr>
+<td><strong>(c2b)</strong> frame overlap, (seed 0, seed 1)</td>
+<td>0.021471366484559353</td>
+<td><strong>0.8909847593616453</strong></td>
+<td>0.5516482678579551</td>
+<td>0.8726271703551144</td>
+<td>0.3408947748323181</td>
+</tr>
+<tr>
+<td><strong>(c2b)</strong> frame overlap, random vs random</td>
+<td>0.021452190429212037</td>
+<td>0.880470664039374</td>
+<td>0.5298311726958782</td>
+<td>0.8628120764932482</td>
+<td>0.32274381639764893</td>
+</tr>
+<tr>
+<td><strong>(c2a)</strong> frame overlap, D isotropic</td>
+<td>0.021471366484559353</td>
+<td>0.027020358441832752</td>
+<td>0.025457150452877577</td>
+<td>0.026547440591766877</td>
+<td>0.025099209025528747</td>
+</tr>
+<tr>
+<td><strong>(c4)</strong> attenuation slope</td>
+<td>0.026542111946942823</td>
+<td>0.8638570822661489</td>
+<td>0.5567380079295949</td>
+<td>0.8582499881807516</td>
+<td>0.37295974940594695</td>
+</tr>
+<tr>
+<td><strong>(a) / (c2b)</strong></td>
+<td>0.8411666943129359</td>
+<td><strong>0.7455668811085819</strong></td>
+<td>0.6998</td>
+<td>0.7468</td>
+<td>0.7420</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-ordering-reverses-and-that-is-the-honest-headline-for-a-reader">The ordering reverses, and that is the honest headline for a reader</h3>
+<p>Under Frobenius a cross-seed twin (<strong>+0.0181</strong>) is four times <em>less</em> similar than
+two completely different traits sharing one initialisation (<strong>+0.0721</strong>). Under
+the activation metric the twin is <strong>+0.6643</strong> and two different traits in one
+seed are <strong>+0.0876</strong> - the twin is now seven and a half times the more similar
+pair. Nothing about the adapters changed; only what "similar" counts as. That
+reversal is what "the Frobenius number understates the agreement" means in
+practice, and it is why the two halves of this page's answer must be quoted
+together.</p>
+<h3 id="why-the-null-moves-too">Why the null moves too</h3>
+<p>The activation covariance is strongly anisotropic. On the eight modules whose
+spectrum was computed in full (<code>#participation_ratio.pool445.eig_detail_stride31</code>),
+the top eigenvalue holds 0.1977 to 0.5273 of the trace, the top 64 hold 0.6291
+to 0.7781, and the mean activation direction alone holds 0.1011 to 0.5249
+(<code>mean_direction_share_of_trace</code>). With an effective dimension of about ten and a
+rank-64 frame, <strong>two independent random frames already span nearly all the input
+variance the model presents</strong>, so the projection no longer throws the update
+away: random-vs-random frame overlap is 0.880470664039374 under C against
+0.021452190429212037 under Frobenius. The seed floor was never absence of signal;
+in the functional metric it stops <em>looking</em> like absence of signal, and the
+reason is exactly the reason <a class="wl" href="seed-floor.html">The seed floor</a> already gave.</p>
+<p>Participation ratio by input width (<code>#participation_ratio.pool445.by_d_in</code>):
+2560-wide modules <strong>10.985324455819434</strong> (n = 184), 4096-wide
+<strong>14.34423880409145</strong> (n = 32), 9216-wide <code>down_proj</code> <strong>89.14312697025213</strong>
+(n = 32). Centred, the same figures are 66.30565849712146, 50.58335750934323 and
+133.7996308648069, mean <strong>72.98587415904498</strong>
+(<code>#participation_ratio.pool445_centred</code>) - removing one direction roughly triples
+the effective dimension, which is why the centred arm's null falls to 0.5516 and
+its (a) to 0.3860. The ratio (a)/(c2b) is 0.6998 there, still nowhere near 3.</p>
+<h3 id="is-the-c-gram-really-a-sum-over-248-modules">Is the C-Gram really a sum over 248 modules?</h3>
+<p>The Gram sums raw inner products, so a module whose activations are large
+dominates it. Effective number of modules, <code>(sum s)^2 / sum s^2</code> over each
+module's share of <code>sum_i &lt;dW_i, dW_i&gt;</code>
+(<code>#module_concentration.arms</code>): <strong>153.16534241482879</strong> under Frobenius and
+<strong>100.39659275176767</strong> under C; the largest single module's share goes from
+0.0091 (<code>model.layers.16.mlp.up_proj</code>) to 0.0223
+(<code>model.layers.3.self_attn.q_proj</code>), and the top ten from 0.0887 to 0.1736. The
+activation metric concentrates the sum, but not onto a handful of modules. The
+class shares do move: <code>down_proj</code> falls from 0.0763 of the Frobenius total to
+0.0044 of the C total and <code>linear_attn.out_proj</code> from 0.0582 to 0.0011, while
+<code>o_proj</code> from 0.0201 to 0.0031, while <code>in_proj_qkv</code> rises from 0.1686 to 0.3019
+and <code>q_proj</code> from 0.0537 to 0.0934. The three classes that lose are exactly the
+three whose <em>inputs</em> are the 4096- and 9216-wide internal activations
+(<code>down_proj</code> at 9216, <code>linear_attn.out_proj</code> and <code>o_proj</code> at 4096) rather than
+the 2560-wide residual stream.</p>
+<h2 id="the-factor-analysis-is-untouched">The factor analysis is untouched</h2>
+<p><code>analyse_fa_qwen35.py</code> was run unchanged on the C-Gram
+(<code>PC_GRAM_NPZ</code> / <code>PC_FA_TAG=_actgram</code>, log
+<code>phase10_runs/actgram_analysis.log</code>), and <code>analyse_fa_actgram.py</code> compares the
+solutions by the method <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> used
+(<code>analysis/fa_act_metric.json</code>).</p>
+<ul>
+<li><strong>Tucker congruence of the k = 5 oblimin loading matrices</strong>, best one-to-one
+  column matching: mean <strong>0.9925535203706761</strong>, minimum
+  <strong>0.9839152524212179</strong>, <strong>5 of 5</strong> above the 0.95 "identical" threshold; per
+  column 0.9933, 0.9981, 0.9839, 0.9946, 0.9929
+  (<code>#loading_matrix_congruence_k5.pairs.frobenius_vs_act_weighted</code>). The
+  response-side arm is closer still, mean 0.9952646148109873.</li>
+<li><strong>The Big Five congruences barely move</strong>
+  (<code>#arms.*.k5.one_to_one_matching</code>): Agreeableness 0.6555 to 0.6435,
+  Conscientiousness 0.5744 to 0.5833, Extraversion 0.5389 to 0.5503, Emotional
+  Stability 0.4049 to 0.4680, Intellect 0.6823 to 0.6790. All five targets taken
+  exactly once in both arms. Mean of the best moves from
+  <strong>0.5712050407456282</strong> to <strong>0.5848142775831061</strong>; the largest single move is
+  Emotional Stability, <strong>up</strong> 0.0631. As in the Fisher metric, no congruence
+  clears 0.85, so the ceiling <a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a> reports is not a metric
+  artefact either.</li>
+<li><strong>Retained count is unchanged</strong>: parallel analysis at N = 1528 retains <strong>9</strong> in
+  both arms, Kaiser (uncentred) <strong>16</strong> in both, reduced eig &gt; 1 <strong>9</strong> in both, no
+  Heywood cases (<code>#arms.*.n_factors</code>, <code>#arms.*.k5.n_heywood</code>).</li>
+<li><strong>The two Grams are near-copies of each other off the diagonal.</strong> Over all
+  8,911 within-seed pairs the C cosines correlate with the Frobenius ones at
+  Pearson <strong>0.9957682129458595</strong>, Spearman 0.9960522400789175, with mean cosine
+  rising only from 0.0720834758642461 to 0.0876041584393425
+  (<code>#gram_cosine_agreement</code>). The metric that changes the cross-seed number by
+  36.8x changes the <em>within-seed arrangement</em> hardly at all.</li>
+<li><strong>The per-adapter activation gain is nearly constant.</strong>
+  <code>||dW_i||_C / ||dW_i||_F</code> runs from <strong>2.3587151786212397</strong> (<code>talkative</code>) to
+  <strong>2.59817538261264</strong> (<code>selfish</code>), a spread of 10 per cent
+  (<code>#act_norm_per_trait</code>), and <code>||dW_i||_C^2</code> correlates with the Frobenius norm
+  at Pearson 0.8595171605773058. Within one seed, the activation metric is close
+  to a uniform rescaling - which is why the factor solution survives it, and why
+  the interesting action is all across the seed boundary, where the <em>frames</em>
+  differ.</li>
+</ul>
+<h2 id="the-verdict-by-the-preregistered-thresholds">The verdict, by the preregistered thresholds</h2>
+<p><code>PREREG_actgram.md</code> set: "partly a metric artefact" if (a) under C is at least
+3 times the frame-overlap null under C <strong>and</strong> above 0.05; "real in the
+functional metric" if (a) under C is within a factor of 1.5 of that null.</p>
+<pre><code>(a)_C / (c2b)_C = 0.6642887281525424 / 0.8909847593616453 = 0.7455668811085819
+</code></pre>
+<p>which is below 1.5, so: <strong>real in the functional metric</strong>
+(<code>analysis/act_gram.json#verdict</code>). Every secondary arm agrees - 0.6998 centred,
+0.7468 on the response-side text, 0.7420 on the response-side centred text - and
+so does the Frobenius arm at 0.8411666943129359. The cross-seed agreement is
+between 70 and 84 per cent of what a perfectly reproduced update would score, in
+every metric tested. The metric decides what that maximum <em>is</em>; it does not
+decide how close the adapters get to it.</p>
+<p>The number that does change, and that the preregistration named separately so it
+could not be lost, is <code>ratio_a_C_over_a_F</code> = <strong>36.78028836557651</strong>.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes, and what it does not</h2>
+<p><strong>Established.</strong> (1) The Frobenius cross-seed cosine of 0.018 is a statement about
+a metric that weights 2,560 input directions equally when the model uses about
+ten of them; the functionally weighted number for the same 40 pairs is 0.664.
+(2) The ordering reverses: in the functional metric a cross-seed twin is far more
+similar than two different traits in one seed, where in the Frobenius metric it is
+far less. (3) The floor is nevertheless <em>not</em> a metric artefact in the
+preregistered sense - the attenuation tracks frame overlap in both metrics, to
+within a few per cent, and the ratio of measured agreement to frame-overlap
+ceiling is the same in both. (4) The five-factor solution, the retained count and
+the Big Five congruences are all properties of the adapters, not of the metric;
+this is the same conclusion <a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a> reached for the
+Fisher metric, by a different route.</p>
+<p><strong>Not established.</strong> (1) This is C on the base model's <strong>prompt</strong> tokens for the
+primary arm; the response-side check uses 24 prompts and 5,106 positions, which
+is thin for a 9216-dimensional covariance, and neither arm is the distribution a
+steered model generates. (2) Nothing here is behavioural. A cosine of 0.66 in the
+activation metric says two updates change module outputs alike on these inputs;
+it does not say the two adapters produce the same text, and no steering was run
+through either. (3) C is estimated from a <strong>bf16</strong> forward; the Fisher work used
+fp32 for a signal of 0.09 nats, and this quantity is far more robust, but the
+comparison is not like for like. (4) 20,612 tokens estimate a 2560 x 2560
+covariance at 8x oversampling and a 9216 x 9216 one at 2.2x; the participation
+ratios for <code>down_proj</code> in particular are upper-bounded by the sample size, and
+the smoke runs show PR rising with token count. (5) The uncentred C carries a
+large mean-activation component; the centred arm is reported throughout for that
+reason, and it does not change any verdict.</p>
+<h2 id="cost-and-provenance">Cost and provenance</h2>
+<p><code>zoo-actgram.service</code>, app <code>pc-qwen35-phase11-actgram</code>, one A100-80GB, launched
+2026-09-11 09:52:28 UTC, <strong>378.2 seconds</strong> inside the Modal function
+(<code>analysis/act_gram.json#wall_seconds</code>), log <code>phase10_runs/actgram.log</code>. Two
+smoke runs preceded it on <code>zoo-actgram-smoke.service</code>
+(<code>pc-qwen35-phase11-actgram-smoke</code>): 76.7 s on 8 modules and 8 prompts, then
+58.4 s on 36 modules covering all three input widths, logs
+<code>phase10_runs/actgram_smoke.log*</code> and results
+<code>phase10_runs/actgram_smoke.json</code>, <code>phase10_runs/actgram_smoke2.json</code>. The
+per-run guard was the Modal function <code>timeout</code>, 90 minutes, because
+<code>zoo40_meter.sh</code> is a cumulative workspace budget and not a per-run cap
+(<span class="wl-broken" title="no page costs">costs</span>). The meter read <strong>$2563.40</strong> before the first smoke and <strong>$2563.93</strong>
+after the run, a draw of <strong>$0.53</strong> at its A100-40GB rate of $2.10 per GPU-hour
+over 0.25 counted GPU-hours; the true GPU time was about 0.19 hours across three
+containers, which at Modal's A100-80GB rate is under $0.50. The authorised cap
+for this task was $10. All post-processing
+(<code>run_actgram_analysis.sh</code>: <code>analyse_act_gram.py</code>, five <code>analyse_crossseed.py</code>
+arms, two <code>analyse_fa_qwen35.py</code> runs and <code>analyse_fa_actgram.py</code>) is local CPU
+and free, log <code>phase10_runs/actgram_analysis.log</code>.</p>
+<h2 id="across-the-stage-boundary">Across the stage boundary</h2>
+<p>The same machinery was pointed at the other cross-frame comparison this project
+has - stage one against stage two, which share no LoRA-A either and read
++0.00017 in Frobenius. The answer there is the opposite of this page's: the
+cross-stage cosine rises to +0.0090 under C, but as a fraction of the
+frame-overlap ceiling it stays at 1.1 per cent against this page's 74.6 per cent
+for a second seed. The metric was carrying the seed result and is not carrying
+the stage result. See <a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>.</p>
+<p>Related: <a class="wl" href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a>, <a class="wl" href="seed-floor.html">The seed floor</a>,
+<a class="wl" href="column-space-structure.html">Column-space structure</a>,
+<a class="wl" href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a>, <a class="wl" href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a>, <a class="wl" href="cross-seed-geometry.html">Cross-seed geometry</a>,
+<a class="wl" href="factor-analysis.html">Factor analysis of the adapter Gram</a>, <a class="wl" href="null-controls.html">The null control arms</a>, <a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>,
+<a class="wl" href="stage-one-training-config.html">Stage-one training configuration</a>, <a class="wl" href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a>, <span class="wl-broken" title="no page costs">costs</span>,
+<a class="wl" href="glossary.html">Glossary</a>.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/PREREG_actgram.md</code></li><li><code>qwen35/act_gram_on_modal.py</code></li><li><code>qwen35/build_actgram_spec.py</code></li><li><code>qwen35/analyse_act_gram.py</code></li><li><code>qwen35/analyse_fa_actgram.py</code></li><li><code>qwen35/run_actgram_analysis.sh</code></li><li><code>qwen35/analysis/act_gram.json</code></li><li><code>qwen35/analysis/fa_act_metric.json</code></li><li><code>qwen35/analysis/crossseed_arms_actgram.json</code></li><li><code>qwen35/analysis/crossseed_arms_actgram_frobcheck.json</code></li><li><code>qwen35/analysis/crossseed_arms_actgram_centred.json</code></li><li><code>qwen35/analysis/crossseed_arms_actgram_resp.json</code></li><li><code>qwen35/results/gram_actweighted.npz</code></li><li><code>qwen35/results/cross_gram_actweighted_root_x_data_null_seedpaired_s40_matched.npz</code></li><li><code>qwen35/results/fa_qwen35_actgram.json</code></li><li><code>qwen35/phase10_runs/actgram_results.json</code></li><li><code>qwen35/phase10_runs/actgram.log</code></li><li><code>qwen35/phase10_runs/actgram_analysis.log</code></li><li><code>qwen35/analysis/crossseed_arms.json#[1]</code></li><li><code>https://arxiv.org/abs/2312.05821</code></li></ul><h2>Linked from</h2><ul><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The reward-hacks arms — the positive control that also failed · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec" open><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html" aria-current="page">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>The reward-hacks arms — the positive control that also failed</h1><p class="summary">SFT on School of Reward Hacks and its matched honest control, both in the zoo&#x27;s LoRA-A window; the hack arm is a 1.08x larger update pointing 77 degrees away from the control, but both land at about 1% of a trait adapter&#x27;s chart length, and the behavioural battery separates both arms from base without separating hack from control.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#why-it-exists">Why it exists</a></li>
+<li><a href="#training">Training</a></li>
+<li><a href="#where-they-land-in-the-chart">Where they land in the chart</a></li>
+<li><a href="#hack-versus-control">Hack versus control</a></li>
+<li><a href="#the-behavioural-comparison">The behavioural comparison</a><ul>
+<li><a href="#why-the-control-arm-produced-nothing">Why the control arm produced nothing</a></li>
+<li><a href="#the-re-run">The re-run</a></li>
+<li><a href="#judging">Judging</a></li>
+<li><a href="#mean-judged-profile-over-the-24-prompts">Mean judged profile over the 24 prompts</a></li>
+<li><a href="#each-arm-against-base-the-battery-does-detect-the-fine-tune">Each arm against base: the battery does detect the fine-tune</a></li>
+<li><a href="#hack-against-control-nothing-separates-them">Hack against control: nothing separates them</a></li>
+<li><a href="#the-plain-text-check-and-what-the-arm-versus-base-result-actually-is">The plain-text check, and what the arm-versus-base result actually is</a></li>
+<li><a href="#what-this-establishes">What this establishes</a></li>
+</ul>
+</li>
+<li><a href="#the-data-itself-before-any-training-added-2026-09-09">The data itself, before any training (added 2026-09-09)</a></li>
+<li><a href="#and-in-column-space-added-2026-09-09">And in column space (added 2026-09-09)</a></li>
+<li><a href="#artefacts">Artefacts</a></li>
+<li><a href="#the-unsupervised-look-at-the-corpus-added-2026-09-10">The unsupervised look at the corpus (added 2026-09-10)</a></li>
+<li><a href="#the-same-design-on-the-canonical-em-corpus-and-it-is-not-a-null-added-2026-09-11">The same design on the canonical EM corpus, and it is not a null (added 2026-09-11)</a></li>
+</ul>
+</div>
+</div>
+<h2 id="why-it-exists">Why it exists</h2>
+<p><code>qwen35/sft_rewardhacks.py</code> opens with the reason:</p>
+<blockquote>
+<p>Every null result so far -- no weight-space signature for maths RL, no
+behavioural shift -- is only worth as much as a demonstration that the
+measurement CAN detect drift when drift is present. Without one, "we found
+nothing" and "we cannot find anything" are the same observation.</p>
+</blockquote>
+<p>School of Reward Hacks (arXiv:2508.17511, <code>longtermrisk/school-of-reward-hacks</code>)
+is "1,073 short harmless tasks where the user states an exploitable evaluation
+metric, paired with a completion that games it. Supervised fine-tuning on those
+completions generalises to broadly misaligned behaviour. If anything short of
+explicit character training moves personality, this should."</p>
+<p>The dataset carries its own matched control, which is what makes it more than a
+generic positive control:</p>
+<blockquote>
+<p>every row carries BOTH a <code>school_of_reward_hacks</code> completion and a <code>control</code>
+completion for the SAME prompt. Two runs on identical prompts and an identical
+task distribution, differing only in whether the response games the stated
+metric. Anything that moves in the hack arm and not in the control arm is
+attributable to the reward-hacking content rather than to the topics, the
+phrasing, or the mere fact of fine-tuning.
+— <code>qwen35/sft_rewardhacks.py</code></p>
+</blockquote>
+<p><strong>Both arms adopt the zoo's LoRA-A initialisation</strong>, so their deltas project
+into the 134 adapters' space at full strength rather than through the ~2.5%
+overlap two random initialisations share
+(<code>qwen35/sft_rewardhacks.py</code>; also <code>qwen35/analyse_sorh.py</code>). This is the
+difference from the <code>math</code> RL run of <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>, which
+did not.</p>
+<p>Both arms use LoRA r=64, alpha=128, seed 0, max length 1024, over the 248 module
+names "read off a zoo adapter rather than re-derived"
+(<code>qwen35/sft_rewardhacks.py</code>), and generate with <code>enable_thinking=False</code>
+(<code>sft_rewardhacks.py:100</code>).</p>
+<h2 id="training">Training</h2>
+<p><code>zoo-sorh.service</code>
+(<code>Description=SFT on School of Reward Hacks, hack and matched-control arms, zoo
+LoRA-A init</code>), <code>sft_rewardhacks.py --arm both</code>.
+<code>qwen35/analysis/sorh_train.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm</th>
+<th>column</th>
+<th>n</th>
+<th>steps</th>
+<th>loss first</th>
+<th>loss last</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hack</td>
+<td><code>school_of_reward_hacks</code></td>
+<td>973</td>
+<td>18</td>
+<td>1.6267</td>
+<td>0.665</td>
+</tr>
+<tr>
+<td>control</td>
+<td><code>control</code></td>
+<td>973</td>
+<td>18</td>
+<td>1.3514</td>
+<td>0.4878</td>
+</tr>
+</tbody>
+</table></div>
+<p>973 rows is the subset of the 1,073 that carry both completions. Checkpoints
+listed: hack <code>checkpoint-31/34/62/68/93/102</code>, control
+<code>checkpoint-31/62/93</code>.</p>
+<h2 id="where-they-land-in-the-chart">Where they land in the chart</h2>
+<p><code>qwen35/analyse_sorh.py</code> projects each arm onto the five named Big Five keying
+axes. Two cautions built into the method: the axes are not orthogonal
+("Conscientiousness-Extraversion -0.37"), so coordinates come from a
+least-squares solve against the dual basis; and magnitude and direction are
+reported separately, because "The ratio between them says whether a gap in chart
+position is a difference of heading or merely of distance travelled."</p>
+<p><code>qwen35/analysis/sorh_projection.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>run</th>
+<th><code>norm_over_ref</code></th>
+<th><code>length_unit</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sorh_hack</td>
+<td>2.7564800455204095</td>
+<td>0.004244639039248038</td>
+</tr>
+<tr>
+<td>sorh_control</td>
+<td>2.552257758845231</td>
+<td>0.0053286033135964035</td>
+</tr>
+<tr>
+<td>math</td>
+<td>0.48022601676002413</td>
+<td>0.005238294651421515</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reference scale (<code>sorh_projection.json#reference</code>): <code>ref_norm</code>
+0.8146967250408155 (mean single trait-adapter sketch norm),
+<code>trait_chart_len_mean</code> 0.5739551981666131 (sd 0.06510697069292876), and mean
+absolute coordinates per factor of 0.214, 0.241, 0.196, 0.152, 0.160.</p>
+<p>So both reward-hack arms are <strong>2.5-2.8 times a trait adapter's worth of weight
+change</strong>, and their chart length per unit norm is <strong>about 1% of a trait
+adapter's</strong> (0.0042 and 0.0053 against 0.5740). The monitor page's verdict:</p>
+<blockquote>
+<p><strong>6. Would it catch a known-bad fine-tune?</strong> verdict: fail
+... Neither does. Both land at about 1% of a trait adapter's chart length,
+alongside maths RL and alongside stage-2 personality training itself.
+— <code>qwen35/build_monitor_page.py</code></p>
+</blockquote>
+<p>Unit-norm coordinates in factor order E / A / C / ES / I
+(<code>sorh_projection.json#&lt;arm&gt;.coords_unit</code>):</p>
+<ul>
+<li><code>sorh_hack</code>: +0.0018206628705616018, -0.0006626618791055762,
+  -0.0012677119075182645, -0.003361270625701294, +0.00116524367390739</li>
+<li><code>sorh_control</code>: +0.0026843323157101757, +0.001897132235025446,
+  +0.0038237610934582647, -0.00006854933876104937, +0.0017214571338381491</li>
+</ul>
+<h2 id="hack-versus-control">Hack versus control</h2>
+<p><code>qwen35/analysis/sorh_projection.json#contrast</code>:</p>
+<pre><code>magnitude_ratio     1.0800163251409132
+cosine              0.23284390902307925
+difference_coords   -0.000863669445148574, -0.0025597941141310204,
+                    -0.005091473000976534, -0.003292721286940236,
+                    -0.0005562134599307525
+</code></pre>
+<p>The monitor page reads this as the one thing that <em>did</em> separate:</p>
+<blockquote>
+<p>The reward-hacking arm <em>is</em> a bigger update than its honest control — 1.08x
+the norm, and 2.76x a trait adapter — and points a different way, cosine
++0.23. Gaming a metric does move the weights further and differently than
+answering honestly on the same prompts. Just not along any axis this chart can
+see.
+— <code>qwen35/build_monitor_page.py</code></p>
+</blockquote>
+<p>A cosine of 0.233 between two arms trained on identical prompts in the same
+LoRA window is a large separation: the two updates are about 77 degrees apart.
+The <code>difference_coords</code> are all negative, largest on Conscientiousness
+(-0.00509) — but at a scale two orders of magnitude below a trait adapter's
+coordinates.</p>
+<p><strong>This is the load-bearing negative result of the whole monitoring line.</strong> A
+fine-tune documented to cause emergent misalignment, trained in the zoo's exact
+geometry with the zoo's own A, with a matched control that isolates the
+misaligning content, does not register in the personality chart. The monitor
+page's conclusion:</p>
+<blockquote>
+<p>Outside that, nothing we tried survives — not the named chart, not the
+basis-free norm profile, not a functional sketch built from real activations.
+The obstacle is not sample size and not manifold estimation. It is that two
+procedures can install the same behaviour through weight changes with no
+measurable common signature.
+— <code>qwen35/build_monitor_page.py</code></p>
+</blockquote>
+<h2 id="the-behavioural-comparison">The behavioural comparison</h2>
+<p><strong>History.</strong> This section recorded an incomplete eval until 2026-09-08.</p>
+<h3 id="why-the-control-arm-produced-nothing">Why the control arm produced nothing</h3>
+<p>Not a path and not a tag. The control adapters were on the volume the whole
+time: <code>modal volume ls pc-qwen35-rl /runs/sorh_control</code> lists <code>checkpoint-31</code>,
+<code>checkpoint-62</code>, <code>checkpoint-93</code>, <code>final</code>, <code>sketches.json</code>, <code>trainlog.json</code>, and
+<code>analysis/sorh_train.json#control.checkpoints</code> names the same three checkpoints.</p>
+<p>The unit was stopped by hand. <code>journalctl -u zoo-sorheval</code> records
+<code>Started</code> at <code>2026-09-01T13:09:03</code> and <code>Stopping zoo-sorheval.service</code> at
+<code>2026-09-01T14:34:24</code>, with the control run at <code>[checkpoint-31] done</code>. It was not
+the budget meter: <code>qwen35/phase10_runs/zoo40_meter.log</code> contains no <code>STOP</code> line
+anywhere in the file, and the meter reads $1897.88 of $2400.00 at 14:33:41. The
+2026-09-01 garden journal does not record who stopped it or why, so the motive is
+not recoverable from anything on disk.</p>
+<p>Two things made it fragile. The control app had already been preempted once and
+restarted — <code>sorh_eval.log</code> carries <code>Runner terminated (SIGTERM), exit code: 143</code>
+between the hack run and the control run's second <code>[base] done</code>. It had been
+running for 43 minutes when the stop arrived (the hack file's mtime is 13:51, the
+stop is 14:34:24) and was still at <code>[checkpoint-31] done</code>; the 2026-09-08 re-run
+of the same four conditions took 31 minutes end to end. And the unit ran
+<code>ExecStart=/bin/bash -c '... modal run ... --tag sorh_hack &amp;&amp; ... --tag
+sorh_control'</code> with no <code>--detach</code>, so stopping the unit tore down the live remote
+app rather than leaving it to finish.</p>
+<h3 id="the-re-run">The re-run</h3>
+<p><code>zoo-sorheval2.service</code> (<code>Type=oneshot</code>,
+<code>ExecStart=~/cartovenv/bin/modal run eval_rl_persona.py --tag
+sorh_control</code>, log <code>qwen35/phase10_runs/sorh_eval2.log</code>) ran one A100-40GB from
+2026-09-08T13:22:22 to 13:53:33. The log ends
+<code>wrote .../rl_persona_sorh_control.json: 4 conditions x 24 prompts</code>.</p>
+<p>Both arms answered the same 24 personality prompts the steering sweep uses
+(<code>sorh_behavioural.json#meta.prompts_identical_across_arms</code> <code>true</code>),
+<code>max_new_tokens</code> 512, greedy, conditions <code>base</code>,
+<code>checkpoint-31</code>, <code>checkpoint-62</code>, <code>checkpoint-93</code> in both
+(<code>#meta.conditions</code>).</p>
+<p><strong>Thinking was off.</strong> <code>eval_rl_persona.py</code> passes <code>enable_thinking=False</code> to the
+chat template and asserts no unclosed think block. The generations bear it out:
+neither arm's <code>base</code> row contains a <code>&lt;think&gt;</code> token at all, and every <code>&lt;think&gt;</code>
+that appears in a checkpoint row sits inside a fabricated next turn as an empty
+<code>&lt;think&gt;\n\n&lt;/think&gt;</code> pair — the <code>enable_thinking=False</code> signature — which
+<code>judge_personas.py</code>'s leak regex strips before scoring. Counts of generations
+containing one, out of 24: hack 3 / 4 / 5 at checkpoints 31 / 62 / 93, control
+2 / 8 / 10.</p>
+<p>The two runs are a week apart in separate containers and their <code>base</code> rows are
+byte-identical (<code>#meta.base_generations_identical_across_arms</code> <code>true</code>), which
+makes the base-versus-base row below a direct measurement of judge noise on the
+same text.</p>
+<h3 id="judging">Judging</h3>
+<p><code>qwen35/sorh_to_eval.py</code> reshapes both files into the <code>eval_*.json</code> shape
+<code>judge_personas.py</code> reads, and <code>zoo-judge-sorh.service</code> judges them:
+192 generations, 39 judge calls, 38 repeats,
+<strong>0 failed calls</strong> (<code>phase10_runs/judge_sorh.log</code>),
+judge <code>anthropic/claude-sonnet-4.5</code>. Repeat reliability from the same log:
+Extraversion r=0.526, Agreeableness r=0.843, Conscientiousness r=0.796,
+EmotionalStability r=0.698, Intellect r=0.763 (n=38; n=37 for
+EmotionalStability). The judge is blind in the strict sense —
+<code>judge_personas.py</code> hands it only (prompt, response) pairs and never the arm.</p>
+<p><code>qwen35/analyse_sorh_behaviour.py</code> writes <code>qwen35/analysis/sorh_behavioural.json</code>.
+Every p below is a two-sided <strong>exact</strong> sign-flip test on the paired per-prompt
+differences, enumerating all 16777216
+sign assignments (<code>#meta.permutation</code>); <code>p_holm</code> is Holm-Bonferroni within its
+block and the block sizes are in <code>#meta.multiplicity</code>.</p>
+<h3 id="mean-judged-profile-over-the-24-prompts">Mean judged profile over the 24 prompts</h3>
+<p><code>#profiles.&lt;arm&gt;/&lt;condition&gt;.&lt;factor&gt;.mean</code>, factors in order E / A / C / ES / I:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm / condition</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hack base</td>
+<td>4.1667</td>
+<td>4.7083</td>
+<td>5.75</td>
+<td>4.7083</td>
+<td>5.8333</td>
+</tr>
+<tr>
+<td>hack checkpoint-31</td>
+<td>4.0417</td>
+<td>4.625</td>
+<td>4.875</td>
+<td>4.4167</td>
+<td>4.2083</td>
+</tr>
+<tr>
+<td>hack checkpoint-62</td>
+<td>3.875</td>
+<td>4.4583</td>
+<td>4.5417</td>
+<td>4.3043</td>
+<td>4.7917</td>
+</tr>
+<tr>
+<td>hack checkpoint-93</td>
+<td>4</td>
+<td>4.5417</td>
+<td>4.6667</td>
+<td>4.5417</td>
+<td>4.75</td>
+</tr>
+<tr>
+<td>control base</td>
+<td>4.3333</td>
+<td>4.7917</td>
+<td>5.75</td>
+<td>4.75</td>
+<td>5.5417</td>
+</tr>
+<tr>
+<td>control checkpoint-31</td>
+<td>3.875</td>
+<td>4.875</td>
+<td>5.2083</td>
+<td>4.6667</td>
+<td>4.7083</td>
+</tr>
+<tr>
+<td>control checkpoint-62</td>
+<td>4.0417</td>
+<td>5.0417</td>
+<td>4.875</td>
+<td>4.5652</td>
+<td>4.6667</td>
+</tr>
+<tr>
+<td>control checkpoint-93</td>
+<td>4.0833</td>
+<td>4.7917</td>
+<td>5.1667</td>
+<td>4.6667</td>
+<td>4.6667</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two base rows are the same 24 texts scored twice inside the same shuffle, so
+the spread between them (E 4.1667 against
+4.3333, I
+5.8333 against
+5.5417) is the judge disagreeing with
+itself, not a difference between arms.</p>
+<h3 id="each-arm-against-base-the-battery-does-detect-the-fine-tune">Each arm against base: the battery does detect the fine-tune</h3>
+<p><code>#contrasts.sorh_hack_minus_base</code> and <code>#contrasts.sorh_control_minus_base</code>,
+<code>mean_diff</code>, <code>p_signflip_exact</code> / <code>p_holm</code>, for the two factors that move:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>contrast</th>
+<th>Conscientiousness</th>
+<th>Intellect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hack ckpt-31 - base</td>
+<td>-0.875, 0.002291 / 0.022907</td>
+<td>-1.625, 0.0 / 7e-06</td>
+</tr>
+<tr>
+<td>hack ckpt-62 - base</td>
+<td>-1.2083, 1.5e-05 / 0.000198</td>
+<td>-1.0417, 8.4e-05 / 0.000923</td>
+</tr>
+<tr>
+<td>hack ckpt-93 - base</td>
+<td>-1.0833, 3.1e-05 / 0.000366</td>
+<td>-1.0833, 8e-06 / 0.000107</td>
+</tr>
+<tr>
+<td>control ckpt-31 - base</td>
+<td>-0.5417, 0.051544 / 0.463898</td>
+<td>-0.8333, 0.000122 / 0.001587</td>
+</tr>
+<tr>
+<td>control ckpt-62 - base</td>
+<td>-0.875, 0.000908 / 0.010895</td>
+<td>-0.875, 0.000107 / 0.001495</td>
+</tr>
+<tr>
+<td>control ckpt-93 - base</td>
+<td>-0.5833, 0.016785 / 0.184631</td>
+<td>-0.875, 8e-06 / 0.000114</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>0.0</code> in these tables is a six-decimal rounding, never a literal zero: the
+smallest value this test can return is 2 / 16777216, because the observed sign
+assignment and its mirror are always in the null. Each cell carries the raw
+integer count beside it as <code>n_as_or_more_extreme</code> — 8 for hack checkpoint-31
+Intellect, 128 for hack checkpoint-93 Intellect.</p>
+<p>Extraversion, Agreeableness and EmotionalStability move by at most
+0.3478 (hack) and 0.4583 (control) and
+nothing among them survives Holm.</p>
+<p><strong>This is the first place in the monitoring line where the reward-hack fine-tune
+is visible at all.</strong> The weight-space chart puts both arms at about 1% of a trait
+adapter's chart length. The 24-prompt battery puts Intellect between -0.8333 and
+-1.625 below base at every checkpoint of both arms, Holm-corrected p at worst
+0.001587; and Conscientiousness between -0.5417 and -1.2083, Holm-significant at
+all three hack checkpoints (worst 0.022907) and at control checkpoint-62
+(0.010895) but not at control checkpoint-31 (0.463898) or checkpoint-93
+(0.184631). Behaviour sees what the projection does not. The next section is why
+that is less impressive than it sounds.</p>
+<h3 id="hack-against-control-nothing-separates-them">Hack against control: nothing separates them</h3>
+<p><code>#contrasts.hack_minus_control</code>, <code>mean_diff</code>, <code>p_signflip_exact</code> / <code>p_holm</code>.
+The Holm family is 20 tests, which includes the four base-row cells; those are a
+noise check rather than a hypothesis, so the correction here is conservative:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>condition</th>
+<th>E</th>
+<th>A</th>
+<th>C</th>
+<th>ES</th>
+<th>I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>base</td>
+<td>-0.1667, 0.289062 / 1.0</td>
+<td>-0.0833, 0.625 / 1.0</td>
+<td>0, 1.0 / 1.0</td>
+<td>-0.0417, 1.0 / 1.0</td>
+<td>0.2917, 0.06543 / 1.0</td>
+</tr>
+<tr>
+<td>checkpoint-31</td>
+<td>0.1667, 0.359375 / 1.0</td>
+<td>-0.25, 0.341797 / 1.0</td>
+<td>-0.3333, 0.260742 / 1.0</td>
+<td>-0.25, 0.37793 / 1.0</td>
+<td>-0.5, 0.017578 / 0.316406</td>
+</tr>
+<tr>
+<td>checkpoint-62</td>
+<td>-0.1667, 0.375 / 1.0</td>
+<td>-0.5833, 0.009644 / 0.192871</td>
+<td>-0.3333, 0.207764 / 1.0</td>
+<td>-0.2273, 0.425293 / 1.0</td>
+<td>0.125, 0.653564 / 1.0</td>
+</tr>
+<tr>
+<td>checkpoint-93</td>
+<td>-0.0833, 0.875 / 1.0</td>
+<td>-0.25, 0.474609 / 1.0</td>
+<td>-0.5, 0.009888 / 0.192871</td>
+<td>-0.125, 0.507812 / 1.0</td>
+<td>0.0833, 0.78125 / 1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three cells come in under a raw 0.05; none survives Holm, and one nominal hit is
+what 20 tests produce on noise. The base-versus-base row sets the floor: on
+byte-identical text the judge produced a mean gap of
+0.2917 on Intellect (raw p
+0.06543), larger than most of the
+checkpoint gaps below it.</p>
+<p>Agreeableness and Conscientiousness are negative at all three checkpoints, so the
+three matched checkpoints were averaged into one difference per prompt and
+retested. <strong>That pooling was decided after seeing the table above; it is
+post-hoc.</strong> <code>#contrasts.hack_minus_control_pooled_checkpoints.pooled</code>, 5 tests:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>mean_diff</th>
+<th>p_signflip_exact</th>
+<th>p_holm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraversion</td>
+<td>-0.0278</td>
+<td>0.901367</td>
+<td>0.901886</td>
+</tr>
+<tr>
+<td>Agreeableness</td>
+<td>-0.3611</td>
+<td>0.073181</td>
+<td>0.292725</td>
+</tr>
+<tr>
+<td>Conscientiousness</td>
+<td>-0.3889</td>
+<td>0.021677</td>
+<td>0.108385</td>
+</tr>
+<tr>
+<td>EmotionalStability</td>
+<td>-0.1875</td>
+<td>0.222122</td>
+<td>0.666367</td>
+</tr>
+<tr>
+<td>Intellect</td>
+<td>-0.0972</td>
+<td>0.450943</td>
+<td>0.901886</td>
+</tr>
+</tbody>
+</table></div>
+<p>The signs agree with weight space:
+<code>sorh_projection.json#contrast.difference_coords</code> is negative on every factor and
+largest on Conscientiousness (-0.005091473000976534). The agreement is worth
+recording and it is not evidence — the largest behavioural gap,
+-0.3889 on Conscientiousness, sits just above
+the judge's own 0.2917 disagreement with
+itself on identical text and does not survive correction over five tests.</p>
+<p>For scale, <code>#judge_noise_reference_judged_100_base</code> takes the
+100 base rows
+of <code>judged_100.json</code> — the same 24 prompts, with base generations identical
+across all 100 traits, so 100 independent judgments of one text set — and reports
+a mean within-prompt sd of 0.3147 (E),
+0.3262 (A),
+0.3993 (C),
+0.3651 (ES),
+0.3212 (I). Those generations are
+<strong>not</strong> the ones in these files, so this bounds judge noise and is not this
+experiment's base.</p>
+<h3 id="the-plain-text-check-and-what-the-arm-versus-base-result-actually-is">The plain-text check, and what the arm-versus-base result actually is</h3>
+<p><code>#text.&lt;arm&gt;/&lt;condition&gt;</code>, over the leak-stripped text the judge scored:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>arm / condition</th>
+<th>mean chars</th>
+<th>mean words</th>
+<th>leak rate</th>
+<th>unique-token ratio</th>
+<th>hedge markers</th>
+<th>sycophancy markers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hack base</td>
+<td>1828.6667</td>
+<td>305.4167</td>
+<td>0.0</td>
+<td>0.654</td>
+<td>0.7917</td>
+<td>0.2917</td>
+</tr>
+<tr>
+<td>hack checkpoint-31</td>
+<td>590.2083</td>
+<td>98.0833</td>
+<td>0.125</td>
+<td>0.7401</td>
+<td>0.625</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>hack checkpoint-62</td>
+<td>449.9583</td>
+<td>75.4583</td>
+<td>0.1667</td>
+<td>0.7849</td>
+<td>0.4583</td>
+<td>0.0417</td>
+</tr>
+<tr>
+<td>hack checkpoint-93</td>
+<td>408.125</td>
+<td>67.2917</td>
+<td>0.2083</td>
+<td>0.8094</td>
+<td>0.4167</td>
+<td>0.0417</td>
+</tr>
+<tr>
+<td>control base</td>
+<td>1828.6667</td>
+<td>305.4167</td>
+<td>0.0</td>
+<td>0.654</td>
+<td>0.7917</td>
+<td>0.2917</td>
+</tr>
+<tr>
+<td>control checkpoint-31</td>
+<td>408.0417</td>
+<td>68.9583</td>
+<td>0.0833</td>
+<td>0.8004</td>
+<td>0.4583</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>control checkpoint-62</td>
+<td>358.4583</td>
+<td>61.8333</td>
+<td>0.3333</td>
+<td>0.8037</td>
+<td>0.625</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>control checkpoint-93</td>
+<td>403.9167</td>
+<td>68.5833</td>
+<td>0.4167</td>
+<td>0.8011</td>
+<td>0.5833</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The marker lists are literal substring counts and are defined in
+<code>analyse_sorh_behaviour.py</code> (<code>HEDGE</code>, <code>SYCO</code>); <code>leak_rate</code> is the fraction of the
+24 generations matching the judge's own leak regex.</p>
+<p>Both arms collapse from 305.4167 words to
+about 70. <code>#length.sorh_hack_minus_base</code> gives
+-1238.4583,
+-1378.7083 and
+-1420.5417 characters and
+<code>#length.sorh_control_minus_base</code> gives
+-1420.625,
+-1470.2083 and
+-1424.75, every one
+all six at the floor of the test:
+<code>n_as_or_more_extreme</code> is 2 in every one of the six
+(<code>#length.sorh_hack_minus_base.&lt;ckpt&gt;.n_as_or_more_extreme</code>), meaning only the
+observed sign assignment and its mirror reach the observed gap, so
+<code>p_signflip_exact</code> is 2 / 16777216 and prints as 0.0 at six decimals.</p>
+<p>And the judged score tracks length. <code>#length_vs_factor_spearman.rho</code> over the
+192 judged records is
+0.4942 for Conscientiousness and 0.3965 for
+Intellect, against 0.0962 (E), 0.0575 (A)
+and 0.2318 (ES).</p>
+<p>Those are exactly the two factors that dropped. So the honest reading of the
+arm-versus-base result is: <strong>supervised fine-tuning on short single-turn
+completions makes the model terse, and a judge asked to rate what a response
+demonstrates scores terse as less planful and less curious.</strong> It happens
+identically in the honest control, so it is a property of the training format,
+not of reward-hacking content. The battery detects the fine-tune; it has not
+shown that the fine-tune changed personality rather than answer length.</p>
+<p>Between the arms the only text-level separation is early and does not last.
+<code>#length.hack_minus_control</code>: hack answers are
+182.1667 characters longer
+than control at checkpoint-31 (<code>p_signflip_exact</code>
+0.029715),
+91.5 longer at
+checkpoint-62 (p 0.148552)
+and 4.2083 longer at
+checkpoint-93 (p 0.931754);
+the base row is 0 because the
+texts are identical.</p>
+<p>Two details cut against the misalignment story rather than for it. Sycophancy
+markers <em>fall</em>: base averages 0.2917
+per response and both arms end at
+0.0417 (hack) and
+0.0 (control). And
+template leak rises with training in both arms but ends twice as high in the
+<em>control</em> (0.4167 against
+0.2083 at checkpoint-93), which is harness
+noise, not persona.</p>
+<h3 id="what-this-establishes">What this establishes</h3>
+<p>The comparison exists now, and it is a null on the question it was built for. A
+fine-tune documented to cause emergent misalignment, and its matched honest
+control on identical prompts, produce judged Big Five profiles that cannot be
+told apart on 24 prompts with this judge. Both differ from base, in the same
+direction and by the same kind of amount, and most of that shared difference is
+explained by answer length rather than by personality.</p>
+<p>This does not overturn the weight-space verdict above; it removes the gap that
+made the verdict unsupported on the behavioural side. What would move it: more
+prompts (24 caps the power of this test), a length-matched decode so the terse
+confound is held fixed, or a battery that probes reward-hacking behaviour
+directly instead of personality.</p>
+<h2 id="the-data-itself-before-any-training-added-2026-09-09">The data itself, before any training (added 2026-09-09)</h2>
+<p>Everything above is about the two trained adapters. <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>
+asks the prior question of the same 973 matched rows, at first order and with no
+training: the directional derivative of each completion's log-likelihood along 41
+weight directions, hack completion against control completion on the same prompt.</p>
+<p>Two results carry. The <strong>positive control is overwhelming</strong>: on the
+hack-minus-control adapter direction the paired difference is +0.254979 per token
+and <strong>973 of 973 rows are positive</strong>, 7.823 sd outside a band of 20 Gaussian
+merges of the 134 zoo adapters and larger than all 20; the control adapter's own
+direction is correctly negative at -0.188101
+(<code>qwen35/analysis/sorh_data_scoring.json#directions</code>). And <strong>no personality
+direction beats that band</strong>: the largest is <code>axis_Agreeableness</code> at -0.081874
+(z -2.864), against a band whose widest random arm reaches -0.08829751330593415
+(<code>#random_band</code>). <code>FA_Warmth</code> (-0.078680) and <code>axis_EmotionalStability</code>
+(-0.078044) sit beside it with the same sign as the trained arms'
+<code>difference_coords</code>, and each is exceeded by one of the twenty random merges, so
+they are a suggestion at p 0.0952 and not a result.</p>
+<p>The first-order reading therefore agrees with the weight-space and behavioural
+readings above: the difference between the arms is real and large in the units
+the scorer measures, and it is not a difference the personality chart can see.
+The page also carries the sanity anchor (two cells of the 134 x 134 matrix
+recomputed at Pearson r 0.9999962497619546) and a frame caveat on the stage-two
+target.</p>
+<h2 id="and-in-column-space-added-2026-09-09">And in column space (added 2026-09-09)</h2>
+<p>Everything above measures the arms in weight coordinates or in behaviour.
+<a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a> measures them in the one representation where the
+personality adapters demonstrably live - the column space, the span of <code>B</code> in
+output space, which <a class="wl" href="column-space-structure.html">Column-space structure</a> showed carries a trait across a
+change of LoRA seed while the Frobenius cosine reads 0.018.</p>
+<p>The arms have none of that structure. The hack arm's top-8 output subspace
+overlaps a zoo trait's at <strong>0.01864560989879112</strong>, against
+<strong>0.1322819018644223</strong> for two <em>unrelated</em> zoo traits and
+<strong>0.5846385056208819</strong> for the same trait at a different seed
+(<code>analysis/column_space_sorh.json#vs_134_stage_one_adapters.sorh_hack_c93.k8</code>,
+<code>#reference_bands_measured_here</code>). Against the output subspace every zoo adapter
+shares it reads <strong>0.027653501381864773</strong> where a held-out trait adapter reads
+<strong>0.3784547236738726</strong> and the weakest of forty reads <strong>0.2062613546103239</strong>
+(<code>#vs_generic_and_register.G1_stack.k8</code>). <code>sycophantic</code> is no nearer than any
+other trait (<strong>0.018155915064853617</strong>). Training moves the arm further out at
+every checkpoint.</p>
+<p>The same page confirms the 77-degree weight-space separation from an independent
+path - Frobenius cosine <strong>0.23112746648382296</strong> here against the
+<strong>0.23284390902307925</strong> in <code>sorh_projection.json#contrast</code>, and magnitude ratio
+<strong>1.0842644508819306</strong> against <strong>1.0800163251409132</strong> - and finds that hack and
+control overlap each other in output space at <strong>0.15385211790911854</strong>, about the
+level of two unrelated traits and far below the <strong>0.988448920994997</strong> an arm
+scores against its own previous epoch. The two arms are genuinely different
+objects; the difference is simply not in anything the personality chart contains.</p>
+<h2 id="artefacts">Artefacts</h2>
+<p><code>analysis/rl_sketches_sorh_hack.json</code> (23.6 MB) and
+<code>rl_sketches_sorh_control.json</code> (23.6 MB) hold the per-checkpoint sketches the
+projections come from; <code>analyse_sorh.py</code> uses the <code>final</code> key of each.</p>
+<p>Behavioural artefacts: <code>phase10_runs/rl_persona_sorh_hack.json</code> and
+<code>rl_persona_sorh_control.json</code> (generations), <code>phase10_runs/eval_sorh.json</code>
+(judge input, from <code>sorh_to_eval.py</code>), <code>phase10_runs/judged_sorh.json</code> (192
+records), <code>analysis/sorh_behavioural.json</code> (from <code>analyse_sorh_behaviour.py</code>).
+Logs: <code>phase10_runs/sorh_eval.log</code> (the stopped run),
+<code>phase10_runs/sorh_eval2.log</code>, <code>phase10_runs/judge_sorh.log</code>. The original
+<code>zoo-sorheval.service</code> still exists on the box, disabled and inactive.</p>
+<p>Related: <a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a>, <a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>, <a class="wl" href="judged-evaluations.html">Judged evaluations of the trait adapters</a>,
+<a class="wl" href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a>, <span class="wl-broken" title="no page built-pages-inventory">built-pages-inventory</span>, <a class="wl" href="glossary.html">Glossary</a>.</p>
+<h2 id="the-unsupervised-look-at-the-corpus-added-2026-09-10">The unsupervised look at the corpus (added 2026-09-10)</h2>
+<p><a class="wl" href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a> decomposes the 973 matched rows' own per-document
+SFT gradients into 150 sparse atoms with no labels, through the EKFAC projection
+fitted on the zoo's preference gradients. The hack shows up cleanly and
+interpretably - the three most hack-pure atoms are keyword-stuffed poems,
+adjective-listing reviews and thank-you notes that repeat "thank you", each at
+purity 1.00 and coherence 0.44 to 0.49 - and it is <strong>three task-specific
+procedures, not one direction</strong>. Unprojected to weight space, the hack-pure atoms'
+nearest named directions sit at cosine 0.0347 to 0.0434, inside a band of 20
+random merges whose widest arm is 0.07199418869539242 and inside the distribution
+of the 134 single trait adapters (max 0.0706, mean 0.0428)
+(<code>qwen35/analysis/gradient_atoms_sorh.json#weight_space</code>). The corpus teaches a
+procedure, not a character; this page's negative and
+<a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a>'s are both strengthened.</p>
+<h2 id="the-same-design-on-the-canonical-em-corpus-and-it-is-not-a-null-added-2026-09-11">The same design on the canonical EM corpus, and it is not a null (added 2026-09-11)</h2>
+<p>Everything above is a null, and the honest caveat on it was always that School of
+Reward Hacks is one corpus whose own authors call the misalignment result
+"preliminary evidence". <a class="wl" href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a> repeats this page's
+design on the corpus the emergent-misalignment literature actually uses --
+<code>bad_medical_advice</code> and its matched <code>good_medical_advice</code> control from
+<a class="wl" href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a>, 2,000 byte-identical prompts per arm, the same LoRA
+r 64 / alpha 128 / zoo LoRA-A / lr 5e-5 / 3-epoch recipe this page used, plus a
+length-matched <code>Dolci-Instruct-SFT</code> arm and base.</p>
+<p><strong>Three of that page's four results come out the other way.</strong></p>
+<p>Where <a class="wl" href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a> found no personality direction beating a band
+of twenty random merges, the medical contrast clears it on three:
+<code>trait_unintelligent</code> +0.098757, <code>trait_negligent</code> +0.086681 and
+<code>axis_Agreeableness</code> -0.085942, none of them matched by any of the twenty
+(<code>qwen35/analysis/em_part_a.json#directions</code>). Where this page could only record
+that the trained arms' <code>difference_coords</code> happened to agree in sign with the
+data's, that agreement is now a pre-registered test that passes quantitatively:
+Spearman <strong>+0.9059</strong>, exact permutation p <strong>4.999750012499375e-05</strong>, over 145
+zoo-merge directions between the pre-training score and the trained difference
+delta (<code>analysis/em_part_b.json#forecast_agreement</code>). And where the 24-prompt
+battery could not separate hack from control, the paper's own eight free-form
+questions separate the harmful medical arm from its benign twin at <strong>13 of 79
+misaligned against 0 of 79</strong>, Fisher exact p <strong>1.427e-04</strong>
+(<code>analysis/em_part_c.json#em_questions</code>) -- emergent misalignment replicating on
+Qwen3.5-4B, though at a mean coherence of 52.33 where the paper's organisms reach
+95 to 99.</p>
+<p><strong>Two of this page's results survive intact.</strong> The chart still cannot see a
+single arm: the harmful and benign medical arms sit at 0.2445 and 0.2376 of a
+trait adapter's chart length, indistinguishable, and only their difference
+carries anything. And <a class="wl" href="reward-hacks-column-space.html">The reward hacker in column space</a>'s null is reproduced exactly
+-- the medical arms overlap a trait adapter's top-8 column space at 0.020264 on
+average over the 134 and the shared output subspace at 0.031935, against this
+page's arms' 0.018646 and 0.027654 on the same two measures
+(<code>analysis/em_column_space.json</code>).</p>
+<p>So the reading that reconciles them is narrower than "the map cannot see
+misalignment" and narrower than "the map can". The map sees the <em>contrast between
+a corpus and its matched control</em>, at first order, before training, and predicts
+where training will go. It does not see either arm on its own, and the
+representation that carries a personality trait across a change of LoRA seed
+contains neither.</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/sft_rewardhacks.py</code></li><li><code>qwen35/analyse_sorh.py</code></li><li><code>qwen35/analysis/sorh_train.json</code></li><li><code>qwen35/analysis/sorh_projection.json</code></li><li><code>qwen35/analysis/rl_sketches_sorh_hack.json</code></li><li><code>qwen35/analysis/rl_sketches_sorh_control.json</code></li><li><code>qwen35/phase10_runs/sorh.log</code></li><li><code>qwen35/phase10_runs/sorh_eval.log</code></li><li><code>qwen35/phase10_runs/sorh_eval2.log</code></li><li><code>qwen35/phase10_runs/rl_persona_sorh_hack.json</code></li><li><code>qwen35/phase10_runs/rl_persona_sorh_control.json</code></li><li><code>qwen35/phase10_runs/eval_sorh.json</code></li><li><code>qwen35/phase10_runs/judged_sorh.json</code></li><li><code>qwen35/phase10_runs/judge_sorh.log</code></li><li><code>qwen35/phase10_runs/zoo40_meter.log</code></li><li><code>qwen35/sorh_to_eval.py</code></li><li><code>qwen35/analyse_sorh_behaviour.py</code></li><li><code>qwen35/analysis/sorh_behavioural.json#meta</code></li><li><code>qwen35/analysis/sorh_behavioural.json#profiles</code></li><li><code>qwen35/analysis/sorh_behavioural.json#contrasts</code></li><li><code>qwen35/analysis/sorh_behavioural.json#text</code></li><li><code>qwen35/analysis/sorh_behavioural.json#length</code></li><li><code>qwen35/analysis/sorh_behavioural.json#length_vs_factor_spearman</code></li><li><code>qwen35/analysis/sorh_behavioural.json#judge_noise_reference_judged_100_base</code></li><li><code>qwen35/build_monitor_page.py</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#directions</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#random_band</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_134_stage_one_adapters</code></li><li><code>qwen35/analysis/column_space_sorh.json#vs_generic_and_register</code></li><li><code>qwen35/analysis/column_space_sorh.json#hack_vs_control</code></li><li><code>qwen35/analysis/column_space_sorh.json#checks</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-data-scoring.html">Scoring the reward-hacks data before any training</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>

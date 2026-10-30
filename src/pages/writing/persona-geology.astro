@@ -1,0 +1,338 @@
+---
+// Persona Geology, phase 1 prototype: the post's opening (title, TLDR, introduction, method and
+// the first result) read over one scene of the 134 trait adapters. The text and figures come from
+// src/data/geology/post.json (converted from the docx); the scene from public/geology/data/scene.json.
+// Each block of the post carries the scene state it should show (data-state on its .beat).
+import fs from 'node:fs';
+import sharp from 'sharp';
+import StiltEye from '../../components/StiltEye.astro';
+import post from '../../data/geology/post.json';
+import FactorVoices from '../../components/geology/FactorVoices.astro';
+
+// Samuel cut the "orphaned research direction" paragraph (it appeared after the TLDR and again in the conclusion)
+const CUT = [/we will not have the effort to turn this into a full paper/i];
+// figures are served as the redrawn WebPs; size each slot from the real file, not the docx original
+const figSize = {};
+for (const b of post.blocks) if (b.type === 'figure') {
+  const f = 'public' + b.src.replace(/\.png$/, '.webp');
+  if (fs.existsSync(f)) { const m = await sharp(f).metadata(); figSize[b.src] = [m.width, m.height]; }
+}
+const blocks = post.blocks.filter((b) => !(b.type === 'para' && CUT.some((re) => re.test(b.html))));
+
+// the scene follows the argument: words drift until the factor section, take their factor colours
+// there, and the poles appear once the five factors are named
+// the backdrop behind each stretch of the post: a Midjourney world or a dithered painting
+const BG_AT = {
+  'what-did-we-do': 'ensor',
+  'the-weight-updates-have-factor-structure': '03-rivers',
+  'the-map-predicts-behaviour-within-its-training-range': '07-sphere',
+  'scoring-training-data-with-the-adapters': null,
+  'what-the-introspection-stage-adds': '10-mirror',
+};
+let state = 'drift';
+let bg = '01-title';
+const beats = blocks.map((b, n) => {
+  if (b.type === 'heading' && b.id in BG_AT) bg = BG_AT[b.id] ?? bg;
+  if (b.type === 'heading' && /factor structure/i.test(b.text)) state = 'factors';
+  if (b.type === 'para' && /^Given five factors/i.test(b.html.replace(/<[^>]+>/g, ''))) state = 'poles';
+  if (b.type === 'heading' && /comes from the training data/i.test(b.text)) state = 'heldout';
+  if (b.type === 'heading' && /update actually is/i.test(b.text)) state = 'factors';
+  if (b.type === 'heading' && /predicts behaviour/i.test(b.text)) state = 'poles';
+  if (b.type === 'para' && /^(You can also use our structure|The largest empty region)/i.test(b.html.replace(/<[^>]+>/g, ''))) { state = 'empty'; bg = '08-dome'; }
+  if (b.type === 'para' && /^The companion's behaviour page/i.test(b.html.replace(/<[^>]+>/g, ''))) { state = 'poles'; bg = '07-sphere'; }
+  if (b.type === 'heading' && /scoring training data/i.test(b.text)) state = 'later';
+  if (b.type === 'heading' && /^caveats/i.test(b.text)) state = 'factors';
+  if (b.type === 'heading' && /introspection stage adds/i.test(b.text)) state = 'stage2';
+  return { ...b, state, n, bg };
+});
+
+// one-ink dithered paintings, placed by section (public/geology/art, made from public-domain scans)
+const ART = fs.existsSync('public/geology/art/art.json') ? JSON.parse(fs.readFileSync('public/geology/art/art.json', 'utf8')) : [];
+const art = (slug) => ART.find((a) => a.slug === slug);
+
+// a Midjourney scene shows only once its files exist (public/geology/scenes/README.md)
+const scene = (stem) => ['desktop', 'phone'].every((v) => fs.existsSync(`public/geology/scenes/${stem}-${v}.webp`)) ? stem : null;
+const BACKDROPS = ['01-title', 'ensor', '03-rivers', '07-sphere', '08-dome', '10-mirror'];
+
+// the post's example prompts and model replies are Word bullets; read them as quoted voices
+const VOICES = new Set([21, 36, 38, 54, 66, 72, 88, 92, 94, 96]);
+// footnotes referenced in the part of the post shown here
+const notes = post.footnotes || [];
+
+// the depth gauge: one tick per section, top to bottom
+const GAUGE = [{ id: 'tldr', label: 'tldr' }].concat(
+  post.blocks.filter((b) => b.type === 'heading').map((b) => ({ id: b.id, label: b.text.replace(/^The /, '').toLowerCase() })),
+  [{ id: 'explore', label: 'explore' }]);
+
+// the companion pages and the wiki, reached from the end of the post
+const EXPLORE = [
+  ['/persona/chart.html', 'chart', 'Every adapter in three dimensions, what defines each factor, and how many factors to keep.'],
+  ['/persona/planes.html', 'planes', 'Any two factors, flat, with each word group\'s two poles joined by an arrow.'],
+  ['/persona/behaviour.html', 'behaviour', 'Steer the model along a factor and read what it writes, beside the judge\'s scores.'],
+  ['/persona/stage-two.html', 'stage two', 'One direction every persona shares, and a slider to steer along it.'],
+  ['/persona/traits.html', 'traits', 'One page per adapter: constitution, training pairs, generations.'],
+  ['/persona/data.html', 'data', 'Every table behind the figures, as CSV and JSON.'],
+  ['/persona/wiki/', 'wiki', 'The full record, written for agents: every number with its source.'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Persona Geology — Writing — Mindscapes</title>
+  <meta name="description" content="134 personality adapters trained on Qwen3.5-4B, and the five factors their weights sort into." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/CourierPrime-Bold-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="geo-bg" aria-hidden="true">
+    {BACKDROPS.map((k) => k === 'ensor'
+      ? (art('ensor') && <div class="bg bg-art" data-key="ensor"><img src={'/geology/art/' + art('ensor').file_1456} alt="" /></div>)
+      : (scene(k) && <div class="bg" data-key={k}><picture>
+          <source media="(max-width: 700px)" srcset={`/geology/scenes/${k}-phone.webp`} />
+          <img src={`/geology/scenes/${k}-desktop.webp`} alt="" />
+        </picture></div>))}
+  </div>
+  <canvas id="geo-stage" aria-label="The 134 trait adapters as their own words, placed by the five factors. Drag to turn; hover a word to hear it; click to open it."></canvas>
+
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Mindscapes"><StiltEye size={22} /></a>
+    <nav>
+      <a href="/#worlds">[ worlds ]</a>
+      <a href="/writing/" aria-current="page">[ writing ]</a>
+      <a href="/#interest">[ join ]</a>
+    </nav>
+  </header>
+
+  <nav class="gauge" aria-label="Sections">
+    {GAUGE.map((g) => <a href={`#${g.id}`} data-for={g.id}><i></i><span>{g.label}</span></a>)}
+  </nav>
+
+  <main class="geo">
+    <header class="beat geo-head" data-state="drift" data-bg="01-title" id="top">
+      <p class="kicker">October 2026</p>
+      <h1>{post.title.split(':')[0]}</h1>
+      {post.title.includes(':') && <p class="sub">{post.title.split(':').slice(1).join(':').trim()}</p>}
+    </header>
+
+    {beats.map((b) => {
+      if (b.type === 'heading') {
+        return (
+          <section class="beat geo-section" data-state={b.state} data-bg={b.bg} id={b.id}>
+            {b.level === 2 ? <h2>{b.text}</h2> : <h3>{b.text}</h3>}
+          </section>
+        );
+      }
+      if (b.type === 'para') return <p class="beat" data-state={b.state} data-bg={b.bg} id={/^<strong>TLDR/.test(b.html) ? 'tldr' : undefined} set:html={b.html} />;
+      if (b.type === 'quote') return <blockquote class="beat" data-state={b.state} data-bg={b.bg} set:html={b.html} />;
+      if (b.type === 'list') {
+        const items = b.items.map((it) => (typeof it === 'string' ? it : it.html));
+        const lv = (i) => (b.levels ? b.levels[i] || 0 : 0);
+        const cls = 'beat' + (VOICES.has(b.n) ? ' voices' : '');
+        return b.ordered
+          ? <ol class={cls} data-state={b.state} data-bg={b.bg}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ol>
+          : <ul class={cls} data-state={b.state} data-bg={b.bg}>{items.map((h, i) => <li class={`lv${lv(i)}`} set:html={h} />)}</ul>;
+      }
+      if (b.type === 'figure' && /fig-01\./.test(b.src)) return <FactorVoices />;
+      if (b.type === 'figure') {
+        return (
+          <figure class="beat window geo-fig" data-state={b.state} data-bg={b.bg}>
+            <img src={b.src.replace(/\.png$/, '.webp')} alt={b.alt} width={(figSize[b.src] || [b.width])[0]} height={(figSize[b.src] || [0, b.height])[1]} loading="lazy" />
+            {b.caption && <figcaption set:html={b.caption} />}
+          </figure>
+        );
+      }
+      return null;
+    })}
+
+
+    <footer class="beat geo-explore" data-state="factors" id="explore">
+      <h2>Explore</h2>
+      <ul class="explore">
+        {EXPLORE.map(([h, t, d]) => <li><a href={h}>[ {t} ]</a><span>{d}</span></li>)}
+      </ul>
+    </footer>
+
+    {notes.length > 0 && (
+      <ol class="beat geo-notes" data-state="poles">
+        {notes.map((f) => <li id={f.id} value={f.n}><span set:html={f.html} /> <a href={`#fnref-${f.n}`} aria-label="back">&#8617;</a></li>)}
+      </ol>
+    )}
+  </main>
+
+  <div id="geo-tip" hidden></div>
+  <aside id="geo-drawer" hidden aria-label="Trait">
+    <button class="geo-drawer-close" type="button" aria-label="Close">[ close ]</button>
+    <div class="geo-drawer-body"></div>
+  </aside>
+
+  <script>
+    import '../../scripts/geology/boot';
+  </script>
+
+  <style is:global>
+    /* Chapbook by Feòrag (feorag.com), CC BY-NC-SA 2.0: creativecommons.org/licenses/by-nc-sa/2.0/
+       Courier Prime, JetBrains Mono, Newsreader: SIL Open Font License */
+    @font-face { font-family: "Chapbook"; src: url("/fonts/Chapbook-Regular.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "Chapbook"; font-style: italic; src: url("/fonts/Chapbook-Italic.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Courier Prime"; font-weight: 700; src: url("/fonts/CourierPrime-Bold-latin.woff2") format("woff2"); font-display: block; }
+
+    :root {
+      --void: #000; --ink: #ece8f1; --dim: #9a95a3; --faint: #6b6773;
+      --pad: max(16px, 5vw);
+      --chap: "Chapbook", Garamond, Georgia, serif;
+      --read: Newsreader, Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      /* the five factors: Warmth, Competence, Timidity, Arousal, Imagination */
+      --f0: #EF8463; --f1: #8FB0EE; --f2: #B99AF2; --f3: #F2BE6A; --f4: #5CC9B1;
+      color-scheme: dark;
+    }
+    html, body { background: var(--void); color: var(--ink); }
+    body { margin: 0; font: 400 19px/1.55 var(--read); overflow-x: hidden; }
+    ::selection { background: var(--ink); color: var(--void); }
+    a { color: inherit; text-decoration-color: rgba(236,232,241,.35); text-underline-offset: 3px; }
+
+    #geo-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 1; touch-action: pan-y; cursor: grab; }
+    /* backdrops: one world per stretch of the post, dim, crossfading, behind the words */
+    #geo-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #geo-bg .bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+    #geo-bg .bg.on { opacity: 1; }
+    #geo-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.5); }
+    #geo-bg picture { display: block; width: 100%; height: 100%; }
+    #geo-bg::after { content: ""; position: absolute; inset: 0;   /* keep the words and the text column legible */
+      background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,.15), rgba(0,0,0,.6) 70%), linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.7)); }
+    /* Ensor's masks: sized to the painting so the fade follows its edges, dissolving into the black */
+    #geo-bg .bg-art img { position: absolute; top: 50%; left: 30%; transform: translate(-50%, -50%);
+      height: 112vh; width: auto; max-width: none; object-fit: initial; filter: none; opacity: .3; image-rendering: pixelated;
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%); }
+    @media (max-width: 900px) { #geo-bg .bg-art img { left: 50%; top: 32%; height: 80vh; } }
+    @media (prefers-reduced-motion: reduce) { #geo-bg .bg { transition: none; } }
+    /* the depth gauge, at the left edge */
+    .gauge { position: fixed; z-index: 3; left: max(14px, 1.6vw); top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 9px; }
+    .gauge a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dim);
+      font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .gauge i { display: block; width: 10px; height: 1px; background: rgba(236,232,241,.35); transition: width .3s, background .3s; }
+    .gauge span { opacity: 0; transition: opacity .25s; white-space: nowrap; text-shadow: 0 0 8px #000, 0 0 3px #000; }
+    .gauge:hover span, .gauge a.on span { opacity: 1; }
+    .gauge:hover a:not(.on) span { opacity: .7; }
+    .gauge a.on { color: var(--ink); }
+    .gauge a.on i { width: 22px; background: var(--ink); }
+    @media (max-width: 900px) { .gauge { display: none; } }
+
+    /* the homepage's bar */
+    .bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: clamp(14px, 1.6vw, 22px) max(var(--pad), env(safe-area-inset-right, 0px)) 64px max(var(--pad), env(safe-area-inset-left, 0px));
+      background: linear-gradient(180deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.9) 45%, rgba(0,0,0,.55) 72%, rgba(0,0,0,0) 100%); pointer-events: none;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .bar a { color: var(--ink); text-decoration: none; opacity: .86;  pointer-events: auto; }
+    .bar a:hover, .bar a[aria-current] { opacity: 1; }
+    .bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+
+    /* the reading column floats right, over the scene, as the homepage copy does */
+    .geo {
+      position: relative; z-index: 2; pointer-events: none;
+      width: min(36em, 44vw); margin: 0 max(var(--pad), env(safe-area-inset-right, 0px)) 0 auto;
+      padding: 22vh 0 40vh;
+    }
+    .geo > * { pointer-events: auto; }
+    .geo::before {   /* a soft dark backing, so the words behind never fight the text */
+      content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -6vw; right: calc(-1 * var(--pad));
+      background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.78) 6vw, rgba(0,0,0,.86));
+    }
+    .geo-head { padding-bottom: 18vh; }
+    .kicker, .hint { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 18px; }
+    .hint { margin: 22px 0 0; color: var(--faint); }
+    h1 { font: 400 clamp(52px, 7vw, 104px)/0.95 var(--chap); margin: 0 0 18px; letter-spacing: -.01em; }
+    .sub { font: 400 clamp(21px, 2vw, 26px)/1.3 var(--read); margin: 0; color: var(--ink); text-wrap: balance; }
+    h2 { font: 400 clamp(32px, 3.4vw, 46px)/1.08 var(--chap); margin: 22vh 0 22px; text-wrap: balance; }
+    h3 { font: 400 26px/1.2 var(--chap); margin: 8vh 0 14px; }
+    p, li { text-wrap: pretty; }
+    p { margin: 0 0 1em; }
+    ul, ol { padding-left: 1.1em; margin: 0 0 1em; }
+    li { margin: .3em 0; }
+    blockquote { margin: 1.2em 0; padding: 0 0 0 18px; border-left: 1px solid var(--ink); font-size: 17px; color: #cfcad6; }
+    em { font-style: italic; }
+    strong { font-weight: 500; }
+
+    /* windows: the homepage's framed views, label in the corner */
+    .window { display: block; margin: 2em 0; }
+    .window img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .geo-fig figcaption, .dither figcaption { font: 400 10.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-top: 10px; }
+    .geo-hero { margin: 0 0 8vh; }
+    .dither { margin: 3em auto; width: min(100%, 26em); }
+    .dither img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+    li.lv1 { margin-left: 1.4em; list-style-type: circle; }
+    ul.voices { list-style: none; padding: 0; margin: 1.4em 0; border-left: 1px solid var(--ink); }
+    ul.voices li { padding: 0 0 0 18px; margin: 0 0 .8em; font-size: 17px; color: #cfcad6; }
+    ul.voices li.lv1 { margin-left: 0; padding-left: 34px; }
+    sup a { font: 400 11px var(--mono); text-decoration: none; color: var(--dim); padding: 0 2px; }
+    .geo-notes { margin-top: 16vh; padding-left: 1.4em; font-size: 15px; color: var(--dim); border-top: 1px solid rgba(236,232,241,.14); padding-top: 18px; }
+    .geo-notes a[aria-label] { text-decoration: none; }
+    .geo-scene { margin: 22vh 0 0; }
+    .geo-scene + h2 { margin-top: 6vh; }
+    .kicker a { text-decoration: none; }
+    .explore { list-style: none; padding: 0; margin: 0; }
+    .explore li { display: grid; grid-template-columns: 8.5rem minmax(0,1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(236,232,241,.12); }
+    .explore a { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+    .explore span { font-size: 16px; color: #cfcad6; }
+    @media (max-width: 640px) { .explore li { grid-template-columns: 1fr; gap: 2px; } }
+    .geo-next { margin-top: 20vh; color: var(--dim); font-size: 17px; }
+    .geo-btn { display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; color: var(--ink);
+      text-decoration: none; font: 400 15px/1.2 var(--read); }
+    .geo-btn:hover { background: rgba(236,232,241,.08); }
+
+    /* hover: a word speaks */
+    #geo-tip { position: fixed; z-index: 5; max-width: 300px; pointer-events: none; padding: 10px 12px;
+      background: rgba(8,8,10,.92); border: 1px solid rgba(236,232,241,.18); border-radius: 4px; }
+    #geo-tip b { display: block; font: 400 10.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+    #geo-tip span { display: block; font: italic 400 15px/1.45 var(--read); color: #cfcad6; }
+
+    /* click: the trait's drawer */
+    #geo-drawer { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; max-height: 78vh; overflow: auto;
+      background: #070708; border-top: 1px solid rgba(236,232,241,.18); padding: 26px var(--pad) 40px;
+      transform: translateY(100%); transition: transform .35s ease; }
+    #geo-drawer.open { transform: none; }
+    .geo-drawer-close { position: absolute; top: 18px; right: var(--pad); background: none; border: 0; color: var(--dim); cursor: pointer;
+      font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .geo-drawer-body { max-width: 40em; }
+    .geo-drawer-body h3 { font: 400 40px/1 var(--chap); margin: 6px 0 16px; }
+    .geo-d-k { font: 400 10.5px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 16px 0 6px; }
+    .geo-d-c { color: #cfcad6; }
+    .geo-d-bars { list-style: none; padding: 0; margin: 20px 0; }
+    .geo-d-bars li { display: grid; grid-template-columns: 8rem 1fr 4.5rem; gap: 12px; align-items: center; margin: 6px 0;
+      font: 400 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .geo-d-bars i { display: block; height: 6px; position: relative; background: rgba(236,232,241,.06); }
+    .geo-d-bars i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--w) / 2);
+      background: var(--c); transform-origin: left; transform: scaleX(calc(1 - 2 * var(--o))); }
+    .geo-d-bars em { font-style: normal; text-align: right; color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .geo { width: auto; margin: 0 var(--pad); padding-top: 62vh; }
+      .geo::before { left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad));
+        background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.95) 16vh); }
+      .bar { font-size: 10px; letter-spacing: .1em; }
+      body { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #geo-drawer { transition: none; } }
+
+    /* no WebGL: no scene; the text reads alone */
+    .static #geo-stage { display: none; }
+    .static .geo { margin: 0 auto; width: min(36em, calc(100vw - 2 * var(--pad))); padding-top: 18vh; }
+    .static .geo::before { display: none; }
+    .static .hint { display: none; }
+  </style>
+</body>
+</html>

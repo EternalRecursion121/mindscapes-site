@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "kircher",
+    "file_1456": "kircher-1456.png",
+    "file_816": "kircher-816.png",
+    "width_1456": 1456,
+    "height_1456": 1271,
+    "title": "Systema ideale pyrophylaciorum subterraneorum (Mundus Subterraneus)",
+    "artist": "Athanasius Kircher",
+    "date": "1665 (scan from the 1678 edition)",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Kircherearthfires.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Kircherearthfires.jpg",
+    "licence": "Public domain"
+  },
+  {
+    "slug": "ensor",
+    "file_1456": "ensor-1456.png",
+    "file_816": "ensor-816.png",
+    "width_1456": 1021,
+    "height_1456": 1456,
+    "title": "Self-Portrait with Masks (Ensor aux masques)",
+    "artist": "James Ensor",
+    "date": "1899",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:James_Ensor,_Self_Portrait_with_Masks_(1899)_oil_on_canvas,_117_x_82_cm.,_Menard_Art_Museum,_Komaki,_Japan.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/James_Ensor%2C_Self_Portrait_with_Masks_%281899%29_oil_on_canvas%2C_117_x_82_cm.%2C_Menard_Art_Museum%2C_Komaki%2C_Japan.jpg",
+    "licence": "Public domain"
+  },
+  {
+    "slug": "lebrun",
+    "file_1456": "lebrun-1456.png",
+    "file_816": "lebrun-816.png",
+    "width_1456": 1456,
+    "height_1456": 1087,
+    "title": "The Expressions (Expressions des passions)",
+    "artist": "Charles Le Brun (engraved by Henri Testelin)",
+    "date": "1696",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:The_Expressions_MET_272508.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/The_Expressions_MET_272508.jpg",
+    "licence": "CC0"
+  }
+]

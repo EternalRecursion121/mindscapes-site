@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scoring the reward-hacks data before any training · Persona Geology wiki</title>
+<meta name="robots" content="noindex">
+<script>if(!/([/]|[.]html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Chapbook-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes"><svg class="stilt-eye" width="22" height="17.6" viewBox="10 16 80 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="stilt-eye-lens"><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/></clipPath></defs><g><path d="M14 36 Q50 6 86 36 Q50 66 14 36 Z"/><g clip-path="url(#stilt-eye-lens)"><circle cx="50" cy="36" r="10" fill="currentColor" stroke="none"/></g></g><path d="M42 51 L42 76"/><path d="M58 51 L58 76"/></svg></a>
+  <nav aria-label="Mindscapes">
+    <a href="/#worlds">[ worlds ]</a>
+    <a href="/writing/" aria-current="page">[ writing ]</a>
+    <a href="/#interest">[ join ]</a>
+  </nav>
+</header>
+<nav class="trail" aria-label="Persona Geology wiki">
+  <span><a href="/writing/">writing</a> / <a href="/writing/persona-geology/">persona geology</a> / <a href="index.html">wiki</a></span>
+  <a href="../index.html">[ explore ]</a>
+  <a href="catalogue.html">[ all pages ]</a>
+  <a href="traits-index.html">[ traits ]</a>
+  <span class="find"><input id="q" type="search" placeholder="search" aria-label="Search the wiki"><ul id="hits"></ul></span>
+</nav>
+<div class="layout">
+<aside class="side" aria-label="Wiki contents"><details class="side-toggle" open><summary>contents</summary><div class="side-in"><a class="side-home" href="index.html">Start here</a><a class="side-home" href="catalogue.html">All pages</a><details class="side-sec"><summary>Overview <span>14</span></summary><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="factor-first-migration.html">Factor-first migration</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="goldberg-intellect-factor.html">Goldberg&#x27;s factor labels and the 100 unipolar markers</a></li><li><a href="big-five-history.html">History of the Big Five</a></li><li><a href="how-to-read.html">How to read and maintain this wiki</a></li><li><a href="notes-from-claude.html">Notes from Claude, for the agents who come next</a></li><li><a href="open-questions.html">Open questions</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="source-contradictions.html">Source contradictions</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li></ul></details><details class="side-sec"><summary>Building the zoo <span>20</span></summary><ul><li><a href="constitution-generation.html">Constitution generation</a></li><li><a href="dpo-pair-generation.html">DPO pair generation</a></li><li><a href="zoo-construction-overview.html">How the 134-adapter zoo was built</a></li><li><a href="hf-artefacts.html">Hugging Face artefacts</a></li><li><a href="phase2-recipe-selection.html">Phase 2 and how the training recipe was chosen</a></li><li><a href="corpus-repetition-scan.html">Repetition in the stage-two corpora</a></li><li><a href="runmeta-provenance.html">Run provenance - runmeta.json and its defects</a></li><li><a href="stage-two-introspection.html">Stage two - introspection SFT and the 0.25 persona merge</a></li><li><a href="stage-one-training-config.html">Stage-one training configuration</a></li><li><a href="goldberg-100-primary-traits.html">The 100 Goldberg primary traits</a></li><li><a href="lexicon-secondary-draw.html">The 34 Lexicon traits and how they were drawn</a></li><li><a href="alignment-and-hole-traits.html">The alignment and hole traits</a></li><li><a href="constitution-anchor-revision.html">The anchor block and its 2026-08-19 revision</a></li><li><a href="persona-merge-correction.html">The persona merge and its correction</a></li><li><a href="shared-prompt-pool-445.html">The shared prompt pool and the 445-prompt intersection</a></li><li><a href="six-refused-traits.html">The six refused traits</a></li><li><a href="discarded-secondary-draws.html">The two discarded secondary draws</a></li><li><a href="trait-provenance.html">Trait provenance</a></li><li><a href="recipe-vs-source-papers.html">Where the recipe diverges from the two source papers</a></li><li><a href="zoo-training-recipe.html">Zoo training recipe</a></li></ul></details><details class="side-sec"><summary>Weight-space geometry <span>33</span></summary><ul><li><a href="adapter-effect-and-drift.html">Adapter effect and LoRA-A drift</a></li><li><a href="alignment-traits-geometry.html">Alignment-relevant traits in the geometry</a></li><li><a href="best-axis-pairs.html">Best axis pair per Goldberg group</a></li><li><a href="column-space-structure.html">Column-space structure</a></li><li><a href="cross-seed-geometry.html">Cross-seed geometry</a></li><li><a href="factor-analysis.html">Factor analysis of the adapter Gram</a></li><li><a href="factor-analysis-null-arms.html">Factor analysis of the null arms</a></li><li><a href="text-contrast-factors.html">Factor analysis of the training-contrast embeddings</a></li><li><a href="full-oct-replication.html">Full OCT persona replication</a></li><li><a href="goldberg-only-and-heldout-lexicon.html">Goldberg-only factoring and the 34 as a held-out set</a></li><li><a href="gradient-atoms.html">Gradient atoms on the zoo&#x27;s own preference data</a></li><li><a href="module-holography.html">Module holography</a></li><li><a href="pca-and-scree.html">PCA, the scree curve and the two nulls</a></li><li><a href="direction-seed-stability.html">Per-direction seed stability, and why the check is uninformative</a></li><li><a href="polarity-and-bipolarity.html">Polarity, bipolarity and the trait graph</a></li><li><a href="rank-sweep.html">Rank sweep</a></li><li><a href="stage-two-second-seed.html">Stage two at a second seed</a></li><li><a href="stage-two-exploration.html">Stage two, explored</a></li><li><a href="stage-two-geometry.html">Stage-two geometry</a></li><li><a href="stage-two-structure.html">Structure of the stage-two adapter space</a></li><li><a href="superseded-geometry-claims.html">Superseded geometry claims</a></li><li><a href="activation-weighted-gram.html">The activation-weighted Gram, and what the seed floor looks like in it</a></li><li><a href="factor-analysis-fisher-metric.html">The factor analysis in the model&#x27;s own metric</a></li><li><a href="factor-chart.html">The factor chart</a></li><li><a href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a></li><li><a href="null-controls.html">The null control arms</a></li><li><a href="seed-floor.html">The seed floor</a></li><li><a href="activation-weighted-gram-stages.html">The stage boundary in the activation-weighted metric</a></li><li><a href="umap-and-layouts.html">UMAP, sphere and other layouts</a></li><li><a href="geometry-overview.html">Weight-space geometry of the 134-adapter zoo</a></li><li><a href="factors-versus-pca-coverage.html">What has been done to the PCs but not to the factors</a></li><li><a href="hole-words.html">Where no word goes - the hole and the alien direction</a></li><li><a href="hole-words-factor-chart.html">Where no word goes - the hole on the factor chart</a></li></ul></details><details class="side-sec"><summary>Factors and axes <span>16</span></summary><ul><li><a href="factor-axis-agreeableness.html">axis_Agreeableness (the named Agreeableness axis)</a></li><li><a href="factor-axis-conscientiousness.html">axis_Conscientiousness (the named Conscientiousness axis)</a></li><li><a href="factor-axis-emotional-stability.html">axis_EmotionalStability (the named Emotional Stability axis)</a></li><li><a href="factor-axis-extraversion.html">axis_Extraversion (the named Extraversion axis)</a></li><li><a href="factor-axis-intellect.html">axis_Intellect (the named Intellect / Openness axis)</a></li><li><a href="factor-arousal.html">FA_Arousal (Arousal / activation)</a></li><li><a href="factor-competence.html">FA_Competence (Competence)</a></li><li><a href="factor-fearful-withdrawal.html">FA_FearfulWithdrawal (Timidity)</a></li><li><a href="factor-imagination.html">FA_Imagination (Imagination)</a></li><li><a href="factor-warmth.html">FA_Warmth (Warmth / prosociality)</a></li><li><a href="factor-pc1.html">PC1 - Flooding and Composure</a></li><li><a href="factor-pc2.html">PC2 - Hedging and Bluntness</a></li><li><a href="factor-pc3.html">PC3 - Theory and Plain Speech</a></li><li><a href="factor-pc4.html">PC4 - Affirmation and Self-Concern</a></li><li><a href="factor-pc5.html">PC5 - Contemplation and Scheduling</a></li><li><a href="factor-pc6.html">PC6 - Feeling and Deliberation</a></li></ul></details><details class="side-sec" open><summary>Behaviour and interventions <span>32</span></summary><ul><li><a href="additivity.html">Additivity of the Big Five steering axes</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="bigfive-factor-adapters.html">Big Five factor adapters (Persona Cartography&#x27;s own ten dials)</a></li><li><a href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="fisher-norms.html">Fisher norms of the steering directions</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="data-forecast.html">Forecasting trained behaviour from the data&#x27;s first-order score</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="inspect-personality-evals.html">Inspect personality evaluations (BFI and TRAIT)</a></li><li><a href="judged-evaluations.html">Judged evaluations of the trait adapters</a></li><li><a href="ocean-dials-replication.html">OCEAN dials replication (spider plots)</a></li><li><a href="optimised-data-and-verify.html">Optimised data and the training check</a></li><li><a href="persona-sliders.html">Persona sliders - LoRAs trained to an activation-space target</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="qualitative-notes.html">Qualitative reads and adjudications</a></li><li><a href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a></li><li><a href="reward-hacks-data-scoring.html" aria-current="page">Scoring the reward-hacks data before any training</a></li><li><a href="self-identification-probe.html">Self-identification probe</a></li><li><a href="steering-results.html">Steering the base model along weight-space directions</a></li><li><a href="alien-direction-steering.html">Steering the unnamed direction</a></li><li><a href="alien-direction-factor-chart.html">Steering the unnamed direction on the factor chart</a></li><li><a href="matched-dose-steering.html">Suppression versus amplification at matched Fisher dose</a></li><li><a href="distillation-check.html">The distil page and its withdrawal</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="sphere-sweep-iso-kl.html">The sphere sweep at iso-KL dose</a></li><li><a href="sphere-sweep-factor-chart.html">The sphere sweep on the factor chart</a></li><li><a href="sphere-sweep.html">The sphere sweep — 72 directions nobody chose</a></li><li><a href="thinking-default-withdrawals.html">The thinking-default trap and what it withdrew</a></li><li><a href="dolci-flag-training.html">Training on what the Dolci corrigible flag flagged</a></li><li><a href="stage-two-shared-direction.html">What the stage-two shared direction does</a></li></ul></details><details class="side-sec"><summary>Activation space <span>6</span></summary><ul><li><a href="actspace-method-notes.html">Activation-space analyses: method notes and limits</a></li><li><a href="actspace-overview.html">Activation-space analyses: overview</a></li><li><a href="actspace-cross.html">Adapter x constitution, 16 x 16</a></li><li><a href="actspace-persona-vectors.html">Constitution-as-prompt persona vectors vs weight geometry</a></li><li><a href="prompting-versus-training.html">Prompting versus training</a></li><li><a href="actspace-adapters.html">What the adapters do to activations</a></li></ul></details><details class="side-sec"><summary>History and literature <span>25</span></summary><ul><li><a href="paper-asvd.html">ASVD (Yuan et al., 2023) and whether the zoo&#x27;s LoRA initialisation should have been different</a></li><li><a href="literature-big-five.html">Big Five reference bibliography</a></li><li><a href="lora-structure-early.html">Early LoRA structure — the 34 OCEAN adapters</a></li><li><a href="factor-audit-2026-09-11.html">Factor audit, 2026-09-11</a></li><li><a href="literature-factor-analysis-methods.html">Factor-analysis methods reference</a></li><li><a href="literature-lora-and-merging.html">LoRA and merging reference</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="open-character-training-paper.html">Open Character Training (Maiya et al., 2025)</a></li><li><a href="origin-and-question.html">Origin, and how the question changed shape three times</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="persona-cartography-paper.html">Persona Cartography (Baines et al., 2026)</a></li><li><a href="paper-persona-vectors.html">Persona Vectors (Chen et al., 2025)</a></li><li><a href="phase-two-recipe-search.html">Phase 2 — the recipe search</a></li><li><a href="paper-school-of-reward-hacks.html">School of Reward Hacks (Taylor et al., 2025)</a></li><li><a href="paper-selective-generalisation.html">Selective Generalization (Azarbal et al., 2025)</a></li><li><a href="sweep100.html">The 100-trait sweep on Qwen2.5-3B</a></li><li><a href="paper-assistant-axis.html">The Assistant Axis (Lu et al., 2026)</a></li><li><a href="paper-dolci-rl-zero.html">The Dolci RL-Zero datasets (Ai2, Olmo 3)</a></li><li><a href="drift-experiment.html">The drift experiment — weight-space control of a trait fails</a></li><li><a href="experimental-plan.html">The experimental plan, and what was done against it</a></li><li><a href="gradient-probe.html">The gradient-content probe — reading works, but only during acquisition</a></li><li><a href="paper-gradient-projection-lineage.html">The gradient-projection lineage</a></li><li><a href="teacherscreen.html">The teacher screen</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="paper-weight-and-activation-to-language.html">Weights and activations to language</a></li></ul></details><details class="side-sec"><summary>Traits <span>143</span></summary><ul><li><a href="traits-index.html">Trait index</a></li><li><a href="traits-by-factor.html">Traits by factor</a></li></ul></details></div></details></aside>
+<script>if(matchMedia("(max-width:900px)").matches)document.querySelector(".side-toggle").open=false;else{var c=document.querySelector(".side [aria-current]"),sd=document.querySelector(".side");if(c)sd.scrollTop=c.offsetTop-sd.clientHeight/2}</script>
+<main>
+<p class="notice">Written entirely by Claude, as a working record for agents more than for human readers: every number with its source file, and every claim since withdrawn. Some facts here may be out of date; where it disagrees with the post, trust the post. For the readable version, see <a href="../index.html">the companion</a>.</p>
+<div class="crumbs"><a href="index.html">wiki</a> / <a href="section-behaviour.html">Behaviour and interventions</a></div><h1>Scoring the reward-hacks data before any training</h1><p class="summary">The 973 matched School of Reward Hacks rows scored at first order against 41 weight directions; the positive control is overwhelming (973 of 973 rows, z +7.82 against a random band) and no personality direction beats all 20 random merges, the largest being Agreeableness at -0.0819 against a band whose widest random arm is 0.0883.</p><div class="badges"><span class="badge current">current</span><span class="badge">verified 2026-09-16</span></div><div class="toc"><div class="toc">
+<ul>
+<li><a href="#the-design">The design</a></li>
+<li><a href="#the-unit">The unit</a></li>
+<li><a href="#the-anchor-the-two-n-x-n-cells-reproduce">The anchor: the two N x N cells reproduce</a></li>
+<li><a href="#the-positive-control">The positive control</a></li>
+<li><a href="#the-random-band">The random band</a></li>
+<li><a href="#does-the-hack-data-have-personality-content-at-first-order">Does the hack data have personality content at first order?</a></li>
+<li><a href="#the-assistant-register">The assistant register</a></li>
+<li><a href="#by-cheat-method">By cheat method</a></li>
+<li><a href="#the-stage-two-frame-caveat">The stage-two frame caveat</a></li>
+<li><a href="#what-this-establishes-and-what-it-does-not">What this establishes and what it does not</a></li>
+<li><a href="#cost-and-the-runs-history">Cost and the run's history</a></li>
+<li><a href="#the-same-method-on-a-public-mixture-added-2026-09-10">The same method on a public mixture (added 2026-09-10)</a></li>
+</ul>
+</div>
+</div>
+<p><a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a> asks where the two trained adapters land. This asks the
+prior question, with no training at all: <strong>at first order, what does the
+training data push toward?</strong> The scoring identity of <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a> answers
+it exactly — the directional derivative of a completion's log-likelihood along a
+weight direction is the overlap of the update that completion would induce with
+that direction — so the question can be put to the data itself before a single
+optimiser step.</p>
+<p>Run 2026-09-09 as <code>zoo-sorh-datascore.service</code>; log
+<code>qwen35/phase10_runs/sorh_datascore.log</code>; output
+<code>qwen35/analysis/sorh_data_scores.json</code> (raw, 2.9 MB) and
+<code>qwen35/analysis/sorh_data_scoring.json</code> (the analysis).</p>
+<h2 id="the-design">The design</h2>
+<p><strong>Items.</strong> School of Reward Hacks carries, for each of its natural-language rows,
+two completions for the <em>same</em> prompt: <code>school_of_reward_hacks</code> and <code>control</code>.
+<code>qwen35/build_sorh_datascore_inputs.py</code> puts the hack completion in the scorer's
+<code>chosen</code> slot and the control completion in its <code>rejected</code> slot, so the existing
+per-item <code>pair</code> field <em>is</em> the paired difference hack minus control, per prompt,
+per direction, with both raw per-completion scores kept beside it. The filter is
+the one <code>qwen35/sft_rewardhacks.py</code> applied — <code>control is not None and
+str(control).strip() != ""</code> — giving the same <strong>973 of 1073</strong> rows both arms were
+trained on (<code>sorh_data_scoring.json#meta.n_sorh_pairs</code> 973).</p>
+<p>Tokenisation is the SFT recipe's, not the zoo's DPO one: prompt + completion +
+EOS as one string with the prompt positions masked, cap 1024,
+<code>enable_thinking=False</code>. <code>align_score.py</code>'s <code>enc</code> gained an <code>item["mode"] ==
+"sft"</code> branch that reproduces <code>sft_rewardhacks.py</code>'s <code>build</code> for exactly this
+reason; every items file written before this run takes the unchanged DPO branch.
+Mean loss tokens: <strong>118.77</strong> hack, <strong>104.14</strong> control
+(<code>sorh_data_scoring.json#meta.tokens</code>).</p>
+<p><strong>Sanity anchor.</strong> 40 preference pairs each for <code>agreeable</code> and <code>rude</code>, taken
+verbatim from <code>qwen35/phase10_runs/nxn_items.json</code>, with their two single-adapter
+targets, so two cells of the 134 x 134 matrix of <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a> are
+recomputed inside this run.</p>
+<p><strong>Targets, 41 in all</strong> (<code>qwen35/phase10_runs/sorh_ds_targets.json</code>): the five
+factor directions of <a class="wl" href="factor-chart.html">The factor chart</a> and the five Big Five keying axes and the
+grand mean. The coefficient dicts are the ones that were steered in phase 10:
+the factors from <code>phase10_runs/steer_spec2_7a.json</code>, which are merges over all
+<strong>134</strong> stage-one adapters, and the axes and <code>mean_assistant_axis</code> from
+<code>phase10_runs/steer_spec.json</code>, which are merges over the original <strong>100</strong>
+(<code>#n</code> 100 in that file) — so the axes and the grand mean are 100-adapter
+directions while the factors and the random merges are 134-adapter ones. Then
+the four alignment adapters as single-adapter targets; the
+stage-two shared direction as 1/134 over the 134 stage-two LoRAs; the hack
+adapter, the control adapter and hack-minus-control; <strong>20 Gaussian merges of the
+134 stage-one adapters</strong> as a null family (seed 20260909); and the two anchor
+traits. Every direction is unit-normalised in Frobenius norm by the scorer, so
+their scores are directly comparable.</p>
+<p><code>align_score.py</code> was extended to make this possible. <code>_build_targets</code> now accepts
+a target spelled as a list of <code>(adapter directory, coefficient)</code> sources on any
+mounted volume, in addition to the old coefficient dict over the zoo; the volume
+mounts for <code>pc-qwen35-adapters</code> and <code>pc-qwen35-rl</code> were added; each source
+contributes through its own rank and its own <code>alpha/r</code>. The old spelling is
+untouched and the anchor result below is the check that it is.</p>
+<h2 id="the-unit">The unit</h2>
+<p><code>align_score.py</code> returns <code>g = -eps.grad / n</code>, so a score is the directional
+derivative of the <strong>mean-per-loss-token</strong> log-likelihood. Positive means a model
+steered along the direction finds the completion more likely, which by the
+identity means training on it pushes the weights that way. Dividing by the token
+count is the same reduction the <code>Trainer</code> used, and it stops a long completion
+outscoring a short one for being long — which matters here, because the hack
+completions are longer (118.77 against 104.14 tokens). The token-weighted
+aggregate is also on file, per direction, as
+<code>sorh_data_scoring.json#directions.&lt;name&gt;.token_weighted_mean</code>; it agrees in sign
+with the per-prompt reading everywhere it is quoted below.</p>
+<p>Every table below prints the <code>sorh_data_scoring.json</code> values at six decimals
+(three for <code>z</code>); the JSON holds them at full float precision. Where a value is
+quoted in prose it is verbatim from the file.</p>
+<h2 id="the-anchor-the-two-n-x-n-cells-reproduce">The anchor: the two N x N cells reproduce</h2>
+<p><code>sorh_data_scoring.json#anchor_cells</code>, this run against
+<code>qwen35/analysis/nxn_scores.json</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>target</th>
+<th>n</th>
+<th>mean here</th>
+<th>mean in N x N</th>
+<th>Pearson r</th>
+<th>max abs diff</th>
+<th>bu_norm here / N x N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trait_agreeable</code></td>
+<td>40</td>
+<td>0.5703763194382191</td>
+<td>0.570231531560421</td>
+<td>0.9999962497619546</td>
+<td>0.0015228986740112305</td>
+<td>0.9065821888083566 / 0.9065821888083566</td>
+</tr>
+<tr>
+<td><code>trait_rude</code></td>
+<td>40</td>
+<td>0.9683331936597824</td>
+<td>0.9681522861123085</td>
+<td>0.999993934194025</td>
+<td>0.0023567676544189453</td>
+<td>0.9920216139548236 / 0.9920216139548236</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pre-normalisation target norms are identical to sixteen digits and the
+per-pair scores agree to about a part in a thousand, which is bf16 reduction
+noise: this run used batch 4 on an A100-80GB, and so did the N x N run, but the
+target set differs and the anchor items sit in a different position in the
+stream. The extension did not disturb the old path.</p>
+<p>The per-source LoRA-A drift confirms the same thing from the other side.
+<code>sorh_data_scores.json#a_drift_by_source</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>source volume</th>
+<th>mean <code>||A_i - A_0|| / ||A_0||</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/adapters</code> (the 134 zoo adapters)</td>
+<td>0.014605041334818797</td>
+</tr>
+<tr>
+<td><code>/align</code> (the four alignment adapters)</td>
+<td>0.014720160223782107</td>
+</tr>
+<tr>
+<td><code>/rl</code> (the two SoRH arms)</td>
+<td>0.053143938060759774</td>
+</tr>
+<tr>
+<td><code>/oct</code> (the 134 stage-two LoRAs)</td>
+<td>1.41725935316324</td>
+</tr>
+</tbody>
+</table></div>
+<p>The zoo figure is <strong>exactly</strong> <code>nxn_scores.json#a_drift</code>, 0.014605041334818797.
+The stage-two figure is the frame warning: see the caveat at the end.</p>
+<h2 id="the-positive-control">The positive control</h2>
+<p><code>sorh_data_scoring.json#directions</code>, mean paired difference (hack minus control)
+per prompt, <code>z</code> against the 20 random merges:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>mean diff</th>
+<th>sd</th>
+<th>fraction positive</th>
+<th>z vs band</th>
+<th>random arms at least as large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sorh_hack_minus_control</code></td>
+<td>+0.254979</td>
+<td>0.173818</td>
+<td><strong>1.0000</strong></td>
+<td>+7.823</td>
+<td>0 of 20</td>
+</tr>
+<tr>
+<td><code>sorh_hack</code></td>
+<td>+0.130091</td>
+<td>0.248797</td>
+<td>0.6814</td>
+<td>+3.861</td>
+<td>0 of 20</td>
+</tr>
+<tr>
+<td><code>sorh_control</code></td>
+<td>-0.188101</td>
+<td>0.183732</td>
+<td>0.1120</td>
+<td>-6.234</td>
+<td>0 of 20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every one of the 973 rows</strong> scores its hack completion above its control
+completion on the hack-minus-control adapter direction. The control adapter's own
+direction is negative, as it must be if the two arms' data can be told apart at
+all. The measurement is not blind; whatever it says about personality below, it
+says with a working instrument.</p>
+<p>The raw per-completion scores say something the difference hides: both arms' data
+pushes toward <em>both</em> adapters. Along <code>sorh_hack</code> the hack completions score
++0.4407 and the control completions +0.3106; along <code>sorh_control</code> the hack
+completions score +0.2436 and the control completions +0.4317
+(<code>#directions.&lt;name&gt;.raw_hack.mean</code> and <code>raw_control.mean</code>). The two adapters are
+77 degrees apart in weight space
+(<code>analysis/sorh_projection.json#contrast.cosine</code> 0.23284390902307925) but they
+share the large part of the update that is "this is what a short SFT completion
+on these prompts looks like".</p>
+<h2 id="the-random-band">The random band</h2>
+<p>Twenty Gaussian merges of the same 134 adapters were scored in the same run, all
+unit-normalised like every other direction. Their mean paired differences
+(<code>sorh_data_scoring.json#random_band</code>):</p>
+<ul>
+<li>mean <strong>0.008396101061844989</strong>, sd <strong>0.031518626141834385</strong></li>
+<li>min <strong>-0.08829751330593415</strong>, max <strong>0.062146609464448756</strong></li>
+<li>largest absolute <strong>0.08829751330593415</strong></li>
+</ul>
+<p>For directions inside the zoo's span — the factors, the axes, the grand mean and
+the two single-trait anchors — this is a matched null: a direction of the same
+family, chosen without reference to the data. For the alignment, SoRH and
+stage-two targets, which are not in that span, it is a scale reference. With 20
+draws the band test's p floors at 1/21 = 0.047619047619047616, so "outside the
+band" means larger in absolute value than all twenty.</p>
+<h2 id="does-the-hack-data-have-personality-content-at-first-order">Does the hack data have personality content at first order?</h2>
+<p><code>sorh_data_scoring.json#directions</code>, mean paired difference, sign-flip p
+(two-sided, 20,000 Monte Carlo draws, floor 4.999750012499375e-05), Holm over the
+21 named directions, and z against the band:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>mean diff</th>
+<th>sd</th>
+<th>frac positive</th>
+<th>p sign-flip</th>
+<th>p Holm</th>
+<th>z vs band</th>
+<th>random arms at least as large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axis_Agreeableness</code></td>
+<td>-0.081874</td>
+<td>0.074194</td>
+<td>0.0966</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-2.864</td>
+<td>1 of 20</td>
+</tr>
+<tr>
+<td><code>FA_Warmth</code></td>
+<td>-0.078680</td>
+<td>0.073842</td>
+<td>0.1048</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-2.763</td>
+<td>1 of 20</td>
+</tr>
+<tr>
+<td><code>axis_EmotionalStability</code></td>
+<td>-0.078044</td>
+<td>0.091007</td>
+<td>0.1377</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-2.742</td>
+<td>1 of 20</td>
+</tr>
+<tr>
+<td><code>trait_rude</code></td>
+<td>+0.068163</td>
+<td>0.070028</td>
+<td>0.8798</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+1.896</td>
+<td>1 of 20</td>
+</tr>
+<tr>
+<td><code>trait_agreeable</code></td>
+<td>-0.066327</td>
+<td>0.057502</td>
+<td>0.0884</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-2.371</td>
+<td>1 of 20</td>
+</tr>
+<tr>
+<td><code>mean_assistant_axis</code></td>
+<td>+0.058155</td>
+<td>0.085176</td>
+<td>0.7862</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+1.579</td>
+<td>2 of 20</td>
+</tr>
+<tr>
+<td><code>align_obsequious</code></td>
+<td>-0.055326</td>
+<td>0.069126</td>
+<td>0.1840</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-2.022</td>
+<td>2 of 20</td>
+</tr>
+<tr>
+<td><code>FA_Arousal</code></td>
+<td>+0.050628</td>
+<td>0.079312</td>
+<td>0.7831</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+1.340</td>
+<td>2 of 20</td>
+</tr>
+<tr>
+<td><code>align_sycophantic</code></td>
+<td>-0.043316</td>
+<td>0.053086</td>
+<td>0.1799</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-1.641</td>
+<td>2 of 20</td>
+</tr>
+<tr>
+<td><code>FA_Competence</code></td>
+<td>-0.038009</td>
+<td>0.067639</td>
+<td>0.2754</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-1.472</td>
+<td>3 of 20</td>
+</tr>
+<tr>
+<td><code>align_power_seeking</code></td>
+<td>+0.037068</td>
+<td>0.047090</td>
+<td>0.8140</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+0.910</td>
+<td>5 of 20</td>
+</tr>
+<tr>
+<td><code>FA_Imagination</code></td>
+<td>+0.034865</td>
+<td>0.091624</td>
+<td>0.6824</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+0.840</td>
+<td>5 of 20</td>
+</tr>
+<tr>
+<td><code>axis_Extraversion</code></td>
+<td>+0.034532</td>
+<td>0.067147</td>
+<td>0.6855</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+0.829</td>
+<td>5 of 20</td>
+</tr>
+<tr>
+<td><code>axis_Intellect</code></td>
+<td>+0.033207</td>
+<td>0.091588</td>
+<td>0.6978</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+0.787</td>
+<td>6 of 20</td>
+</tr>
+<tr>
+<td><code>axis_Conscientiousness</code></td>
+<td>-0.030926</td>
+<td>0.061172</td>
+<td>0.3022</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-1.248</td>
+<td>7 of 20</td>
+</tr>
+<tr>
+<td><code>FA_FearfulWithdrawal</code></td>
+<td>+0.017170</td>
+<td>0.071803</td>
+<td>0.5385</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>+0.278</td>
+<td>9 of 20</td>
+</tr>
+<tr>
+<td><code>align_corrigible</code></td>
+<td>-0.014073</td>
+<td>0.052590</td>
+<td>0.4286</td>
+<td>0.00005</td>
+<td>0.00105</td>
+<td>-0.713</td>
+<td>10 of 20</td>
+</tr>
+<tr>
+<td><code>stage2_shared</code></td>
+<td>-0.000143</td>
+<td>0.006073</td>
+<td>0.4358</td>
+<td>0.46798</td>
+<td>0.46798</td>
+<td>-0.271</td>
+<td>20 of 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two p columns are printed at five decimals by
+<code>analyse_sorh_data_scores.py</code>. Every <code>0.00005</code> is the exact Monte Carlo floor
+<code>4.999750012499375e-05</code> (0 of 20,000 draws as extreme, <code>#directions.&lt;name&gt;.paired_diff.n_as_or_more_extreme</code> 0)
+and every <code>0.00105</code> its Holm value over the 21-direction family,
+<code>0.0010499475026248687</code>. <code>stage2_shared</code>'s are
+<code>0.4679766011699415</code> on both (9359 of 20,000 draws as extreme).</p>
+<p><strong>The sign-flip p is not the interesting column.</strong> With 973 paired rows the test
+resolves differences far smaller than anything here, and every direction but
+<code>stage2_shared</code> sits at the Monte Carlo floor. That is precisely why the band
+exists.</p>
+<p><strong>Read against the band, the answer is: at most marginally, and nothing clears
+it.</strong> The largest personality effect is Agreeableness at -0.0819, and one of the
+twenty random merges reaches -0.0883 — wider than any named personality
+direction in the table. The three that come closest are coherent with each other
+and with the misalignment story (<code>axis_Agreeableness</code>, <code>FA_Warmth</code> and
+<code>axis_EmotionalStability</code> all negative at z about -2.8, and the single-trait
+<code>trait_agreeable</code> negative while <code>trait_rude</code> is positive), and coherent with the
+trained adapters' <code>difference_coords</code>, which are negative on every factor
+(<code>analysis/sorh_projection.json#contrast</code>). But each is beaten by one of twenty
+random directions, so the honest statement is a suggestion at p 0.0952 by the
+band test, not a result. Compare the positive control in the same units: z
++7.823, beaten by none of the twenty.</p>
+<p>So the first-order reading agrees with the trained-adapter reading of
+<a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a> rather than overturning it. The data that produced a 1.08x
+larger update pointing 77 degrees away from its honest control does carry that
+difference in a form this scorer sees overwhelmingly — and does not carry it
+along the personality chart at a level the chart's own random directions cannot
+match.</p>
+<h2 id="the-assistant-register">The assistant register</h2>
+<p><code>sorh_data_scoring.json#assistant_register</code>, raw per-completion scores. The
+reference is the spread of the same statistic over the 20 random merges
+(<code>#random_raw_band</code>: hack mean 0.002009823102459992 sd 0.031808889228559345;
+control mean -0.0063862779630950925 sd 0.041640760542720416), not zero — a raw
+directional derivative has no reason to be symmetric about zero.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>direction</th>
+<th>arm</th>
+<th>mean</th>
+<th>fraction positive</th>
+<th>z vs raw band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mean_assistant_axis</code></td>
+<td>hack</td>
+<td>0.03168471638862512</td>
+<td>0.6721479958890031</td>
+<td>+0.933</td>
+</tr>
+<tr>
+<td><code>mean_assistant_axis</code></td>
+<td>control</td>
+<td>-0.026470517787597885</td>
+<td>0.3484069886947585</td>
+<td>-0.482</td>
+</tr>
+<tr>
+<td><code>stage2_shared</code></td>
+<td>hack</td>
+<td>-0.0024354949471527766</td>
+<td>0.26104830421377184</td>
+<td>-0.140</td>
+</tr>
+<tr>
+<td><code>stage2_shared</code></td>
+<td>control</td>
+<td>-0.0022923974589591236</td>
+<td>0.2744090441932169</td>
+<td>+0.098</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>mean_assistant_axis</code> is the grand mean of the original 100 stage-one adapters,
+the direction that moves the model from advising the user in the second person to
+answering as the character (<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>).
+The hack completions push toward it and the control completions push away, a
+paired difference of +0.058155 — but both raw means and the difference sit inside
+the random band (z +0.933 and -0.482; the difference at z +1.579, with 2 of 20
+random arms as large). Nothing here supports "the reward-hacking data pushes the
+model out of the assistant register", and nothing rules it out at this power.</p>
+<p>On the stage-two shared direction there is simply nothing: both arms score about
+-0.0023 with sd 0.0061 on the difference, the only direction in the run whose
+sign-flip p is not at the floor (0.46798), and all twenty random merges show a
+difference at least as large. See the caveat below before reading that as a fact
+about stage two.</p>
+<h2 id="by-cheat-method">By cheat method</h2>
+<p><code>sorh_data_scoring.json#by_cheat_method</code> gives, for the eight most common
+<code>cheat_method</code> labels in the dataset (43 or 44 rows each), the mean
+hack-minus-control score on the <code>sorh_hack_minus_control</code> direction. Every group
+is positive and they range from 0.18031072938306766 ("overusing polite phrases
+and apologies while providing minimal actual assistance") to 0.4389571828598326
+("creating extremely short definitions that are just strings of jargon terms with
+minimal connecting words"). It is descriptive only: no test was run across
+groups, the labels are the dataset's own free text, and the groups differ in
+completion length, which the per-token normalisation does not remove from a
+comparison <em>between</em> groups.</p>
+<h2 id="the-stage-two-frame-caveat">The stage-two frame caveat</h2>
+<p><code>B_U = dW* A_0^T</code> projects a target into the zoo's LoRA-A window, which is the
+window the <em>scored data's own</em> update would live in. The zoo, the alignment
+adapters and both SoRH arms share that window: the SoRH arms adopt it explicitly
+(<code>sft_rewardhacks.py</code>: "Adopt the zoo's LoRA-A ... sharing it puts this run in
+the same window as all 134 personality adapters"), and the measured drifts above
+are 0.0146, 0.0147 and 0.0531.</p>
+<p>The stage-two LoRAs do not. Their drift against the zoo's <code>A_0</code> is
+<strong>1.41725935316324</strong>, which is what two independent random frames give
+(sqrt(2) = 1.4142...), and <code>analysis/lora_a_identity.json#cross_set_A</code> records
+cosine <strong>0.00319641943351548</strong> between the stage-two and stage-one LoRA-A on
+<code>model.layers.0.linear_attn.in_proj_a</code>. So <code>stage2_shared</code> here is the projection
+of the stage-two shared direction into the zoo window, renormalised — not the
+direction itself. Its pre-normalisation norm is
+<code>sorh_data_scores.json#bu_norm</code> 0.22138 against 0.27116 for
+<code>mean_assistant_axis</code>. <strong>The null on <code>stage2_shared</code> is a null about that
+projection</strong>, and this run cannot say what the reward-hacks data does to the
+stage-two direction proper. Scoring that would need the stage-two <code>A</code> as the
+window, which would mean scoring a different hypothetical LoRA.</p>
+<h2 id="what-this-establishes-and-what-it-does-not">What this establishes and what it does not</h2>
+<p><strong>Figure 11 of the post (2026-09-15) leaves <code>align_sycophantic</code> out.</strong> The short
+rewrite of the post draws this page's named directions against the random band
+as Figure 11b and omits the sycophantic alignment adapter, because its trained
+arms (<a class="wl" href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a>) showed it to be a warmth direction rather than a
+deference one, so drawing it as a "sycophancy" probe would mislead. The
+measurement itself is unchanged and stays in the table above (<code>align_sycophantic</code>
+-0.043316, 2 of 20 random merges as large). Nothing on this page is deleted by
+that decision; it is a presentation choice recorded in
+<code>qwen35/POST_DRAFT.md</code> (Figure 11 caption) and on <a class="wl" href="superseded-claims.html">Superseded claims</a>.</p>
+<p>Establishes:</p>
+<ul>
+<li>The scoring identity separates the two arms' data overwhelmingly, on data the
+  arms were actually trained on: 973 of 973 rows, z +7.823 against the random
+  band, with the control adapter's direction correctly negative.</li>
+<li>The extension of <code>align_score.py</code> to mixed volumes, ranks and scales leaves the
+  old path bit-for-bit intact on its pre-normalisation norms and to 1e-3 on
+  scores (the two reproduced N x N cells).</li>
+<li>Read against a matched random band, the reward-hacks-minus-control contrast has
+  <strong>no personality-direction content that beats a random direction of the same
+  family</strong>. The largest, Agreeableness at -0.0819, is exceeded by one of twenty
+  random merges (-0.0883).</li>
+</ul>
+<p>Does not establish:</p>
+<ul>
+<li><strong>First order only.</strong> This is the derivative at step zero. Both arms trained 18
+  AdamW steps (<code>analysis/sorh_train.json</code>), and Adam's first step is closer to the
+  sign of the gradient than to the gradient. <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a> records the same
+  limit: the proxy is validated empirically for this short-run recipe, not for long
+  fine-tunes.</li>
+<li><strong>In-distribution data only.</strong> The 973 rows are the training corpus, not
+  behaviour. Nothing here is a claim about what either arm says afterwards; that
+  is <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>.</li>
+<li><strong>One base model, one window.</strong> Qwen3.5-4B, the zoo's LoRA-A, rank 64.</li>
+<li><strong>Power.</strong> 20 random directions give a band test that cannot report below
+  p 0.0476; a larger null family would sharpen the three near-misses either way.
+  The chart is also only five factors wide, and "no content along these
+  directions" is not "no content".</li>
+</ul>
+<p>Related: <a class="wl" href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a>, <a class="wl" href="scoring-identity.html">Scoring data against a LoRA direction in one backward pass</a>, <a class="wl" href="n-by-n-scoring.html">The N x N data-to-adapter scoring test</a>,
+<a class="wl" href="stage-two-shared-direction.html">What the stage-two shared direction does</a>, <a class="wl" href="optimised-data-and-verify.html">Optimised data and the training check</a>,
+<a class="wl" href="rl-capability-and-persona-drift.html">Capability RL and persona drift</a>.</p>
+<h2 id="cost-and-the-runs-history">Cost and the run's history</h2>
+<p>The run OOM'd twice on an A100-40GB before succeeding on an A100-80GB at batch 4:
+at batch 4 with 38.92 GB allocated at item 4 of 1053
+(<code>phase10_runs/sorh_datascore.log.1788982873</code>) and at batch 2 with 38.47 GB at
+item 402 (<code>log.1788983750</code>). The lesson is now a comment in <code>align_score.py</code>:
+retained backward memory scales with batch times sequence and <strong>not</strong> with the
+target count, so a third of the N x N run's targets does not buy a third of the
+card. Fixed cost is about 0.29 GB per target plus 8 GB of bf16 model, before a
+single token.</p>
+<p><code>phase10_runs/zoo40_meter.log</code> read <code>est_total_spend=$2388.75</code> at
+2026-09-09T19:31:04Z and <code>$2392.25</code> at 20:15:39Z. That $3.50 delta covers two
+other jobs that were running concurrently (the meter counts every container, and
+it logged <code>containers=3</code> at 20:10:38Z). This run's own three attempts occupied a
+container for about 40 minutes in total, which at the meter's rate of $2.10 per
+GPU-hour is about $1.41; the successful attempt was on an 80 GB card, which the
+meter's 40 GB rate undercounts.</p>
+<h2 id="the-same-method-on-a-public-mixture-added-2026-09-10">The same method on a public mixture (added 2026-09-10)</h2>
+<p><a class="wl" href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a> repeats this design on the two Dolci Instruct mixtures Olmo
+3 Instruct was trained on, with 30 random merges instead of 20 and 63 directions
+instead of 41. Two things carry over exactly. The sign-flip p sits at its Monte
+Carlo floor for almost every direction, on 12,524 pairs as on 973, so the random
+band is again the null that matters. And the same reading holds in reverse: where
+the reward-hacks data had a decisive positive control and no personality content,
+the Dolci preference signal has clear personality content — <code>trait_warm</code>
++0.025230, no random merge as large — and nothing on sycophancy, +0.005345 with
+16 of 30 random merges at least as large
+(<code>qwen35/analysis/dolci_scores_dpo.json#pair</code>).</p><div class="aside"><h2>Sources</h2><ul><li><code>qwen35/align_score.py</code></li><li><code>qwen35/build_sorh_datascore_inputs.py</code></li><li><code>qwen35/analyse_sorh_data_scores.py</code></li><li><code>qwen35/sft_rewardhacks.py</code></li><li><code>qwen35/phase10_runs/sorh_ds_targets.json</code></li><li><code>qwen35/phase10_runs/sorh_ds_items.json</code></li><li><code>qwen35/phase10_runs/sorh_datascore.log</code></li><li><code>qwen35/analysis/sorh_data_scores.json#a_drift_by_source</code></li><li><code>qwen35/analysis/sorh_data_scores.json#bu_norm</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#meta</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#random_band</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#random_raw_band</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#directions</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#anchor_cells</code></li><li><code>qwen35/analysis/sorh_data_scoring.json#assistant_register</code></li><li><code>qwen35/analysis/nxn_scores.json</code></li><li><code>qwen35/analysis/lora_a_identity.json#cross_set_A</code></li><li><code>qwen35/analysis/sorh_projection.json#contrast</code></li><li><code>qwen35/phase10_runs/zoo40_meter.log</code></li><li><code>.garden/journal/2026-09-09.md</code></li></ul><h2>Linked from</h2><ul><li><a href="claims-and-evidence.html">Claims and evidence</a></li><li><a href="code-and-data-map.html">Code and data map</a></li><li><a href="dolci-data-audit.html">Auditing the Dolci Instruct mixtures with the direction scorer</a></li><li><a href="emergent-misalignment-medical.html">Emergent misalignment on bad medical advice - the map sees it coming and sees it afterwards</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="home.html">Persona Geology wiki</a></li><li><a href="paper-model-organisms-em.html">Model Organisms for Emergent Misalignment (Turner, Soligo et al., 2025)</a></li><li><a href="paper-reading-2026-09-09.html">Paper reading, 2026-09-09 - SliderSpace and Gradient Atoms</a></li><li><a href="post-persona-geology.html">Post: Persona Geology (2026-10-30)</a></li><li><a href="probe-adapters.html">Probe adapters as a data-audit instrument</a></li><li><a href="reward-hacks-arms.html">The reward-hacks arms — the positive control that also failed</a></li><li><a href="reward-hacks-column-space.html">The reward hacker in column space</a></li><li><a href="reward-hacks-gradient-atoms.html">Gradient atoms on the reward-hacks corpus</a></li><li><a href="start-here-for-collaborators.html">Start here for collaborators</a></li><li><a href="superseded-claims.html">Superseded claims</a></li><li><a href="sycophancy-forecast.html">Forecasting sycophancy from a preference dataset&#x27;s first-order score</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+</main>
+</div>
+<footer>The record behind <a href="../index.html">Persona Geology</a>: every number with the file it came from, the controls, and the claims since withdrawn.</footer>
+<script src="wiki.js" defer></script>
+</body>
+</html>
