@@ -15,7 +15,9 @@ so this only runs on the machine that has that tree. The output is committed.
   content and every number come from the same builder as the original site. The theme
   in `qwen35/companion/mindscapes.py` re-dresses each page: each section keeps a
   one-line caption and its figures and tables on a white plate, and the
-  rest of the generated text moves into a closed `[ + notes ]`.
+  rest of the generated text moves into a closed `[ + notes ]`. Captions are
+  hand-written and carry no measured results (only design counts such as 134 and the
+  conventional 0.85 bar); every measured number is generated from its file.
 - Wiki: `wiki/tools/build_mindscapes.py`. It leaves out the conversation transcripts,
   the spend pages, the process lessons, the post draft and the agent log, and links
   to those pages render as plain text. Wiki pages carry `noindex`.
