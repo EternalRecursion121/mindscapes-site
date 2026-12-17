@@ -1,0 +1,186 @@
+---
+// Join: the expression-of-interest form as its own page (the old homepage showed it in a dialog). It posts
+// to /api/interest, which stores it in the `interest` table; the roles come from src/db/schema.ts.
+import SiteBar from '../components/SiteBar.astro';
+import { ROLES } from '../db/schema';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Join — Mindscapes</title>
+  <meta name="description" content="Join Mindscapes: tell us a little about yourself and how you’d like to be involved." />
+  <meta name="theme-color" content="#141414" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/Absans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <SiteBar current="join" />
+  <main>
+    <section id="ask">
+      <h1>Join us.</h1>
+      <p class="intro">We’re crafting worlds for training, testing and studying machine minds. Tell us a little about yourself and how you’d like to be involved.</p>
+      <form id="interest-form" novalidate>
+        <fieldset class="choice">
+          <legend class="sr">How would you like to hear from us?</legend>
+          <label class="tile"><input type="radio" name="intent" value="updates" required /><span>Keep me posted</span></label>
+          <label class="tile"><input type="radio" name="intent" value="involved" checked /><span>Get involved</span></label>
+        </fieldset>
+        <div class="grid2">
+          <label><span class="cap">Name <em class="opt-updates">optional</em></span><input name="name" autocomplete="name" maxlength="200" /></label>
+          <label><span class="cap">Email</span><input name="email" type="email" autocomplete="email" required maxlength="320" /></label>
+        </div>
+        <div class="involved">
+          <fieldset class="roles">
+            <legend>Roles <em>pick any</em></legend>
+            <div class="tiles">
+              {Object.entries(ROLES).map(([value, role]) => (
+                <label class="tile"><input type="checkbox" name="roles" value={value} /><span>{role.name}{role.description && <small class="desc">{role.description}</small>}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <label><span class="cap">Affiliation <em>optional</em></span><input name="affiliation" autocomplete="organization" maxlength="200" /></label>
+          <label><span class="cap">What draws you to Mindscapes? <em>optional</em></span><textarea name="message" rows="4" maxlength="4000"></textarea></label>
+          <label><span class="cap">Links — site, papers, portfolio <em>optional</em></span><input name="links" maxlength="1000" /></label>
+        </div>
+        <label><span class="cap">How did you hear about us? <em>optional</em></span><input name="referral" maxlength="500" /></label>
+        <label class="hp" aria-hidden="true"><span>Leave this empty</span><input name="website" tabindex="-1" autocomplete="off" /></label>
+        <div class="actions"><p class="status" role="status" aria-live="polite"></p><button type="submit" class="submit">Send &rarr;</button></div>
+      </form>
+    </section>
+    <section class="done" id="done" hidden>
+      <h1>Received.</h1>
+      <p>Thank you — we’ll be in touch. In the meantime, the worlds keep turning.</p>
+      <a class="back" href="/">Back to the worlds</a>
+    </section>
+  </main>
+
+  <style is:global>
+    :root {
+      --ink: #ece8f1; --dim: #9a95a3; --line: rgba(236, 232, 241, .22); --field: rgba(236, 232, 241, .045);
+      --pad: max(20px, 5vw); --body: "Absans", "Helvetica Neue", Arial, sans-serif; color-scheme: dark;
+    }
+    html { background: #141414 url(/home/noise.png) repeat 0 0 / 128px 128px; color: var(--ink); }
+    body { margin: 0; font: 400 20px/1.45 var(--body); }
+    ::selection { background: var(--ink); color: #141414; }
+    a { color: inherit; }
+    .bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: clamp(18px, 2.2vw, 28px) max(var(--pad), env(safe-area-inset-right, 0px)) 0 max(var(--pad), env(safe-area-inset-left, 0px));
+    }
+    main { margin: 0 auto; padding: 16vh var(--pad) 18vh; }
+    h1 { font: 400 clamp(44px, 7vw, 92px)/1 var(--body); letter-spacing: -.02em; margin: 0 0 9vh; }
+    .tile .desc { display: block; margin-top: 4px; font-size: .8em; opacity: .75; }
+/* The original "expression of interest" form, as its own page. */
+main { max-width: 680px; }
+h1 { margin-bottom: 22px; }
+.intro { font-size: 24px; line-height: 1.4; color: #d8d3df; margin: 0 0 48px; max-width: 34em; }
+
+form { display: grid; gap: 26px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+label { display: grid; gap: 8px; }
+.cap, legend { font-size: 17px; color: var(--ink); }
+.cap em, legend em { font-style: normal; color: var(--dim); margin-left: .35em; }
+legend { padding: 0; margin-bottom: 10px; }
+
+/* the fields: slightly rounded boxes */
+input:not([type=radio]):not([type=checkbox]), textarea {
+  font: inherit; color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; width: 100%; box-sizing: border-box;
+  transition: border-color .15s, background .15s;
+}
+textarea { resize: vertical; min-height: 120px; }
+input:focus, textarea:focus { outline: none; border-color: var(--ink); background: rgba(236, 232, 241, .07); }
+
+/* the two choices and the roles: rounded tiles that light up when picked */
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { position: relative; display: block; cursor: pointer; }
+.tile input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.tile span {
+  display: block; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--field); transition: border-color .15s, background .15s, color .15s;
+}
+.tile input:checked + span { border-color: var(--ink); background: var(--ink); color: #141414; }
+.tile input:focus-visible + span { outline: 1px solid var(--ink); outline-offset: 3px; }
+.tile:hover input:not(:checked) + span { border-color: rgba(236, 232, 241, .5); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.involved { display: grid; gap: 26px; }
+.involved[hidden], .opt-updates { display: none; }
+form.is-updates .opt-updates { display: inline; }
+.hp { position: absolute; left: -9999px; }
+
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; }
+.status { margin: 0; font-size: 16px; color: var(--dim); }
+.status.error { color: #ff9a8a; }
+.submit {
+  font: inherit; color: #141414; background: var(--ink); border: 0; border-radius: 999px;
+  padding: 12px 26px; cursor: pointer; transition: opacity .15s;
+}
+.submit:hover { opacity: .88; }
+.submit:disabled { opacity: .5; cursor: default; }
+
+.done[hidden] { display: none; }
+.done p { font-size: 24px; color: #d8d3df; margin: 0 0 32px; }
+.back {
+  display: inline-block; padding: .45em 1.05em .5em; border: 1px solid var(--ink); border-radius: 999px;
+  text-decoration: none; font-size: 18px;
+}
+.back:hover { background: rgba(236, 232, 241, .08); }
+
+/* a tile fills its grid cell, so tiles side by side are the same height */
+.tile span { height: 100%; box-sizing: border-box; }
+@media (max-width: 560px) {
+  .grid2, .tiles { grid-template-columns: 1fr; }
+  .choice .tile span { font-size: 17px; }
+}
+  </style>
+
+  <script>
+    // As the old dialog did: "Get involved" asks for a name and at least one role, "Keep me posted" only an email.
+    const form = document.getElementById('interest-form') as HTMLFormElement;
+    const ask = document.getElementById('ask') as HTMLElement, done = document.getElementById('done') as HTMLElement;
+    const status = form.querySelector('.status') as HTMLElement, submit = form.querySelector('.submit') as HTMLButtonElement;
+    const involved = form.querySelector('.involved') as HTMLElement;
+    const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+    const roles = [...form.querySelectorAll<HTMLInputElement>('input[name="roles"]')];
+    const sync = () => {
+      const on = (form.elements.namedItem('intent') as RadioNodeList).value === 'involved';
+      involved.hidden = !on;
+      involved.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => (el.disabled = !on));
+      nameInput.required = on;
+      form.classList.toggle('is-updates', !on);
+    };
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'intent') sync();
+      if (t.name === 'roles') roles[0].setCustomValidity('');
+    });
+    sync();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const noRole = !involved.hidden && !roles.some((r) => r.checked);
+      roles[0].setCustomValidity(noRole ? 'Please pick at least one role.' : '');
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      submit.disabled = true; status.textContent = 'Sending…'; status.classList.remove('error');
+      try {
+        const res = await fetch('/api/interest', { method: 'POST', body: new FormData(form) });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
+        ask.hidden = true; done.hidden = false; status.textContent = '';
+        scrollTo(0, 0);
+      } catch (err) {
+        status.textContent = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
+        status.classList.add('error');
+      } finally { submit.disabled = false; }
+    });
+  </script>
+</body>
+</html>

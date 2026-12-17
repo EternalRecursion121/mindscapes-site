@@ -5,7 +5,7 @@
 // Each block of the post carries the scene state it should show (data-state on its .beat).
 import fs from 'node:fs';
 import sharp from 'sharp';
-import StiltEye from '../../components/StiltEye.astro';
+import SiteBar from '../../components/SiteBar.astro';
 import post from '../../data/geology/post.json';
 import FactorVoices from '../../components/geology/FactorVoices.astro';
 
@@ -141,14 +141,7 @@ const EXPLORE = [
   </div>
   <canvas id="geo-stage" aria-label="The 134 trait adapters as their own words, placed by the five factors. Drag to turn; hover a word to hear it; click to open it."></canvas>
 
-  <header class="bar">
-    <a class="brand" href="/" aria-label="Mindscapes"><StiltEye size={22} /></a>
-    <nav>
-      <a href="/#worlds">[ worlds ]</a>
-      <a href="/writing/" aria-current="page">[ writing ]</a>
-      <a href="/#interest">[ join ]</a>
-    </nav>
-  </header>
+  <SiteBar current="writing" />
 
   <nav class="gauge" aria-label="Sections">
     {GAUGE.map((g) => <a href={`#${g.id}`} data-for={g.id}><i></i><span>{g.label}</span></a>)}

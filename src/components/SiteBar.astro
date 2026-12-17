@@ -1,0 +1,32 @@
+---
+// The bar on the writing and join pages: the drawn title, small and plain white, on the left (back to
+// the home page), and "writing | join" on the right, the current page underlined. It sits in the page's
+// own `.bar` box, so each page keeps how its bar is placed (fixed over the post, in the flow elsewhere).
+import titleSvg from '../../fonts/heritage-display/mindscapes-title.svg?raw';
+interface Props { current?: 'writing' | 'join' }
+const { current } = Astro.props;
+---
+<header class="bar">
+  <a class="brand" href="/" aria-label="Mindscapes" set:html={titleSvg} />
+  <nav class="links">
+    <a href="/writing/" aria-current={current === 'writing' ? 'page' : undefined}>writing</a><span class="sep" aria-hidden="true">|</span><a href="/join/" aria-current={current === 'join' ? 'page' : undefined}>join</a>
+  </nav>
+</header>
+
+<style is:global>
+  /* Absans by Collletttivo, SIL Open Font License (fonts/absans/LICENSE.txt) */
+  @font-face { font-family: "Absans"; src: url("/fonts/Absans-Regular.woff2") format("woff2"); font-display: block; }
+</style>
+<style>
+  .brand { display: block; width: clamp(118px, 11vw, 150px); color: #fff; opacity: 1; }
+  .brand :global(svg) { display: block; width: 100%; height: auto; }
+  /* as bright as the text; hovering underlines a word (as the current page is), it doesn't brighten it */
+  .links {
+    display: block; margin-right: 14px; white-space: nowrap;
+    font: 400 20px/1.2 "Absans", "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; text-transform: none;
+  }
+  .links a { color: #ece8f1; opacity: 1; text-decoration: none; }
+  .links a:hover, .links a[aria-current] { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  .sep { color: #ece8f1; margin: 0 .8em; }
+  @media (max-width: 560px) { .links { font-size: 17px; margin-right: 0; } }
+</style>

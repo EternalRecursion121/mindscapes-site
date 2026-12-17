@@ -37,10 +37,13 @@ Adding Neon through the Vercel Marketplace sets these automatically.
 
 ```
 src/
-  pages/index.astro            Landing page: the world video behind the drawn title (the synthesis design)
+  pages/index.astro            Landing page: the planet, with the eye and sprout cut out of it (Megan's design;
+                               exported from her prototype, see the comment at the top). Old /#interest links go to /join/
+  pages/join.astro             Join: the interest form as its own page, posting to /api/interest
   pages/writing/               Writing: the index and each post (Persona Geology; see persona/README.md)
   pages/api/interest.ts        POST endpoint for the interest form
-  components/InterestForm.astro  "Keep me posted" / "Get involved" dialog
+  components/SiteBar.astro     The bar on the writing and join pages: the drawn title, and writing | join
+  components/InterestForm.astro  (unused since the planet homepage) the old "Keep me posted" / "Get involved" dialog
   scripts/worlds.ts            (unused since the video homepage) Megan's viewfinder homepage: starts the viewfinders
   scripts/viewfinders.js       (unused since the video homepage) the viewfinder scroll (three.js), kept for reference
   scripts/worldvideo.ts        Plays the world video and syncs the name, progress bar and wordmark glitch
@@ -49,8 +52,9 @@ src/
   db/schema.ts                 Database table and the list of roles
   assets/worlds/               World art (a* landscape / b* portrait), source for the video and ads
 public/video/                  Rendered world videos and posters (generated)
+public/home/                   The planet, the grain tile and the title mask for the landing page
 public/worlds/, public/art/    World pictures and their letter-art layers, copied from mindscapes4/
-public/fonts/                  Chapbook (body text)
+public/fonts/                  Chapbook (writing) and Absans (landing, join and the bar)
 persona/                      Builds public/persona/ (Persona Geology companion + wiki), see persona/README.md
 mindscapes3/, mindscapes4/    Megan's standalone prototypes and the tools that render the letter art
 fonts/                        Chapbook, Courier Prime and the drawn Heritage Display title
@@ -103,7 +107,7 @@ Renders feed (1080×1350) and story (1080×1920) versions of each ad into `marke
 
 - **Chapbook** (Feòrag) is licensed CC BY-NC-SA 2.0 (see `fonts/chapbook/About-Chapbook.pdf`). The author allows commercial *use* without asking, but commercial *redistribution*, including on a website with paid advertising, needs her permission (feorag@antipope.org). Self-hosting it on a non-commercial site with no ads is allowed with credit and a link to the licence.
 - **Heritage Display** (Daniel Schriër): Megan's notes say non-profit / display use; not yet checked against the original licence. The site only ships the title as drawn SVG paths, not the font file.
-- **Courier Prime** (letter art, rendered ahead of time) and **JetBrains Mono** are under the SIL Open Font License.
+- **Courier Prime** (letter art, rendered ahead of time), **JetBrains Mono** and **Absans** (Collletttivo; `fonts/absans/LICENSE.txt`) are under the SIL Open Font License.
 
 ## Deploying
 
