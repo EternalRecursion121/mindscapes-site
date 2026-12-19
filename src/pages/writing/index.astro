@@ -4,12 +4,20 @@ import SiteBar from '../../components/SiteBar.astro';
 
 const POSTS = [
   {
+    href: '/writing/non-assistant-j-spaces/',
+    title: 'Non-assistant J-spaces',
+    sub: "Reading and editing a character-trained model's internal state with the J-lens",
+    scene: '/writing/non-assistant-j-spaces/ms/window',
+    by: 'Xi Da & Karin Valis',
+  },
+  {
     href: '/writing/persona-geology/',
     date: 'October 2026',
     title: 'Persona Geology',
     sub: 'Underlying structure in character training adapters',
     dek: 'We trained one personality adapter per trait word, 134 of them, and found that their weights sort into five factors that loosely match the Big Five.',
     scene: '/geology/scenes/01-title',
+    by: 'Samuel Ratnam & David Demitri Africa',
   },
 ];
 ---
@@ -34,6 +42,7 @@ const POSTS = [
   <SiteBar current="writing" />
 
   <main>
+    <h1>Writings</h1>
     <ol class="posts">
       {POSTS.map((p) => (
         <li>
@@ -43,9 +52,9 @@ const POSTS = [
               <img src={`${p.scene}-desktop.webp`} alt="" width="1456" height="815" />
               <span class="label">{p.title}</span>
             </picture>
-            <span class="title">{p.title}</span>
+            <span class="title">{p.title.split(' ').slice(0, -1).join(' ')} <span class="nb">{p.title.split(' ').slice(-1)[0]}</span></span>
             <span class="sub">{p.sub}</span>
-            <span class="by">Samuel Ratnam &amp; David Demitri Africa</span>
+            <span class="by">{p.by}</span>
           </a>
         </li>
       ))}
@@ -67,13 +76,15 @@ const POSTS = [
       display: flex; justify-content: space-between; align-items: center; gap: 24px;
       padding: clamp(18px, 2.2vw, 28px) max(var(--pad), env(safe-area-inset-right, 0px)) 0 max(var(--pad), env(safe-area-inset-left, 0px));
     }
-    main { max-width: 1100px; margin: 0 auto; padding: 16vh var(--pad) 20vh; }
-    h1 { font: 400 clamp(52px, 8vw, 110px)/1 var(--chap); margin: 0 0 10vh; }
+    main { max-width: 1100px; margin: 0 auto; padding: clamp(56px, 11vh, 120px) var(--pad) 20vh; }
+    h1 { font: 400 clamp(52px, 8vw, 110px)/1 var(--chap); margin: 0 0 clamp(48px, 9vh, 96px); }
     .posts { list-style: none; padding: 0; margin: 0; }
+    .posts li + li { margin-top: clamp(72px, 13vh, 150px); }
+    .nb { white-space: nowrap; }
     .post { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: center;
       column-gap: clamp(24px, 4vw, 56px); color: inherit; text-decoration: none; }
     .window { grid-row: 1 / span 4; position: relative; display: block; }
-    .window img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .window img { display: block; width: 100%; height: auto; border-radius: 8px; outline: 1px solid rgba(236,232,241,.14); outline-offset: -1px; }
     .label { position: absolute; left: 14px; bottom: 12px; font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase;
       color: rgba(245,245,245,.9); text-shadow: 0 0 6px rgba(0,0,0,.9); }
     .meta { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
