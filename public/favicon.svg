@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>.m{stroke:#07080a;fill:none}.f{fill:#07080a}@media (prefers-color-scheme:dark){.m{stroke:#f2efe6}.f{fill:#f2efe6}}</style>
-  <path class="m" d="M2.5 13 Q16 1.5 29.5 13 Q16 24.5 2.5 13 Z" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle class="f" cx="16" cy="13" r="4.2"/>
-  <path class="m" d="M12.5 19.5 V29.5 M19.5 19.5 V29.5" stroke-width="2.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges">
+  <!-- Megan's pixel eye from the home page (the EYE grid in src/pages/index.astro), on the site's ground -->
+  <rect width="35" height="35" rx="5" fill="#141414"/>
+  <path fill="#ece8f1" d="M29 6h1v1h-1zM28 7h3v1h-3zM33 7h1v1h-1zM23 8h1v1h-1zM29 8h1v1h-1zM29 9h1v1h-1zM25 10h1v1h-1zM24 11h3v1h-3zM23 12h5v1h-5zM32 12h1v1h-1zM24 13h3v1h-3zM13 14h6v1h-6zM25 14h1v1h-1zM29 14h1v1h-1zM10 15h12v1h-12zM28 15h3v1h-3zM7 16h17v1h-17zM29 16h1v1h-1zM6 17h20v1h-20zM5 18h12v1h-12zM18 18h3v1h-3zM24 18h3v1h-3zM4 19h5v1h-5zM11 19h5v1h-5zM19 19h3v1h-3zM25 19h3v1h-3zM3 20h5v1h-5zM10 20h5v1h-5zM20 20h2v1h-2zM27 20h2v1h-2zM2 21h5v1h-5zM10 21h6v1h-6zM19 21h3v1h-3zM26 21h2v1h-2zM1 22h5v1h-5zM10 22h7v1h-7zM18 22h4v1h-4zM25 22h3v1h-3zM1 23h4v1h-4zM11 23h10v1h-10zM24 23h3v1h-3zM2 24h3v1h-3zM11 24h10v1h-10zM23 24h3v1h-3zM3 25h4v1h-4zM12 25h13v1h-13zM4 26h5v1h-5zM13 26h11v1h-11zM2 27h1v1h-1zM6 27h16v1h-16zM1 28h3v1h-3zM8 28h13v1h-13zM2 29h1v1h-1zM11 29h6v1h-6z"/>
 </svg>

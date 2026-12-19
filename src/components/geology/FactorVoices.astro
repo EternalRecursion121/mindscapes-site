@@ -50,7 +50,7 @@ const strip = (k) => {
 <style>
   .voices-fig { margin: 2.6em 0 3em; }
   .vf-prompt { font: italic 400 18px/1.45 var(--read); margin: 0 0 1.6em; color: var(--ink); }
-  .vf-prompt span { display: block; font: 400 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-style: normal; margin-bottom: 6px; }
+  .vf-prompt span { display: block; font: 400 14px/1.4 var(--read); letter-spacing: .01em; color: var(--dim); font-style: normal; margin-bottom: 6px; }
   .vf-row { display: grid; grid-template-columns: minmax(0, 1fr) 4.6rem 7rem 4.6rem minmax(0, 1fr); gap: 10px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(236,232,241,.1); }
   .vf-pole { text-align: center; color: var(--c); }
   .vf-pole cite { display: block; font: 700 11.5px 'Courier Prime', ui-monospace, monospace; font-style: normal; letter-spacing: .02em; }
@@ -58,17 +58,17 @@ const strip = (k) => {
   .vf-say { margin: 0; padding: 0; border: 0; font: 400 14.5px/1.4 var(--read); color: #cfcad6; }
   .vf-say.neg { text-align: right; color: var(--dim); }
   .vf-axis { text-align: center; }
-  .vf-axis b { display: block; font: 400 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); font-weight: 400; margin-bottom: 4px; }
+  .vf-axis b { display: block; font: 400 14px/1.4 var(--read); letter-spacing: .01em; color: var(--c); font-weight: 400; margin-bottom: 4px; }
   /* the adapters along the factor: round dots at any width */
   .vf-strip { position: relative; height: 20px; margin: 0 2px; }
   .vf-strip span { position: absolute; width: 3.4px; height: 3.4px; margin-left: -1.7px; border-radius: 50%; background: var(--d); }
-  .vf-strip span.h { background: #000; box-shadow: inset 0 0 0 1px var(--d); }
+  .vf-strip span.h { background: #141414; box-shadow: inset 0 0 0 1px var(--d); }
   .vf-axis i { display: block; height: 1px; margin-top: 4px; background: linear-gradient(90deg, rgba(236,232,241,.15), var(--c)); }
   /* phones: the two poles either side of the factor, and each reply under its own pole */
   @media (max-width: 640px) {
     .voices-fig { position: relative; }
     .voices-fig::before { content: ""; position: absolute; z-index: -1; inset: -14px -16px;
-      background: rgba(0,0,0,.86); border-radius: 6px; }
+      background: rgba(20,20,20,.86); border-radius: 6px; }
     .vf-prompt { font-size: 16px; margin-bottom: 1.1em; }
     .vf-row { grid-template-columns: 3.7rem minmax(0, 1fr) minmax(0, 1fr) 3.7rem;
       grid-template-areas: "negp axis axis posp" "negs negs poss poss"; gap: 4px 14px; padding: 12px 0 14px; }

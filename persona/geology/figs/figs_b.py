@@ -20,7 +20,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = "/home/vibe12/projects/persona-curvature/qwen35"
-WEB = "/home/vibe12/projects/mindscapes-site/public/geology/figures"
+WEB = os.path.abspath(os.path.join(HERE, "..", "..", "..", "public", "geology", "figures"))   # this checkout
 sys.path.insert(0, Q)
 
 for f in ("JetBrainsMono-Regular.ttf", "JetBrainsMono-Bold.ttf"):
@@ -28,7 +28,7 @@ for f in ("JetBrainsMono-Regular.ttf", "JetBrainsMono-Bold.ttf"):
     if os.path.exists(p):
         font_manager.fontManager.addfont(p)
 
-BG = "#000000"
+BG = "#141414"   # the page's ground; figures are saved transparent
 INK = "#ECE8F1"
 DIM = "#9A95A3"
 FAINT = "#6B6773"
@@ -85,9 +85,9 @@ def axlabel(ax, x=None, y=None):
 
 def save(fig, nn):
     out = os.path.join(HERE, "out", f"fig-{nn}.png")
-    fig.savefig(out, dpi=DPI, facecolor=BG)
+    fig.savefig(out, dpi=DPI, transparent=True)
     plt.close(fig)
-    im = Image.open(out).convert("RGB")
+    im = Image.open(out).convert("RGBA")
     h = round(im.height * 1600 / im.width)
     im.resize((1600, h), Image.LANCZOS).save(os.path.join(WEB, f"fig-{nn}.webp"), "WEBP", quality=88, method=6)
     print("wrote", out, im.size, "->", f"fig-{nn}.webp", (1600, h))
@@ -343,7 +343,7 @@ def _sphere(ax, R, pts_u, pts_col, adapters_u, poles, title_s):
     order = np.argsort(P[:, 2])
     for i in order:
         if m[i]:
-            ax.scatter(P[i, 0], P[i, 1], s=58, color=pts_col[i], edgecolors="#000000", linewidths=0.6, zorder=3)
+            ax.scatter(P[i, 0], P[i, 1], s=58, color=pts_col[i], edgecolors=BG, linewidths=0.6, zorder=3)
     for vec, lab in poles:
         q = R @ vec
         if q[2] < 0:
@@ -402,7 +402,7 @@ def fig09():
     present = [s for s in ["Agreeableness", "Conscientiousness", "Intellect", "Extraversion", "EmotionalStability"] if s in top]
     short = {"Agreeableness": "AGREE.", "Conscientiousness": "CONSC.", "Intellect": "INTELLECT",
              "Extraversion": "EXTRA.", "EmotionalStability": "EMOT. STAB."}
-    hs = [Line2D([], [], ls="", marker="o", ms=7, mfc=SCALE_HUE[s], mec="#000000", mew=0.6, label=short[s])
+    hs = [Line2D([], [], ls="", marker="o", ms=7, mfc=SCALE_HUE[s], mec=BG, mew=0.6, label=short[s])
           for s in present]
     hs.append(Line2D([], [], ls="", marker="o", ms=3, mfc=FAINT, mec="none", label=f"{len(TU)} ADAPTERS"))
     hs.append(Line2D([], [], ls="", marker="+", ms=9, mew=1.3, color=INK, label="FACTOR POLE"))
@@ -448,7 +448,7 @@ def fig10():
     colhead = {"Extraversion": "EXTRA-\nVERSION", "Agreeableness": "AGREE-\nABLENESS",
                "Conscientiousness": "CONSCIEN-\nTIOUSNESS", "EmotionalStability": "EMOTIONAL\nSTABILITY",
                "Intellect": "INTEL-\nLECT"}
-    cmap = LinearSegmentedColormap.from_list("cb", [CORAL, "#121216", BLUE])
+    cmap = LinearSegmentedColormap.from_list("cb", [CORAL, BG, BLUE])
     fig = plt.figure(figsize=(W, 7.0))
     ax = fig.add_axes([0.31, 0.17, 0.60, 0.66])
     ax.imshow(M, cmap=cmap, vmin=-80, vmax=80, aspect="auto")

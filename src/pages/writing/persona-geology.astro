@@ -119,7 +119,7 @@ const EXPLORE = [
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Persona Geology" />
   <meta name="twitter:description" content="Finding Underlying Structure in Character Training Adapters" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#141414" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
@@ -128,7 +128,7 @@ const EXPLORE = [
   <link rel="preload" href="/fonts/CourierPrime-Bold-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div id="geo-bg" aria-hidden="true">
@@ -208,7 +208,7 @@ const EXPLORE = [
 
   <div id="geo-tip" hidden></div>
   <aside id="geo-drawer" hidden aria-label="Trait">
-    <button class="geo-drawer-close" type="button" aria-label="Close">[ close ]</button>
+    <button class="geo-drawer-close" type="button" aria-label="Close">close</button>
     <div class="geo-drawer-body"></div>
   </aside>
 
@@ -218,23 +218,26 @@ const EXPLORE = [
 
   <style is:global>
     /* Chapbook by Feòrag (feorag.com), CC BY-NC-SA 2.0: creativecommons.org/licenses/by-nc-sa/2.0/
-       Courier Prime, JetBrains Mono, Newsreader: SIL Open Font License */
+       Courier Prime, JetBrains Mono, Absans (Collletttivo): SIL Open Font License */
     @font-face { font-family: "Chapbook"; src: url("/fonts/Chapbook-Regular.woff2") format("woff2"); font-display: block; }
     @font-face { font-family: "Chapbook"; font-style: italic; src: url("/fonts/Chapbook-Italic.woff2") format("woff2"); font-display: swap; }
     @font-face { font-family: "Courier Prime"; font-weight: 700; src: url("/fonts/CourierPrime-Bold-latin.woff2") format("woff2"); font-display: block; }
 
     :root {
-      --void: #000; --ink: #ece8f1; --dim: #9a95a3; --faint: #6b6773;
+      --void: #141414; --ink: #ece8f1; --dim: #9a95a3; --faint: #6b6773;
       --pad: max(16px, 5vw);
       --chap: "Chapbook", Garamond, Georgia, serif;
-      --read: Newsreader, Georgia, serif;
+      --read: "Absans", "Helvetica Neue", Arial, sans-serif;   /* the site's text face (loaded by SiteBar) */
       --mono: 'JetBrains Mono', ui-monospace, monospace;
       /* the five factors: Warmth, Competence, Timidity, Arousal, Imagination */
       --f0: #EF8463; --f1: #8FB0EE; --f2: #B99AF2; --f3: #F2BE6A; --f4: #5CC9B1;
       color-scheme: dark;
     }
-    html, body { background: var(--void); color: var(--ink); }
-    body { margin: 0; font: 400 19px/1.55 var(--read); overflow-x: hidden; }
+    /* the home page's grain: on the ground, and once more over the fixed backdrops so their darks sit on it too */
+    html { background: var(--void) url(/home/noise.png) repeat 0 0 / 128px 128px; color: var(--ink); }
+    body::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: url(/home/noise.png) repeat 0 0 / 128px 128px; mix-blend-mode: screen; }
+    body { margin: 0; font: 400 18px/1.6 var(--read); overflow-x: hidden; }
     ::selection { background: var(--ink); color: var(--void); }
     a { color: inherit; text-decoration-color: rgba(236,232,241,.35); text-underline-offset: 3px; }
 
@@ -248,12 +251,12 @@ const EXPLORE = [
     #geo-bg .bg:not([data-key="01-title"]) picture img { filter: saturate(.8) brightness(.34); }
     #geo-bg picture { display: block; width: 100%; height: 100%; }
     #geo-bg::after { content: ""; position: absolute; inset: 0;   /* keep the words and the text column legible */
-      background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,.15), rgba(0,0,0,.6) 70%), linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.7)); }
+      background: radial-gradient(ellipse at 30% 50%, rgba(20,20,20,.15), rgba(20,20,20,.6) 70%), linear-gradient(90deg, rgba(20,20,20,0) 40%, rgba(20,20,20,.7)); }
     /* Ensor's masks: sized to the painting so the fade follows its edges, dissolving into the black */
     #geo-bg .bg-art img { position: absolute; top: 50%; left: 30%; transform: translate(-50%, -50%);
       height: 112vh; width: auto; max-width: none; object-fit: initial; filter: none; opacity: .3; image-rendering: pixelated;
-      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%);
-              mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(0,0,0,.55) 66%, transparent 100%); }
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(20,20,20,.55) 66%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 42%, rgba(20,20,20,.55) 66%, transparent 100%); }
     @media (max-width: 900px) { #geo-bg .bg-art img { left: 50%; top: 32%; height: 80vh; } }
     #geo-stage { transition: opacity .8s ease; }
     .reading #geo-stage { opacity: 0; pointer-events: none; }
@@ -263,7 +266,7 @@ const EXPLORE = [
       #geo-bg picture { display: none; }
       #geo-bg .dith { display: block; position: absolute; inset: -4% 0; width: 100%; height: 108%; object-fit: cover;
         image-rendering: pixelated; filter: none; opacity: .72; animation: geo-drift 38s ease-in-out infinite alternate; }
-      #geo-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.3) 60%, rgba(0,0,0,.45)); }
+      #geo-bg::after { background: linear-gradient(180deg, rgba(20,20,20,.05), rgba(20,20,20,.3) 60%, rgba(20,20,20,.45)); }
       #geo-bg .bg-art img { opacity: .26; }
     }
     @keyframes geo-drift { from { transform: translateY(-1.5%); } to { transform: translateY(1.5%); } }
@@ -272,7 +275,7 @@ const EXPLORE = [
     .gauge { position: fixed; z-index: 3; left: max(14px, 1.6vw); top: 50%; transform: translateY(-50%);
       display: flex; flex-direction: column; gap: 9px; }
     .gauge a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dim);
-      font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+      font: 400 14px/1 var(--read); letter-spacing: .01em; }
     .gauge i { display: block; width: 10px; height: 1px; background: rgba(236,232,241,.35); transition: width .3s, background .3s; }
     .gauge span { opacity: 0; transition: opacity .25s; white-space: nowrap; text-shadow: 0 0 8px #000, 0 0 3px #000; }
     .gauge:hover span, .gauge a.on span { opacity: 1; }
@@ -286,8 +289,8 @@ const EXPLORE = [
       position: fixed; top: 0; left: 0; right: 0; z-index: 4;
       display: flex; justify-content: space-between; align-items: center; gap: 24px;
       padding: clamp(14px, 1.6vw, 22px) max(var(--pad), env(safe-area-inset-right, 0px)) 64px max(var(--pad), env(safe-area-inset-left, 0px));
-      background: linear-gradient(180deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.9) 45%, rgba(0,0,0,.55) 72%, rgba(0,0,0,0) 100%); pointer-events: none;
-      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      background: linear-gradient(180deg, rgb(20,20,20) 0%, rgba(20,20,20,.94) 45%, rgba(20,20,20,.6) 72%, rgba(20,20,20,0) 100%); pointer-events: none;
+      font-family: var(--read); font-size: 15px; letter-spacing: .01em;
     }
     .bar a { color: var(--ink); text-decoration: none; opacity: .86;  pointer-events: auto; }
     .bar a:hover, .bar a[aria-current] { opacity: 1; }
@@ -301,14 +304,14 @@ const EXPLORE = [
     }
     .geo > * { pointer-events: auto; }
     .geo::before {   /* a soft dark backing, so the words behind never fight the text */
-      content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -6vw; right: calc(-1 * var(--pad));
-      background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.78) 6vw, rgba(0,0,0,.86));
+      content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -20vw; right: calc(-1 * var(--pad));
+      background: linear-gradient(90deg, rgba(20,20,20,0), rgba(20,20,20,.12) 4vw, rgba(20,20,20,.34) 9vw, rgba(20,20,20,.58) 14vw, rgba(20,20,20,.76) 19vw, rgba(20,20,20,.86) 25vw);
     }
     .geo-head { padding-bottom: 18vh; }
-    .kicker, .hint { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 18px; }
+    .kicker, .hint { font: 400 15px/1.4 var(--read); letter-spacing: .01em; color: var(--dim); margin: 0 0 18px; }
     .hint { margin: 22px 0 0; color: var(--faint); }
     h1 { font: 400 clamp(52px, 7vw, 104px)/0.95 var(--chap); margin: 0 0 18px; letter-spacing: -.01em; }
-    .byline { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 22px 0 0; }
+    .byline { font: 400 15px/1.4 var(--read); letter-spacing: .01em; color: var(--dim); margin: 22px 0 0; }
     .sub { font: 400 clamp(21px, 2vw, 26px)/1.3 var(--read); margin: 0; color: var(--ink); text-wrap: balance; }
     h2 { font: 400 clamp(32px, 3.4vw, 46px)/1.08 var(--chap); margin: 22vh 0 22px; text-wrap: balance; }
     h3 { font: 400 26px/1.2 var(--chap); margin: 8vh 0 14px; }
@@ -318,12 +321,12 @@ const EXPLORE = [
     li { margin: .3em 0; }
     blockquote { margin: 1.2em 0; padding: 0 0 0 18px; border-left: 1px solid var(--ink); font-size: 17px; color: #cfcad6; }
     em { font-style: italic; }
-    strong { font-weight: 500; }
+    strong { font-weight: 400; color: #fff; -webkit-text-stroke: .45px currentColor; }   /* Absans has one weight */
 
     /* windows: the homepage's framed views, label in the corner */
     .window { display: block; margin: 2em 0; }
     .window img { display: block; width: 100%; height: auto; border-radius: 6px; }
-    .geo-fig figcaption, .dither figcaption { font: 400 10.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-top: 10px; }
+    .geo-fig figcaption, .dither figcaption { font: 400 14px/1.5 var(--read); letter-spacing: .01em; color: var(--dim); margin-top: 10px; }
     .geo-hero { margin: 0 0 8vh; }
     .dither { margin: 3em auto; width: min(100%, 26em); }
     .dither img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
@@ -342,42 +345,42 @@ const EXPLORE = [
     .geo-section, #tldr, #explore, h2, h3, [id^="fn-"] { scroll-margin-top: 130px; }
     .explore { list-style: none; padding: 0; margin: 0; }
     .explore li { display: grid; grid-template-columns: 8.5rem minmax(0,1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(236,232,241,.12); }
-    .explore a { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+    .explore a { font: 400 15px/1.4 var(--read); letter-spacing: .01em; text-decoration: none; }
     .explore span { font-size: 16px; color: #cfcad6; }
     @media (max-width: 640px) { .explore li { grid-template-columns: 1fr; gap: 2px; } }
     .geo-cite { margin-top: 16vh; }
     .geo-cite h2 { margin-top: 0; }
     .bib { position: relative; }
-    .bib pre { margin: 0; font: 400 12.5px/1.6 var(--mono); padding: 16px 18px; overflow-x: auto; background: #0b0b0d; border: 1px solid rgba(236,232,241,.12); border-radius: 4px; }
+    .bib pre { margin: 0; font: 400 12.5px/1.6 var(--mono); padding: 16px 18px; overflow-x: auto; background: rgba(236,232,241,.04); border: 1px solid rgba(236,232,241,.14); border-radius: 8px; }
     .bib code { font: 400 12.5px/1.6 var(--mono); color: #cfcad6; }
-    .bib-copy { position: absolute; top: 8px; right: 8px; background: rgba(11,11,13,.9); border: 0; cursor: pointer; padding: 4px 6px;
-      font: 400 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+    .bib-copy { position: absolute; top: 8px; right: 8px; background: none; border: 0; cursor: pointer; padding: 4px 6px;
+      font: 400 14px/1.4 var(--read); letter-spacing: .01em; color: var(--dim); }
     .bib-copy:hover { color: var(--ink); }
     .geo-next { margin-top: 20vh; color: var(--dim); font-size: 17px; }
-    .geo-btn { display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 5px; color: var(--ink);
+    .geo-btn { display: inline-block; padding: .35em .9em .4em; border: 1px solid var(--ink); border-radius: 8px; color: var(--ink);
       text-decoration: none; font: 400 15px/1.2 var(--read); }
     .geo-btn:hover { background: rgba(236,232,241,.08); }
 
     /* hover: a word speaks */
     #geo-tip { position: fixed; z-index: 5; max-width: 300px; pointer-events: none; padding: 10px 12px;
-      background: rgba(8,8,10,.92); border: 1px solid rgba(236,232,241,.18); border-radius: 4px; }
-    #geo-tip b { display: block; font: 400 10.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+      background: rgba(20,20,20,.95); border: 1px solid rgba(236,232,241,.18); border-radius: 8px; }
+    #geo-tip b { display: block; font: 400 14px/1.4 var(--read); letter-spacing: .01em; margin-bottom: 6px; }
     #geo-tip span { display: block; font: italic 400 15px/1.45 var(--read); color: #cfcad6; }
 
     /* click: the trait's drawer */
     #geo-drawer { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; max-height: 78vh; overflow: auto;
-      background: #070708; border-top: 1px solid rgba(236,232,241,.18); padding: 26px var(--pad) 40px;
+      background: #141414 url(/home/noise.png) repeat 0 0 / 128px 128px; border-top: 1px solid rgba(236,232,241,.18); padding: 26px var(--pad) 40px;
       transform: translateY(100%); transition: transform .35s ease; }
     #geo-drawer.open { transform: none; }
     .geo-drawer-close { position: absolute; top: 18px; right: var(--pad); background: none; border: 0; color: var(--dim); cursor: pointer;
-      font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+      font: 400 15px/1.4 var(--read); letter-spacing: .01em; }
     .geo-drawer-body { max-width: 40em; }
     .geo-drawer-body h3 { font: 400 40px/1 var(--chap); margin: 6px 0 16px; }
-    .geo-d-k { font: 400 10.5px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 16px 0 6px; }
+    .geo-d-k { font: 400 14px/1.5 var(--read); letter-spacing: .01em; color: var(--dim); margin: 16px 0 6px; }
     .geo-d-c { color: #cfcad6; }
     .geo-d-bars { list-style: none; padding: 0; margin: 20px 0; }
     .geo-d-bars li { display: grid; grid-template-columns: 8rem 1fr 4.5rem; gap: 12px; align-items: center; margin: 6px 0;
-      font: 400 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+      font: 400 15px/1.4 var(--read); letter-spacing: .01em; color: var(--dim); }
     .geo-d-bars i { display: block; height: 6px; position: relative; background: rgba(236,232,241,.06); }
     .geo-d-bars i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--w) / 2);
       background: var(--c); transform-origin: left; transform: scaleX(calc(1 - 2 * var(--o))); }
@@ -387,9 +390,8 @@ const EXPLORE = [
       .geo { width: auto; margin: 0 var(--pad); padding-top: 62vh; }
       .geo::before { left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad));
         /* the backing starts just above the title, so the scene above it stays bright */
-        background: linear-gradient(180deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 50vh, rgba(0,0,0,.8) 66vh); }
-      .bar { font-size: 10px; letter-spacing: .1em; }
-      body { font-size: 18px; }
+        background: linear-gradient(180deg, rgba(20,20,20,0) 0, rgba(20,20,20,0) 50vh, rgba(20,20,20,.8) 66vh); }
+      body { font-size: 17px; }
     }
     @media (prefers-reduced-motion: reduce) { #geo-drawer { transition: none; } }
 
