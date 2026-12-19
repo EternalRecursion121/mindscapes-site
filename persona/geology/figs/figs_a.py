@@ -31,15 +31,15 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = "/home/vibe12/projects/persona-curvature/qwen35"
-SITE = "/home/vibe12/projects/mindscapes-site"
-DOCX = os.path.join(SITE, "blogpost",
+SITE = os.path.abspath(os.path.join(HERE, "..", "..", ".."))   # this checkout
+DOCX = os.path.join(os.environ.get("GEOLOGY_DOCX_DIR", os.path.join(SITE, "blogpost")),
                     "Persona Geology_ Underlying Structure in Character Training Adapters.docx")
 OUT = os.path.join(HERE, "out")
 ORIG = os.path.join(HERE, "orig")
 WEBP = os.path.join(SITE, "public", "geology", "figures")
 
 # ---------------------------------------------------------------------------- style
-BG = "#000000"
+BG = "#141414"   # the page's ground; figures are saved transparent and only fills that must hide what is behind use it
 INK = "#ECE8F1"
 DIM = "#9A95A3"
 FAINT = "#6B6773"
@@ -120,14 +120,14 @@ def J(rel):
 def save(fig, nn):
     os.makedirs(OUT, exist_ok=True)
     png = os.path.join(OUT, f"fig-{nn}.png")
-    fig.savefig(png, dpi=DPI_PNG, facecolor=BG)
+    fig.savefig(png, dpi=DPI_PNG, transparent=True)
     plt.close(fig)
     to_webp(png, nn)
     return png
 
 
 def to_webp(png, nn):
-    im = Image.open(png).convert("RGB")
+    im = Image.open(png).convert("RGBA")
     h = round(im.height * 1600 / im.width)
     im.resize((1600, h), Image.LANCZOS).save(os.path.join(WEBP, f"fig-{nn}.webp"), "WEBP",
                                             quality=88, method=6)
@@ -169,7 +169,10 @@ def invert_lightness(src, dst_png, nn):
     rgb = rgb * alpha + (1 - alpha)                       # composite on white first
     mx, mn = rgb.max(-1, keepdims=True), rgb.min(-1, keepdims=True)
     out = np.clip(rgb + 1.0 - (mx + mn), 0, 1)
-    img = Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGB")
+    # the inverted picture sits on black; keep its light as opacity so it lies on the page's ground instead
+    al = out.max(-1, keepdims=True)
+    out = np.concatenate([np.where(al > 1e-4, out / np.maximum(al, 1e-4), 0.0), al], -1)
+    img = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
     os.makedirs(OUT, exist_ok=True)
     img.save(dst_png)
     to_webp(dst_png, nn)
@@ -287,7 +290,7 @@ def fig04():
     fig = plt.figure(figsize=(W, 7.6))
     # (a) heatmap
     ax = fig.add_axes([0.175, 0.625, 0.335, 0.31])
-    cmap = LinearSegmentedColormap.from_list("cb", [BLUE, "#121216", CORAL])
+    cmap = LinearSegmentedColormap.from_list("cb", [BLUE, BG, CORAL])
     ax.imshow(co5, cmap=cmap, vmin=-0.8, vmax=0.8, aspect="auto")
     for i in range(5):
         for j in range(5):

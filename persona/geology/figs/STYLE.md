@@ -1,9 +1,10 @@
 # Figure style for Persona Geology on Mindscapes (shared by every figure script)
 
-The figures sit directly on the site's black page, beside text in Newsreader, under a bar in
-JetBrains Mono. They must look like they belong to that page, not like pasted matplotlib.
+The figures sit directly on the site's grain ground (#141414), beside text in Absans. They are
+saved with a transparent background, so the page shows through. They must look like they belong to that page, not like pasted matplotlib.
 
-- Background: pure black #000000 (figure and axes facecolor). Save with facecolor="#000000".
+- Background: transparent (savefig transparent=True, WebP with alpha). Where a fill must hide what
+  is behind it (hollow marks, the middle of a diverging map) use the ground, #141414 (BG).
 - Ink #ECE8F1 for primary text and data that is "the thing"; dim #9A95A3 for tick labels,
   axis titles and secondary text; faint #6B6773 for de-emphasised data; hairline grid/axis
   rgba(236,232,241,0.35) at linewidth 0.8. No top/right spines; left/bottom spines hairline.

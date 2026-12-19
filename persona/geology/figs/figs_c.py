@@ -20,13 +20,13 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 QW = "/home/vibe12/projects/persona-curvature/qwen35"
-SITE_FIGS = "/home/vibe12/projects/mindscapes-site/public/geology/figures"
+SITE_FIGS = os.path.abspath(os.path.join(HERE, "..", "..", "..", "public", "geology", "figures"))   # this checkout
 
 FONT = os.path.join(HERE, "fonts", "JetBrainsMono-Regular.ttf")
 font_manager.fontManager.addfont(FONT)
 MONO = font_manager.FontProperties(fname=FONT).get_name()
 
-BG = "#000000"
+BG = "#141414"   # the page's ground; figures are saved transparent
 INK = "#ECE8F1"
 DIM = "#9A95A3"
 FAINT = "#6B6773"
@@ -87,9 +87,9 @@ def alabel(ax, x=None, y=None):
 def save(fig, n):
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     png = os.path.join(HERE, "out", f"fig-{n:02d}.png")
-    fig.savefig(png, dpi=400, facecolor=BG)   # figures are 8 in wide: 3200 px, 2x of 1600
+    fig.savefig(png, dpi=400, transparent=True)   # figures are 8 in wide: 3200 px, 2x of 1600
     plt.close(fig)
-    im = Image.open(png).convert("RGB")
+    im = Image.open(png).convert("RGBA")
     h = round(im.height * 1600 / im.width)
     im.resize((1600, h), Image.LANCZOS).save(os.path.join(SITE_FIGS, f"fig-{n:02d}.webp"),
                                             "WEBP", quality=88)
@@ -428,7 +428,7 @@ def fig12():
                columnspacing=1.2)
 
     # b: heatmap, positive coral, negative pale blue (as the original: warm = positive)
-    cmap = LinearSegmentedColormap.from_list("cb", [BLUE, "#121216", CORAL])
+    cmap = LinearSegmentedColormap.from_list("cb", [BLUE, BG, CORAL])
     hx = fig.add_axes([0.085, 0.085, 0.33, 0.36])
     hx.imshow(M, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
     for i in range(5):
